@@ -40,7 +40,7 @@ flowchart LR
 | 04 | [تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء — **AI UX and error handling**](level-1-beginner/04-ai-ux-and-error-handling/README.md) | Colab Notebook | [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) · [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [مساعد ذكي بمخرجات مهيكلة — **AI assistant with structured output**](level-1-beginner/project-ai-assistant-structured-output/README.md)  
-> 🎓 **الشهادة المقترحة:** `AWS Certified AI Practitioner` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [AWS Certified AI Practitioner (AIF-C01)](https://aws.amazon.com/certification/certified-ai-practitioner/) (✅ موثّقة)
 
 ---
 
@@ -55,7 +55,7 @@ flowchart LR
 | 09 | [مجموعات التقييم واختبارات التراجع — **Evaluation datasets and regression**](level-2-intermediate/09-evaluation-datasets-and-regression/README.md) | Colab Notebook | [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [نظام سؤال وجواب على المستندات مع استشهادات — **Document Q&A RAG with citations**](level-2-intermediate/project-document-qa-rag-citations/README.md)  
-> 🎓 **الشهادة المقترحة:** `GitHub Copilot GH-300` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [GitHub Copilot (GH-300)](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/) (✅ موثّقة)
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
 | 14 | [التتبع والمراقبة اللحظية للأنظمة — **Tracing and observability**](level-3-advanced/14-tracing-and-observability/README.md) | Colab Notebook | [Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) · [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [خدمة RAG متعددة الوسائط مع حزمة تقييم — **Multimodal RAG service with eval suite**](level-3-advanced/project-multimodal-rag-eval-suite/README.md)  
-> 🎓 **الشهادة المقترحة:** `Azure AI Apps and Agents Developer AI-103` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Azure AI Apps and Agents Developer (AI-103)](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/) (✅ موثّقة)
 
 ---
 
@@ -85,7 +85,7 @@ flowchart LR
 | 19 | [التقييم الإنتاجي والاستجابة للحوادث — **Production evaluation and incident response**](level-4-professional/19-production-evaluation-and-incident-response/README.md) | Colab Notebook | [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — **Production-ready AI service with monitoring**](level-4-professional/project-production-ai-service-monitoring/README.md)  
-> 🎓 **الشهادة المقترحة:** `AI-300 or cloud professional credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/) (✅ موثّقة)
 
 ---
 

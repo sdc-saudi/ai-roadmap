@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [تطبيق الإحصاء الوصفي — **Descriptive statistics application**](level-1-beginner/05-descriptive-statistics-application/README.md) | Colab Notebook | [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) · [Data Analytics — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/05-descriptive-statistics-application/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [تقرير تحليل استكشافي ولوحة مؤشرات — **EDA report and dashboard**](level-1-beginner/project-eda-report-and-dashboard/README.md)  
-> 🎓 **الشهادة المقترحة:** `IBM SkillsBuild data credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [IBM SkillsBuild Data Analytics Credential](https://skillsbuild.org/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [منهجية إدارة المشاريع التحليلية — **Analytical project workflow**](level-2-intermediate/10-analytical-project-workflow/README.md) | Colab Notebook | [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Data Analytics — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/10-analytical-project-workflow/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [تحليل اختبارات A/B ومؤشرات الأداء — **A/B testing and KPI analysis**](level-2-intermediate/project-ab-testing-and-kpi-analysis/README.md)  
-> 🎓 **الشهادة المقترحة:** `Google Data Analytics certificate` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Google Data Analytics Professional Certificate](https://grow.google/certificates/data-analytics/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [جودة البيانات وتتبع مصدرها (Lineage) — **Data quality and lineage**](level-3-advanced/15-data-quality-and-lineage/README.md) | Colab Notebook | [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) · [Data Analytics — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/15-data-quality-and-lineage/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [تحليل المجموعات أو التنبؤ بالسلاسل الزمنية — **Cohort or forecasting analysis**](level-3-advanced/project-cohort-or-forecasting-analysis/README.md)  
-> 🎓 **الشهادة المقترحة:** `Microsoft Power BI PL-300` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Microsoft Certified: Power BI Data Analyst Associate (PL-300)](https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [منتج تحليلي متكامل — **End-to-end analytics product**](level-4-professional/20-end-to-end-analytics-product/README.md) | Colab Notebook | [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Data Analytics — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — **Executive analytics dashboard with lineage**](level-4-professional/project-executive-analytics-dashboard-lineage/README.md)  
-> 🎓 **الشهادة المقترحة:** `Advanced analytics credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Google Advanced Data Analytics Certificate](https://grow.google/certificates/advanced-data-analytics/) (✅ موثّقة)
 
 ---
 

@@ -15,7 +15,7 @@ import yaml
 
 VALID_FORMATS = {"colab_notebook", "hands_on_lab", "case_study_worksheet"}
 VALID_STATUSES = {"planned", "in_progress", "ready"}
-VALID_CERT_STATUSES = {"pending_verification", "verified"}
+VALID_CERT_STATUSES = {"pending_verification", "verified", "portfolio_recommended"}
 
 IGNORE_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
 TEMPLATE_DIR = "templates"
@@ -144,6 +144,8 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                 total_certs += 1
                 if cert.get("status") not in VALID_CERT_STATUSES:
                     errors.append(f"Cert {t_slug}/{l_slug}: invalid status {cert.get('status')}")
+                if cert.get("status") == "verified" and not str(cert.get("url", "")).startswith("https://"):
+                    errors.append(f"Cert {t_slug}/{l_slug}: verified cert missing https:// url")
 
         if track_station_count != track.get("station_count"):
             errors.append(

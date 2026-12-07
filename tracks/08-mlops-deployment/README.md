@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [الاختبارات وقابلية التكرار — **Testing and reproducibility**](level-1-beginner/05-testing-and-reproducibility/README.md) | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [واجهة برمجة لنموذج داخل حاوية Docker — **Dockerized model API**](level-1-beginner/project-dockerized-model-api/README.md)  
-> 🎓 **الشهادة المقترحة:** `GitHub Foundations GH-900` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [GitHub Foundations (GH-900)](https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [أساسيات النشر السحابي — **Cloud deployment basics**](level-2-intermediate/10-cloud-deployment-basics/README.md) | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [نشر آلي للنموذج عبر CI/CD — **CI/CD model deployment**](level-2-intermediate/project-cicd-model-deployment/README.md)  
-> 🎓 **الشهادة المقترحة:** `Cloud fundamentals credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [AWS Certified Cloud Practitioner (Cloud Fundamentals)](https://aws.amazon.com/certification/certified-cloud-practitioner/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال — **LLMOps and inference observability**](level-3-advanced/15-llmops-and-inference-observability/README.md) | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-3-advanced/15-llmops-and-inference-observability/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [نظام مراقبة وتنبيهات انحراف النماذج — **Monitoring and drift alerts**](level-3-advanced/project-monitoring-and-drift-alerts/README.md)  
-> 🎓 **الشهادة المقترحة:** `AI-300 / Databricks ML Associate` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Microsoft AI-300 / Databricks Certified ML Associate](https://www.databricks.com/learn/certification/machine-learning-associate) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [مشروع منصة تعلّم آلي إنتاجية متكاملة — **Production ML platform project**](level-4-professional/20-production-ml-platform-project/README.md) | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-4-professional/20-production-ml-platform-project/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [منصة قابلة للتوسع لتقديم النماذج — **Scalable model serving platform**](level-4-professional/project-scalable-model-serving-platform/README.md)  
-> 🎓 **الشهادة المقترحة:** `Google Professional ML Engineer` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) (✅ موثّقة)
 
 ---
 

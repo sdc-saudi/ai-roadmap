@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [هندسة الأوامر واستخدام النماذج — **Prompting and model usage**](level-1-beginner/05-prompting-and-model-usage/README.md) | Colab Notebook | [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) · [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-1-beginner/05-prompting-and-model-usage/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [مصنّف نصوص أو ملخص ذكي — **Text classifier or summarizer**](level-1-beginner/project-text-classifier-or-summarizer/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA NCA-GENL` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [تقييم جودة النصوص المولّدة — **Generation evaluation**](level-2-intermediate/10-generation-evaluation/README.md) | Colab Notebook | [Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) · [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/10-generation-evaluation/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [مساعد RAG موثّق بالمصادر — **Grounded RAG assistant**](level-2-intermediate/project-grounded-rag-assistant/README.md)  
-> 🎓 **الشهادة المقترحة:** `Google Cloud Generative AI Leader` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Google Cloud Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [تقييم السلامة والتحيز — **Safety and bias assessment**](level-3-advanced/15-safety-and-bias-assessment/README.md) | Colab Notebook | [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [نموذج لغوي مضبوط بدقة مع تقييم شامل — **Fine-tuned LLM with evaluation**](level-3-advanced/project-fine-tuned-llm-with-evaluation/README.md)  
-> 🎓 **الشهادة المقترحة:** `Databricks Generative AI certification` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Databricks Certified Generative AI Engineer Associate](https://www.databricks.com/learn/certification/genai-engineer-associate) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [تطبيق ذكاء توليدي في بيئة الإنتاج — **Production GenAI application**](level-4-professional/20-production-genai-application/README.md) | Colab Notebook | [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — **Production GenAI service with safety tests**](level-4-professional/project-production-genai-service-safety-tests/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA NCP-GENL` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)](https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/) (✅ موثّقة)
 
 ---
 

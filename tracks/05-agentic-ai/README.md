@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [سير عمل مصغر لوكيل واحد — **Single-agent mini workflow**](level-1-beginner/05-single-agent-mini-workflow/README.md) | Colab Notebook | [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [وكيل واحد مزود بأداة آمنة — **Single agent with one safe tool**](level-1-beginner/project-single-agent-safe-tool/README.md)  
-> 🎓 **الشهادة المقترحة:** `Oracle Agentic AI Foundations` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Oracle Agentic AI Foundations Associate](https://mylearn.oracle.com/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [حالات اختبار الوكلاء — **Agent test cases**](level-2-intermediate/10-agent-test-cases/README.md) | Colab Notebook | [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [وكيل يدعم MCP مع خطوة موافقة بشرية — **MCP-enabled agent with approval step**](level-2-intermediate/project-mcp-enabled-agent-approval/README.md)  
-> 🎓 **الشهادة المقترحة:** `GitHub Copilot GH-300` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [GitHub Copilot (GH-300)](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [ميزانيات التكلفة وزمن الاستجابة — **Cost and latency budgets**](level-3-advanced/15-cost-and-latency-budgets/README.md) | Colab Notebook | [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [سير عمل متعدد الوكلاء مع تتبع واختبارات — **Multi-agent workflow with tracing and tests**](level-3-advanced/project-multi-agent-workflow-tracing-tests/README.md)  
-> 🎓 **الشهادة المقترحة:** `GitHub Agentic AI Developer GH-600` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [GitHub Agentic AI Developer (GH-600)](https://learn.microsoft.com/en-us/training/courses/gh-600t00) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [منتج وكيل ذكي متكامل — **End-to-end agent product**](level-4-professional/20-end-to-end-agent-product/README.md) | Colab Notebook | [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) · [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [وكيل إنتاجي محكوم مع سجلات تدقيق — **Governed production agent with audit logs**](level-4-professional/project-governed-production-agent-audit-logs/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA NCP-AAI` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Professional: Agentic AI (NCP-AAI)](https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/) (✅ موثّقة)
 
 ---
 

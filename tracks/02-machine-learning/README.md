@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [مقاييس التقييم وخطوط الأساس — **Metrics and baselines**](level-1-beginner/05-metrics-and-baselines/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [نموذج تنبؤي بتقسيم آمن من التسرب — **Predictive model with leakage-safe split**](level-1-beginner/project-predictive-model-leakage-safe-split/README.md)  
-> 🎓 **الشهادة المقترحة:** `IBM SkillsBuild AI credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [IBM SkillsBuild AI Credential](https://skillsbuild.org/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis**](level-2-intermediate/10-explainability-and-error-analysis/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [مقارنة معيارية لـ 3 نماذج مع الضبط — **Benchmark 3 models with tuning**](level-2-intermediate/project-benchmark-3-models-tuning/README.md)  
-> 🎓 **الشهادة المقترحة:** `AWS Certified AI Practitioner` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [AWS Certified AI Practitioner (AIF-C01)](https://aws.amazon.com/certification/certified-ai-practitioner/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [المتانة والعدالة في النماذج — **Robustness and fairness**](level-3-advanced/15-robustness-and-fairness/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-3-advanced/15-robustness-and-fairness/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [مشروع معياري للتنبؤ أو التوصية — **Forecasting or recommendation benchmark**](level-3-advanced/project-forecasting-or-recommendation-benchmark/README.md)  
-> 🎓 **الشهادة المقترحة:** `AWS ML Engineer Associate` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [AWS Certified Machine Learning Engineer – Associate (MLA-C01)](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [دراسة حالة شاملة لتعلّم الآلة — **End-to-end ML case study**](level-4-professional/20-end-to-end-ml-case-study/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [حزمة تحقق قابلة للتكرار للنماذج — **Reproducible model validation package**](level-4-professional/project-reproducible-model-validation-package/README.md)  
-> 🎓 **الشهادة المقترحة:** `Google Professional ML Engineer` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) (✅ موثّقة)
 
 ---
 

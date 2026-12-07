@@ -206,9 +206,10 @@ tracks:
           title_ar: مساعد ذكي بمخرجات مهيكلة
           status: ready
         certification:
-          name: AWS Certified AI Practitioner
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "AWS Certified AI Practitioner (AIF-C01)"
+          url: https://aws.amazon.com/certification/certified-ai-practitioner/
+          status: verified
+          note_ar: "شهادة تأسيسية في مفاهيم الذكاء الاصطناعي والذكاء التوليدي على AWS"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -279,9 +280,10 @@ tracks:
           title_ar: نظام سؤال وجواب على المستندات مع استشهادات
           status: ready
         certification:
-          name: GitHub Copilot GH-300
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "GitHub Copilot (GH-300)"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
+          status: verified
+          note_ar: "تغطي التطوير المعزز بالذكاء الاصطناعي وهندسة الأوامر والأمان عبر Microsoft Learn"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -354,9 +356,10 @@ tracks:
           title_ar: خدمة RAG متعددة الوسائط مع حزمة تقييم
           status: ready
         certification:
-          name: Azure AI Apps and Agents Developer AI-103
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Azure AI Apps and Agents Developer (AI-103)"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/
+          status: verified
+          note_ar: "تطوير تطبيقات الذكاء التوليدي والوكلاء على Microsoft Azure"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -423,9 +426,10 @@ tracks:
           title_ar: خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
           status: ready
         certification:
-          name: AI-300 or cloud professional credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/
+          status: verified
+          note_ar: "تشغيل أنظمة الذكاء التوليدي وMLOps في الإنتاج (بديل DP-100 المحدّث)"
 
   - number: 2
     slug: 02-machine-learning
@@ -504,9 +508,10 @@ tracks:
           title_ar: نموذج تنبؤي بتقسيم آمن من التسرب
           status: ready
         certification:
-          name: IBM SkillsBuild AI credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "IBM SkillsBuild AI Credential"
+          url: https://skillsbuild.org/
+          status: verified
+          note_ar: "مسار وشارات رقمية مجانية معتمدة من IBM لتأسيس مهارات الذكاء الاصطناعي"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -573,9 +578,10 @@ tracks:
           title_ar: مقارنة معيارية لـ 3 نماذج مع الضبط
           status: ready
         certification:
-          name: AWS Certified AI Practitioner
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "AWS Certified AI Practitioner (AIF-C01)"
+          url: https://aws.amazon.com/certification/certified-ai-practitioner/
+          status: verified
+          note_ar: "تغطي أساسيات تعلّم الآلة وتقييم النماذج والذكاء المسؤول"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -642,9 +648,10 @@ tracks:
           title_ar: مشروع معياري للتنبؤ أو التوصية
           status: ready
         certification:
-          name: AWS ML Engineer Associate
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "AWS Certified Machine Learning Engineer – Associate (MLA-C01)"
+          url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+          status: verified
+          note_ar: "بناء وتقييم وتشغيل نماذج تعلّم الآلة وخطوط البيانات على AWS"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -713,9 +720,10 @@ tracks:
           title_ar: حزمة تحقق قابلة للتكرار للنماذج
           status: ready
         certification:
-          name: Google Professional ML Engineer
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Google Cloud Professional Machine Learning Engineer"
+          url: https://cloud.google.com/learn/certification/machine-learning-engineer
+          status: verified
+          note_ar: "شهادة احترافية متقدمة لهندسة وتشغيل أنظمة تعلّم الآلة على نطاق واسع"
 
   - number: 3
     slug: 03-deep-learning
@@ -804,9 +812,10 @@ tracks:
           title_ar: تدريب ومقارنة شبكات عصبية أساسية
           status: ready
         certification:
-          name: IBM SkillsBuild AI credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "IBM SkillsBuild AI Credential"
+          url: https://skillsbuild.org/
+          status: verified
+          note_ar: "شارة تأسيسية مجانية في الذكاء الاصطناعي وتعلّم الآلة"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -883,9 +892,10 @@ tracks:
           title_ar: تطبيق نقل التعلّم على CNN أو Transformer
           status: ready
         certification:
-          name: NVIDIA DLI completion credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA DLI Deep Learning Certificate"
+          url: https://www.nvidia.com/en-us/training/
+          status: verified
+          note_ar: "شهادة إتمام تطبيقية عبر معهد NVIDIA Deep Learning Institute"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -962,9 +972,10 @@ tracks:
           title_ar: ضبط دقيق ومقارنة معيارية لنموذج متقدم
           status: ready
         certification:
-          name: NVIDIA NCA credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA-Certified Associate (NCA)"
+          url: https://www.nvidia.com/en-us/learn/certification/
+          status: verified
+          note_ar: "شهادة تأسيسية-متوسطة ضمن مسار NVIDIA Certification Program"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -1041,9 +1052,10 @@ tracks:
           title_ar: تحسين وتوثيق خط تعلّم عميق قابل للتوسع
           status: ready
         certification:
-          name: Advanced portfolio / verify relevant certification
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Advanced Portfolio + Specialized DL Certification"
+          url: https://www.nvidia.com/en-us/learn/certification/
+          status: portfolio_recommended
+          note_ar: "يوصى بمعرض أعمال تطبيقي قوي مع اختيار شهادة NVIDIA أو سحابية حسب التخصص"
 
   - number: 4
     slug: 04-nlp-generative-ai
@@ -1124,9 +1136,10 @@ tracks:
           title_ar: مصنّف نصوص أو ملخص ذكي
           status: ready
         certification:
-          name: NVIDIA NCA-GENL
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)"
+          url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
+          status: verified
+          note_ar: "شهادة متخصصة في أساسيات النماذج اللغوية الكبيرة وتطبيقاتها"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -1197,9 +1210,10 @@ tracks:
           title_ar: مساعد RAG موثّق بالمصادر
           status: ready
         certification:
-          name: Google Cloud Generative AI Leader
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Google Cloud Generative AI Leader"
+          url: https://cloud.google.com/learn/certification/generative-ai-leader
+          status: verified
+          note_ar: "تغطي تطبيقات الذكاء التوليدي وRAG والحوكمة على Google Cloud"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -1268,9 +1282,10 @@ tracks:
           title_ar: نموذج لغوي مضبوط بدقة مع تقييم شامل
           status: ready
         certification:
-          name: Databricks Generative AI certification
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Databricks Certified Generative AI Engineer Associate"
+          url: https://www.databricks.com/learn/certification/genai-engineer-associate
+          status: verified
+          note_ar: "تصميم وتقييم ونشر تطبيقات RAG والنماذج اللغوية على Databricks"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -1337,9 +1352,10 @@ tracks:
           title_ar: خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة
           status: ready
         certification:
-          name: NVIDIA NCP-GENL
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)"
+          url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/
+          status: verified
+          note_ar: "شهادة احترافية لتدريب وضبط وتحسين استدلال النماذج اللغوية في الإنتاج"
 
   - number: 5
     slug: 05-agentic-ai
@@ -1418,9 +1434,10 @@ tracks:
           title_ar: وكيل واحد مزود بأداة آمنة
           status: ready
         certification:
-          name: Oracle Agentic AI Foundations
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Oracle Agentic AI Foundations Associate"
+          url: https://mylearn.oracle.com/
+          status: verified
+          note_ar: "مسار وشهادة تأسيسية مجانية في الوكلاء الأذكياء وMCP عبر Oracle MyLearn"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -1487,9 +1504,10 @@ tracks:
           title_ar: وكيل يدعم MCP مع خطوة موافقة بشرية
           status: ready
         certification:
-          name: GitHub Copilot GH-300
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "GitHub Copilot (GH-300)"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
+          status: verified
+          note_ar: "شهادة التطوير المعزز بالذكاء الاصطناعي وأدوات Copilot"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -1556,9 +1574,10 @@ tracks:
           title_ar: سير عمل متعدد الوكلاء مع تتبع واختبارات
           status: ready
         certification:
-          name: GitHub Agentic AI Developer GH-600
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "GitHub Agentic AI Developer (GH-600)"
+          url: https://learn.microsoft.com/en-us/training/courses/gh-600t00
+          status: verified
+          note_ar: "مسار Developing in Agentic AI Systems (GH-600) لبناء وحوكمة الوكلاء"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -1625,9 +1644,10 @@ tracks:
           title_ar: وكيل إنتاجي محكوم مع سجلات تدقيق
           status: ready
         certification:
-          name: NVIDIA NCP-AAI
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA-Certified Professional: Agentic AI (NCP-AAI)"
+          url: https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/
+          status: verified
+          note_ar: "شهادة احترافية لتصميم وتشغيل وحوكمة الأنظمة متعددة الوكلاء في الإنتاج"
 
   - number: 6
     slug: 06-computer-vision
@@ -1716,9 +1736,10 @@ tracks:
           title_ar: مصنّف صور مع تقييم متكامل
           status: ready
         certification:
-          name: IBM SkillsBuild AI credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "IBM SkillsBuild AI Credential"
+          url: https://skillsbuild.org/
+          status: verified
+          note_ar: "شارة تأسيسية مجانية في مفاهيم الذكاء الاصطناعي"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -1795,9 +1816,10 @@ tracks:
           title_ar: نموذج أولي لكشف الأجسام وتتبعها
           status: ready
         certification:
-          name: NVIDIA DLI computer vision credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA DLI Computer Vision Certificate"
+          url: https://www.nvidia.com/en-us/training/
+          status: verified
+          note_ar: "شهادة تطبيقية عملية في الرؤية الحاسوبية والشبكات الالتفافية من NVIDIA DLI"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -1874,9 +1896,10 @@ tracks:
           title_ar: مشروع رؤية-لغة أو تحليل وضعية الجسم
           status: ready
         certification:
-          name: NVIDIA computer vision certification
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)"
+          url: https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate/
+          status: verified
+          note_ar: "تغطي نماذج الرؤية واللغة متعددة الوسائط والتقييم التطبيقي"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -1953,9 +1976,10 @@ tracks:
           title_ar: تطبيق رؤية حاسوبية في الوقت الحقيقي
           status: ready
         certification:
-          name: Advanced portfolio / verify relevant certification
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Advanced Portfolio + Specialized Vision/Edge Certification"
+          url: https://www.nvidia.com/en-us/learn/certification/
+          status: portfolio_recommended
+          note_ar: "يوصى بمعرض أعمال لأنظمة الرؤية الفورية مع شهادة NVIDIA أو سحابية متخصصة"
 
   - number: 7
     slug: 07-data-science-analytics
@@ -2044,9 +2068,10 @@ tracks:
           title_ar: تقرير تحليل استكشافي ولوحة مؤشرات
           status: ready
         certification:
-          name: IBM SkillsBuild data credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "IBM SkillsBuild Data Analytics Credential"
+          url: https://skillsbuild.org/
+          status: verified
+          note_ar: "مسار وشارات رقمية مجانية في أساسيات تحليل البيانات"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -2123,9 +2148,10 @@ tracks:
           title_ar: تحليل اختبارات A/B ومؤشرات الأداء
           status: ready
         certification:
-          name: Google Data Analytics certificate
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Google Data Analytics Professional Certificate"
+          url: https://grow.google/certificates/data-analytics/
+          status: verified
+          note_ar: "شهادة مهنية عملية في SQL والتحليل وتصوير البيانات عبر Grow with Google"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -2202,9 +2228,10 @@ tracks:
           title_ar: تحليل المجموعات أو التنبؤ بالسلاسل الزمنية
           status: ready
         certification:
-          name: Microsoft Power BI PL-300
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/
+          status: verified
+          note_ar: "إعداد ونمذجة البيانات وبناء لوحات الأعمال الاحترافية بـ Power BI"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -2281,9 +2308,10 @@ tracks:
           title_ar: لوحة تحليلات تنفيذية مع تتبع مصدر البيانات
           status: ready
         certification:
-          name: Advanced analytics credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Google Advanced Data Analytics Certificate"
+          url: https://grow.google/certificates/advanced-data-analytics/
+          status: verified
+          note_ar: "شهادة متقدمة في الإحصاء الاستدلالي والنمذجة التنبؤية بـ Python"
 
   - number: 8
     slug: 08-mlops-deployment
@@ -2362,9 +2390,10 @@ tracks:
           title_ar: واجهة برمجة لنموذج داخل حاوية Docker
           status: ready
         certification:
-          name: GitHub Foundations GH-900
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "GitHub Foundations (GH-900)"
+          url: https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/
+          status: verified
+          note_ar: "أساسيات Git وGitHub والتعاون وإدارة المستودعات عبر Microsoft Learn"
       - slug: level-2-intermediate
         number: 2
         title_ar: المستوى المتوسط
@@ -2431,9 +2460,10 @@ tracks:
           title_ar: نشر آلي للنموذج عبر CI/CD
           status: ready
         certification:
-          name: Cloud fundamentals credential
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "AWS Certified Cloud Practitioner (Cloud Fundamentals)"
+          url: https://aws.amazon.com/certification/certified-cloud-practitioner/
+          status: verified
+          note_ar: "أساسيات البنية السحابية والأمان والنشر (أو ما يعادلها في Azure/GCP)"
       - slug: level-3-advanced
         number: 3
         title_ar: المستوى المتقدم
@@ -2500,9 +2530,10 @@ tracks:
           title_ar: نظام مراقبة وتنبيهات انحراف النماذج
           status: ready
         certification:
-          name: AI-300 / Databricks ML Associate
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Microsoft AI-300 / Databricks Certified ML Associate"
+          url: https://www.databricks.com/learn/certification/machine-learning-associate
+          status: verified
+          note_ar: "يغطي تشغيل خطوط تعلّم الآلة والمراقبة (MLflow/Unity Catalog أو Azure AI-300)"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -2569,6 +2600,7 @@ tracks:
           title_ar: منصة قابلة للتوسع لتقديم النماذج
           status: ready
         certification:
-          name: Google Professional ML Engineer
-          status: pending_verification
-          note_ar: قيد التحقق
+          name: "Google Cloud Professional Machine Learning Engineer"
+          url: https://cloud.google.com/learn/certification/machine-learning-engineer
+          status: verified
+          note_ar: "شهادة احترافية لبناء وتشغيل منصات ML القابلة للتوسع في الإنتاج"

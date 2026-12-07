@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [مقاييس التقييم في الرؤية الحاسوبية — **Vision evaluation metrics**](level-1-beginner/05-vision-evaluation-metrics/README.md) | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [مصنّف صور مع تقييم متكامل — **Image classifier and evaluation**](level-1-beginner/project-image-classifier-and-evaluation/README.md)  
-> 🎓 **الشهادة المقترحة:** `IBM SkillsBuild AI credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [IBM SkillsBuild AI Credential](https://skillsbuild.org/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [نقل التعلّم في الرؤية الحاسوبية — **Transfer learning for vision**](level-2-intermediate/10-transfer-learning-for-vision/README.md) | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-2-intermediate/10-transfer-learning-for-vision/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [نموذج أولي لكشف الأجسام وتتبعها — **Object detection and tracking prototype**](level-2-intermediate/project-object-detection-tracking-prototype/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA DLI computer vision credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA DLI Computer Vision Certificate](https://www.nvidia.com/en-us/training/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [المتانة وتحيز مجموعات البيانات البصرية — **Robustness and dataset bias**](level-3-advanced/15-robustness-and-dataset-bias/README.md) | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [مشروع رؤية-لغة أو تحليل وضعية الجسم — **Vision-language or pose-analysis project**](level-3-advanced/project-vision-language-or-pose-analysis/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA computer vision certification` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)](https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate/) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [نظام رؤية حاسوبية جاهز للإنتاج — **Production vision system**](level-4-professional/20-production-vision-system/README.md) | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-4-professional/20-production-vision-system/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [تطبيق رؤية حاسوبية في الوقت الحقيقي — **Real-time vision application**](level-4-professional/project-real-time-vision-application/README.md)  
-> 🎓 **الشهادة المقترحة:** `Advanced portfolio / verify relevant certification` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Advanced Portfolio + Specialized Vision/Edge Certification](https://www.nvidia.com/en-us/learn/certification/) (💼 ملف أعمال + شهادة تخصصية)
 
 ---
 

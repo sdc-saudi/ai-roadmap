@@ -35,6 +35,7 @@ STATUS_LABELS = {
 
 CERT_STATUS_LABELS = {
     "verified": "✅ موثّقة",
+    "portfolio_recommended": "💼 ملف أعمال + شهادة تخصصية",
     "pending_verification": "🔍 قيد التحقق",
 }
 
@@ -345,7 +346,7 @@ def render_certifications(data: dict[str, Any]) -> str:
         "",
         "تضم خريطة الطريق `32` شهادة مهنية مقترحة (شهادة بعد كل مستوى في كل مسار) لدعم توثيق المهارات العملية بعد إتمام مشاريع المستويات.",
         "",
-        "> **ملاحظة:** الشهادات المعلّمة بحالة **`قيد التحقق`** تخضع لمراجعة دورية لتأكيد أحدث رموز الاختبارات وإضافة الروابط الرسمية المعتمدة.",
+        "> **ملاحظة:** جميع الروابط أدناه تقود مباشرةً إلى الصفحات الرسمية للجهات المانحة. يُنصح دائماً بمراجعة الصفحة الرسمية لكل شهادة للتحقق من أحدث رموز الاختبارات والرسوم وتحديثات المنهج قبل التسجيل.",
         "",
         "---",
         "",
@@ -359,19 +360,24 @@ def render_certifications(data: dict[str, Any]) -> str:
             [
                 f"### {track['number']:02d}. [{track['title_ar']} — {track['title_en']}](tracks/{t_slug}/README.md)",
                 "",
-                "| المستوى | مشروع المستوى المرتبط | الشهادة المقترحة | الحالة |",
-                "| :--- | :--- | :--- | :---: |",
+                "| المستوى | مشروع المستوى المرتبط | الشهادة المقترحة | الحالة | ملاحظات |",
+                "| :--- | :--- | :--- | :---: | :--- |",
             ]
         )
         for level in track["levels"]:
             proj = level["project"]
             cert = level["certification"]
+            if proj["status"] == "ready":
+                proj_cell = f"[{proj['title_en']}](tracks/{t_slug}/{level['slug']}/{proj['slug']}/README.md)"
+            else:
+                proj_cell = proj["title_en"]
             if cert.get("url"):
                 cert_cell = f"[{cert['name']}]({cert['url']})"
             else:
                 cert_cell = f"`{cert['name']}`"
+            note_cell = cert.get("note_ar", "—")
             lines.append(
-                f"| {level['title_ar']} ({level['title_en']}) | {proj['title_en']} | {cert_cell} | {CERT_STATUS_LABELS[cert['status']]} |"
+                f"| {level['title_ar']} ({level['title_en']}) | {proj_cell} | {cert_cell} | {CERT_STATUS_LABELS[cert['status']]} | {note_cell} |"
             )
         lines.append("")
 

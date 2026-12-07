@@ -41,7 +41,7 @@ flowchart LR
 | 05 | [حلقات التدريب في PyTorch — **Training loops**](level-1-beginner/05-training-loops/README.md) | Colab Notebook | [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) · [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-1-beginner/05-training-loops/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المبتدئ:** [تدريب ومقارنة شبكات عصبية أساسية — **Train and compare basic neural nets**](level-1-beginner/project-train-compare-basic-neural-nets/README.md)  
-> 🎓 **الشهادة المقترحة:** `IBM SkillsBuild AI credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [IBM SkillsBuild AI Credential](https://skillsbuild.org/) (✅ موثّقة)
 
 ---
 
@@ -56,7 +56,7 @@ flowchart LR
 | 10 | [نقل التعلّم (Transfer Learning) — **Transfer learning**](level-2-intermediate/10-transfer-learning/README.md) | Colab Notebook | [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) · [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/10-transfer-learning/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتوسط:** [تطبيق نقل التعلّم على CNN أو Transformer — **Transfer-learn CNN or transformer**](level-2-intermediate/project-transfer-learn-cnn-or-transformer/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA DLI completion credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA DLI Deep Learning Certificate](https://www.nvidia.com/en-us/training/) (✅ موثّقة)
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 | 15 | [تشخيص الأخطاء وقابلية التفسير العميقة — **Debugging and interpretability**](level-3-advanced/15-debugging-and-interpretability/README.md) | Colab Notebook | [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) · [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المتقدم:** [ضبط دقيق ومقارنة معيارية لنموذج متقدم — **Fine-tune and benchmark advanced model**](level-3-advanced/project-fine-tune-benchmark-advanced-model/README.md)  
-> 🎓 **الشهادة المقترحة:** `NVIDIA NCA credential` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Associate (NCA)](https://www.nvidia.com/en-us/learn/certification/) (✅ موثّقة)
 
 ---
 
@@ -86,7 +86,7 @@ flowchart LR
 | 20 | [مشروع بحثي قابل لإعادة الإنتاج — **Reproducible research project**](level-4-professional/20-reproducible-research-project/README.md) | Colab Notebook | [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) · [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/notebook.ipynb) | ✅ متاح |
 
 > 🏁 **مشروع المستوى المحترف:** [تحسين وتوثيق خط تعلّم عميق قابل للتوسع — **Optimize and document scalable DL pipeline**](level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)  
-> 🎓 **الشهادة المقترحة:** `Advanced portfolio / verify relevant certification` (🔍 قيد التحقق)
+> 🎓 **الشهادة المقترحة:** [Advanced Portfolio + Specialized DL Certification](https://www.nvidia.com/en-us/learn/certification/) (💼 ملف أعمال + شهادة تخصصية)
 
 ---
 
