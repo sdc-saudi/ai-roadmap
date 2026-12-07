@@ -78,6 +78,11 @@ flowchart LR
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إدارة حالة المهام الطويلة واستئناف العمل عند الإخفاق.
 - [Python Docs — sqlite3 Module](https://docs.python.org/3/library/sqlite3.html) — الاستخدام الموثوق لقواعد SQLite المدمجة والمعاملات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *حفظ نقاط الاستعادة والتعافي من الانقطاع في المهام الطويلة.*
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *تصميم خوادم مستقرة تتعامل مع الأعطال وإعادة المحاولة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

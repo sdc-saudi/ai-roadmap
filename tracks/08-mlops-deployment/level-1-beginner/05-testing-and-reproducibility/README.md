@@ -73,6 +73,11 @@ flowchart BT
 - [Google Research — The ML Test Score Rubric](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — المعيار الهندسي لاختبار البيانات والنماذج والبنية التحتية في الإنتاج.
 - [Made With ML — Testing ML Systems](https://madewithml.com/courses/mlops/testing/) — أمثلة عملية لاختبارات الثبات والاتجاه واختبارات الكود في مشاريع تعلّم الآلة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *كتابة الاختبارات الآلية لنماذج تعلّم الآلة وضمان التكرار.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *دور الاختبارات الحتمية في منع أعطال النشر.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

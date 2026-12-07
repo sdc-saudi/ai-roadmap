@@ -75,6 +75,11 @@ flowchart LR
 - [Google SRE Book — Managing Incidents & Blameless Postmortems](https://sre.google/sre-book/managing-incidents/) — الدليل القياسي لهندسة الاستجابة للحوادث.
 - [Evidently AI — Monitoring LLM Systems in Production](https://www.evidentlyai.com/llm-guide/llm-monitoring) — مؤشرات رصد الانحراف وتراجع الجودة المستمر.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *رصد الحوادث التشغيلية وانحراف الجودة بعد الإطلاق.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *تشخيص حالات الإخفاق في الأنظمة الإنتاجية ومعالجتها.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

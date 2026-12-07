@@ -73,6 +73,11 @@ flowchart LR
 - [FinOps Foundation — AI Cost & Governance Framework](https://www.finops.org/) — الممارسات القياسية لضبط تكاليف البنية السحابية والذكاء الاصطناعي.
 - [SDAIA — AI Ethics & Governance Principles](https://sdaia.gov.sa/) — الإطار الوطني لحوكمة أنظمة الذكاء الاصطناعي والشفافية والمساءلة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *خفض تكلفة الاستدلال واستهلاك الذاكرة دون فقدان الجودة.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *أطر الحوكمة ومتابعة التكلفة التشغيلية لنماذج الذكاء الاصطناعي.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

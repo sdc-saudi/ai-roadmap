@@ -71,6 +71,11 @@ flowchart LR
 - [Hugging Face NLP Course — Tokenizers & BPE](https://huggingface.co/learn/nlp-course/chapter2/4) — شرح تفصيلي لأنواع التقطيع الفرعي (`BPE`، `WordPiece`، `Unigram`).
 - [Jurafsky & Martin — Speech and Language Processing (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — المرجع الأكاديمي القياسي في تطبيع النصوص وخوارزمية BPE.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) *(EN)* — *بناء مقطّع النصوص BPE من الصفر ومعالجة تعقيدات اللغات.*
+- [Prof. Ryan Ahmed — Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) *(EN)* — *تجهيز النصوص والمقطّعات عملياً عبر أدوات NLP الحديثة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

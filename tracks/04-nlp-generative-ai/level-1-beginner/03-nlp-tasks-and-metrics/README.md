@@ -79,6 +79,11 @@ flowchart TD
 - [Hugging Face — Evaluate Library Documentation](https://huggingface.co/docs/evaluate/index) — مرجع تطبيقي شامل لمقاييس `BLEU` و`ROUGE` و`F1` و`Perplexity`.
 - [Jurafsky & Martin — Speech and Language Processing (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — التفصيل الرياضي لمقاييس التقييم الاحتمالية والتطابق النصي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) *(EN)* — *مقاييس تقييم مهام التصنيف واستخراج الكيانات.*
+- [StatQuest — Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) *(EN)* — *تصنيف النصوص الإحصائي وتقييم جودته عملياً.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

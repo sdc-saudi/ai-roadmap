@@ -74,6 +74,11 @@ flowchart LR
 - [dbt Labs — Analytics Engineering Best Practices](https://docs.getdbt.com/best-practices) — الدليل القياسي لتقسيم نماذج التحليلات إلى staging وintermediate وmarts.
 - [The Turing Way — Guide for Reproducible Research](https://book.the-turing-way.org/reproducible-research/reproducible-research) — مبادئ إعادة الإنتاج والاختبارات الحتمية والتحكم في الإصدارات للتحليلات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *تطبيق مبادئ هندسة التحليلات وبناء طبقات النماذج المعيارية.*
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *تصميم تحويلات SQL نظيفة وقابلة للاختبار والتوثيق.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

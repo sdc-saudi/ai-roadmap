@@ -74,6 +74,11 @@ flowchart LR
 - [FinOps Foundation — Cloud & AI Cost Optimization](https://www.finops.org/) — منهجية ربط الأداء الهندسي بتكلفة الوحدة التشغيلية.
 - [Google Cloud Architecture — Best Practices for Implementing ML](https://cloud.google.com/architecture/best-practices-for-implementing-machine-learning-on-google-cloud) — إرشادات موازنة الكمون والتكلفة وحجم الدفعات في التقديم.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *خفض كلفة الاستدلال وحجم الذاكرة مع الحفاظ على سرعة الخدمة.*
+- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تحسين الأداء الإنتاجي باستخدام تكميم النماذج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

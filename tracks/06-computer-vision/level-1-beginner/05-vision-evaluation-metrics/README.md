@@ -70,6 +70,11 @@ flowchart TD
 - [COCO Detection Evaluation Metrics](https://cocodataset.org/#detection-eval) — المرجع القياسي لحساب `AP@0.5` و`mAP@[0.50:0.95]`.
 - [TorchMetrics — Classification & Detection Metrics](https://lightning.ai/docs/torchmetrics/stable/) — التوثيق المرجعي لمقاييس الرؤية الحديثة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) *(EN)* — *قراءة مصفوفة الارتباك وتقييم دقة المصنّفات البصرية.*
+- [StatQuest — ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) *(EN)* — *تفسير منحنيات الثقة والمفاضلة بين الاسترجاع والدقة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

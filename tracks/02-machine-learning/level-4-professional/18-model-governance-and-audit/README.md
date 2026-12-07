@@ -76,6 +76,11 @@ flowchart LR
 - [NIST — AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار المعياري لإدارة مخاطر أنظمة الذكاء الاصطناعي وحوكمتها.
 - [SDAIA — AI Ethics & Governance Principles](https://sdaia.gov.sa/) — المبادئ الوطنية لأخلاقيات الذكاء الاصطناعي والشفافية والمساءلة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراجعة مخاطر النماذج وضوابط الحوكمة والاعتماد قبل الإطلاق.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *توثيق تدقيق النماذج ومسؤولية اتخاذ القرار الآلي.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

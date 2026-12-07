@@ -76,6 +76,11 @@ flowchart TD
 - [OpenAI — Streaming Responses & Error Codes](https://platform.openai.com/docs/api-reference/streaming) — المرجع العملي للتعامل مع تدفق الأحداث وأكواد الأخطاء.
 - [Martin Fowler — Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — الشرح الهندسي الكلاسيكي لنمط قاطع الدائرة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *تطوير تطبيقات تفاعلية بالاعتماد على النماذج اللغوية ومعالجة أخطائها.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *تصميم استجابات واضحة ومعالجة حالات الفشل في الواجهات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

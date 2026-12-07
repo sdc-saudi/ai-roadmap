@@ -66,6 +66,11 @@ flowchart LR
 - [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/) — المرجع الرسمي لترتيب الطبقات، Non-root، وتقليل حجم الصور.
 - [GitHub Actions — Building & Testing Python](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python) — أتمتة اختبارات بايثون عند كل Pull Request.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Fullstack Yazan — Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) *(عربي)* — *شرح عربي متكامل لبناء الحاويات وتشغيل الخدمات.*
+- [freeCodeCamp.org — Docker Tutorial for Beginners (DevOps Course)](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *تحزيم التطبيقات داخل Docker وإعداد خطوط التشغيل.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

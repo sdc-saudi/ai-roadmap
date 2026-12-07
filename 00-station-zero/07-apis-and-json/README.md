@@ -83,6 +83,11 @@ sequenceDiagram
 - [JSON Schema — Getting Started](https://json-schema.org/learn/getting-started-step-by-step) — كيفية وصف قواعد الحقول والأنواع في ملفات JSON.
 - [Python `urllib.request` & `json` Docs](https://docs.python.org/3/library/json.html) — المرجع القياسي للتعامل مع JSON وطلبات الشبكة في بايثون.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *فهم واجهات البرمجة وطلبات HTTP وتنسيق البيانات بصيغة JSON.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء واختبار واجهات برمجة حديثة بلغة Python.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

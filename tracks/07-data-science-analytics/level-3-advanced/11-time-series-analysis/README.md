@@ -74,6 +74,11 @@ flowchart LR
 - [Forecasting: Principles and Practice (Hyndman & Athanasopoulos)](https://otexts.com/fpp3/) — الكتاب المرجعي المجاني الأشهر في تحليل السلاسل الزمنية والتفكيك والتنبؤ.
 - [NIST Engineering Statistics Handbook — Time Series](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) — شرح تطبيقي للمتوسطات المتحركة والتنعيم الأسي والتحقق من البواقي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) *(EN)* — *تفكيك السلاسل الزمنية وفهم الاتجاهات والموسمية.*
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *قياس النمو السنوي والمتوسطات المتحركة لمؤشرات الأعمال.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

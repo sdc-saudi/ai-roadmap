@@ -72,6 +72,11 @@ flowchart LR
 - [PyTorch Documentation — Autograd Mechanics](https://pytorch.org/docs/stable/autograd.html) — المرجع الرسمي لآلية حفظ الرسم البياني والحسابات الخلفية في `PyTorch`.
 - [Andrej Karpathy — micrograd](https://github.com/karpathy/micrograd) — أبسط تطبيق عملي لبناء محرك تفاضل تلقائي ديناميكي من الصفر.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN)* — *بناء محرك التفاضل التلقائي من الصفر لفهم رسم العمليات الحسابية.*
+- [3Blue1Brown — But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) *(EN)* — *الحدس البصري لطبقات الشبكة العصبية وتمثيل البيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

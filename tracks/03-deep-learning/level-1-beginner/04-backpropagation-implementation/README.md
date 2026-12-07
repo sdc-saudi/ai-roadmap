@@ -74,6 +74,12 @@ flowchart LR
 - [Stanford CS231n — Backpropagation & Intuitions](https://cs231n.github.io/optimization-2/) — تحليل تدفق التدرجات عبر البوابات الحسابية وقواعد تبديل المصفوفات.
 - [Andrej Karpathy — Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) — سلسلة تطبيقية متعمقة لبناء الانتشار العكسي في الطبقات والنماذج من الصفر.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Backpropagation, Intuitively (Ch. 3)](https://www.youtube.com/watch?v=Ilg3gGewQ5U) *(EN)* — *الفهم الحدسي لتوزيع الخطأ في الانتشار الخلفي.*
+- [3Blue1Brown — Backpropagation Calculus (Ch. 4)](https://www.youtube.com/watch?v=tIeHLnjs5U8) *(EN)* — *الاشتقاق الرياضي وقاعدة السلسلة في الانتشار الخلفي.*
+- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN)* — *تطبيق يدوي للانتشار الخلفي مع التحقق الرقمي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

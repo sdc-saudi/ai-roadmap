@@ -73,6 +73,11 @@ flowchart LR
 - [Howard et al. — MobileNets: Efficient CNNs for Mobile Vision](https://arxiv.org/abs/1704.04861) — الورقة المؤسسة للالتفاف العمقي القابل للفصل وتقليص `MACs`.
 - [PyTorch Documentation — Quantization](https://pytorch.org/docs/stable/quantization.html) — المرجع الرسمي لأنماط التكميم (`Dynamic`، `Static PTQ`، `QAT`) في `PyTorch`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *ضغط الشبكات البصرية وتكميمها للعمل على الأجهزة الطرفية.*
+- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تقليل زمن الاستدلال وحجم النموذج عبر INT8.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

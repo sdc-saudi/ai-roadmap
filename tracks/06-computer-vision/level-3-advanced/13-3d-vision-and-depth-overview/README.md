@@ -71,6 +71,11 @@ flowchart LR
 - [OpenCV Docs — Depth Map from Stereo Images](https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html) — الشرح التطبيقي لحساب التفاوت والعمق من زوج الصور المجسمة.
 - [Middlebury Stereo Vision Evaluation](https://vision.middlebury.edu/stereo/) — المعيار البحثي المرجعي لمقارنة خوارزميات تقدير التفاوت والعمق.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مبادئ الهندسة ثلاثية الأبعاد وتقدير العمق من الصور.*
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *معايرة الكاميرا وحساب التباين والبعد المكاني.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

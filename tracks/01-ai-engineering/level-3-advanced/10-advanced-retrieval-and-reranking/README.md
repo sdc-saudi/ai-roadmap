@@ -71,6 +71,11 @@ $$\text{RRF}(d) = \sum_{r \in \text{Rankers}} \frac{1}{k + \text{rank}_r(d)}, \q
 - [Cormacks et al. — Reciprocal Rank Fusion Paper Summary & Elasticsearch RRF Docs](https://www.elastic.co/guide/en/elasticsearch/reference/current/rrf.html) — شرح واضح لمعادلة `RRF` والثابت `k=60`.
 - [Cohere / BGE Rerankers Overview](https://docs.cohere.com/docs/rerank-2) — كيف ترفع طبقة `Cross-Encoder` دقة `Top-3`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تحسين دقة الاسترجاع عبر البحث الهجين وإعادة الترتيب.*
+- [Elastic — How Model Context Protocol Works with RAG](https://www.youtube.com/watch?v=twlL3szE38s) *(EN)* — *استراتيجيات دمج محركات البحث المتقدمة مع النماذج اللغوية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

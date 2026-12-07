@@ -74,6 +74,11 @@ flowchart LR
 - [Hyndman & Athanasopoulos — Forecasting: Principles and Practice](https://otexts.com/fpp3/) — المرجع الأكاديمي والعملي الأشهر لتحليل السلاسل الزمنية وHolt-Winters وMASE.
 - [scikit-learn — TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — طريقة التقسيم الزمني المدمجة دون تداخل مستقبلي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) *(EN)* — *الأسس التطبيقية للتنبؤ بالسلاسل الزمنية والتقييم الزمني.*
+- [StatQuest — The Essence of Linear Regression](https://www.youtube.com/watch?v=aFDOzpTeg0s) *(EN)* — *نمذجة الاتجاهات والانحدار في البيانات المتسلسلة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

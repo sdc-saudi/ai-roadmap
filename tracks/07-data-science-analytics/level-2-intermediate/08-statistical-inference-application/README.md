@@ -80,6 +80,12 @@ flowchart TD
 - [Seeing Theory — Frequentist Inference](https://seeing-theory.brown.edu/frequentist-inference/index.html) — تصور تفاعلي رائع لفترات الثقة واختبارات الفرضيات من جامعة براون.
 - [NIST Engineering Statistics Handbook — Hypothesis Testing](https://www.itl.nist.gov/div898/handbook/prc/section3/prc3.htm) — دليل مرجعي دقيق لاختبارات المقارنة بين العينات وWelch t-test.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Linear Models for t-tests and ANOVA](https://www.youtube.com/watch?v=NF5_btOaCig) *(EN)* — *تطبيق اختبارات المقارنة بين المجموعات وتفسير النتائج.*
+- [StatQuest — Bootstrapping Main Ideas](https://www.youtube.com/watch?v=isEcgoCmlO0) *(EN)* — *فهم تقنية Bootstrap وبناء فترات الثقة الموثوقة.*
+- [StatQuest — Using Bootstrapping to Calculate p-values](https://www.youtube.com/watch?v=N4ZQQqyIf6k) *(EN)* — *حساب القيمة الاحتمالية p-value عبر إعادة المعاينة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

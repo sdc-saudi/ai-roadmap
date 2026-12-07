@@ -72,6 +72,11 @@ flowchart LR
 - [PyTorch Documentation — Reproducibility Notes](https://pytorch.org/docs/stable/notes/randomness.html) — المرجع الرسمي لضبط البذور والخوارزميات الحتمية في `PyTorch` و`CUDA`.
 - [Papers With Code — ML Reproducibility Checklist](https://paperswithcode.com/rc2022) — قائمة المراجعة المعتمدة لتوثيق التجارب والنماذج ونتائج البذور المتعددة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Let's Build GPT from Scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(EN)* — *بناء تجارب نظيفة وقابلة للتكرار من البداية حتى التحقق.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تثبيت البذور العشوائية وتوثيق مقارنات التجارب.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

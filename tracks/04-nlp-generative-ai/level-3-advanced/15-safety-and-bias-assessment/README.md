@@ -75,6 +75,11 @@ flowchart LR
 - [NIST — AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار القياسي لقياس التحيز والسلامة ومخاطر أنظمة الذكاء الاصطناعي.
 - [Perspective API — Safety & Fairness Evaluation Concepts](https://developers.perspectiveapi.com/s/about-the-api) — مبادئ قياس السمية والتحيز في تقييم النماذج اللغوية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *رصد التحيز ومراجعة سلامة المخرجات اللغوية.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *اختبار مرونة الأنظمة أمام الاستخدام غير المقصود.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

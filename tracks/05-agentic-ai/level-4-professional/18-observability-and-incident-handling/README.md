@@ -75,6 +75,11 @@ flowchart LR
 - [Google SRE Book — Managing Incidents](https://sre.google/sre-book/managing-incidents/) — منهجية إدارة الحوادث وتحديد أولويات SEV1/SEV2.
 - [Evidently AI — Monitoring LLM Systems](https://www.evidentlyai.com/llm-guide/llm-monitoring) — أهم مؤشرات تتبع جودة واستقرار أنظمة الذكاء التوليدي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة السلوك في الإنتاج والاستجابة السريعة للحوادث.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *أدوات تشخيص إخفاق الوكلاء وإيقاف المسار عند الطوارئ.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

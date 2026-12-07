@@ -80,6 +80,11 @@ flowchart LR
 - [Evidently AI — Data Drift & ML Monitoring Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — دليل مفصل لمقاييس PSI وKS وكشف انحراف البيانات والتنبؤات.
 - [Google Cloud — MLOps: Continuous Delivery and Automation Pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — المرجع المعماري لبوابات التحقق المستمر ونماذج Champion/Challenger.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *قياس انحراف البيانات والتنبؤات ومقارنة النموذج المرشح بالإنتاجي.*
+- [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *اختبارات التحقق قبل الترقية إلى البيئة الحية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

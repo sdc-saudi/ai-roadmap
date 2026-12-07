@@ -79,6 +79,12 @@ flowchart TB
 - [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) — إطار عملي لإدارة مخاطر أنظمة الذكاء الاصطناعي.
 - [Microsoft — Responsible AI Standard](https://www.microsoft.com/en-us/ai/principles-and-approach) — معايير هندسية عملية للعدالة والشفافية والأمان.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مبادئ الذكاء الاصطناعي الموثوق ومنع الانحراف والمخرجات الضارة.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *فهم مخاطر أمن تطبيقات الذكاء الاصطناعي وحماية المدخلات.*
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *لماذا تقع النماذج في الهلوسة وكيف نتحقق من موثوقيتها.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

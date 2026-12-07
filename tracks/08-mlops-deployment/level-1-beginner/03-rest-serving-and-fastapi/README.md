@@ -76,6 +76,11 @@ flowchart LR
 - [FastAPI Official Documentation — First Steps & Request Body](https://fastapi.tiangolo.com/tutorial/first-steps/) — المرجع الرسمي لتصميم المسارات والتوثيق التلقائي والتحقق من المدخلات.
 - [MDN Web Docs — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — الدليل المعياري لرموز الاستجابة `200` و`422` و`503` وتطبيقاتها.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمة تنبؤ سريعة بالاعتماد على FastAPI والتحقق من المخطط.*
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *أساسيات عقود REST وحالات الاستجابة للخوادم.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

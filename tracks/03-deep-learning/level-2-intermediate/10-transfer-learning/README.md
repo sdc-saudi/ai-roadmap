@@ -71,6 +71,11 @@ flowchart TD
 - [PyTorch Tutorials — Transfer Learning for Computer Vision](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل العملي الرسمي للمقارنة بين تجميد الطبقات والضبط الدقيق.
 - [Stanford CS231n — Transfer Learning Notes](https://cs231n.github.io/transfer-learning/) — جدول المواقف الأربعة لتحديد استراتيجية التجميد حسب الحجم والتشابه.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *تطبيق نقل التعلّم وتجميد الأوزان على بيانات محدودة.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *استراتيجيات التكييف وإعادة تدريب الطبقات العليا.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

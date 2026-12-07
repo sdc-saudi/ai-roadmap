@@ -74,6 +74,11 @@ flowchart LR
 - [DVC Documentation — Versioning Data and Models](https://dvc.org/doc/use-cases/versioning-data-and-models) — الدليل العملي لإدارة إصدارات مجموعات البيانات والنماذج مع Git.
 - [Python Docs — `hashlib` Secure Hashes](https://docs.python.org/3/library/hashlib.html) — التوثيق الرسمي لحساب بصمات التشفير `SHA-256` في بايثون.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Elzero Web School — شرح Git وGitHub للمبتدئين](https://www.youtube.com/watch?v=ACOiGZoqC8w) *(عربي)* — *منهجية تتبع التعديلات وإدارة الإصدارات في المشاريع.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *إدارة إصدارات مجموعات البيانات وملفات الأوزان الكبيرة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -72,6 +72,12 @@ flowchart LR
 - [Vaswani et al. — Attention Is All You Need](https://arxiv.org/abs/1706.03762) — الورقة المؤسسة لمعمارية المحول والانتباه المقيس متعدد الرؤوس.
 - [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — شرح مرئي مبسط لتدفق الاستعلام والمفتاح والقيمة داخل كتلة المحوّل.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) *(EN)* — *الفهم البصري لمعمارية المحولات Transformers.*
+- [3Blue1Brown — Attention in Transformers Step-by-Step (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) *(EN)* — *آلية الانتباه الذاتي Q وK وV خطوة بخطوة.*
+- [Umar Jamil — Attention Is All You Need (Math & Code)](https://www.youtube.com/watch?v=bCz4OMemCcA) *(EN)* — *بناء نموذج Transformer من الصفر مع المعادلات والشيفرة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -70,6 +70,11 @@ flowchart TD
 - [OpenTelemetry — Traces & Spans Concepts](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لتتبع الأنظمة الموزعة.
 - [OpenLLMetry (Traceloop)](https://github.com/traceloop/openllmetry) — تطبيق OpenTelemetry القياسي لأنظمة الذكاء الاصطناعي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تتبع سلسلة الاستدعاءات ومراقبة الأداء والكمون.*
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة جودة المخرجات ورصد الأعطال في الأنظمة الحية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

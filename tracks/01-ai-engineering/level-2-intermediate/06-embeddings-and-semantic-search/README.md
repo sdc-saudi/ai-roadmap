@@ -71,6 +71,11 @@ $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \math
 - [OpenAI — Vector Embeddings Guide](https://platform.openai.com/docs/guides/embeddings) — مرجع عملي لاختيار النماذج والأبعاد وتقليل الأبعاد.
 - [MTEB Leaderboard (Hugging Face)](https://huggingface.co/spaces/mteb/leaderboard) — لوحة المقارنة المعيارية العالمية لنماذج التضمين (تشمل معايير العربية).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) *(EN)* — *الرياضيات البسيطة لمقياس التشابه الجيبي في البحث الدلالي.*
+- [freeCodeCamp.org — Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) *(EN)* — *تحويل النصوص إلى متجهات والبحث حسب المعنى.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

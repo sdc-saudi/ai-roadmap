@@ -76,6 +76,11 @@ flowchart TD
 - [FinOps Foundation — AI Cost Management](https://www.finops.org/) — مبادئ ضبط الإنفاق السحابي وتشغيل النماذج بكفاءة.
 - [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — إدارة زمن الاستجابة وحدود الرموز في الأنظمة الحية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *فهم عوامل زمن الاستجابة واستهلاك الرموز في الحلقات المتكررة.*
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *ضبط الميزانيات ومنع حلقات التكرار المكلفة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

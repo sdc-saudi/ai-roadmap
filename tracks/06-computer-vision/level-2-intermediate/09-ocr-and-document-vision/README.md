@@ -72,6 +72,11 @@ flowchart LR
 - [Tesseract OCR Documentation](https://tesseract-ocr.github.io/tessdoc/) — المرجع المفتوح الأشهر لمراحل التحليل التخطيطي والتعرف الضوئي على النصوص.
 - [Mindee — DocTR Document Vision Guide](https://mindee.github.io/doctr/) — معماريات الرؤية الحديثة لكشف النصوص وقراءتها من المستندات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *تجهيز صور المستندات وتقطيع السطور والمحارف قبل القراءة.*
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *رؤية المستندات الحديثة باستخدام نماذج الرؤية واللغة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

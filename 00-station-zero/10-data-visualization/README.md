@@ -77,6 +77,11 @@ ax.spines[["top", "right"]].set_visible(False)
 - [From Data to Viz](https://www.data-to-viz.com/) — شجرة قرار تفاعلية تساعدك على اختيار الرسم المناسب وتفادي الأخطاء البصرية.
 - [Matplotlib Cheatsheets & Handouts](https://matplotlib.org/cheatsheets/) — أوراق مرجعية مختصرة قابلة للطباعة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *رسم المخططات التحليلية باستخدام Matplotlib وSeaborn.*
+- [Data Science بالعربي — كورس تحليل البيانات وشرح Power BI](https://www.youtube.com/watch?v=VycnrG3iweY) *(عربي)* — *مبادئ اختيار الرسم البياني المناسب وتجنب تضليل المؤشرات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

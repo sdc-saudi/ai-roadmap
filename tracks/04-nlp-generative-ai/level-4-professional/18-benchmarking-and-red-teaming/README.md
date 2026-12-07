@@ -76,6 +76,11 @@ flowchart LR
 - [OWASP — Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — القائمة المرجعية العالمية لأخطر ثغرات تطبيقات النماذج اللغوية (`LLM`) وطرق التخفيف.
 - [NIST — Adversarial Machine Learning Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) — التصنيف القياسي لهجمات الذكاء الاصطناعي التوليدي واختبارات الاختراق.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *اختبار الاختراق واستكشاف ثغرات حقن الأوامر.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *منهجيات فحص الاختراق والأمان للأنظمة التوليدية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

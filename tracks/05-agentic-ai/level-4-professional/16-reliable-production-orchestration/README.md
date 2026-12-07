@@ -75,6 +75,11 @@ stateDiagram-v2
 - [Martin Fowler — CircuitBreaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — الشرح المرجعي الكلاسيكي لآلية قاطع الدائرة وحالاته الثلاث.
 - [AWS Builders' Library — Timeouts, Retries and Backoff with Jitter](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) — أفضل الممارسات لمنع عواصف إعادة المحاولة وحماية الخدمات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تحويل تنسيق الوكلاء إلى بنية إنتاجية موثوقة.*
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *إدارة التوازي وقواطع الدوائر في الأنظمة الموزعة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

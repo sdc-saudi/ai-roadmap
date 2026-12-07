@@ -76,6 +76,11 @@ flowchart LR
 - [scikit-learn — Probability Calibration](https://scikit-learn.org/stable/modules/calibration.html) — شرح معايرة بلات والمعايرة الأيزوتونية ومخططات الموثوقية.
 - [Google ML Crash Course — Imbalanced Datasets](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets) — استراتيجيات تقليل التحيز نحو الفئة الغالبة وضبط الأوزان.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) *(EN)* — *اختيار عتبة القرار ومقاييس ROC للتعامل مع عدم توازن الفئات.*
+- [StatQuest — The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) *(EN)* — *التركيز على Precision وRecall عند ندرة الفئة الإيجابية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

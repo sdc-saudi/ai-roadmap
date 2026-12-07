@@ -77,6 +77,12 @@ flowchart TD
 - [scikit-learn — Tuning the Hyper-parameters of an Estimator](https://scikit-learn.org/stable/modules/grid_search.html) — دليل البحث الشبكي والعشوائي واستخدام مقاييس التقييم المتعددة.
 - [scikit-learn — Nested versus Non-Nested Cross-Validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) — إثبات عملي لفرق التفاؤل بين التحقق العادي والمتداخل.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *ضبط المعاملات باستخدام التحقق المتقاطع دون تسرّب.*
+- [StatQuest — XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) *(EN)* — *ضبط شجرة المعاملات في نماذج XGBoost عملياً.*
+- [StatQuest — Bias and Variance Tradeoff](https://www.youtube.com/watch?v=EuBBz3bI-aA) *(EN)* — *توازن التحيز والتباين أثناء البحث عن أفضل المعاملات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

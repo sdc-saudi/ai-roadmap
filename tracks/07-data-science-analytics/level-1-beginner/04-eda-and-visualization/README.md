@@ -78,6 +78,11 @@ flowchart TD
 - [The Data Visualisation Catalogue](https://datavizcatalogue.com/) — فهرس مرجعي لاختيار الرسم البياني الأنسب لكل نوع بيانات وسؤال.
 - [Financial Times Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — تصنيف عملي للرسوم البيانية حسب العلاقة (توزيع، ترتيب، انحراف، ارتباط، تغير زمني).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *التحليل الاستكشافي EDA وبناء المخططات التفسيرية.*
+- [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *تصوير التوزيعات والعلاقات عبر Matplotlib وSeaborn.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -77,6 +77,11 @@ flowchart LR
 - [Google SRE Book — Embracing Risk & Error Budgets](https://sre.google/sre-book/embracing-risk/) — الأساس الهندسي لميزانية الأخطاء ومعدلات الاحتراق.
 - [AWS Well-Architected — Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) — تصميم التحويل متعدد المناطق وضبط أهداف RTO وRPO.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *تطبيق استراتيجيات النشر الآمن والتعافي التلقائي عند الأعطال.*
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *حماية موثوقية الخدمة وتقليص أثر الأعطال عبر الرجوع الآلي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

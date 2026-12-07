@@ -77,6 +77,12 @@ flowchart LR
 - [Python `dataclasses` Documentation](https://docs.python.org/3/library/dataclasses.html) — كيفية بناء هياكل بيانات واضحة وقابلة للصيانة.
 - [PEP 8 — Style Guide for Python Code](https://peps.python.org/pep-0008/) — قواعد تنسيق كود بايثون القياسية في المشاريع الاحترافية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Elzero Web School — Mastering Python (سلسلة كاملة)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) *(عربي)* — *سلسلة عربية شاملة لتعلّم أساسيات وهياكل لغة بايثون.*
+- [Codezilla — مقدمة شاملة في البرمجة ولغة بايثون](https://www.youtube.com/watch?v=XhQsG1YRvOg) *(عربي)* — *مدخل تطبيقي مبسط لمفاهيم البرمجة بلغة بايثون.*
+- [Programming with Mosh — Python Full Course for Beginners](https://www.youtube.com/watch?v=_uQrJ0TkZlc) *(EN)* — *دورة متكاملة لبناء الأساس البرمجي بلغة Python.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

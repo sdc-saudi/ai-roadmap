@@ -75,6 +75,11 @@ flowchart LR
 - [scikit-learn — Pipelines and Composite Estimators](https://scikit-learn.org/stable/modules/compose.html) — تصميم خطوط المعالجة المركبة لحماية التدريب والإنتاج.
 - [Google — Rules of Machine Learning (Rules 32–37: Train-Serving Skew)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية لتفادي اختلاف المعالجة بين التدريب والاستدلال.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) *(EN)* — *تصميم خوارزميات وخيارات تدريب سريعة وموفرة للحوسبة.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *بناء خطوط معالجة وتدريب معيارية منسّقة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

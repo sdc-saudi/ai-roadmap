@@ -73,6 +73,11 @@ flowchart LR
 - [OWASP — Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) — المعايير الأمنية الشاملة لتخزين الأسرار وتدويرها وتنقيحها.
 - [HashiCorp Vault Documentation](https://developer.hashicorp.com/vault/docs) — مفاهيم الأسرار الديناميكية وسياسات الصلاحية والتدوير.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *إدارة الأسرار والمفاتيح وحماية الخدمات من التسريب.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *حماية واجهات النماذج وطبقات التشغيل من الهجمات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

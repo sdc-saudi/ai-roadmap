@@ -76,6 +76,11 @@ flowchart LR
 - [scikit-learn — Cross-validation & Splitting](https://scikit-learn.org/stable/modules/cross_validation.html) — دليل اختيار استراتيجيات التقسيم الطبقية والزمنية والمجمّعة.
 - [scikit-learn — Common Pitfalls: Data Leakage](https://scikit-learn.org/stable/common_pitfalls.html) — أمثلة موثقة لأشهر حالات تسرب البيانات وكيفية إغلاقها.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *أساسيات تقسيم البيانات وتجنب تلوث التقييم ببيانات التدريب.*
+- [Udacity — K-Fold Cross Validation](https://www.youtube.com/watch?v=TIgfjmp-4BA) *(EN)* — *تطبيق تقسيم K-Fold لفحص ثبات التعميم ومنع التسرب.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -79,6 +79,11 @@ flowchart TD
 - [scikit-learn — Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) — المرجع الشامل لجميع مقاييس التصنيف والانحدار والترتيب.
 - [Google ML Crash Course — Classification Metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) — شرح بصري لمصفوفة الالتباس وعتبة التصنيف ومنحنى ROC.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) *(EN)* — *قراءة مصفوفة الارتباك وحساب الدقة والاسترجاع.*
+- [StatQuest — ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) *(EN)* — *فهم منحنى ROC ومقياس AUC ومقارنة النماذج بخط الأساس.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

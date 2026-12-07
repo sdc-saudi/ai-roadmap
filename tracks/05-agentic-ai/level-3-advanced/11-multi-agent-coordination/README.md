@@ -79,6 +79,11 @@ flowchart TD
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — شرح أنماط Orchestrator-Workers وEvaluator-Optimizer.
 - [OpenAI Platform — Function Calling & Multi-Step Flows](https://platform.openai.com/docs/guides/function-calling) — تمرير نتائج مهام متخصصة ضمن رسائل منظمة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تنسيق العمل بين عدة وكلاء متخصصين بقيادة مشرف.*
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *توزيع الأدوار وتسليم المهام في الأنظمة متعددة الوكلاء.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

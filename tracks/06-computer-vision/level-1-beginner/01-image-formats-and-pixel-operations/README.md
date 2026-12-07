@@ -72,6 +72,11 @@ flowchart LR
 - [Netpbm Format Specification (PPM / PGM)](https://netpbm.sourceforge.net/doc/ppm.html) — المرجع القياسي لصيغ الصور الخام ثنائية البايت والنصية.
 - [OpenCV Docs — Changing Colorspaces](https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html) — الشرح الرسمي للتحويل بين `RGB/BGR` و`Grayscale` و`HSV`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *مقدمة عملية لفهم البكسلات والألوان وتمثيل الصور رقمياً.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *أسس تمثيل الصور كمنظومات رقمية للمعالجة البصرية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

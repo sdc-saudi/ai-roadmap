@@ -74,6 +74,11 @@ flowchart LR
 - [Anthropic — Contextual Retrieval & Grounding](https://www.anthropic.com/news/contextual-retrieval) — تقنيات عملية لتحسين دقة الاسترجاع والالتزام بالسياق.
 - [Pinecone — Retrieval Augmented Generation Overview](https://www.pinecone.io/learn/retrieval-augmented-generation/) — مراجعة شاملة لمكونات نظام `RAG`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تصميم خطوط الاسترجاع والتوليد مع توثيق المصادر.*
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *دور التوثيق المرجعي في تقليص الهلوسة النصية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

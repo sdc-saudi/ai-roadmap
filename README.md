@@ -15,6 +15,7 @@
   <strong><a href="00-station-zero/README.md">🧭 محطة صفر</a></strong> ·
   <strong><a href="PROGRESS-TRACKER.md">✅ متتبع التقدم</a></strong> ·
   <strong><a href="CERTIFICATIONS.md">🎓 الشهادات</a></strong> ·
+  <strong><a href="YOUTUBE-PLAYLISTS.md">🎥 فيديوهات YouTube</a></strong> ·
   <strong><a href="docs/SDC_AI_Roadmaps_WideRoad_Final.pdf">📄 نسخة PDF</a></strong> ·
   <strong><a href="CONTRIBUTING.md">🤝 المساهمة</a></strong>
 </p>
@@ -111,6 +112,7 @@ flowchart TD
 - [`START-HERE.md`](START-HERE.md) — دليل البدء: أسلوب الدراسة، تشغيل Colab، وحل الواجبات والمشاريع.
 - [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (10 وحدات + 159 محطة + 32 مشروعاً).
 - [`CERTIFICATIONS.md`](CERTIFICATIONS.md) — دليل الشهادات المقترحة (32 شهادة) حسب المسار والمستوى.
+- [`YOUTUBE-PLAYLISTS.md`](YOUTUBE-PLAYLISTS.md) — مكتبة الشروحات المرئية العربية والإنجليزية الموثّقة على YouTube.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — دليل المساهمة في إثراء المحتوى والأمثلة ومعايير الجودة.
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — ميثاق مجتمع المطورين.
 - [`LICENSE`](LICENSE) — رخصة الاستخدام المفتوح (MIT للكود + CC-BY-SA 4.0 للمحتوى التعليمي).

@@ -81,6 +81,11 @@ flowchart LR
 - [DeepLearning.AI — Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) — منهجيات رصد الهلوسة وبناء حزم التقييم المستمر.
 - [Anthropic — Reduce Hallucinations & Grounding Guardrails](https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) — دليل عملي لفرض الاقتباس الصريح والامتناع وتقليل الهلوسة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *جذور الهلوسة اللغوية وطرق التحقق من الالتزام بالمصدر.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *اختبار التوليد الموثوق وتقليل الأخطاء الواقعية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

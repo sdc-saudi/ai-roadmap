@@ -75,6 +75,11 @@ flowchart LR
 - [OpenAI Tokenizer & Token Counting Guide](https://platform.openai.com/tokenizer) — أداة بصرية تفاعلية لمقارنة تقطيع النصوص العربية والإنجليزية.
 - [Anthropic — Context Windows & Token Counting](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) — شرح معماري واضح لإدارة السياق والمحادثات الممتدة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) *(EN)* — *شرح عميق لعملية التقطيع وحساب الرموز داخل النماذج.*
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *أساسيات الاتصال بواجهات البرمجة وإدارة الحمولات والحدود.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

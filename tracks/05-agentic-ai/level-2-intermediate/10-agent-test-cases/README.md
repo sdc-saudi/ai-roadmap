@@ -75,6 +75,11 @@ flowchart LR
 - [OpenAI Platform — Evaluation Best Practices](https://platform.openai.com/docs/guides/evals) — بناء حالات تقييم مهيكلة للنماذج وتدفقات الأدوات.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — التحقق من سلوك الأدوات والمخرجات في بيئات الاختبار.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *كتابة حالات اختبار تتحقق من مسار الأدوات ومخرجات الوكيل.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *رصد أخطاء الاستنتاج واختبار سلوك الوكلاء المنهجي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

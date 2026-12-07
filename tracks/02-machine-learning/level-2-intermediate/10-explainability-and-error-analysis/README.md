@@ -75,6 +75,11 @@ flowchart LR
 - [Christoph Molnar — Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) — الكتاب المرجعي المفتوح لتفسير النماذج وأهمية التبديل وSHAP.
 - [scikit-learn — Permutation Feature Importance](https://scikit-learn.org/stable/modules/permutation_importance.html) — التفاصيل المنهجية لأهمية التبديل وتحذيرات الخصائص المرتبطة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Bias and Variance Tradeoff](https://www.youtube.com/watch?v=EuBBz3bI-aA) *(EN)* — *تشخيص أخطاء النموذج بين ضعف التعلّم والتخصيص الزائد.*
+- [StatQuest — XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) *(EN)* — *قراءة أهمية الخصائص وتحليل سلوك النموذج في التنبؤات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

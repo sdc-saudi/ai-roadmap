@@ -71,6 +71,11 @@ flowchart LR
 - [FastAPI Official Documentation — Concurrency and async / await](https://fastapi.tiangolo.com/async/) — المرجع الأدق لفهم `async def` مقابل `def` في FastAPI.
 - [Python `asyncio` Official Documentation](https://docs.python.org/3/library/asyncio-task.html) — مرجع `gather` و`Semaphore` و`wait_for`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمات ويب غير متزامنة والتحقق من المخططات عبر FastAPI.*
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *مبادئ خدمات REST والأداء الخلفي للواجهات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

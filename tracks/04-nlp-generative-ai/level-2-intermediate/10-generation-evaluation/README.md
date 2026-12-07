@@ -71,6 +71,11 @@ flowchart LR
 - [Ragas — Evaluation Framework for RAG & GenAI](https://docs.ragas.io/) — التعريف المرجعي لمقاييس Faithfulness وAnswer Relevance.
 - [EleutherAI — lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) — منصة القياس المعياري المفتوحة للنماذج اللغوية الكبيرة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *معايير تقييم جودة التوليد واكتشاف الإجابات المختلقة.*
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *أتمتة اختبارات التقييم والمقارنة في أنظمة التوليد.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

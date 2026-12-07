@@ -75,6 +75,11 @@ flowchart TD
 - [Storytelling with Data — Official Blog & Guides](https://www.storytellingwithdata.com/blog) — مقالات وأمثلة عملية في تحويل الرسوم البيانية المزدحمة إلى قصص تنفيذية واضحة.
 - [Data Visualization Society — Nightingale](https://www.datavisualizationsociety.org/) — ممارسات مجتمع تصوير البيانات في الوضوح البصري والسرد القائم على الأدلة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *تحويل مخرجات التحليل إلى سرد واضح ومقنع لأصحاب القرار.*
+- [freeCodeCamp.org — Microsoft Power Platform & BI Fundamentals](https://www.youtube.com/watch?v=ZTPcRWK0ytE) *(EN)* — *عرض الرؤى البيانية والتقارير التفاعلية بوضوح تنفيذي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -77,6 +77,11 @@ flowchart LR
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — شرح نمط Orchestrator-Workers وتقسيم المهام الديناميكية.
 - [OpenAI Platform — Reasoning & Planning Best Practices](https://platform.openai.com/docs/guides/function-calling) — تنظيم استدعاءات الأدوات المتوازية والاعتمادية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تقسيم المهام المعقدة وتنسيق تنفيذها عبر الرسوم البيانية.*
+- [IBM Technology — What is Agentic RAG?](https://www.youtube.com/watch?v=0z9_MhcYvcY) *(EN)* — *أنماط التخطيط التكراري واتخاذ القرار لدى الوكلاء.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

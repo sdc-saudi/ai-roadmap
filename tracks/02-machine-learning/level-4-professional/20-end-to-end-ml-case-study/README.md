@@ -76,6 +76,11 @@ flowchart LR
 - [Google — Rules of Machine Learning (End-to-End Best Practices)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية الثلاث والأربعون لبناء أنظمة تعلّم آلة ناضجة من الفكرة إلى المراقبة.
 - [Made With ML — End-to-End ML Systems](https://madewithml.com/) — منهجية هندسية شاملة لدمج البيانات والتدريب والاختبار والتقييم.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *مشروع متكامل يربط تجهيز البيانات والتدريب والتقييم والنشر.*
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *هندسة نظام تعلّم آلي متكامل من الخام إلى الإنتاج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

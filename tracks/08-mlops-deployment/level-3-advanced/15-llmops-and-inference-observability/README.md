@@ -75,6 +75,11 @@ flowchart LR
 - [OpenTelemetry — Observability Primer (Traces & Metrics)](https://opentelemetry.io/docs/concepts/observability-primer/) — الأساس القياسي لبناء مقاطع التتبع (`Spans`) والتوزيعات التكرارية (`Histograms`) ومؤشرات الأداء.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل تحديات الكمون والتكلفة وإدارة نسخ الأوامر في الإنتاج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *مراقبة زمن الاستجابة واستهلاك الرموز في تطبيقات LLMOps.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *نقل النماذج اللغوية الكبيرة من التطوير إلى عمليات التشغيل.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

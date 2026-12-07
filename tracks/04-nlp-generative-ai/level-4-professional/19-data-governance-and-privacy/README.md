@@ -70,6 +70,11 @@ flowchart LR
 - [SDAIA — Personal Data Protection Law (PDPL) & AI Ethics](https://sdaia.gov.sa/) — المرجع الوطني الرسمي لنظام حماية البيانات الشخصية ومبادئ أخلاقيات الذكاء الاصطناعي.
 - [OWASP — Sensitive Information Disclosure in LLMs](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — تحليل مخاطر كشف البيانات الحساسة في تطبيقات النماذج اللغوية وضوابط الحماية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *حوكمة البيانات وحماية الخصوصية في أنظمة الذكاء التوليدي.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *ضوابط الأمان وحماية الأسرار ومنع تسريب البيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

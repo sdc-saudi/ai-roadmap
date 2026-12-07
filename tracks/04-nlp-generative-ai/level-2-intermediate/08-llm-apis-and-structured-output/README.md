@@ -73,6 +73,11 @@ flowchart LR
 - [OpenAI — Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) — الدليل العملي لفرض المخططات الصارمة (`JSON Schema`) في استجابات النماذج.
 - [Anthropic — Structured JSON & Tool Use Patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview) — استخدام تعريف الأدوات والمخطط (`Schema`) لضمان موثوقية الإخراج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *توظيف واجهات النماذج اللغوية لضمان مخرجات JSON منظمة.*
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *تصميم الاتصالات البرمجية الآمنة وإدارة حدود الاستدعاء.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

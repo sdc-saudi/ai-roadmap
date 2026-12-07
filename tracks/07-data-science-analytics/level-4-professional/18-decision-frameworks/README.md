@@ -73,6 +73,11 @@ flowchart TD
 - [Intercom — RICE: Simple Prioritization for Product Managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/) — المقال المرجعي الأصلي لشرح معادلة RICE وتقدير درجات الثقة والأثر.
 - [Atlassian — Prioritization Frameworks Guide](https://www.atlassian.com/agile/product-management/prioritization-framework) — دليل عملي للمفاضلة بين المبادرات بناءً على القيمة والجهد والمخاطر.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *تحويل الأدلة التجريبية ومؤشرات الأداء إلى قرارات قابلة للقياس.*
+- [freeCodeCamp.org — Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) *(EN)* — *تقدير القيمة المتوقعة والمخاطر الإحصائية قبل القرار.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

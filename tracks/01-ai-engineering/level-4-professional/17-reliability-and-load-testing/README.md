@@ -74,6 +74,11 @@ flowchart LR
 - [Google SRE Book — Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) — المرجع الذهبي لتعريف `SLI / SLO / SLA` وميزانيات الأخطاء (`Error Budgets`).
 - [Locust Documentation (Python Load Testing)](https://docs.locust.io/) — أداة اختبار حمل قياسية بلغة بايثون للأنظمة الإنتاجية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *اختبارات الاعتمادية واستقرار الخدمات تحت ضغط الطلبات.*
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *إدارة الاعتمادية ومراقبة مؤشرات جودة الخدمة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

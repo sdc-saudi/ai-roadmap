@@ -67,6 +67,11 @@ flowchart LR
 - [AWS Architecture Blog — Load Shedding & Graceful Degradation](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) — مقال مرجعي شهير عن حماية الأنظمة أثناء ذروة الطلب.
 - [Cloudflare — Token Bucket Rate Limiting Explained](https://www.cloudflare.com/learning/bots/what-is-rate-limiting/) — الشرح العملي لآليات تحديد المعدل.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *تصميم معمارية قابلة للتوسع من النموذج إلى السحابة.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *مفاهيم التوسع وتوزيع الأحمال لخدمات الإنتاج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -72,6 +72,11 @@ flowchart LR
 - [PyTorch Tutorials — PyTorch Profiler Recipe](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الطريقة القياسية لتتبع زمن وذاكرة كل عامل داخل `PyTorch`.
 - [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — تحليل المفاضلة بين التحيز الاستقرائي في الشبكات الالتفافية (`CNN`) ومرونة معمارية `Transformer` عبر حجم البيانات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Umar Jamil — Attention Is All You Need (Math & Code)](https://www.youtube.com/watch?v=bCz4OMemCcA) *(EN)* — *حساب المعاملات والمقارنة الهندسية بين المعماريات.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *المفاضلة بين الدقة وزمن الاستدلال وحجم الذاكرة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

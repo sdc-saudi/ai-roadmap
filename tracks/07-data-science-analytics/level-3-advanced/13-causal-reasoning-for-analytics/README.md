@@ -72,6 +72,11 @@ flowchart LR
 - [Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي مفتوح يشرح الرسوم السببية (`DAGs`) والتحيز الإرباكي و`DiD` بأمثلة بايثون واضحة.
 - [The Effect — An Introduction to Research Design and Causality](https://theeffectbook.net/) — مرجع ممتاز لفهم المتغيرات المربكة والنماذج السببية والفرق في الفروق.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) *(EN)* — *التمييز بين الارتباط والسببية في الدراسات التحليلية.*
+- [StatQuest — How to Calculate p-values](https://www.youtube.com/watch?v=JQc3yx0-Q9E) *(EN)* — *التحقق الصارم من الدلالة الإحصائية في تقييم الأثر.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

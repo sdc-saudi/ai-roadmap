@@ -77,6 +77,11 @@ flowchart LR
 - [Feast Documentation — Feature Store Concepts](https://docs.feast.dev/) — البنية المرجعية لمخازن الخصائص المفتوحة المصدر وواجهات Offline/Online.
 - [Tecton — What Is a Feature Store?](https://www.tecton.ai/blog/what-is-a-feature-store/) — شرح معمّق لمشكلة `Point-in-Time Correctness` ومنع `Training-Serving Skew`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *توحيد مخزن الخصائص بين التدريب والاستدلال لمنع التفاوت.*
+- [Schovia — Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) *(EN)* — *مفاهيم التخزين السريع للتمثيلات والخصائص عند الاستدلال.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

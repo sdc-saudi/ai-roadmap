@@ -71,6 +71,11 @@
 - [Make a README](https://www.makeareadme.com/) — دليل عملي قصير لهيكلة ملفات `README.md` للمشاريع مفتوحة المصدر.
 - [Architecture Decision Records (ADRs)](https://adr.github.io/) — قوالب خفيفة لتوثيق القرارات التقنية والمعمارية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Git and GitHub for Beginners (Crash Course)](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN)* — *تنظيم ملفات المشروع وملف README بوضوح داخل المستودعات.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *ممارسات توثيق المتطلبات وقابلية إعادة التشغيل في المشاريع.*
+
 ---
 
 ## 5. التطبيق العملي (`examples/`)

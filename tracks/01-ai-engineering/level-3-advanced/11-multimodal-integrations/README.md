@@ -76,6 +76,11 @@ flowchart LR
 - [OpenAI — Vision & Multimodal Images Guide](https://platform.openai.com/docs/guides/images) — شرح أنماط `detail` وتكلفة الصور وحمولات Base64.
 - [MDN — MIME Types & Magic Numbers Reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) — مرجع أنواع الملفات والتحقق منها.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *معمارية النماذج متعددة الوسائط ودمج النص مع الصورة.*
+- [Andrej Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) *(EN)* — *قدرات المعالجة متعددة الوسائط في الأنظمة الحديثة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

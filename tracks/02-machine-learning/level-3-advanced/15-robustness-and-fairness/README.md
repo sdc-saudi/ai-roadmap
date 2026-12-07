@@ -75,6 +75,11 @@ flowchart LR
 - [Fairlearn Documentation — Fairness Metrics & Mitigations](https://fairlearn.org/main/user_guide/index.html) — المرجع العملي لمؤشرات العدالة وخوارزميات التخفيف ومفاضلاتها.
 - [Google Responsible AI Practices — Fairness](https://ai.google/responsibility/responsible-ai-practices/) — الممارسات الميدانية لتقييم تحيز المجموعات وفحص الشرائح.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *فحص عدالة النماذج ومتانة التنبؤات عبر الشرائح المختلفة.*
+- [StatQuest — Regularization: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30) *(EN)* — *تخفيف حساسية النماذج للضوضاء عبر التنظيم الرياضي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

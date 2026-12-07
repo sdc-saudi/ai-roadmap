@@ -74,6 +74,11 @@ flowchart LR
 - [Ioffe & Szegedy — Batch Normalization Paper](https://arxiv.org/abs/1502.03167) — الورقة المؤسسة لتطبيع الدفعات وأثره في تسريع تدريب الشبكات العميقة.
 - [Ba, Kiros & Hinton — Layer Normalization Paper](https://arxiv.org/abs/1607.06450) — عرض تطبيع الطبقة واستقلاليته التامة عن حجم الدفعة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Regularization: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30) *(EN)* — *تنظيم الأوزان L2 لتقليل التخصيص الزائد وتحسين التعميم.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *تطبيق Dropout وBatchNorm وLayerNorm داخل الشبكات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

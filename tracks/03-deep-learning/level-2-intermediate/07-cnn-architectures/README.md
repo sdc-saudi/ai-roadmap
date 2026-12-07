@@ -72,6 +72,12 @@ flowchart LR
 - [Stanford CS231n — Convolutional Neural Networks](https://cs231n.github.io/convolutional-networks/) — مرجع شامل لحساب أبعاد الالتفاف والحقل الاستقبالي والطبقات المجمّعة.
 - [He et al. — Deep Residual Learning (ResNet)](https://arxiv.org/abs/1512.03385) — الورقة البحثية التي قدمت الوصلات المتبقية وحلت مشكلة تدهور الشبكات فائقة العمق.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — But What Is a Convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) *(EN)* — *الشرح البصري لعملية الالتفاف الرياضي والمرشحات.*
+- [StatQuest — Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) *(EN)* — *بنية الشبكات الالتفافية وخرائط الميزات والتجميع.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *معمارية الشبكات الالتفافية والكتل المتبقية ResNet.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

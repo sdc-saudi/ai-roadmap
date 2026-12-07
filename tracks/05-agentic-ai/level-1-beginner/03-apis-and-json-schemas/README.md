@@ -78,6 +78,11 @@ flowchart LR
 - [Understanding JSON Schema](https://json-schema.org/understanding-json-schema/) — المرجع الكامل لقواعد التحقق من البنية والأنواع والنطاقات.
 - [OpenAI Platform — Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) — كيفية فرض المخططات الصارمة على مخرجات النماذج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *فهم عقود واجهات البرمجة وبنية طلبات JSON.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *تصميم مخططات التحقق الصارمة للمدخلات والمخرجات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -74,6 +74,11 @@ flowchart LR
 - [Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)](https://huggingface.co/docs/transformers/quantization/overview) — دليل عملي لتقنيات التكميم الحديثة ومقارنة الأداء والذاكرة.
 - [vLLM — PagedAttention & KV-Cache Optimization](https://docs.vllm.ai/en/latest/) — مرجع تحسين إدارة ذاكرة `KV-Cache` ورفع إنتاجية الاستدلال.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *ضغط النماذج اللغوية وتقليل استهلاك الذاكرة في الاستدلال.*
+- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تقنيات التكميم بعد التدريب وتوازن السرعة والدقة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -75,6 +75,11 @@ flowchart LR
 - [MLflow Documentation — Tracking Concepts](https://mlflow.org/docs/latest/tracking.html) — المفاهيم القياسية لتتبع التجارب والنماذج والوسائط في الصناعة.
 - [scikit-learn — Controlling Randomness](https://scikit-learn.org/stable/common_pitfalls.html#randomness) — ممارسات تثبيت البذرة العشوائية وتجنب تباين التجارب.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تتبع التجارب والمعاملات والنتائج لضمان قابلية التكرار.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *ممارسات توثيق الإصدارات وتكرار التدريب في الإنتاج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

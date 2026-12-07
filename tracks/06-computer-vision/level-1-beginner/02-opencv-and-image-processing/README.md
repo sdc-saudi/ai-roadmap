@@ -71,6 +71,11 @@ flowchart LR
 - [OpenCV Docs — Image Processing in OpenCV](https://docs.opencv.org/4.x/d2/d96/tutorial_py_table_of_contents_imgproc.html) — الدليل الرسمي للتنعيم وكشف الحواف والعتبات والعمليات المورفولوجية.
 - [Stanford CS231n — Convolutional Filters & Edge Intuition](https://cs231n.github.io/convolutional-networks/) — الربط بين مرشحات معالجة الصور الكلاسيكية وطبقات الالتفاف العميقة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *دورة شاملة لمعالجة الصور والمرشحات باستخدام OpenCV.*
+- [3Blue1Brown — But What Is a Convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) *(EN)* — *الشرح الرياضي والحدسي لمرشحات الالتفاف ومعالجة الصور.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

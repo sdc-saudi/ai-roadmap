@@ -77,6 +77,11 @@ flowchart LR
 - [Evidently AI — Data & Prediction Drift Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — شرح عملي لمؤشرات PSI وKS وعتبات الإنذار.
 - [Google Research — The ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — قائمة فحوصات الجاهزية الإنتاجية ومراقبة البيانات والانحراف.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة انحراف البيانات والنماذج واكتشاف تدهور الجودة مبكراً.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *إعداد لوحات المراقبة والتنبيهات الآلية في الإنتاج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

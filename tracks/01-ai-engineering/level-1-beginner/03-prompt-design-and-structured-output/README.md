@@ -79,6 +79,11 @@ flowchart LR
 - [OpenAI — Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) — شرح تفصيلي لفرض JSON Schema بنسبة التزام عالية.
 - [Prompting Guide — Few-Shot & Delimiters](https://www.promptingguide.ai/) — مرجع عملي لأنماط صياغة الأوامر وتقييمها.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — 4 Methods of Prompt Engineering](https://www.youtube.com/watch?v=1c9iyoVIwDs) *(EN)* — *استراتيجيات صياغة الأوامر وضبط سلوك المخرجات.*
+- [Coursera — Prompt Engineering: A Beginners Guide](https://www.youtube.com/watch?v=OeVzbJ6XwYs) *(EN)* — *تطبيقات عملية لتصميم الأوامر والحصول على نتائج مهيكلة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

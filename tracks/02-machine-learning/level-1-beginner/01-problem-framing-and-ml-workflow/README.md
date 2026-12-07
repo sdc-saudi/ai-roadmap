@@ -76,6 +76,11 @@ flowchart LR
 - [Google Machine Learning Crash Course — Problem Framing](https://developers.google.com/machine-learning/crash-course) — مبادئ صياغة مسائل تعلّم الآلة واختيار الخصائص وخطوط الأساس.
 - [scikit-learn User Guide — Supervised Learning](https://scikit-learn.org/stable/supervised_learning.html) — خريطة مفصلة لطرق التعلّم الخاضع للإشراف ومتى نستخدم كل فئة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Hesham Asem — ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) *(عربي)* — *تمهيد عربي لصياغة مسائل الذكاء الاصطناعي ومقارنتها بالبرمجة الثابتة.*
+- [freeCodeCamp.org — Machine Learning for Everybody](https://www.youtube.com/watch?v=i_LwzRVP7bg) *(EN)* — *خريطة شاملة لسير عمل تعلّم الآلة من البيانات إلى النموذج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

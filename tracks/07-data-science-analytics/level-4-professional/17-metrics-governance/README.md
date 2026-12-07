@@ -73,6 +73,11 @@ flowchart LR
 - [dbt Semantic Layer & MetricFlow Overview](https://docs.getdbt.com/docs/build/about-metricflow) — مرجع عملي لبناء طبقة مؤشرات مركزية موحدة تمنع تضارب الحسابات.
 - [Data Governance Institute — Data Governance Basics](https://datagovernance.com/the-data-governance-basics/) — أساسيات الحوكمة والمسؤولية والسياسات المرجعية للبيانات والمؤشرات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [أحمد الدسوقي — Power BI وPower Query والمشاريع العملية](https://www.youtube.com/watch?v=LuUU5SiB2XU) *(عربي)* — *توحيد تعريفات المؤشرات ومنع تضارب الحسابات في التقارير.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *مبادئ الحوكمة المؤسسية وتوحيد مصادر الحقيقة للبيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

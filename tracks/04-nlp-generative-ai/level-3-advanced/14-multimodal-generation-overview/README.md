@@ -75,6 +75,11 @@ flowchart LR
 - [OpenAI — Vision & Multimodal Prompting Guide](https://platform.openai.com/docs/guides/vision) — شرح طريقة تقسيم الصور إلى بلاطات وحساب رموز الرؤية.
 - [Hugging Face — Image-Text-to-Text Pipelines](https://huggingface.co/docs/transformers/tasks/image_text_to_text) — بناء خطوط التوليد متعددة الوسائط بالمحولات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *تعلّم بناء وتفسير النماذج متعددة الوسائط.*
+- [3Blue1Brown — Attention in Transformers Step-by-Step (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) *(EN)* — *كيف يربط الانتباه المشترك بين التمثيلات المختلفة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

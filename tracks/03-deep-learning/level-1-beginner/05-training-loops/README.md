@@ -77,6 +77,11 @@ flowchart TD
 - [PyTorch Tutorials — Optimizing Model Parameters](https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) — المرجع الرسمي لكتابة حلقة التدريب والاختبار القياسية في `PyTorch`.
 - [PyTorch Tutorials — Datasets & DataLoaders](https://pytorch.org/tutorials/beginner/basics/data_tutorial.html) — آلية تجهيز الدفعات والخلط والتحميل الموازي للبيانات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *كتابة حلقة التدريب الكاملة مع الدفعات وجدولة معدل التعلّم.*
+- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN)* — *متابعة الخسارة وتحديث الأوزان في كل دورة تدريب.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

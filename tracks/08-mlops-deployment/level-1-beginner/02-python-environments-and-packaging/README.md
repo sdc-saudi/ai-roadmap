@@ -74,6 +74,11 @@ flowchart LR
 - [Python Packaging User Guide — Packaging Python Projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — الدليل الرسمي لكتابة `pyproject.toml` وبناء حزم بايثون القياسية.
 - [Python Docs — `venv` & `tomllib` Standard Library](https://docs.python.org/3/library/venv.html) — مرجع إنشاء البيئات الافتراضية المعزولة وقراءة ملفات TOML في بايثون 3.12.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Elzero Web School — Mastering Python (سلسلة كاملة)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) *(عربي)* — *فهم إدارة الحزم والبيئات المعزولة في بايثون.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تحزيم الاعتمادات وتثبيت الإصدارات لضمان التطابق.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

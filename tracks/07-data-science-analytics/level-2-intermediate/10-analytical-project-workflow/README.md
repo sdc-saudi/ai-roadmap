@@ -75,6 +75,11 @@ flowchart LR
 - [Cookiecutter Data Science — Project Structure](https://cookiecutter-data-science.drivendata.org/) — المعيار المفتوح لتنظيم مشاريع علم البيانات القابلة للصيانة والتكرار.
 - [Python `dataclasses` & `hashlib` Documentation](https://docs.python.org/3/library/dataclasses.html) — المرجع القياسي لهيكلة الإعدادات الصارمة وتوليد بصمات التشفير.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Ultimate Data Analyst Bootcamp](https://www.youtube.com/watch?v=wQQR60KtnFY) *(EN)* — *سير عمل مشروع تحليل بيانات متكامل من الاستعلام حتى التوصية.*
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *تنظيم المشاريع التحليلية وجعل نتائجها قابلة لإعادة الإنتاج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

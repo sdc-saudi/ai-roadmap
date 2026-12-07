@@ -80,6 +80,12 @@ sequenceDiagram
 - [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — المواصفة الرسمية لبروتوكول MCP وأدوار Tools وResources.
 - [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specification) — المرجع الرسمي لهيكل رسائل JSON-RPC وأكواد الأخطاء.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What is MCP? Integrate Agents with APIs](https://www.youtube.com/watch?v=eur8dUO9mvE) *(EN)* — *مقدمة مرئية لبروتوكول Model Context Protocol وربطه بالأنظمة.*
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *دورة تطبيقية لبناء خوادم وعملاء MCP بلغة Python.*
+- [Elastic — How Model Context Protocol Works with RAG](https://www.youtube.com/watch?v=twlL3szE38s) *(EN)* — *تكامل بروتوكول MCP مع استرجاع البيانات والمستندات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

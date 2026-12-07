@@ -77,6 +77,11 @@ flowchart LR
 - [Hugging Face NLP Course — Token Classification (NER)](https://huggingface.co/learn/nlp-course/chapter7/2) — تطبيق ترميز `BIO` ومعالجة تجزئة الكلمات الفرعية في `NER`.
 - [Jurafsky & Martin — Sequence Labeling for NER (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — الأساس النظري لوسم التسلسلات واستخراج الكيانات المسماة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Prof. Ryan Ahmed — Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) *(EN)* — *تطبيق التصنيف واستخراج الكيانات والتلخيص بالمحولات.*
+- [StatQuest — Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) *(EN)* — *أسس نماذج تصنيف النصوص وحساب درجات الثقة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

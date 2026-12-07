@@ -78,6 +78,11 @@ stateDiagram-v2
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات التوقف عند نقاط المراجعة البشرية في المهام عالية الأثر.
 - [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) — لماذا تمثل الموافقات البشرية خط الدفاع الرئيسي ضد الصلاحية المفرطة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تطبيق نقاط التوقف والموافقة البشرية قبل الإجراءات الحساسة.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *لماذا تشكل الرقابة البشرية صمام أمان أساسياً للوكلاء.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

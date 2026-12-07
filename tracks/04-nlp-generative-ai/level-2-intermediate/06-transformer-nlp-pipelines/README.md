@@ -75,6 +75,11 @@ flowchart LR
 - [Hugging Face NLP Course — How Transformers Work](https://huggingface.co/learn/nlp-course/chapter1/3) — شرح عملي لمعمارية Encoder وDecoder وخطوط المعالجة.
 - [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — الشرح البصري المرجعي لعملية Self-Attention وQ/K/V.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) *(EN)* — *تشريح معمارية Transformer في معالجة اللغة.*
+- [Prof. Ryan Ahmed — Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) *(EN)* — *بناء خطوط معالجة لغة متكاملة عبر Hugging Face Pipelines.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

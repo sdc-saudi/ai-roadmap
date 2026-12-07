@@ -75,6 +75,11 @@ flowchart LR
 - [MIT — The Missing Semester: Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/) — شرح عملي لأدوات سطر الأوامر، المتغيرات، ورموز الخروج الآمنة.
 - [GNU Bash Reference Manual — The Set Builtin](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) — المرجع الرسمي لخيارات الحماية `-e` و`-u` و`pipefail` في سكربتات التشغيل.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) *(EN)* — *أساسيات نظام Linux وإدارة العمليات والملفات من الطرفية.*
+- [Programming with Mosh — Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) *(EN)* — *تهيئة بيئة الخوادم وأوامر التشغيل القياسية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

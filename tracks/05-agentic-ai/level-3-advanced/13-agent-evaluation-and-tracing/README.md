@@ -75,6 +75,11 @@ flowchart TD
 - [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لهيكلة `trace_id`، `span_id`، و`parent_span_id`.
 - [OpenAI Platform — Evaluation Best Practices](https://platform.openai.com/docs/guides/evals) — بناء مقاييس تقييم آلية لتدفقات النماذج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تتبع الخطوات الداخلية وحساب مقاييس دقة الوكيل.*
+- [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *قياس موثوقية الوكلاء واكتشاف انحراف مسارات الأدوات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

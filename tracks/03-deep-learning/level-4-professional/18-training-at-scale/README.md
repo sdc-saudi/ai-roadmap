@@ -71,6 +71,11 @@ flowchart LR
 - [Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)](https://arxiv.org/abs/2203.15556) — الورقة البحثية التي أسست التوازن الأمثل بين حجم النموذج وعدد رموز التدريب.
 - [Rajbhandari et al. — ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) — شرح معمارية تقسيم حالات التدريب في مراحل `ZeRO 1/2/3`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) *(EN)* — *مبادئ التدريب على نطاق واسع وقوانين التوسع.*
+- [Umar Jamil — Attention Is All You Need (Math & Code)](https://www.youtube.com/watch?v=bCz4OMemCcA) *(EN)* — *توازي البيانات وتنسيق التحديثات عبر أجهزة متعددة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

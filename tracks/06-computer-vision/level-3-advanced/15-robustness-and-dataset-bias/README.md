@@ -72,6 +72,11 @@ flowchart LR
 - [Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)](https://arxiv.org/abs/1903.12261) — المعيار المرجعي لاختبارات الضوضاء والإضاءة والتمويه.
 - [Buolamwini & Gebru — Gender Shades: Intersectional Accuracy Disparities](https://proceedings.mlr.press/v81/buolamwini18a.html) — الدراسة المؤسسة لتدقيق فجوات الدقة عبر الشرائح في أنظمة الرؤية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *كشف انحياز بيانات الصور واختبار المتانة أمام الضوضاء والإضاءة.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *تحليل إخفاقات نماذج الرؤية وتأثير جودة المجموعات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

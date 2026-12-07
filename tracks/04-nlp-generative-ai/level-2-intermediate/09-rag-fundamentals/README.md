@@ -74,6 +74,11 @@ flowchart LR
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — منهجية تحسين تقطيع السياق ورفع دقة الاسترجاع في أنظمة RAG.
 - [Pinecone — Retrieval Augmented Generation Guide](https://www.pinecone.io/learn/retrieval-augmented-generation/) — مرجع عملي لبناء خط الفهرسة والاسترجاع الدلالي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) *(EN)* — *تطبيق عملي لبناء نظام RAG يربط النموذج بملفاتك.*
+- [Schovia — Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) *(EN)* — *كيف تدعم قواعد البيانات المتجهية مرحلة الاسترجاع.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

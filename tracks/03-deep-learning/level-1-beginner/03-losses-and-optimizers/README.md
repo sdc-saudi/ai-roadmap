@@ -75,6 +75,11 @@ flowchart LR
 - [PyTorch Documentation — torch.optim](https://pytorch.org/docs/stable/optim.html) — الدليل الرسمي لمعاملات `SGD` و`Momentum` و`AdamW` وجدولات التعلّم.
 - [Loshchilov & Hutter — Decoupled Weight Decay Regularization (AdamW)](https://arxiv.org/abs/1711.05101) — الورقة البحثية التي أوضحت تفوق `AdamW` على `Adam + L2`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Gradient Descent (Ch. 2)](https://www.youtube.com/watch?v=IHZwWFHWa-w) *(EN)* — *كيف تهبط الخوارزمية على سطح دالة الخسارة نحو الحل الأمثل.*
+- [StatQuest — Entropy for Data Science](https://www.youtube.com/watch?v=YtebGVx-Fxw) *(EN)* — *فهم دالة الإنتروبيا والخسارة المتقاطعة Cross-Entropy.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

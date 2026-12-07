@@ -72,6 +72,11 @@ flowchart LR
 - [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — الورقة المرجعية التي أطلقت معمارية محولات الرؤية.
 - [Hugging Face — Vision Transformer (ViT) Docs](https://huggingface.co/docs/transformers/model_doc/vit) — التوثيق التطبيقي لتفاصيل الرقع وتضمين المواضع في `ViT`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Attention in Transformers Step-by-Step (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) *(EN)* — *آلية الانتباه الذاتي المطبّقة على رقع الصورة في ViT.*
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *بناء مشفّر Vision Transformer ومعالجة رقع الصور برمجياً.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

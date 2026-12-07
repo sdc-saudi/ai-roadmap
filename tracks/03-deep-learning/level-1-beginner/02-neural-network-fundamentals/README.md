@@ -71,6 +71,11 @@ flowchart LR
 - [PyTorch Tutorials — Build the Neural Network](https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html) — شرح عملي لبناء الوحدات والطبقات الخطية ودوال التفعيل في `PyTorch`.
 - [Stanford CS231n — Neural Networks Part 1](https://cs231n.github.io/neural-networks-1/) — تحليل رياضي وهندسي لدوال التفعيل وتهيئة الأوزان ومشكلة تشبع التدرج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — Neural Networks & Transformers Series](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) *(EN)* — *السلسلة البصرية الكاملة لفهم الشبكات العصبية.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *بناء الطبقات الخطية ودوال التفعيل باستخدام PyTorch.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -87,6 +87,12 @@ erDiagram
 - [SQLBolt — Interactive SQL Lessons](https://sqlbolt.com/) — تمارين تفاعلية مباشرة في المتصفح من الصفر حتى عمليات الدمج (Joins) والتجميع.
 - [Mode SQL Tutorial (Intermediate & Window Functions)](https://mode.com/sql-tutorial/) — شروحات تطبيقية ممتازة لاستعلامات `CTEs` ودوال النوافذ (`Window Functions`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [د. محمد الدسوقي — مقدمة قواعد البيانات وSQL Server](https://www.youtube.com/watch?v=-_wLgK0IKfo) *(عربي)* — *مدخل عربي واضح لتصميم الجداول وقواعد البيانات العلائقية.*
+- [د. محمد الدسوقي — عملي أساسيات قواعد البيانات وأوامر SQL](https://www.youtube.com/watch?v=A54KSeCfHjM) *(عربي)* — *تطبيق عملي على أوامر SQL الأساسية والربط بين الجداول.*
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *دورة شاملة للاستعلامات والتجميعات والانضمام في قواعد البيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -71,6 +71,11 @@ flowchart LR
 - [NVIDIA DeepStream SDK — Pipeline Architecture](https://docs.nvidia.com/metropolis/deepstream/dev-guide/) — المرجع الصناعي لتصميم خطوط معالجة الفيديو متعددة التدفقات.
 - [Python Standard Library — `queue` & Bounded Buffers](https://docs.python.org/3/library/queue.html) — التوثيق الرسمي لإدارة الأرتال والتزامن بين المنتِج والمستهلِك.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Fullstack Yazan — Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) *(عربي)* — *تغليف خطوط معالجة الفيديو وتشغيلها داخل حاويات موثوقة.*
+- [freeCodeCamp.org — Docker Tutorial for Beginners (DevOps Course)](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *إدارة الحاويات والخدمات المستمرة لبث الفيديو.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

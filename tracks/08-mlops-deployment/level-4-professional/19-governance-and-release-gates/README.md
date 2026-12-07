@@ -78,6 +78,11 @@ flowchart LR
 - [NIST — AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار المرجعي لحوكمة مخاطر الذكاء الاصطناعي وضوابط الإطلاق.
 - [Google Research — The ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — معيار قياس جاهزية أنظمة التعلّم الآلي عبر اختبارات البيانات والنموذج والبنية التحتية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *بوابات الحوكمة وفحوصات الاعتماد قبل الإطلاق الرسمي.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *حوكمة دورة حياة النماذج وتوثيق قرارات الترقية والإيقاف.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

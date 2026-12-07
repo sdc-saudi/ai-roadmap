@@ -75,6 +75,11 @@ flowchart LR
 - [scikit-learn — Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html) — مقارنة Isolation Forest وLocal Outlier Factor وOne-Class SVM.
 - [NIST Engineering Statistics Handbook — Outlier Detection](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm) — المرجع الإحصائي لاختبار Modified Z-Score المعتمد على MAD.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Decision and Classification Trees](https://www.youtube.com/watch?v=_L39rN6gz7Y) *(EN)* — *الأساس المفاهيمي لعزل القيم الشاذة عبر الأشجار.*
+- [StatQuest — K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) *(EN)* — *اكتشاف النقاط الشاذة بالاعتماد على المسافة عن مراكز التجمعات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

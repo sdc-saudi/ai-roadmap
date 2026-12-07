@@ -74,6 +74,11 @@ flowchart LR
 - [MLflow Documentation — MLflow Tracking](https://mlflow.org/docs/latest/tracking.html) — المرجع القياسي لتتبع التجارب، المعاملات، المقاييس، والمخرجات.
 - [Python Docs — `sqlite3` DB-API 2.0 Interface](https://docs.python.org/3/library/sqlite3.html) — التوثيق الرسمي لإدارة قواعد البيانات المدمجة في بايثون 3.12.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تسجيل المعاملات والنتائج ومقارنة التجارب البرمجية.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *تنظيم سجل التجارب لربط كل نموذج ببيانات تدريبه.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

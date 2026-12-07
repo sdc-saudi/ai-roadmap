@@ -72,6 +72,11 @@ flowchart TD
 - [Andrej Karpathy — A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/) — المرجع الكلاسيكي لمنهجية الفحص التدريجي وتشخيص أمراض التدريب خطوة بخطوة.
 - [Captum — Model Interpretability for PyTorch](https://captum.ai/docs/introduction) — مكتبة وتوثيق أدوات التفسير وخرائط الأهمية والتدرجات المتكاملة في `PyTorch`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [3Blue1Brown — How Might LLMs Store Facts (Ch. 7)](https://www.youtube.com/watch?v=9-Jl0dxWQs8) *(EN)* — *تفسير سلوك الطبقات وكيف تخزن الشبكات المعلومات.*
+- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN)* — *تتبع تلاشي وانفجار التدرجات وتشخيص الشبكة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -75,6 +75,11 @@ flowchart LR
 - [Apache Airflow Documentation — DAGs & TaskFlow](https://airflow.apache.org/docs/) — المرجع القياسي لبناء الرسوم البيانية الموجهة والجدولة وإعادة المحاولة.
 - [Prefect Documentation — Flows, Tasks & Retries](https://docs.prefect.io/) — تصميم خطوط تنسيق بايثون حديثة مع مراقبة الحالات والمهل الزمنية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *جدولة خطوط إعادة التدريب وتنسيق المهام المترابطة.*
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *بناء خطوط تشغيل آلية تستجيب لتحديثات البيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

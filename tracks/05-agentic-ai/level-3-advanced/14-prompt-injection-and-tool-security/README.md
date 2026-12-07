@@ -75,6 +75,11 @@ flowchart LR
 - [OWASP LLM01 — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف القياسي لهجمات الحقن المباشر وغير المباشر وطرق التخفيف.
 - [Simon Willison — Prompt Injection Series](https://simonwillison.net/series/prompt-injection/) — تحليلات عملية عميقة لمخاطر الحقن غير المباشر في الوكلاء.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *تحليل هجمات حقن الأوامر غير المباشرة عبر الأدوات.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *حماية خوادم MCP وتطبيق مبدأ أقل الصلاحيات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

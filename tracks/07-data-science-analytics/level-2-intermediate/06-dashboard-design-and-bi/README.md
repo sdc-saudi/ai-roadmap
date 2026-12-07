@@ -72,6 +72,12 @@ flowchart TD
 - [Microsoft Learn — Power BI Fundamentals](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) — المفاهيم الأساسية لبناء لوحات ذكاء الأعمال والنماذج الدلالية.
 - [Storytelling with Data — Dashboard Design Tips](https://www.storytellingwithdata.com/) — مبادئ تقليل الفوضى البصرية وتعزيز الوضوح في لوحات القرار.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Data Science بالعربي — كورس تحليل البيانات وشرح Power BI](https://www.youtube.com/watch?v=VycnrG3iweY) *(عربي)* — *شرح عربي متكامل لتصميم لوحات مؤشرات Power BI.*
+- [أحمد الدسوقي — Power BI وPower Query والمشاريع العملية](https://www.youtube.com/watch?v=LuUU5SiB2XU) *(عربي)* — *بناء تقارير ولوحات أعمال احترافية باستخدام Power Query.*
+- [ProgrammingKnowledge — Learn Microsoft Power BI in One Video](https://www.youtube.com/watch?v=4igq44jaWS8) *(EN)* — *تطبيق سريع وشامل على بناء لوحة مؤشرات في Power BI.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

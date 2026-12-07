@@ -72,6 +72,11 @@ flowchart LR
 - [Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)](https://arxiv.org/abs/2103.00020) — الورقة المؤسسة لنماذج `CLIP` والتصنيف الصفري.
 - [Hugging Face — CLIP Model Documentation](https://huggingface.co/docs/transformers/model_doc/clip) — المرجع العملي لاستخدام نماذج `CLIP` وتجميع القوالب النصية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *شرح وبناء نموذج رؤية ولغة متعدد الوسائط من الصفر.*
+- [3Blue1Brown — Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) *(EN)* — *الأساس المفاهيمي لربط المحولات اللغوية بالمجال البصري.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

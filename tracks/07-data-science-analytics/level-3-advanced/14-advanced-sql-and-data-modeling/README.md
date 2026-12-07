@@ -94,6 +94,11 @@ erDiagram
 - [SQLite Official Documentation — Window Functions](https://www.sqlite.org/windowfunctions.html) — المرجع الرسمي لصياغة دوال النوافذ وإطارات الصفوف (`ROWS` مقابل `RANGE`) في SQLite.
 - [Kimball Group — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) — المبادئ القياسية لتصميم جداول الحقائق والأبعاد ونظام SCD Type 2.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *إتقان الاستعلامات المعقدة وتصميم النماذج التحليلية في SQL.*
+- [د. محمد الدسوقي — عملي أساسيات قواعد البيانات وأوامر SQL](https://www.youtube.com/watch?v=A54KSeCfHjM) *(عربي)* — *تطبيقات عملية لهيكلة الجداول والربط العلائقي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

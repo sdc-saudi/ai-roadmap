@@ -77,6 +77,11 @@ flowchart LR
 - [Python `csv` & `datetime` Official Documentation](https://docs.python.org/3/library/csv.html) — المرجع القياسي لقراءة الملفات الجدولية وتحليل التواريخ في Python.
 - [Kaggle Learn — Data Cleaning](https://www.kaggle.com/learn/data-cleaning) — تطبيقات عملية في معالجة القيم المفقودة، وتوحيد التواريخ، واكتشاف التناقضات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *تنظيف القيم الشاذة والمفقودة وفحص جودة البيانات ببايثون.*
+- [Alex The Analyst — Ultimate Data Analyst Bootcamp](https://www.youtube.com/watch?v=wQQR60KtnFY) *(EN)* — *منهجية تنظيف وتوحيد جداول البيانات قبل التحليل.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

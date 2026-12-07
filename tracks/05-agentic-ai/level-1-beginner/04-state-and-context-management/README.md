@@ -75,6 +75,11 @@ flowchart TB
 - [Anthropic Docs — Context Windows](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) — توضيح عملي لكيفية عمل نافذة السياق وإدارة امتلائها.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات الحفاظ على سياق نظيف ومضغوط بين خطوات الوكيل.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *إدارة حالة المحادثة والسياق عبر رسم التدفق في LangGraph.*
+- [IBM Technology — Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) *(EN)* — *كيف ينسّق الوكيل السياق والذاكرة والأدوات معاً.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

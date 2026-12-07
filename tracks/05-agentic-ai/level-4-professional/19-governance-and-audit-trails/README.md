@@ -75,6 +75,11 @@ flowchart LR
 - [NIST AI Resource Center (AIRC) — AI RMF](https://airc.nist.gov/) — الإطار القياسي لإدارة مخاطر الذكاء الاصطناعي (Govern, Map, Measure, Manage).
 - [SDAIA — AI Ethics & Governance Principles](https://sdaia.gov.sa/) — مبادئ أخلاقيات وحوكمة الذكاء الاصطناعي المعتمدة في المملكة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *توثيق سجلات التدقيق وحوكمة قرارات الوكلاء المؤسسية.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *ضبط الامتثال ومسار المراجعة الكامل للإجراءات المؤتمتة.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

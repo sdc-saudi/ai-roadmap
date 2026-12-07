@@ -71,6 +71,11 @@ flowchart LR
 - [SDAIA — Saudi Personal Data Protection Law (PDPL)](https://sdaia.gov.sa/) — الإطار النظامي السعودي لحماية البيانات الشخصية والحيوية وضوابط معالجتها.
 - [NIST — Face Recognition Vendor Test (FRVT) & Privacy Guidance](https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt) — المرجع التقني لمعايير سلامة وخصوصية أنظمة الرؤية والقياسات الحيوية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *معايير الخصوصية وإخفاء الهويات البصرية قبل التخزين.*
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *التقنيات البرمجية لطمس الوجوه واللوحات وحماية البيانات.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

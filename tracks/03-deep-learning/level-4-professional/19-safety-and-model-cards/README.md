@@ -73,6 +73,11 @@ flowchart LR
 - [Mitchell et al. — Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) — الورقة المعيارية لتصميم بطاقات النماذج وتوثيق العدالة والحدود التشغيلية.
 - [Hugging Face — Model Cards Guide](https://huggingface.co/docs/hub/model-cards) — الدليل التطبيقي المعتمد لكتابة بطاقات النماذج المفتوحة والمؤسسية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مبادئ التوثيق والسلامة ومراقبة انحراف النماذج العميقة.*
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *تقييم حدود الموثوقية والمخاطر قبل نشر النماذج.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

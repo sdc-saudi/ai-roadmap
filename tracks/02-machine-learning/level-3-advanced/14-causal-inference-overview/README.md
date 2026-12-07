@@ -74,6 +74,11 @@ flowchart TD
 - [Matheus Facure — Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي ممتاز ببايثون حول درجات الميل وIPW وDiff-in-Diff.
 - [Brady Neal — Introduction to Causal Inference](https://www.bradyneal.com/causal-inference-course) — مساق منهجي شامل في الرسوم السببية والنتائج المحتملة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — p-values: Meaning & Interpretation](https://www.youtube.com/watch?v=vemZtEM63GY) *(EN)* — *التمييز الإحصائي الدقيق في تفسير النتائج والفروق.*
+- [freeCodeCamp.org — Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) *(EN)* — *أسس التصميم التجريبي والاستدلال الإحصائي الصحيح.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -75,6 +75,11 @@ flowchart TD
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — المرجع الأهم للبدء بسير العمل البسيط قبل الوكلاء المعقدين.
 - [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — مبادئ التحكم في الاعتمادية والتكلفة في الأنظمة الإنتاجية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What is Agentic RAG?](https://www.youtube.com/watch?v=0z9_MhcYvcY) *(EN)* — *مقارنة واضحة بين سير العمل الثابت والوكيل القادر على التكيف.*
+- [freeCodeCamp.org — LangChain Crash Course for Beginners](https://www.youtube.com/watch?v=lG7Uxts9SXs) *(EN)* — *تطبيق عملي لبناء تدفقات العمل والوكلاء.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -67,6 +67,11 @@ flowchart LR
 - [OpenAI — Prompt Caching & Latency Optimization](https://platform.openai.com/docs/guides/prompt-caching) — تقليل تكلفة وزمن معالجة البادئات المتكررة.
 - [Redis — Semantic Caching Architecture](https://redis.io/glossary/semantic-caching/) — مبادئ تصميم الذاكرة المؤقتة الدلالية وإدارة مدة الصلاحية (`TTL`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *المفاضلة بين قدرات النماذج وزمن الاستجابة وتكلفتها.*
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *تنظيم مسارات التنفيذ والذاكرة المؤقتة داخل تطبيقات الذكاء الاصطناعي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

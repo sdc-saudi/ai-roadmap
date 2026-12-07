@@ -75,6 +75,11 @@ flowchart LR
 - [Christopher Olah — Understanding LSTM & GRU Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) — الشرح البصري الكلاسيكي لفهم البوابات وتدفق الحالة عبر الزمن.
 - [PyTorch Documentation — Recurrent Layers](https://pytorch.org/docs/stable/nn.html#recurrent-layers) — التوثيق التفصيلي لمعادلات وأبعاد `nn.RNN` و`nn.GRU` و`nn.LSTM`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Recurrent Neural Networks (RNNs)](https://www.youtube.com/watch?v=AsNTP8Kwu80) *(EN)* — *آلية الشبكات المتكررة ومعالجة التسلسلات الزمنية والنصية.*
+- [Andrej Karpathy — Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) *(EN)* — *نمذجة التسلسلات المتكررة والتنبؤ بالعنصر التالي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

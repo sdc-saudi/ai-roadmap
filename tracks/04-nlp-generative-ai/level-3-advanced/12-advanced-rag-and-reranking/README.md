@@ -74,6 +74,11 @@ flowchart LR
 - [Microsoft Azure AI Search — Hybrid Search & RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) — شرح تطبيقي لكيفية عمل RRF في محركات البحث المؤسسية.
 - [Cohere — Reranking in Production RAG](https://cohere.com/rerank) — دليل استخدام نماذج Cross-Encoder Rerankers لتحسين دقة الاسترجاع.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تقنيات RAG المتقدمة والبحث الهجين وإعادة الترتيب.*
+- [Elastic — How Model Context Protocol Works with RAG](https://www.youtube.com/watch?v=twlL3szE38s) *(EN)* — *تطوير محركات الاسترجاع السياقي للبيانات المعقدة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -74,6 +74,11 @@ flowchart LR
 - [PyTorch Documentation — Automatic Mixed Precision (AMP)](https://pytorch.org/docs/stable/amp.html) — المرجع الرسمي لاستخدام `autocast` و`GradScaler` واختيار `FP16` مقابل `BF16`.
 - [PyTorch Tutorials — Getting Started with Distributed Data Parallel](https://pytorch.org/tutorials/intermediate/ddp_tutorial.html) — دليل إعداد العمليات الموزعة وتفادي أخطاء المزامنة في `DDP`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Let's Build GPT from Scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(EN)* — *مضاعفة كفاءة التدريب عبر Mixed Precision وتجميع التدرجات.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *تشغيل التدريب الفعّال على معالجات GPU وإدارة الذاكرة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

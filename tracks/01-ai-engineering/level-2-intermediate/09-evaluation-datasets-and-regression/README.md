@@ -77,6 +77,11 @@ flowchart LR
 - [Evidently AI — How to Evaluate RAG Systems](https://www.evidentlyai.com/llm-guide/rag-evaluation) — دليل واضح لمقاييس الاسترجاع والتوليد.
 - [OpenAI — Evals Design Guide](https://platform.openai.com/docs/guides/evals) — منهجية بناء مجموعات الاختبار الذهبية ومنع التراجع.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) *(EN)* — *معايير مقارنة أداء الأساليب المختلفة وتقييم المخرجات.*
+- [StatQuest — The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) *(EN)* — *منهجية بناء مقاييس دقة كمية لقياس جودة الاستجابات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

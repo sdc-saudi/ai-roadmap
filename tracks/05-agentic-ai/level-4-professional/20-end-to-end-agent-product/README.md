@@ -79,6 +79,11 @@ flowchart LR
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — النظرة الشمولية لبناء أنظمة وكيلة بسيطة وموثوقة وقابلة للتوسع.
 - [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — دمج واجهة الأدوات والموارد القياسية في المنتج النهائي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *بناء منتج وكيل ذكي يجمع الاسترجاع وMCP والمراقبة.*
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *نشر خدمة وكلاء متكاملة مع الاختبارات والضوابط.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

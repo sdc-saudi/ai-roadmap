@@ -77,6 +77,11 @@ flowchart LR
 - [scikit-learn — Clustering](https://scikit-learn.org/stable/modules/clustering.html) — مقارنة خوارزميات التجميع ومؤشرات تقييمها مثل Silhouette.
 - [scikit-learn — Principal Component Analysis (PCA)](https://scikit-learn.org/stable/modules/decomposition.html#pca) — شرح استخراج المكونات الرئيسية ونسبة التباين المفسر.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) *(EN)* — *خوارزمية K-means لتجميع البيانات غير المصنّفة.*
+- [StatQuest — Principal Component Analysis (PCA)](https://www.youtube.com/watch?v=FgakZw6K1QQ) *(EN)* — *تقليل الأبعاد عبر تحليل المكونات الرئيسية خطوة بخطوة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

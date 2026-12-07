@@ -71,6 +71,11 @@ flowchart LR
 - [PyTorch Tutorials — Transfer Learning for Computer Vision](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل الرسمي لتجميد وضبط النماذج البصرية المدرّبة مسبقاً.
 - [Yosinski et al. — How Transferable Are Features in Deep Neural Networks?](https://arxiv.org/abs/1411.1792) — الدراسة الكلاسيكية لقابلية انتقال السمات عبر طبقات الشبكات البصرية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *إعادة توظيف الشبكات المدربة مسبقاً لمهام الرؤية الخاصة.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *استراتيجيات الضبط الدقيق للمستخلصات البصرية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

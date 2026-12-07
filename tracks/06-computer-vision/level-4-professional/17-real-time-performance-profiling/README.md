@@ -73,6 +73,11 @@ flowchart LR
 - [PyTorch Profiler Recipe](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الدليل الرسمي لتنميط مراحل المعالج المركزي (`CPU`) والمعالج الرسومي (`GPU`) واكتشاف الاختناقات.
 - [NVIDIA TensorRT Developer Guide](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html) — ممارسات قياس الأداء وضبط الكمون في الوقت الحقيقي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *قياس معدلات الإطارات وتحديد عنق الزجاجة في المعالجة الفورية.*
+- [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *تسريع المراحل الثقيلة لتحقيق استدلال زمني مستقر.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

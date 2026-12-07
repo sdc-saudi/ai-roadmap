@@ -78,6 +78,11 @@ flowchart LR
 - [OpenAI — Production Best Practices for LLM Apps](https://platform.openai.com/docs/guides/production-best-practices) — دليل عملي للتخزين المؤقت، المراقبة، وتصميم الواجهات الإنتاجية.
 - [Google SRE Book — Service Level Objectives (SLOs)](https://sre.google/sre-book/service-level-objectives/) — المرجع الهندسي لضبط مؤشرات p95 وتوفر الخدمة في الإنتاج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تجميع خط الإنتاج النهائي للذكاء التوليدي مع المراقبة والأمان.*
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *نقل تطبيق الذكاء التوليدي إلى بيئة تشغيل كاملة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

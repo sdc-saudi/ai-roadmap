@@ -76,6 +76,11 @@ flowchart LR
 - [Pinecone — Chunking Strategies for LLM Applications](https://www.pinecone.io/learn/chunking-strategies/) — مقارنة عملية لأحجام المقاطع وتأثيرها على الاسترجاع.
 - [Qdrant — Vector Search & Filtering Guide](https://qdrant.tech/documentation/concepts/filtering/) — شرح ممتاز لتفادي فخ التصفية اللاحقة (`Post-filtering`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Schovia — Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) *(EN)* — *كيف تعمل قواعد البيانات المتجهية وفهارس البحث التقريبي.*
+- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *مقارنة مخازن المتجهات وبناء الفهارس للتطبيقات الإنتاجية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

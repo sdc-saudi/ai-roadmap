@@ -72,6 +72,11 @@ flowchart LR
 - [Storytelling with Data — Communicating with Executives](https://www.storytellingwithdata.com/) — أفضل الممارسات لعرض البيانات وكتابة الملخصات الواضحة للقيادات.
 - [Data-to-Viz — Caveats & Visual Integrity](https://www.data-to-viz.com/) — دليل مرجعي لتجنب أخطاء التضليل البصري في المخططات التنفيذية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Ultimate Data Analyst Bootcamp](https://www.youtube.com/watch?v=wQQR60KtnFY) *(EN)* — *صياغة الملخصات التنفيذية والتوصيات الواضحة للإدارة.*
+- [ProgrammingKnowledge — Learn Microsoft Power BI in One Video](https://www.youtube.com/watch?v=4igq44jaWS8) *(EN)* — *تقديم اللوحات والمؤشرات بصورة تدعم القرار السريع.*
+
 ---
 
 ## 5. التطبيق العملي (`worksheet.md` + `examples/`)

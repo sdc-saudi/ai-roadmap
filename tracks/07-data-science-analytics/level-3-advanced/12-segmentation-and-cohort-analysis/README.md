@@ -74,6 +74,11 @@ flowchart LR
 - [Amplitude — Mastering Cohort Analysis](https://amplitude.com/blog/cohort-analysis) — دليل تطبيقي متعمق لبناء مصفوفات الاحتفاظ وقراءة منحنيات استقرار المستخدمين.
 - [Google Analytics — Cohort Analysis Concepts](https://support.google.com/analytics/answer/9079297) — مرجع عملي لتعريف المجموعات الزمنية (`Acquisition Date`) وحساب نسب الاحتفاظ.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) *(EN)* — *تقسيم العملاء إلى شرائح متجانسة باستخدام K-means.*
+- [Alex The Analyst — Ultimate Data Analyst Bootcamp](https://www.youtube.com/watch?v=wQQR60KtnFY) *(EN)* — *تحليل الأفواج والاحتفاظ بالعملاء داخل بيانات التجارة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

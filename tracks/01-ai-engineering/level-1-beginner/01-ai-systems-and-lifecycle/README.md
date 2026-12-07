@@ -77,6 +77,11 @@ flowchart LR
 - [Anthropic — Building Effective Agents & AI Workflows](https://www.anthropic.com/research/building-effective-agents) — مرجع عملي لاختيار المعمارية البسيطة أولاً حول النماذج.
 - [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — قائمة الممارسات القياسية لنقل تطبيقات النماذج اللغوية (`LLM`) إلى الإنتاج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *نظرة شاملة على بنية أنظمة النماذج اللغوية ودورة حياتها.*
+- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *مفهوم دورة حياة النماذج وتحويل التجارب إلى أنظمة متكاملة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

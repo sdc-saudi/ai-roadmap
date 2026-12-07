@@ -84,6 +84,11 @@ flowchart LR
 - [Astral `uv` Documentation](https://docs.astral.sh/uv/) — دليل أداة `uv` الحديثة لإدارة بيئات وحزم بايثون بسرعة فائقة.
 - [MIT — The Missing Semester (Shell Tools & Scripting)](https://missing.csail.mit.edu/2020/shell-tools/) — شرح عملي ممتاز لأساسيات الطرفية وبيئات التطوير.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) *(EN)* — *مدخل شامل لبيئات التشغيل وسطر الأوامر والطرفية.*
+- [Elzero Web School — Mastering Python (سلسلة كاملة)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) *(عربي)* — *تهيئة محرر الأكواد وتثبيت بيئة بايثون خطوة بخطوة.*
+
 ---
 
 ## 5. التطبيق العملي (`examples/`)

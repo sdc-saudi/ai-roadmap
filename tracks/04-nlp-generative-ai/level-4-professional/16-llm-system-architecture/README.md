@@ -74,6 +74,11 @@ flowchart LR
 - [Anthropic — Building Effective Agents & LLM Workflows](https://www.anthropic.com/research/building-effective-agents) — دليل عملي لتصميم الأنظمة الموجهة بالموجّه (`Router`) والخطوط المعيارية حول النماذج.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل معماري شامل لتحديات التكلفة والكمون والاعتمادية في الإنتاج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) *(EN)* — *رؤية معمارية عميقة لتصميم أنظمة المحادثة والوكلاء.*
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *بناء البنية الخلفية الموزعة لخدمات النماذج اللغوية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

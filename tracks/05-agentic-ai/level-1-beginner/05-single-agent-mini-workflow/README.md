@@ -77,6 +77,11 @@ flowchart TD
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — تصميم حلقة الوكيل البسيط ومعايير التوقف الآمن.
 - [OpenAI Platform — Function Calling Guide](https://platform.openai.com/docs/guides/function-calling) — تحديث سجل الرسائل بملاحظات الأدوات بين الدورات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — LangChain Crash Course for Beginners](https://www.youtube.com/watch?v=lG7Uxts9SXs) *(EN)* — *بناء وكيل فردي ينفذ دورة التفكير والفعل والملاحظة.*
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تطبيق عملي لتدفق وكيل واحد بحلقة تحكم واضحة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

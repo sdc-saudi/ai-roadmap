@@ -71,6 +71,11 @@ flowchart LR
 - [Stanford CS231n — Image Classification Pipeline](https://cs231n.github.io/classification/) — الشرح الكلاسيكي لتصنيف الصور والمصنفات الخطية ودالة `Softmax`.
 - [PyTorch Tutorials — Training a Classifier](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html) — التطبيق الرسمي لتدريب مصنف صور متعدد الفئات واختباره.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) *(EN)* — *فهم خطوات تصنيف الصور عبر الشبكات الالتفافية.*
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *بناء وتدريب مصنّف صور عملي خطوة بخطوة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -75,6 +75,11 @@ flowchart LR
 - [GitHub Actions Docs — Understanding GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions) — المرجع الرسمي لتصميم سير العمل والمهام وبوابات البيئة في GitHub.
 - [CML — Continuous Machine Learning Documentation](https://cml.dev/doc) — منهجية أتمتة تقييم النماذج وتقارير المقاييس داخل طلبات الدمج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) *(EN)* — *أتمتة الاختبارات والتحقق عند الدفع عبر GitHub وخطوط CI/CD.*
+- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *دمج فحوصات جودة النماذج داخل بوابات التسليم المستمر.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

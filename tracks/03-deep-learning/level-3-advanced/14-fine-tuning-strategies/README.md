@@ -73,6 +73,11 @@ flowchart LR
 - [Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) — الورقة البحثية الأصلية التي قدّمت محوّلات `LoRA` وإمكانية دمجها وقت الاستدلال.
 - [Hugging Face — PEFT Documentation](https://huggingface.co/docs/peft/index) — الدليل العملي لتطبيق `LoRA` و`QLoRA` وضبط معاملات `r` و`alpha` و`target_modules`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Standarity — What is LoRA (Low-Rank Adaptation)?](https://www.youtube.com/watch?v=ppeT2V7n6r0) *(EN)* — *شرح واضح لتقنية LoRA والضبط الدقيق منخفض الرتبة.*
+- [IBM Technology — RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) *(EN)* — *متى نختار الضبط الدقيق مقابل التلقين أو الاسترجاع.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

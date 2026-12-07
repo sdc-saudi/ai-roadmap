@@ -72,6 +72,11 @@ flowchart LR
 - [Redmon et al. — You Only Look Once (YOLO)](https://arxiv.org/abs/1506.02640) — الورقة المؤسسة لكشف الأجسام أحادي المرحلة في الوقت الحقيقي.
 - [PyTorch Tutorials — TorchVision Object Detection Finetuning](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html) — الدليل التطبيقي لبناء وتقييم كواشف الأجسام الحديثة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *أسس كشف الأجسام ورسم الصناديق المحيطة وتطبيق NMS.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *معماريات كشف الكائنات وتحديد مواقعها بدقة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

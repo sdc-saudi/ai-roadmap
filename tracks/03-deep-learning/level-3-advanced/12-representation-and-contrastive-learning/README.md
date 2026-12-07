@@ -73,6 +73,11 @@ flowchart LR
 - [Chen et al. — SimCLR: Contrastive Learning of Visual Representations](https://arxiv.org/abs/2002.05709) — المرجع الأساس لتطبيق `NT-Xent / InfoNCE` ودور رأس الإسقاط غير الخطي.
 - [Radford et al. — CLIP: Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020) — تطبيق التعلّم التبايني لمحاذاة النصوص والصور والتصنيف الصفري (`Zero-Shot`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) *(EN)* — *فهم التشابه الجيبي وتقريب التمثيلات المتشابهة في الفضاء.*
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *التعلّم التبايني وربط التمثيلات المتجهية بين الوسائط.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

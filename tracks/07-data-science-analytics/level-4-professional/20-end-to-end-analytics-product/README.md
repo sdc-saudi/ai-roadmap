@@ -75,6 +75,11 @@ flowchart LR
 - [dbt Labs — Production Analytics Engineering](https://docs.getdbt.com/best-practices) — بناء منتجات البيانات الموثوقة القابلة للاختبار والمراقبة في الإنتاج.
 - [OpenLineage Specification](https://openlineage.io/) — توحيد بيانات تتبع المصدر ضمن خطوط البيانات والمنتجات التحليلية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *منهجية بناء منتج تحليلي متكامل يخدم المؤسسة.*
+- [Data Science بالعربي — كورس تحليل البيانات وشرح Power BI](https://www.youtube.com/watch?v=VycnrG3iweY) *(عربي)* — *دمج قواعد البيانات مع اللوحات والتقارير التنفيذية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

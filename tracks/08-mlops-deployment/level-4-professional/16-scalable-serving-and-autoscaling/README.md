@@ -77,6 +77,11 @@ flowchart LR
 - [Kubernetes — Horizontal Pod Autoscaling (HPA)](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) — المرجع القياسي لمعادلة حساب النسخ ونوافذ الاستقرار.
 - [Google SRE Book — Handling Overload](https://sre.google/sre-book/handling-overload/) — حماية الخدمات من تراكم الطوابير وانهيار الكمون تحت الذروة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) *(EN)* — *التوسع التلقائي وإدارة العناقيد للحاويات في Kubernetes.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *موازنة الأحمال وضمان التوافر العالي عند ذروة الطلب.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

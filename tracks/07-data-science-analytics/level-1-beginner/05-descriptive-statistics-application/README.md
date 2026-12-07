@@ -75,6 +75,11 @@ flowchart TD
 - [NIST Engineering Statistics Handbook — EDA Measures](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm) — المرجع الإحصائي التطبيقي لمقاييس التمركز والتشتت والالتواء.
 - [Python `statistics` Module Documentation](https://docs.python.org/3/library/statistics.html) — توثيق دوال الإحصاء المدمجة في Python 3.12 (`mean`، `median`، `stdev`، `quantiles`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) *(EN)* — *دورة جامعية متكاملة في الإحصاء الوصفي والمقاييس الإحصائية.*
+- [StatQuest — p-values: Meaning & Interpretation](https://www.youtube.com/watch?v=vemZtEM63GY) *(EN)* — *فهم التباين والتوزيعات وتفسير الأرقام دون تضليل.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

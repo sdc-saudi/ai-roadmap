@@ -73,6 +73,11 @@ flowchart LR
 - [Google — Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) — الدليل الهندسي لبناء ومراقبة أنظمة الذكاء الاصطناعي الإنتاجية.
 - [ONNX Runtime — Python Deployment Guide](https://onnxruntime.ai/docs/get-started/with-python.html) — تشغيل نماذج الرؤية بكفاءة عالية عبر المنصات الإنتاجية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *تصميم منظومة رؤية متكاملة تجمع الدقة والسرعة والسلامة.*
+- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *ربط خط الرؤية الحاسوبية بمؤشرات المراقبة والتشغيل الإنتاجي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -76,6 +76,12 @@ flowchart LR
 - [Google ML Crash Course — Linear & Logistic Regression](https://developers.google.com/machine-learning/crash-course/linear-regression) — شرح تفاعلي للانحدار الخطي واللوجستي والنزول التدريجي.
 - [scikit-learn — Linear Models](https://scikit-learn.org/stable/modules/linear_model.html) — توثيق نماذج Ridge وLogisticRegression وخيارات التنظيم.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Linear Regression, Clearly Explained](https://www.youtube.com/watch?v=7ArmBVF2dCs) *(EN)* — *شرح بصري دقيق لخوارزمية الانحدار الخطي.*
+- [StatQuest — Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) *(EN)* — *فهم الانحدار اللوجستي للتصنيف الثنائي واحتمالات التنبؤ.*
+- [freeCodeCamp.org — Machine Learning for Everybody](https://www.youtube.com/watch?v=i_LwzRVP7bg) *(EN)* — *تطبيق عملي لنماذج التصنيف والانحدار بلغة Python.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

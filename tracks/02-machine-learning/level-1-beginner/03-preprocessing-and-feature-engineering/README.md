@@ -77,6 +77,11 @@ flowchart LR
 - [scikit-learn — Preprocessing Data](https://scikit-learn.org/stable/modules/preprocessing.html) — المرجع القياسي للتحويلات العددية والفئوية وتعويض القيم المفقودة.
 - [Google ML Crash Course — Numerical & Categorical Data](https://developers.google.com/machine-learning/crash-course/numerical-data) — مبادئ التطبيع والتحويل اللوغاريتمي وتمثيل الفئات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *تنظيف القيم المفقودة وتجهيز الأعمدة الرقمية والفئوية.*
+- [Hesham Asem — ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) *(عربي)* — *مقدمة عربية لفهم الخصائص وتمثيل البيانات للخوارزميات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

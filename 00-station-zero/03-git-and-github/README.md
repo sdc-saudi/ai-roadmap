@@ -80,6 +80,12 @@ flowchart LR
 - [Learn Git Branching (Interactive)](https://learngitbranching.js.org/) — محاكاة بصرية تفاعلية ممتازة لفهم الفروع والدمج (`merge` و`rebase`).
 - [Conventional Commits Specification](https://www.conventionalcommits.org/) — المعيار المبسط لكتابة رسائل Commit احترافية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Elzero Web School — شرح Git وGitHub للمبتدئين](https://www.youtube.com/watch?v=ACOiGZoqC8w) *(عربي)* — *شرح عربي متسلسل لمفاهيم Git والتعاون عبر GitHub.*
+- [freeCodeCamp.org — Git and GitHub for Beginners (Crash Course)](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN)* — *تطبيق عملي سريع على الفروع والدمج وطلبات السحب.*
+- [freeCodeCamp.org — Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) *(EN)* — *دليل عملي محدّث لإدارة المستودعات وحل التعارضات.*
+
 ---
 
 ## 5. التطبيق العملي (`examples/`)

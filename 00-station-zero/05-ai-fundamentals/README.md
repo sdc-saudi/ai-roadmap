@@ -84,6 +84,12 @@ flowchart TB
 - [Elements of AI](https://www.elementsofai.com/) — مساق تأسيس مفاهيمي مجاني يشرح حدود الذكاء الاصطناعي ومفاهيمه بدقة.
 - [Rules of Machine Learning (Google)](https://developers.google.com/machine-learning/guides/rules-of-ml) — قواعد ذهبية لبناء أنظمة ML من خط الأساس الأول.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Hesham Asem — ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) *(عربي)* — *تمهيد عربي مبسط لمفهوم الذكاء الاصطناعي وتطوره وتطبيقاته.*
+- [Hesham Asem — ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) *(عربي)* — *توضيح الفرق الجوهري بين البرمجة التقليدية وتعلّم الآلة.*
+- [3Blue1Brown — But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) *(EN)* — *شرح بصري لحدس عمل الشبكات العصبية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

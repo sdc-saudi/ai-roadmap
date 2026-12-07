@@ -75,6 +75,11 @@ flowchart LR
 - [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — جولة عملية رسمية على أهم أوامر اختيار وتجميع البيانات.
 - [Pandas Indexing & Selecting Data (`loc` vs `iloc`)](https://pandas.pydata.org/docs/user_guide/indexing.html) — لفهم الفهرسة السليمة وتفادي `SettingWithCopyWarning`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *دورة عملية في معالجة الجداول والمصفوفات عبر NumPy وPandas.*
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *تطبيقات تنظيف البيانات وتحليلها باستخدام Python.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

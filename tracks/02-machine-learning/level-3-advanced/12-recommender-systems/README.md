@@ -77,6 +77,11 @@ flowchart LR
 - [Google ML Crash Course — Recommendation Systems](https://developers.google.com/machine-learning/recommendation) — دليل عملي للتصفية التعاونية وتضمينات المصفوفات والتقييم.
 - [Mining of Massive Datasets — Recommendation Systems](http://www.mmds.org/) — الفصل المرجعي حول التصفية التعاونية وتفكيك المصفوفات UV-Decomposition.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) *(EN)* — *حساب تشابه العناصر والمستخدمين باستخدام التشابه الجيبي.*
+- [freeCodeCamp.org — Machine Learning for Everybody](https://www.youtube.com/watch?v=i_LwzRVP7bg) *(EN)* — *مبادئ بناء أنظمة التوصية والتصفية التعاونية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

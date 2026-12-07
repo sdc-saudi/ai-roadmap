@@ -74,6 +74,11 @@ flowchart LR
 - [Anthropic — Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — أفضل الممارسات لاستخدام وسوم XML والأمثلة والتحكم في المخرجات.
 - [OpenAI — Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering) — الاستراتيجيات الست الرسمية لرفع دقة النماذج اللغوية الكبيرة.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — 4 Methods of Prompt Engineering](https://www.youtube.com/watch?v=1c9iyoVIwDs) *(EN)* — *أربعة أساليب عملية لهندسة الأوامر وتوجيه النموذج.*
+- [Coursera — Prompt Engineering: A Beginners Guide](https://www.youtube.com/watch?v=OeVzbJ6XwYs) *(EN)* — *بناء قوالب أوامر فعّالة للتلخيص والتصنيف والاستخراج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

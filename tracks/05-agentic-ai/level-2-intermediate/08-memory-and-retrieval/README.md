@@ -74,6 +74,11 @@ flowchart LR
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — أساليب تحسين دمج المعلومات المسترجعة في سياق النموذج.
 - [Qdrant — Payload Filtering & Multi-Tenancy](https://qdrant.tech/documentation/concepts/filtering/) — مبادئ عزل البيانات وتصفيتها حسب المستخدم قبل الترتيب.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) *(EN)* — *الفرق بين الذاكرة طويلة المدى والاسترجاع الفوري للوكلاء.*
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *دمج قواعد المعرفة واسترجاعها داخل بيئة MCP.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

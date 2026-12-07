@@ -75,6 +75,11 @@ flowchart LR
 - [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) — أفضل ممارسات تقليص صلاحيات الأدوات وتفويضها.
 - [Python Docs — ipaddress & pathlib](https://docs.python.org/3/library/ipaddress.html) — التحقق القياسي من الشبكات الخاصة والمسارات القانونية في Python.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن الوكلاء وعزل تنفيذ الأدوات وحماية الأسرار.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *فرض حدود الصلاحيات لمنع إساءة استغلال الأدوات.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

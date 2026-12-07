@@ -72,6 +72,11 @@ flowchart LR
 - [Kingma & Welling — Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) — الورقة البحثية المؤسسة لنموذج `VAE` ومعادلة `ELBO` وحيلة إعادة التموضع.
 - [Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239) — الصياغة العملية الحديثة لجدولة الضوضاء ومسار إزالة الضوضاء.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) *(EN)* — *أسس النماذج التوليدية وتعلّم توزيع الاحتمالات.*
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *بناء وتدريب المعماريات التوليدية المتقدمة من الصفر.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

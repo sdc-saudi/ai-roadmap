@@ -75,6 +75,11 @@ flowchart LR
 - [Hugging Face — How to Generate Text (Greedy, Top-k, Top-p)](https://huggingface.co/blog/how-to-generate) — شرح مرئي ورياضي لاستراتيجيات التوليد وفك التشفير.
 - [Andrej Karpathy — makemore (Bigram to Transformer LM)](https://github.com/karpathy/makemore) — تطبيق تدريجي لبناء النماذج اللغوية من `Bigram` إلى `Transformer`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Andrej Karpathy — Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) *(EN)* — *بناء النماذج اللغوية الإحصائية والعصبية وتوليد النصوص.*
+- [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *تطور النماذج اللغوية من التنبؤ بالكلمة إلى المحادثة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

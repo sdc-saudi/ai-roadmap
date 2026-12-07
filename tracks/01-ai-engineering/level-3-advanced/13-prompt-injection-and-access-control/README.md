@@ -68,6 +68,11 @@ flowchart LR
 - [OWASP Top 10 for LLM Applications — LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف الرسمي لهجمات الحقن المباشر وغير المباشر وطرق الوقاية.
 - [Simon Willison — Prompt Injection & Dual LLM Pattern](https://simonwillison.net/series/prompt-injection/) — تحليلات عملية عميقة لمحدودية الحماية النصية وأهمية العزل المعماري.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *تحليل هجمات حقن الأوامر وكيفية عزلها.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *بناء ضوابط الأمان وحماية الصلاحيات في تطبيقات النماذج.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

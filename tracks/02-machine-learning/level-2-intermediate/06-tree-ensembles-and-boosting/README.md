@@ -78,6 +78,12 @@ flowchart LR
 - [scikit-learn — Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html) — التوثيق الرسمي لطرق Bagging وRandom Forest وGradient Boosting.
 - [XGBoost Documentation — Introduction to Boosted Trees](https://xgboost.readthedocs.io/en/stable/tutorials/model.html) — الشرح الرياضي الواضح لأشجار التعزيز التدرجي ودالة الهدف.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Decision and Classification Trees](https://www.youtube.com/watch?v=_L39rN6gz7Y) *(EN)* — *كيف تُبنى أشجار القرار ومعايير الانقسام.*
+- [StatQuest — Random Forests Part 1](https://www.youtube.com/watch?v=J4Wdy0Wc_xQ) *(EN)* — *مفهوم الغابات العشوائية وخفض التباين بالتجميع.*
+- [StatQuest — Gradient Boost Part 1](https://www.youtube.com/watch?v=3CC4N4z3GJc) *(EN)* — *آلية التعزيز المتدرج لتحسين الأخطاء المتبقية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

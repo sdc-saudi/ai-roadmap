@@ -72,6 +72,11 @@ flowchart LR
 - [Bewley et al. — SORT (Simple Online and Realtime Tracking)](https://arxiv.org/abs/1602.00763) — المعمارية الكلاسيكية للتتبع السريع باستخدام التنبؤ الحركي وربط `IoU`.
 - [Zhang et al. — ByteTrack](https://arxiv.org/abs/2110.06864) — منهجية ربط الكشوفات منخفضة الثقة أيضاً لتقليل انقطاع المسارات عند الاحتجاب.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *قراءة إطارات الفيديو وتتبع الكائنات عبر الزمن.*
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *تحليل الحركة وتوقع المسارات في تسلسلات الفيديو.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

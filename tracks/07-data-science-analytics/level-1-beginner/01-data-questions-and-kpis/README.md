@@ -79,6 +79,11 @@ flowchart LR
 - [Amplitude — North Star Playbook](https://amplitude.com/books/north-star) — مرجع عملي متعمق لتصميم مقياس نجم الشمال وشجرة المؤشرات المغذية له.
 - [Microsoft Learn — Power BI & KPI Modeling](https://learn.microsoft.com/en-us/training/powerplatform/power-bi) — أساسيات ربط أهداف الأعمال بمقاييس قابلة للقياس في التقارير ولوحات المؤشرات.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *صياغة أسئلة الأعمال وتفكيك مؤشرات الأداء في المعسكر الكامل.*
+- [Data Science بالعربي — كورس تحليل البيانات وشرح Power BI](https://www.youtube.com/watch?v=VycnrG3iweY) *(عربي)* — *فهم مؤشرات الأداء من منظور محلل البيانات باللغة العربية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

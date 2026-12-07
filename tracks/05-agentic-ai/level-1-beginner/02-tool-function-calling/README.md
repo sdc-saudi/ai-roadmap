@@ -77,6 +77,11 @@ flowchart LR
 - [OpenAI Platform — Function Calling Guide](https://platform.openai.com/docs/guides/function-calling) — الدليل الرسمي لتصميم تعريفات الأدوات وحلقة الاستدعاء.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات تصميم واجهات الأدوات بوضوح وتقليل التباس النموذج.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [IBM Technology — What is MCP? Integrate Agents with APIs](https://www.youtube.com/watch?v=eur8dUO9mvE) *(EN)* — *كيف يستدعي الوكيل الأدوات والواجهات الخارجية بدقة.*
+- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *ربط الدوال البرمجية بالنموذج اللغوي لتنفيذ مهام حقيقية.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

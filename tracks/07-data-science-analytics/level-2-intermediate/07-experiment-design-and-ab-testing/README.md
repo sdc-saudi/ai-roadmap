@@ -67,6 +67,11 @@ flowchart LR
 - [Evan Miller — Sample Size Calculator for A/B Testing](https://www.evanmiller.org/ab-testing/sample-size.html) — المرجع التفاعلي القياسي لحساب حجم العينة وفهم علاقة MDE بالقوة الإحصائية.
 - [Trustworthy Online Controlled Experiments (Kohavi et al.)](https://experimentguide.com/) — مرجع عملي شامل لأدوات الثقة في التجارب الرقمية وفحص SRM والمؤشرات الوقائية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *تصميم اختبارات A/B وحساب أحجام العينات وتحليل النتائج.*
+- [StatsCast — What is a Chi-Square Test?](https://www.youtube.com/watch?v=ZjdBM7NO7bY) *(EN)* — *استخدام اختبار كاي تربيع لفحص توازن عينات الاختبار (SRM).*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

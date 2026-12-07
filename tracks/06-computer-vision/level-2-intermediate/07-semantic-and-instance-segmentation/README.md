@@ -71,6 +71,11 @@ flowchart LR
 - [Ronneberger et al. — U-Net Paper](https://arxiv.org/abs/1505.04597) — المعمارية المرجعية للتجزئة الدلالية الدقيقة عبر الوصلات التخطية.
 - [He et al. — Mask R-CNN](https://arxiv.org/abs/1703.06870) — الورقة المرجعية لتجزئة الكائنات (`Instance Segmentation`).
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *التجزئة الدلالية وتجزئة الكائنات على مستوى كل بكسل.*
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *تمثيل الأقنعة البصرية وقياس مؤشر IoU.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

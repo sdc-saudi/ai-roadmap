@@ -67,6 +67,12 @@ flowchart LR
 - [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) — الدليل الرسمي لترتيب الطبقات، تقليل الحجم، وتأمين الحاويات.
 - [Docker Docs — Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/) — شرح تفصيلي لفصل مرحلة البناء عن صورة التشغيل النهائية.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [Fullstack Yazan — Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) *(عربي)* — *شرح عربي متسلسل لبناء صور Docker وتشغيل الحاويات.*
+- [Technopydia — دورة Docker الكاملة بالعربي](https://www.youtube.com/watch?v=Ja6FgRSLorU) *(عربي)* — *دورة عربية عملية في الحاويات وملفات Dockerfile.*
+- [freeCodeCamp.org — Docker Tutorial for Beginners (DevOps Course)](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *أفضل ممارسات بناء الحاويات الخفيفة للتشغيل الإنتاجي.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

@@ -75,6 +75,11 @@ flowchart LR
 - [Jurafsky & Martin — Vector Semantics and Embeddings (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — الفصل الكامل حول فضاء المتجهات وTF-IDF وWord2Vec وتشابه جيب التمام.
 - [Hugging Face — Getting Started with Embeddings](https://huggingface.co/blog/getting-started-with-embeddings) — دليل عملي لاستخدام التضمينات النصية وبناء البحث الدلالي.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) *(EN)* — *فهم متجهات الكلمات والتشابه الدلالي في الفضاء المتجهي.*
+- [freeCodeCamp.org — Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) *(EN)* — *توليد التضمينات النصية والبحث عن المقاطع المتقاربة.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)

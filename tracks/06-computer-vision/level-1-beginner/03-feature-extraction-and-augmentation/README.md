@@ -71,6 +71,11 @@ flowchart LR
 - [Dalal & Triggs — Histograms of Oriented Gradients (HOG)](https://ieeexplore.ieee.org/document/1467360) — الورقة المرجعية التي أسست لواصف `HOG` وتطبيع الكتل.
 - [Torchvision Docs — Transforming and Augmenting Images](https://pytorch.org/vision/stable/transforms.html) — الدليل الرسمي لأحدث تحويلات الصور وتكثيرها في `PyTorch`.
 
+
+### ج) شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *استخراج الميزات البصرية وتكثير البيانات لزيادة تعميم النموذج.*
+- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *تطبيق التحويلات الهندسية واللونية على الصور.*
+
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
