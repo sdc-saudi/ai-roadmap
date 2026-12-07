@@ -129,8 +129,8 @@ class ProductionVisionSystem:
                     matched_d.add(di)
                     cx0, cy0 = 0.5 * (tr.box[0] + tr.box[2]), 0.5 * (tr.box[1] + tr.box[3])
                     cx1, cy1 = 0.5 * (det.box[0] + det.box[2]), 0.5 * (det.box[1] + det.box[3])
-                    tr.vx = 0.5 * tr.vx + 0.5 * (cx1 - cx0)
-                    tr.vy = 0.5 * tr.vy + 0.5 * (cy1 - cy0)
+                    tr.vx += 0.5 * (cx1 - cx0)
+                    tr.vy += 0.5 * (cy1 - cy0)
                     tr.box = tuple(float(v) for v in det.box)  # type: ignore[assignment]
                     tr.missed = 0
                     break

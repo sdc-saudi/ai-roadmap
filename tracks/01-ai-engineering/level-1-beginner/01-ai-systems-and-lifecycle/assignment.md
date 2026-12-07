@@ -9,14 +9,14 @@
 
 1. **الخطوة 1:** شغّل [`examples/ai_lifecycle_simulator.py`](examples/ai_lifecycle_simulator.py) (أو [`notebook.ipynb`](notebook.ipynb) على Colab) وتتبع مخرجات المراحل الخمس.
 2. **الخطوة 2:** أنشئ محوّل نماذج جديداً يطبّق `ModelAdapter` باسم `StrictPriorityAdapter` يعيد أولوية `"critical"` إذا وردت كلمة `"outage"` أو `"انقطاع"`.
-3. **الخطوة 3:** حدّث دالة `validate_output` بحيث ترفض أي قيمة لـ `priority` خارج القائمة المسموحة `{"low", "medium", "high", "critical"}`.
+3. **الخطوة 3:** حدّث دالة `validate_output` بحيث ترفض أي قيمة لحقل `priority` خارج القائمة المسموحة `{"low", "medium", "high", "critical"}`.
 4. **الخطوة 4:** مرّر `3` تذاكر اختبارية (إحداها فارغة والأخرى فيها `"انقطاع"`) وتحقق من تسجيل جميع المحاولات في `telemetry_log`.
 
 ---
 
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
-- [ ] تبديل `MockLLMAdapter` بـ `StrictPriorityAdapter` يتم دون تغيير سطر واحد داخل `AISystemPipeline.run()`.
+- [ ] استبدال `MockLLMAdapter` بالمحوّل `StrictPriorityAdapter` يتم دون تغيير سطر واحد داخل `AISystemPipeline.run()`.
 - [ ] ترفض دالة `validate_output` أي قيمة أولوية غير معروفة برسالة `ValueError`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash

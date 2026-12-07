@@ -71,13 +71,13 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [OpenAI — Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) — الدليل العملي لفرض المخططات الصارمة (`JSON Schema`) في استجابات النماذج.
-- [Anthropic — Structured JSON & Tool Use Patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview) — استخدام تعريف الأدوات والـ Schema لضمان موثوقية الإخراج.
+- [Anthropic — Structured JSON & Tool Use Patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview) — استخدام تعريف الأدوات والمخطط (`Schema`) لضمان موثوقية الإخراج.
 
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يحاكي المثال استدعاء واجهة LLM يفشل في المحاولة الأولى بسبب كود محاط بـ Markdown وقيمة `confidence` غير صالحة، ثم يُصلح الإخراج تلقائياً في المحاولة الثانية.
+يحاكي المثال استدعاء واجهة LLM يفشل في المحاولة الأولى بسبب مخرجات محاطة بوسوم `Markdown` وقيمة `confidence` غير صالحة، ثم يُصلح الإخراج تلقائياً في المحاولة الثانية.
 
 1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:

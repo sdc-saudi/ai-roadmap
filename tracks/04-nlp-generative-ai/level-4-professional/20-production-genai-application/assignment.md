@@ -37,7 +37,7 @@
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
 1. استخدم `sum(1 for e in self.telemetry if e['status'] == 'cache_hit') / max(len(self.telemetry), 1)` لحساب معدل إصابة الكاش.
-2. لربط السؤال الإنجليزي بـ `ENG-02`، تأكد من احتواء السؤال على كلمات مثل `quantization INT4`.
+2. لربط السؤال الإنجليزي بالوثيقة `ENG-02`، تأكد من احتواء السؤال على كلمات مثل `quantization INT4`.
 
 </details>
 

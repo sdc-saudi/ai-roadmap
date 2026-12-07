@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 لغة **Python** هي اللغة المشتركة لكل مسارات الذكاء الاصطناعي، لكن كتابة كود يعمل لمرة واحدة داخل Notebook تختلف كثيراً عن كتابة كود هندسي منظم يُقرأ ويُختبر ويُنشر في الإنتاج.  
-إتقان **Functions**، و**Type Hints** (`list[str]`, `X | None`)، و**`dataclasses`**، و**Comprehensions & Generators** هو الفارق الحقيقي الذي يجعل أدوات مثل `FastAPI` و`Pydantic` و`PyTorch` طبيعية وسلسة منذ اليوم الأول.
+إتقان **Functions**، و**Type Hints** (`list[str]`، `X | None`)، و**`dataclasses`**، و**Comprehensions & Generators** هو الفارق الحقيقي الذي يجعل أدوات مثل `FastAPI` و`Pydantic` و`PyTorch` طبيعية وسلسة منذ اليوم الأول.
 
 ---
 
@@ -41,12 +41,12 @@
 
 ```mermaid
 flowchart LR
-    RAW["بيانات خام (list / dict)"] --> CLEAN["تنظيف بـ Generator & Typing"]
+    RAW["بيانات خام (list / dict)"] --> CLEAN["تنظيف باستخدام Generator & Typing"]
     CLEAN --> MODEL["تمثيل منظم بـ @dataclass"]
     MODEL --> STATS["ملخص ومخرجات موثوقة"]
 ```
 
-- **Type Hints (`str`, `int`, `list[str]`, `float | None`):** لا تبطئ التشغيل، لكنها تكشف الأخطاء قبل تشغيل الكود عبر المحرر (IDE) وتوثّق توقعات كل دالة.
+- **Type Hints (`str`، `int`، `list[str]`، `float | None`):** لا تبطئ التشغيل، لكنها تكشف الأخطاء قبل تشغيل الكود عبر المحرر (IDE) وتوثّق توقعات كل دالة.
 - **`@dataclass`:** تعرّف شكل البيانات بدقة وتولد `__init__` و`__repr__` تلقائياً، وهي بوابة ممتازة لفهم `Pydantic` لاحقاً.
 - **Generators (`yield`):** تعالج ملفات أو سجلات ضخمة عنصراً بعنصر دون تحميل القائمة كلها في الذاكرة.
 
@@ -73,7 +73,7 @@ flowchart LR
 - [Python Official Tutorial](https://docs.python.org/3/tutorial/) — راجع الفصول `4` و`5` و`6` (الدوال، هياكل البيانات، والوحدات والحزم).
 
 ### ب) مصادر إضافية مختارة
-- [Python `typing` Official Documentation](https://docs.python.org/3/library/typing.html) — الدليل الرسمي لـ Type Hints والأنواع الحديثة.
+- [Python `typing` Official Documentation](https://docs.python.org/3/library/typing.html) — الدليل الرسمي لتلميحات الأنواع (Type Hints) والأنواع الحديثة.
 - [Python `dataclasses` Documentation](https://docs.python.org/3/library/dataclasses.html) — كيفية بناء هياكل بيانات واضحة وقابلة للصيانة.
 - [PEP 8 — Style Guide for Python Code](https://peps.python.org/pep-0008/) — قواعد تنسيق كود بايثون القياسية في المشاريع الاحترافية.
 
@@ -99,7 +99,7 @@ python3 examples/typed_pipeline.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] كتابة دوال بايثون بـ Type Hints كاملة ودقيقة.
+- [ ] كتابة دوال بايثون باستخدام Type Hints كاملة ودقيقة.
 - [ ] فهم خطورة `items=[]` كمعامل افتراضي ومعالجتها باستخدام `None`.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/typed_pipeline.py`](examples/typed_pipeline.py) وإتمام [`assignment.md`](assignment.md).
 

@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Cohort or forecasting analysis` | تحليل المجموعات أو التنبؤ بالسلاسل الزمنية
 
 > **المسار:** علم البيانات والتحليل (`Data Science & Analytics`) · **المستوى:** المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Microsoft Power BI PL-300` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Microsoft Certified: Power BI Data Analyst Associate (PL-300)](https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 
 يوفر مجلد [`starter/`](starter/) نقطة بداية نظيفة وقابلة للتشغيل الفوري:
 - [`starter/README.md`](starter/README.md) — دليل التشغيل السريع وخطوات التطوير.
-- [`starter/cohort_forecast_engine.py`](starter/cohort_forecast_engine.py) — نواة المشروع التي تنمذج مستودع SQLite، تتحقق من العقود، تحسب احتفاظ المجموعات بـ SQL Windows، وتنفّذ التنبؤ الزمني.
+- [`starter/cohort_forecast_engine.py`](starter/cohort_forecast_engine.py) — نواة المشروع التي تنمذج مستودع SQLite، تتحقق من العقود، تحسب احتفاظ المجموعات بدوال نوافذ SQL، وتنفّذ التنبؤ الزمني.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart LR
 | **نمذجة البيانات وجودة SQL** | 25% | استخدام `Star Schema` و`CTEs` ودوال النوافذ بدقة دون `Fan-out` |
 | **تحليل المجموعات وشرائح RFM** | 25% | مصفوفة `Cohort` دقيقة + ربط الشرائح بقرارات استبقاء |
 | **التنبؤ الزمني ومنع التسرب** | 30% | استخدام `Rolling-Origin Backtest` ومقاييس `MAE/MAPE` سليمة |
-| **عقود الجودة والتوثيق والاختبارات** | 20% | بوابة جودة صلبة واختبارات آلية وتوثيق واضح النتائج |
+| **عقود الجودة والتوثيق والاختبارات** | 20% | بوابة جودة صلبة واختبارات آلية وتوثيق واضح للنتائج |
 
 ---
 

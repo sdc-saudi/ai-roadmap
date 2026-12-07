@@ -1,7 +1,7 @@
 # الواجب الخفيف — `Production ML platform project` | مشروع منصة تعلّم آلي إنتاجية متكاملة
 
 > **المدة المقترحة:** 25 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** إضافة بوابة الحوكمة المسبقة (`pre_deploy_gate`) لمنصة الإنتاج قبل تفعيل أي نسخة كنارية، ومعالجة حالة الخاصية المتقادمة بإرجاع قيمة احتياطية آمنة.
+> **الهدف:** إضافة بوابة الحوكمة المسبقة (`promote_canary`) لمنصة الإنتاج قبل تفعيل أي نسخة كنارية، ومعالجة حالة الخاصية المتقادمة بإرجاع قيمة احتياطية آمنة.
 
 ---
 
@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/production_ml_platform.py`](examples/production_ml_platform.py) وتتبع تنفيذ التنبؤات، تنقيح السجلات، التراجع الكناري، وإدراج مهمة إعادة التدريب.
 2. **الخطوة 2:** أضف دالة `promote_canary(new_version, pct, security_clean, rollback_ready)` ترفض تفعيل الكناري (`ValueError` أو إرجاع `False`) إذا كان أي شرط أمني أو استردادي غير مستوفى.
-3. **الخطوة 3:** حدّث `predict()` لاستبدال قيمة الخاصية بـ `0.50` (قيمة حيادية آمنة) عندما يكون `stale=True` مع وسم الاستجابة بـ `"fallback_used": True`.
+3. **الخطوة 3:** حدّث `predict()` لاستبدال قيمة الخاصية بالقيمة `0.50` (قيمة حيادية آمنة) عندما يكون `stale=True` مع وسم الاستجابة بالحقل `"fallback_used": True`.
 4. **الخطوة 4:** اختبر استدعاء `predict(..., now_ts=5000)` وتأكد من تفعيل وضع الاحتياط للخاصية المتقادمة دون انهيار الخدمة.
 
 ---
@@ -35,7 +35,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. في `predict`: بعد `val, stale = self.lookup_feature(...)`, استخدم `effective_val = 0.50 if stale else val`.
+1. في `predict`: بعد `val, stale = self.lookup_feature(...)`، استخدم `effective_val = 0.50 if stale else val`.
 2. في `promote_canary`: لا ترفع `self.canary_pct` إلا عند تحقق `security_clean and rollback_ready`.
 
 </details>

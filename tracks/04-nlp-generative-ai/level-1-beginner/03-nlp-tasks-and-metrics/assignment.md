@@ -10,7 +10,7 @@
 1. **الخطوة 1:** شغّل [`examples/nlp_evaluation_metrics.py`](examples/nlp_evaluation_metrics.py) وراجع الفجوة بين `accuracy` و`macro_f1`.
 2. **الخطوة 2:** أضف دالة `token_f1(prediction, ground_truth)` لحساب التداخل على مستوى الرموز (باستخدام `Counter` للتكرارات المشتركة).
 3. **الخطوة 3:** اختبر `bleu_score` عندما يكون طول الجملة المرشحة كلمة واحدة فقط من المرجع للتأكد من عمل `Brevity Penalty`.
-4. **الخطوة 4:** تحقق من أن `perplexity` لا ينهار بـ `ValueError` إذا كانت إحدى الاحتمالات تساوي `0.0`.
+4. **الخطوة 4:** تحقق من أن `perplexity` لا ينهار بخطأ `ValueError` إذا كانت إحدى الاحتمالات تساوي `0.0`.
 
 ---
 

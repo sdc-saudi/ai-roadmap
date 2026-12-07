@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 تحديث كود الذكاء الاصطناعي يدوياً على الخادم وصفة مؤكدة للأعطال!  
-يضمن **التكامل والتسليم المستمر (`CI/CD`)** مع **الحاويات (`Docker Containers`)** أن تعمل الخدمة بنفس الاعتماديات الدقيقة في كل بيئة، وأن يمرّ كل تعديل (في الكود أو في الـ `Prompts`) تلقائياً عبر بوابات فحص صارمة (`Unit Tests`, `AI Eval Regression Gate`, `Dockerfile Security Check`) قبل النشر.
+يضمن **التكامل والتسليم المستمر (`CI/CD`)** مع **الحاويات (`Docker Containers`)** أن تعمل الخدمة بنفس الاعتماديات الدقيقة في كل بيئة، وأن يمرّ كل تعديل (في الكود أو في الأوامر (`Prompts`)) تلقائياً عبر بوابات فحص صارمة (`Unit Tests`، و`AI Eval Regression Gate`، و`Dockerfile Security Check`) قبل النشر.
 
 ---
 
@@ -29,9 +29,9 @@
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
 1. كتابة ملف `Dockerfile` إنتاجي آمن: تثبيت نسخة الصورة الأساسية، مستخدم غير جذري (`Non-root User`)، ترتيب الطبقات (`Layer Caching`)، و`HEALTHCHECK`، دون أي مفاتيح أسرار داخل الصورة.
-2. بناء بوابة فحص آلية (`CI Gate`) تفحص الـ `Dockerfile` وتمنع نشر تعديلات Prompts تسببت في تراجع الجودة.
+2. بناء بوابة فحص آلية (`CI Gate`) تفحص ملف `Dockerfile` وتمنع نشر تعديلات Prompts تسببت في تراجع الجودة.
 3. التمييز بين اختبارات الوحدات السريعة (`Deterministic Mock CI`) واختبارات التكامل الحية (`Live Canary Evals`).
-4. تجنّب الأخطاء الأمنية والحجمية الشائعة في حاويات تطبيقات بايثون والـ AI.
+4. تجنّب الأخطاء الأمنية والحجمية الشائعة في حاويات تطبيقات بايثون والذكاء الاصطناعي.
 
 ---
 
@@ -70,7 +70,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يضم التطبيق ملف [`examples/Dockerfile.reference`](examples/Dockerfile.reference) الإنتاجي، وسكربت [`examples/ci_gate_check.py`](examples/ci_gate_check.py) الذي يدقّق آلياً في أمان وبنية الـ `Dockerfile` ويمرر حزمة التقييم عبر بوابة الـ CI.
+يضم التطبيق ملف [`examples/Dockerfile.reference`](examples/Dockerfile.reference) الإنتاجي، وسكربت [`examples/ci_gate_check.py`](examples/ci_gate_check.py) الذي يدقّق آلياً في أمان وبنية `Dockerfile` ويمرر حزمة التقييم عبر بوابة التكامل المستمر (`CI`).
 
 1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
 2. التشغيل المحلي:
@@ -82,14 +82,14 @@ flowchart LR
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — اختبار رفض `Dockerfile` غير الآمن وبوابة التقييم (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — إضافة فحص ترتيب الطبقات (`Layer Caching`) داخل `audit_dockerfile()` (`assignment.md`)](assignment.md)**
 
 ---
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] فهم قواعد أمان صور Docker (`Non-root`, `Pinned Base Image`, `No Secrets`, `HEALTHCHECK`).
-- [ ] دمج اختبارات التقييم (`Eval Gate`) داخل مسار الـ CI قبل النشر.
+- [ ] فهم قواعد أمان صور Docker (`Non-root`، و`Pinned Base Image`، و`No Secrets`، و`HEALTHCHECK`).
+- [ ] دمج اختبارات التقييم (`Eval Gate`) داخل مسار التكامل المستمر (`CI`) قبل النشر.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/ci_gate_check.py`](examples/ci_gate_check.py) وإتمام [`assignment.md`](assignment.md).
 
 ---

@@ -17,7 +17,7 @@
 
 ## 1. نبذة وأهمية الموضوع
 
-في مشاريع الذكاء الاصطناعي والبيانات، تتراكم عشرات التعديلات على النماذج والبيانات والـ Prompts. بدون **Git و GitHub** يصعب الرجوع إلى النسخة المستقرة، ويتحول العمل الجماعي إلى فوضى نسخ مكررة مثل `final_v3_really_final.py`.  
+في مشاريع الذكاء الاصطناعي والبيانات، تتراكم عشرات التعديلات على النماذج والبيانات والأوامر النصية (Prompts). بدون **Git و GitHub** يصعب الرجوع إلى النسخة المستقرة، ويتحول العمل الجماعي إلى فوضى نسخ مكررة مثل `final_v3_really_final.py`.  
 كما يشكّل حساب GitHub السجل العملي الأبرز لأعمال المطور؛ فإتقان الفروع (`Branches`)، ورسائل Commit الواضحة، وفتح `Pull Requests` نظيفة يهيئ العضو فوراً للعمل في أي فريق هندسي أو المساهمة في المشاريع المفتوحة.
 
 ---
@@ -26,7 +26,7 @@
 
 بنهاية هذه الوحدة تكون الحصيلة العملية:
 
-1. فهم المناطق الأربع في Git (`Working Directory`, `Staging Area`, `Local Repo`, `Remote Repo`).
+1. فهم المناطق الأربع في Git (`Working Directory`، `Staging Area`، `Local Repo`، `Remote Repo`).
 2. العمل بأسلوب الفروع الآمن (`Feature Branch Workflow`) بعيداً عن التعديل المباشر على `main`.
 3. حماية المستودع من رفع الملفات الكبيرة والبيانات والأسرار باستخدام `.gitignore`.
 4. تنفيذ دورة **Fork ← Branch ← Commit ← Pull Request** وحل تعارضات الدمج (`Merge Conflicts`) بهدوء.
@@ -45,7 +45,7 @@ flowchart LR
     R -- "Pull Request" --> M["Merge to main"]
 ```
 
-### ب) أوامر Git اليومية التي تكفيك لـ 90% من عملك
+### ب) أوامر Git اليومية التي تغطي 90% من عملك اليومي
 
 | المرحلة | الأمر | متى تستخدمه؟ |
 | :--- | :--- | :--- |
@@ -64,7 +64,7 @@ flowchart LR
 
 | الخطأ الشائع | أثره في المشروع | كيف تتجنبه؟ |
 | :--- | :--- | :--- |
-| رفع ملفات أوزان النماذج (`*.pt`, `*.safetensors`) أو بيانات CSV ضخمة | يتجمد GitHub وتتضخم الذاكرة للأبد في سجل Git | استعمل `.gitignore` الصارم + Git LFS أو تخزين سحابي للبيانات |
+| رفع ملفات أوزان النماذج (`*.pt`، `*.safetensors`) أو بيانات CSV ضخمة | يتجمد GitHub وتتضخم الذاكرة للأبد في سجل Git | استعمل `.gitignore` الصارم + Git LFS أو تخزين سحابي للبيانات |
 | رفع مفتاح API داخل كود ثم حذفه في Commit تالٍ | يبقى المفتاح ظاهراً في تاريخ Git (`git log`)! | احفظ الأسرار في `.env` (المتجاهل) أو Colab Secrets، وألغِ أي مفتاح تسرّب فوراً |
 | كتابة رسائل مثل `update` أو `fix2` | يستحيل تتبع سبب ظهور خطأ بعد أسبوع | اكتب رسالة قصيرة بصيغة الأمر تشرح *ماذا* ولماذا |
 
@@ -76,7 +76,7 @@ flowchart LR
 - [Pro Git Book (v2)](https://git-scm.com/book/en/v2) — راجع الفصول `1` و`2` و`3` (الأساسيات، الفروع، وحل التعارضات).
 
 ### ب) مصادر إضافية مختارة
-- [GitHub Docs — Collaborating with Pull Requests](https://docs.github.com/en/pull-requests) — الدليل الرسمي لفتح ومراجعة الـ Pull Requests.
+- [GitHub Docs — Collaborating with Pull Requests](https://docs.github.com/en/pull-requests) — الدليل الرسمي لفتح ومراجعة طلبات السحب (Pull Requests).
 - [Learn Git Branching (Interactive)](https://learngitbranching.js.org/) — محاكاة بصرية تفاعلية ممتازة لفهم الفروع والدمج (`merge` و`rebase`).
 - [Conventional Commits Specification](https://www.conventionalcommits.org/) — المعيار المبسط لكتابة رسائل Commit احترافية.
 

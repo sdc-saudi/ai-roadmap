@@ -31,7 +31,7 @@
 
 1. تقسيم تفاعلات المستخدمين عبر **`Per-User Holdout Split`** لتجنب حرمان المستخدم من الاختبار أو تسرب سياقه.
 2. بناء نموذج **`MatrixFactorizationSGD`** (`μ + b_u + b_i + P_u · Q_i`) مع تنظيم `L2`.
-3. حساب مقاييس الترتيب **`Recall@K`** و**`NDCG@K`** والتغطية (`Coverage`) بدلاً من الاكتفاء بـ `RMSE`.
+3. حساب مقاييس الترتيب **`Recall@K`** و**`NDCG@K`** والتغطية (`Coverage`) بدلاً من الاكتفاء بمقياس `RMSE`.
 4. مواجهة مشكلة البداية الباردة (`Cold Start`) بدمج انحياز الشعبية المنعّم والمحتوى.
 
 ---
@@ -81,7 +81,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يبني السكربت نظام توصية بـ `MatrixFactorizationSGD` ويقارنه بخط أساس الشعبية على `Recall@5` و`NDCG@5` و`Coverage` و`RMSE`.
+يبني السكربت نظام توصية عبر `MatrixFactorizationSGD` ويقارنه بخط أساس الشعبية على `Recall@5` و`NDCG@5` و`Coverage` و`RMSE`.
 
 1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:
@@ -99,7 +99,7 @@ flowchart LR
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] فهم الفرق بين دقة التقييم (`RMSE`) وجودة الترتيب (`Recall@K`, `NDCG@K`).
+- [ ] فهم الفرق بين دقة التقييم (`RMSE`) وجودة الترتيب (`Recall@K`، و`NDCG@K`).
 - [ ] تطبيق التقسيم على مستوى كل مستخدم وحجب عناصر التدريب عند الترتيب.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/recommender_cf_mf.py`](examples/recommender_cf_mf.py) وإتمام [`assignment.md`](assignment.md).
 

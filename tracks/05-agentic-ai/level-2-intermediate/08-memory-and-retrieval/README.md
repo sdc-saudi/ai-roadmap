@@ -97,7 +97,7 @@ flowchart LR
 ## 7. مراجعة سريعة قبل الانتقال
 
 - [ ] التمييز بين الذاكرة العرضية والدلالية والذاكرة العاملة.
-- [ ] تطبيق الاسترجاع الموزون بـ `TF-IDF` والحداثة وعزل المستأجرين.
+- [ ] تطبيق الاسترجاع الموزون بمعامل `TF-IDF` والحداثة وعزل المستأجرين.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/agent_memory_store.py`](examples/agent_memory_store.py) وإتمام [`assignment.md`](assignment.md).
 
 ---

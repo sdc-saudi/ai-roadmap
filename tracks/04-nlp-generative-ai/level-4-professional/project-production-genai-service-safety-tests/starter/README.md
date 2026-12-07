@@ -9,6 +9,6 @@ python3 genai_service.py
 ```
 
 ## خطوات التطوير المقترحة
-1. غلّف `ProductionGenAIService.handle()` بواجهة FastAPI (`POST /v1/generate`, `GET /health`) مع متغير بيئة لاختيار مزوّد LLM حي.
+1. غلّف `ProductionGenAIService.handle()` بواجهة FastAPI (`POST /v1/generate`، `GET /health`) مع متغير بيئة لاختيار مزوّد LLM حي.
 2. أضف اختبارات التزام بالمصدر على مستوى الادعاءات (`Claim-Level NLI`) من المحطة `13` وفحص تكافؤ اللهجات من المحطة `15`.
 3. شغّل اختبارات `Red-Teaming` وتدقيق الحوكمة تلقائياً ضمن مسار `CI` قبل أي نشر.

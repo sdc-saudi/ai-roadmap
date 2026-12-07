@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/scalability_simulator.py`](examples/scalability_simulator.py) وراقب توازن الرفض السريع (`429` و`503`) مقارنة باستقرار `completed`.
-2. **الخطوة 2:** أنشئ قاموس `tenant_buckets: dict[str, TokenBucket]` بحيث يحصل كل مستأجر (`tenant_a`, `tenant_b`) على دلو رموز مستقل؛ وتأكد أن ضغط `tenant_a` لا يحرم `tenant_b` من الخدمة!
+2. **الخطوة 2:** أنشئ قاموس `tenant_buckets: dict[str, TokenBucket]` بحيث يحصل كل مستأجر (`tenant_a`، و`tenant_b`) على دلو رموز مستقل؛ وتأكد أن ضغط `tenant_a` لا يحرم `tenant_b` من الخدمة!
 3. **الخطوة 3:** قارن مخرجات `workers=2` مقابل `workers=6` أثناء موجة من `25` طلباً في المحاكي.
 
 ---

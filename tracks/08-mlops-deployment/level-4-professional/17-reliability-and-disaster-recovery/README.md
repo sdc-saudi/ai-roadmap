@@ -45,8 +45,7 @@ flowchart LR
     DNS --> R2["Secondary Region (eu-west-1)"]
     R1 -- "Outage / Health Fail" --> FO["Failover Within RTO <= 30s"]
     FO --> R2
-    CAN["Canary Rollout (5% -> 25% -> 50%)"] --> BURNError Budget Burn > 14.4x
-or Canary Fault?
+    CAN["Canary Rollout (5% -> 25% -> 50%)"] --> BURN{"Error Budget Burn > 14.4x<br/>or Canary Fault?"}
     BURN -- "Yes" --> RB["Auto-Rollback to 0% Stable"]
     BURN -- "No" --> PROM["Promote 100%"]
 ```

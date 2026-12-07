@@ -5,7 +5,7 @@
 # مشروع المستوى المتوسط — `Object detection and tracking prototype` | نموذج أولي لكشف الأجسام وتتبعها
 
 > **المسار:** الرؤية الحاسوبية (`Computer Vision`) · **المستوى:** المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** `NVIDIA DLI computer vision credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [NVIDIA DLI Computer Vision Certificate](https://www.nvidia.com/en-us/training/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

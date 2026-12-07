@@ -27,7 +27,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. احسب `avg_cost = sum(e.cost_usd for e in events) / n` وقارنه بـ `self.max_avg_cost_usd`.
+1. احسب `avg_cost = sum(e.cost_usd for e in events) / n` وقارنه بالحد `self.max_avg_cost_usd`.
 2. أضف سجل تدقيق داخل `self.incidents` عند استدعاء `reset_kill_switch`.
 
 </details>

@@ -5,7 +5,7 @@
 # مشروع المستوى المتوسط — `MCP-enabled agent with approval step` | وكيل يدعم MCP مع خطوة موافقة بشرية
 
 > **المسار:** الوكلاء الأذكياء (`Agentic AI`) · **المستوى:** المستوى المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** `GitHub Copilot GH-300` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [GitHub Copilot (GH-300)](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -52,7 +52,7 @@ flowchart LR
 
 | المعيار | الوزن | الوصف |
 | :--- | :---: | :--- |
-| **تنفيذ دورة MCP واكتشاف الأدوات والموارد** | 30% | التزام كامل بعقود `initialize`, `tools/list`, `resources/read`, `tools/call` |
+| **تنفيذ دورة MCP واكتشاف الأدوات والموارد** | 30% | التزام كامل بعقود `initialize`، `tools/list`، `resources/read`، `tools/call` |
 | **تصنيف المخاطر وبوابة HITL** | 30% | تعليق العمليات الحرجة واستئنافها أو رفضها بدقة |
 | **الاختبارات الحتمية ومعالجة الحالات الحدية** | 20% | تغطية فشل المعاملات ورفض الاعتماد وتكرار القرار |
 | **جودة التوثيق والتشغيل السريع** | 20% | وضوح التشغيل المحلي بدون اعتماديات خارجية |

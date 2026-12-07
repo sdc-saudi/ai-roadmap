@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/agent_memory_store.py`](examples/agent_memory_store.py) وقارن درجات `M2` (عمر يوم واحد) مقابل `M3` (عمر 45 يوماً).
 2. **الخطوة 2:** أضف دالة `prune_older_than(max_age_days: float) -> int` إلى `AgentMemoryStore` تحذف السجلات الأقدم من الحد وتُرجع عدد المحذوفات.
-3. **الخطوة 3:** اختبر `prune_older_than(30.0)` وتحقق من بقاء `M1`, `M2`, `M4` وحذف `M3`.
+3. **الخطوة 3:** اختبر `prune_older_than(30.0)` وتحقق من بقاء `M1`، `M2`، `M4` وحذف `M3`.
 
 ---
 

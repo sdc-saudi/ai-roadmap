@@ -1,10 +1,10 @@
 # ورقة عمل دراسة الحالة — أطر اتخاذ القرار المبني على البيانات (Decision Frameworks Case Study)
 
 ## خلفية دراسة الحالة
-أمام لجنة المنتج والبيانات ميزانية تطوير رباعية تكفي لتنفيذ مبادرة أو مبادرتين فقط من أصل 3 مقترحات:
-1. **`Guided Onboarding Checklist`** (تكلفة `45,000 SAR`, باب قابل للعكس `Two-Way Door`).
-2. **`Annual Contract Pricing Overhaul`** (تكلفة `120,000 SAR`, قرار هيكلي صعب التراجع `One-Way Door`, ثقة `55%`).
-3. **`Automated Invoice Pre-Expiry Alert`** (تكلفة `18,000 SAR`, جهد أسبوعين فقط, ثقة `90%`).
+أمام لجنة المنتج والبيانات ميزانية تطوير ربع سنوية تكفي لتنفيذ مبادرة أو مبادرتين فقط من أصل 3 مقترحات:
+1. **`Guided Onboarding Checklist`** (تكلفة `45,000 SAR`، باب قابل للعكس `Two-Way Door`).
+2. **`Annual Contract Pricing Overhaul`** (تكلفة `120,000 SAR`، قرار هيكلي صعب التراجع `One-Way Door`، ثقة `55%`).
+3. **`Automated Invoice Pre-Expiry Alert`** (تكلفة `18,000 SAR`، جهد أسبوعين فقط، ثقة `90%`).
 
 ---
 

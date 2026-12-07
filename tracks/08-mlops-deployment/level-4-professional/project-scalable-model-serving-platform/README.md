@@ -5,7 +5,7 @@
 # مشروع المستوى المحترف — `Scalable model serving platform` | منصة قابلة للتوسع لتقديم النماذج
 
 > **المسار:** النشر وعمليات التعلّم الآلي (`MLOps & AI Deployment`) · **المستوى:** المحترف (`Professional`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Google Professional ML Engineer` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -19,15 +19,10 @@
 
 ```mermaid
 flowchart LR
-    CAB["1. Release Gate Auditor
-(Accuracy · Drift · Security · DR · FinOps)"] --> REG["2. Model Registry
-(Stable + Canary)"]
-    REG --> HPA["3. Dynamic Micro-Batcher + HPA
-(Scale 2..12 with Cooldown)"]
-    HPA --> DR["4. Multi-Region Health & Burn Monitor
-(RTO/RPO + Canary Auto-Rollback)"]
-    DR --> FIN["5. FinOps Cost & SLO Report
-($/1M Predictions · p95)"]
+    CAB["1. Release Gate Auditor<br/>(Accuracy · Drift · Security · DR · FinOps)"] --> REG["2. Model Registry<br/>(Stable + Canary)"]
+    REG --> HPA["3. Dynamic Micro-Batcher + HPA<br/>(Scale 2..12 with Cooldown)"]
+    HPA --> DR["4. Multi-Region Health & Burn Monitor<br/>(RTO/RPO + Canary Auto-Rollback)"]
+    DR --> FIN["5. FinOps Cost & SLO Report<br/>($/1M Predictions · p95)"]
 ```
 
 ---
@@ -45,7 +40,7 @@ flowchart LR
 
 يوفر مجلد [`starter/`](starter/) نقطة بداية متكاملة وقابلة للتشغيل الفوري:
 - [`starter/README.md`](starter/README.md) — دليل التشغيل وخطوات التوسيع.
-- [`starter/serving_platform.py`](starter/serving_platform.py) — نواة المنصة تجمع مدقق بوابات الإطلاق، متحكم الـ `HPA`، محاكي التعافي والكناري، وحاسبة `FinOps`.
+- [`starter/serving_platform.py`](starter/serving_platform.py) — نواة المنصة تجمع مدقق بوابات الإطلاق، متحكم التوسع (`HPA`)، محاكي التعافي والكناري، وحاسبة `FinOps`.
 
 ---
 
@@ -53,7 +48,7 @@ flowchart LR
 
 | المعيار | الوزن | الوصف |
 | :--- | :---: | :--- |
-| **التوسع التلقائي والتجميع الدفعي (`HPA`)** | 30% | استيفاء الـ `p95 SLO` عبر موجة الذروة مع استقرار الهبوط |
+| **التوسع التلقائي والتجميع الدفعي (`HPA`)** | 30% | استيفاء سقف الكمون (`p95 SLO`) عبر موجة الذروة مع استقرار الهبوط |
 | **الاعتمادية والتعافي (`DR & Rollback`)** | 25% | التحويل متعدد المناطق ضمن `RTO/RPO` وتراجع الكناري التلقائي |
 | **الحوكمة وبوابات الإطلاق (`Release Gates`)** | 25% | حظر النسخ غير المطابقة وتوليد سجل تدقيق موثّق |
 | **تحسين التكلفة (`FinOps`) والتوثيق** | 20% | قياس `$/1M` واختيار إعداد أمثل على حد باريتو + `README` واضح |

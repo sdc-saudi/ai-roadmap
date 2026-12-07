@@ -7,7 +7,7 @@
 
 ## المطلوب تنفيذه (Task)
 
-1. **الخطوة 1:** شغّل [`examples/api_schema_validator.py`](examples/api_schema_validator.py) وراجع تفاصيل الاستجابات `201`, `409`, `400`, `200`.
+1. **الخطوة 1:** شغّل [`examples/api_schema_validator.py`](examples/api_schema_validator.py) وراجع تفاصيل الاستجابات `201`، `409`، `400`، `200`.
 2. **الخطوة 2:** أضف خاصية اختيارية `channel` إلى `TICKET_CREATE_SCHEMA` بقيم `enum: ["web", "email", "slack"]`.
 3. **الخطوة 3:** أضف اختباراً في `main()` يتحقق من رفض `channel="sms"` برمز `400` وقبول `channel="slack"` برمز `201`.
 
@@ -27,7 +27,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. أضف `"channel": {"type": "string", "enum": ["web", "email", "slack"]}` داخل `properties` بدون إضافتها لـ `required` لتبقى اختيارية.
+1. أضف `"channel": {"type": "string", "enum": ["web", "email", "slack"]}` داخل `properties` بدون إضافتها إلى قائمة `required` لتبقى اختيارية.
 2. تحقق من أن `validate_json_schema` يفحص `enum` بعد التأكد من النوع.
 
 </details>

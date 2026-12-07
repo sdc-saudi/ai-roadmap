@@ -47,9 +47,9 @@
 
 ### ب) قابلية إعادة الإنتاج في الذكاء الاصطناعي (AI Reproducibility)
 لضمان أن يحصل زميلك على نفس النتائج عند تشغيل مشروعك:
-- ثبّت البذور العشوائية (`random_state=42`, `torch.manual_seed(42)`).
+- ثبّت البذور العشوائية (`random_state=42`، `torch.manual_seed(42)`).
 - احفظ إصدارات المكتبات في `requirements.txt` أو `pyproject.toml`.
-- وثّق مصدر البيانات وتاريخها وحجمها (والمعاملات مثل `chunk_size`, `temperature`, `top_k`).
+- وثّق مصدر البيانات وتاريخها وحجمها (والمعاملات مثل `chunk_size`، `temperature`، `top_k`).
 
 ### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
 

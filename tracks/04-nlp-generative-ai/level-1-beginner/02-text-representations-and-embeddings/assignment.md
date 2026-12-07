@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/tfidf_and_embeddings_search.py`](examples/tfidf_and_embeddings_search.py) وقارن ترتيب الوثائق بين `TF-IDF` و`DenseProjectionEmbedder`.
-2. **الخطوة 2:** أضف دالة `euclidean_distance(a, b)` وتحقق حسابياً من العلاقة `d^2 = 2 * (1 - cosine_similarity(a, b))` للمتجهات المطبّعة بـ `L2`.
+2. **الخطوة 2:** أضف دالة `euclidean_distance(a, b)` وتحقق حسابياً من العلاقة `d^2 = 2 * (1 - cosine_similarity(a, b))` للمتجهات المطبّعة بمعيار `L2`.
 3. **الخطوة 3:** اكتب دالة `hybrid_score(q, d, alpha=0.4)` تجمع `alpha * tfidf_sim + (1 - alpha) * dense_sim` واختبرها على استعلامين.
 4. **الخطوة 4:** أضف اختباراً يتأكد من عدم حدوث `ZeroDivisionError` عند تمرير نص مكوّن من رموز ترقيم فقط.
 

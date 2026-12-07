@@ -29,7 +29,7 @@
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
 1. تذكّر أن `SUM(col) OVER ()` بدون `PARTITION BY` يحسب المجموع العام للجدول كله.
-2. في `monthly_mom` تكون قيمة `prev_month_sar` للشهر الأول `None` دائماً وهو سلوك سليم لـ `LAG`.
+2. في `monthly_mom` تكون قيمة `prev_month_sar` للشهر الأول `None` دائماً وهو سلوك سليم لدالة `LAG`.
 
 </details>
 

@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/injection_tool_firewall.py`](examples/injection_tool_firewall.py) ولاحظ رصد الحقن العربي والإنجليزي وحجب المكالمات الخطرة.
-2. **الخطوة 2:** أضف أداة `post_webhook` داخل `validate_tool_call_firewall` لا تسمح إلا بروابط تبدأ بـ `https://hooks.sdc.sa/`.
+2. **الخطوة 2:** أضف أداة `post_webhook` داخل `validate_tool_call_firewall` لا تسمح إلا بروابط تبدأ بالبادئة `https://hooks.sdc.sa/`.
 3. **الخطوة 3:** أضف نمط حقن إضافي باللغة العربية أو الإنجليزية لرفض عبارات `system prompt` أو `كشف موجه النظام`.
 
 ---

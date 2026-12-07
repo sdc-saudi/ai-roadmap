@@ -36,16 +36,13 @@
 
 ## 3. الشرح المفاهيمي والتقني المركز
 
-### معمارية منصة الـ MLOps المتكاملة (End-to-End Platform)
+### معمارية منصة `MLOps` المتكاملة (End-to-End Platform)
 
 ```mermaid
 flowchart LR
-    SEC["1. Secret Vault + Log Redactor"] --> FS["2. SQLite Feature Store
-(Online Lookup + TTL Check)"]
-    FS --> SRV["3. Versioned Serving + Autoscaler
-(Stable vs Canary)"]
-    SRV --> MON["4. Drift & SLO Monitor
-(PSI + Error Rate + p95)"]
+    SEC["1. Secret Vault + Log Redactor"] --> FS["2. SQLite Feature Store<br/>(Online Lookup + TTL Check)"]
+    FS --> SRV["3. Versioned Serving + Autoscaler<br/>(Stable vs Canary)"]
+    SRV --> MON["4. Drift & SLO Monitor<br/>(PSI + Error Rate + p95)"]
     MON -- "Canary Breach" --> RB["5a. Auto-Rollback Canary"]
     MON -- "PSI >= 0.25" --> DAG["5b. Trigger Retraining DAG"]
 ```

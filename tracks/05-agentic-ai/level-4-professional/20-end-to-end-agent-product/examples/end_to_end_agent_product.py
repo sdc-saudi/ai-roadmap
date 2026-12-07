@@ -53,7 +53,11 @@ class EndToEndAgentProduct:
         req = self.SCHEMAS[tool]["required"]
         if not req.issubset(args.keys()):
             return False
-        if tool == "issue_refund" and (not isinstance(args.get("amount_sar"), int) or args["amount_sar"] <= 0):
+        if tool == "issue_refund" and (
+            isinstance(args.get("amount_sar"), bool)
+            or not isinstance(args.get("amount_sar"), int)
+            or args["amount_sar"] <= 0
+        ):
             return False
         return isinstance(args.get("order_id"), str) and args["order_id"].startswith("ORD-")
 
@@ -93,6 +97,8 @@ class EndToEndAgentProduct:
 
     def approve(self, approval_id: str, reviewer: str, approved: bool) -> dict[str, Any]:
         item = self.pending_hitl[approval_id]
+        if item["status"] != "PENDING":
+            return {"status": "already_resolved", "approval_id": approval_id, "final_status": item["status"]}
         if not approved:
             item["status"] = "REJECTED"
             self.ledger.record(reviewer, "HITL_REJECTED", approval_id)

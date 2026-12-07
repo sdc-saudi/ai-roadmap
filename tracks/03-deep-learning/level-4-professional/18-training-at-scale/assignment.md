@@ -10,7 +10,7 @@
 1. **الخطوة 1:** شغّل [`examples/scale_allreduce_chinchilla.py`](examples/scale_allreduce_chinchilla.py) وراجع قراءات `ZeRO` و`Ring AllReduce` و`Chinchilla`.
 2. **الخطوة 2:** استخدم `zero_memory_per_gpu_gb` لتحديد أقل مرحلة `ZeRO` تسمح بتدريب نموذج `13B` على `8` بطاقات بسعة `40 GB` لكل بطاقة (مع ترك `10 GB` للتفعيلات).
 3. **الخطوة 3:** أضف دالة `scaling_efficiency(compute_ms, comm_ms)` تحسب `compute_ms / (compute_ms + comm_ms)` وقارن الكفاءة مع `NVLink` مقابل `100GbE` عندما يكون `compute_ms = 250ms`.
-4. **الخطوة 4:** احسب ميزانية الـ `FLOPs` المطلوبة لتدريب نموذج `3B` وفق نسبة `Chinchilla` (`20` رمز لكل معامل).
+4. **الخطوة 4:** احسب ميزانية العمليات الحسابية (`FLOPs`) المطلوبة لتدريب نموذج `3B` وفق نسبة `Chinchilla` (`20` رمز لكل معامل).
 
 ---
 

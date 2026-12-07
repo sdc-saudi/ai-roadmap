@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/descriptive_stats_and_simpson.py`](examples/descriptive_stats_and_simpson.py) (أو [`notebook.ipynb`](notebook.ipynb) على Colab) وتتبع مخرجاته بالتفصيل.
-2. **الخطوة 2:** أضف دالة `standardized_rates(segments)` تستخدم أوزان شرائح موحدة (`Enterprise=0.5`, `SMB=0.5`) بدلاً من أوزان العينة المشوّهة.
+2. **الخطوة 2:** أضف دالة `standardized_rates(segments)` تستخدم أوزان شرائح موحدة (`Enterprise=0.5` و`SMB=0.5`) بدلاً من أوزان العينة المشوّهة.
 3. **الخطوة 3:** تحقق من أن المعدل المرجح الموحّد يعيد الترتيب الصحيح لصالح الحملة `A`.
 4. **الخطوة 4:** أضف مقياس معامل الاختلاف (`CV = std_dev / mean`) إلى مخرجات `summarize_distribution()`.
 

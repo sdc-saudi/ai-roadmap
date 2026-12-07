@@ -96,6 +96,7 @@ def train_and_evaluate(
             h, dh_dz, logits = net.forward(x)
             probs = softmax(logits)
             dl = [probs[k] - (1.0 if k == y else 0.0) for k in range(3)]
+            dz_hidden = [sum(net.W2[k][i] * dl[k] for k in range(3)) * dh_dz[i] for i in range(hidden_dim)]
             for k in range(3):
                 mb2[k] = beta * mb2[k] + dl[k]
                 net.b2[k] -= lr * mb2[k]
@@ -103,7 +104,7 @@ def train_and_evaluate(
                     mW2[k][i] = beta * mW2[k][i] + dl[k] * h[i]
                     net.W2[k][i] -= lr * mW2[k][i]
             for i in range(hidden_dim):
-                dz = sum(net.W2[k][i] * dl[k] for k in range(3)) * dh_dz[i]
+                dz = dz_hidden[i]
                 mb1[i] = beta * mb1[i] + dz
                 net.b1[i] -= lr * mb1[i]
                 for j in range(3):

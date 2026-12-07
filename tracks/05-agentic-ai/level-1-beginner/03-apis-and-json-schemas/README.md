@@ -28,10 +28,10 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. كتابة وتطبيق مدقق `JSON Schema` يدعم `required`, `enum`, `minLength`, `minimum/maximum`, و`additionalProperties`.
+1. كتابة وتطبيق مدقق `JSON Schema` يدعم `required`، `enum`، `minLength`، `minimum/maximum`، و`additionalProperties`.
 2. نمذجة عقود REST API بأسلوب OpenAPI لأدوات الوكيل.
 3. تطبيق دلالة `Idempotency-Key` في طلبات `POST` لمنع التكرار عند إعادة المحاولة.
-4. التمييز الدقيق بين أكواد HTTP (`200`, `201`, `400`, `404`, `409`) عند تصميم ردود الأداة للوكيل.
+4. التمييز الدقيق بين رموز استجابة HTTP (`200`، `201`، `400`، `404`، `409`) عند تصميم ردود الأداة للوكيل.
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
     I -- "لا" --> NEW["201 Created + حفظ السجل"]
 ```
 
-### خريطة قيود JSON Schema وأكواد استجابة الـ API
+### خريطة قيود JSON Schema ورموز استجابة واجهة البرمجة (`API`)
 
 | القيد / الحالة | الوظيفة في العقد | ماذا يستفيد الوكيل؟ |
 | :--- | :--- | :--- |
@@ -72,7 +72,7 @@ flowchart LR
 
 ### أ) المصادر الأساسية
 - [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — ربط الوكلاء بواجهات البرمجة الخارجية وتوثيق العقود المهيكلة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم مخططات الإدخال والإخراج لضمان موثوقية استدعاء الـ APIs.
+- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم مخططات الإدخال والإخراج لضمان موثوقية استدعاء واجهات البرمجة (`APIs`).
 
 ### ب) مصادر إضافية مختارة
 - [Understanding JSON Schema](https://json-schema.org/understanding-json-schema/) — المرجع الكامل لقواعد التحقق من البنية والأنواع والنطاقات.

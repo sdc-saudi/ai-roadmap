@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/multimodal_payload_router.py`](examples/multimodal_payload_router.py) ولاحظ كيف رفض ملف `spoofed_exe` والملف المتجاوز للحد الأقصى.
-2. **الخطوة 2:** وسّع دالة `sniff_magic_mime()` لتتعرف على صيغة `image/webp` (تبدأ بـ `b"RIFF"` وتحتوي على `b"WEBP"` في المواضع `8:12`).
+2. **الخطوة 2:** وسّع دالة `sniff_magic_mime()` لتتعرف على صيغة `image/webp` (تبدأ بالبايتات `b"RIFF"` وتحتوي على `b"WEBP"` في المواضع `8:12`).
 3. **الخطوة 3:** أضف بصمة `hashlib.sha256(raw_bytes).hexdigest()[:16]` إلى المخرجات الموحدة بحيث يتجنب النظام إعادة استدعاء Vision LLM لنفس الصورة المكررة.
 
 ---

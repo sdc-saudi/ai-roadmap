@@ -28,7 +28,7 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. بناء قناع **التجزئة الدلالية** بتصنيف كل بكسل إلى فئته (`sky = 0`, `road = 1`, `vehicle = 2`).
+1. بناء قناع **التجزئة الدلالية** بتصنيف كل بكسل إلى فئته (`sky = 0`، `road = 1`، `vehicle = 2`).
 2. تقييم جودة القناع الدلالي عبر مقياس **`mIoU` (Mean Intersection-over-Union)** لكل فئة.
 3. تحويل فئة دلالية واحدة إلى **أقنعة كائنات منفصلة (`Instance Masks`)** باستخدام خوارزمية البحث بالعرض **`BFS Connected Components`**.
 4. استخراج المساحة والصندوق المحيط الدقيق لكل كائن مكتشف.
@@ -64,7 +64,7 @@ flowchart LR
 
 ### أ) المصادر الأساسية
 - [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — التطبيق العملي للتجزئة الدلالية وبناء الأقنعة وحساب `mIoU`.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — معماريات التجزئة (`U-Net`, التلافيف المنقولة، وفقدان التجزئة).
+- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — معماريات التجزئة (`U-Net`، التلافيف المنقولة، وفقدان التجزئة).
 - [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — العمل مع موترات الأقنعة متعددة الفئات وحساب الخسارة البكسلية.
 
 ### ب) مصادر إضافية مختارة

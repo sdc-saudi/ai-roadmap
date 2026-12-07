@@ -41,13 +41,10 @@
 
 ```mermaid
 flowchart LR
-    REF["Reference Distribution
-بيانات التدريب المرجعية"] --> CMP["PSI & KS Calculator"]
-    CUR["Production Window
-نافذة الإنتاج الحية"] --> CMP
-    PRD["Model Predictions
-مخرجات النموذج"] --> PCMP["Prediction Shift Check"]
-    CMP --> RULEPSI >= 0.25 or KS p < 0.01?
+    REF["Reference Distribution<br/>بيانات التدريب المرجعية"] --> CMP["PSI & KS Calculator"]
+    CUR["Production Window<br/>نافذة الإنتاج الحية"] --> CMP
+    PRD["Model Predictions<br/>مخرجات النموذج"] --> PCMP["Prediction Shift Check"]
+    CMP --> RULE{"PSI >= 0.25 or KS p < 0.01?"}
     PCMP --> RULE
     RULE -- "No" --> OK["HEALTHY"]
     RULE -- "Yes" --> INC["Incident Payload + Retrain Trigger"]

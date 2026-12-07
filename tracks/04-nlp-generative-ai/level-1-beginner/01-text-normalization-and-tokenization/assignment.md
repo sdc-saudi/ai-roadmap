@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/arabic_bpe_tokenizer.py`](examples/arabic_bpe_tokenizer.py) وتابع عدد الرموز ومعدل `Tokens/Word` لكل جملة.
 2. **الخطوة 2:** أضف دالة `strip_urls_and_mentions(text)` تزيل الروابط `https://...` والمعرفات `@user` قبل استدعاء `normalize_bilingual`.
-3. **الخطوة 3:** درّب نسختين من `BytePairEncoder`: الأولى بـ `num_merges=12` والثانية بـ `num_merges=48` وقارن طول المخرجات ونسبة الضغط (`len(norm) / len(tokens)`).
+3. **الخطوة 3:** درّب نسختين من `BytePairEncoder`: الأولى بقيمة `num_merges=12` والثانية بقيمة `num_merges=48` وقارن طول المخرجات ونسبة الضغط (`len(norm) / len(tokens)`).
 4. **الخطوة 4:** تحقق من أن تمرير نص مكون من رموز تعبيرية أو مسافات فقط لا يسبب أي استثناء عند الترميز وفك الترميز.
 
 ---

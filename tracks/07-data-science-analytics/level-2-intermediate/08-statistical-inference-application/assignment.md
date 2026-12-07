@@ -17,7 +17,7 @@
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
 - [ ] رفض التجربة ذات الأثر الضئيل حتى لو كانت `p < 0.01`.
-- [ ] تقارب حدود `Bootstrap Mean CI` مع حدود `Welch` عند `n=250`.
+- [ ] تقارب حدود `Bootstrap Mean CI` مع حدود `Welch` عند `n=300`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
   python3 examples/inference_and_bootstrap.py

@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Multimodal RAG service with eval suite` | خدمة RAG متعددة الوسائط مع حزمة تقييم
 
 > **المسار:** هندسة الذكاء الاصطناعي (`AI Engineering`) · **المستوى:** المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Azure AI Apps and Agents Developer AI-103` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Azure AI Apps and Agents Developer (AI-103)](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -13,8 +13,8 @@
 
 في المؤسسات الحديثة، تجمع قواعد المعرفة بين وثائق نصية، لقطات شاشة، وجداول PDF—وتخضع لصلاحيات مستخدمين مختلفة، وتتطلب سرعة وتكلفة منضبطة.  
 يبني هذا المشروع **خدمة RAG متقدمة متعددة الوسائط (`Multimodal RAG Service`)** تدمج:
-1. استيعاباً متعدّد الوسائط محمياً بـ `Magic Bytes`.
-2. استرجاعاً هجيناً (`Hybrid Search + RRF + Reranker`) محمياً بـ `RBAC Pre-Filtering` ومضاداً لحقن الأوامر.
+1. استيعاباً متعدّد الوسائط محمياً بفحص `Magic Bytes`.
+2. استرجاعاً هجيناً (`Hybrid Search + RRF + Reranker`) محمياً بالتصفية المسبقة للصلاحيات (`RBAC Pre-Filtering`) ومضاداً لحقن الأوامر.
 3. موجّه نماذج وكاش دلالياً معزولاً حسب الدور، مع تتبع كامل (`Tracing + p95`) وحزمة تقييم آلية (`Eval Suite`).
 
 ---
@@ -35,7 +35,7 @@ flowchart LR
 
 ## 3. المتطلبات الأساسية (Core Requirements)
 
-1. **الاسترجاع والأمان:** عزل الصلاحيات (`RBAC`) قبل الترتيب، وتعقيم الحقن غير المباشر، والتحقق من الملفات بالـ `Magic Bytes`.
+1. **الاسترجاع والأمان:** عزل الصلاحيات (`RBAC`) قبل الترتيب، وتعقيم الحقن غير المباشر، والتحقق من الملفات بفحص `Magic Bytes`.
 2. **الأداء والتكلفة:** دمج `Hybrid + RRF` مع `Router + Scoped Semantic Cache`.
 3. **المراقبة والحزمة التقييمية:** تسجيل `Spans` منقحة من PII وحساب `MRR` و`Hit@K` و`Abstention` و`Security Leak Rate = 0%`.
 4. **التشغيل والاختبارات:** ملف `README.md` واضح ونواة قابلة للتشغيل والاختبار التلقائي.

@@ -90,6 +90,8 @@ class RegressionTree:
         )
 
     def fit(self, X: list[list[float]], y: list[float]) -> "RegressionTree":
+        if not X or len(X) != len(y):
+            raise ValueError("X and y must be non-empty and equal length.")
         self.root = self._fit_node(X, y, 0, random.Random(self.seed))
         return self
 

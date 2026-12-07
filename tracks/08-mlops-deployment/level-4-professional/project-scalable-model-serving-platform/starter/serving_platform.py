@@ -70,13 +70,16 @@ class ScalableServingPlatform:
             self.replicas = desired
             self.cooldown = 2
             action = "SCALE_UP"
-        elif desired < self.replicas and self.cooldown == 0:
-            self.replicas = desired
-            self.cooldown = 2
-            action = "SCALE_DOWN"
+        elif desired < self.replicas:
+            if self.cooldown == 0:
+                self.replicas = desired
+                self.cooldown = 2
+                action = "SCALE_DOWN"
+            else:
+                self.cooldown -= 1
+                action = "COOLDOWN_HOLD"
         elif self.cooldown > 0:
             self.cooldown -= 1
-            action = "COOLDOWN_HOLD"
 
         post_util = round(rps / (self.replicas * self.replica_rps_cap), 3)
         p95_ms = round(38.0 + max(0.0, (post_util - 0.72) * 200.0), 2)

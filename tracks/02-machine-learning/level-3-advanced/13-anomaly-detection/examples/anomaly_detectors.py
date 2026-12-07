@@ -38,6 +38,8 @@ def build_itree(X: list[list[float]], height: int, max_height: int, rng: random.
     split = rng.uniform(lo, hi)
     left = [r for r in X if r[f] < split]
     right = [r for r in X if r[f] >= split]
+    if not left or not right:
+        return ITreeNode(size=len(X))
     return ITreeNode(
         feature=f,
         split=split,
@@ -61,10 +63,14 @@ class IsolationForestDetector:
     sample_size: int = 128
     seed: int = 42
     trees: list[ITreeNode] = field(default_factory=list)
+    _fit_sample_size: int = 0
 
     def fit(self, X: list[list[float]]) -> "IsolationForestDetector":
+        if not X:
+            raise ValueError("Cannot fit IsolationForestDetector on empty dataset.")
         rng = random.Random(self.seed)
         sub_n = min(self.sample_size, len(X))
+        self._fit_sample_size = sub_n
         max_h = math.ceil(math.log2(max(2, sub_n)))
         self.trees = []
         for _ in range(self.n_trees):
@@ -73,7 +79,9 @@ class IsolationForestDetector:
         return self
 
     def anomaly_scores(self, X: list[list[float]]) -> list[float]:
-        c_n = _c_factor(self.sample_size)
+        if not self.trees:
+            raise ValueError("IsolationForestDetector must be fitted before scoring.")
+        c_n = _c_factor(self._fit_sample_size or self.sample_size) or 1.0
         scores: list[float] = []
         for row in X:
             avg_h = statistics.mean(path_length(t, row) for t in self.trees)

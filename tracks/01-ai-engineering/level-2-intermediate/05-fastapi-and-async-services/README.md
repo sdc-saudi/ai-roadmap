@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 تطبيقات الذكاء الاصطناعي تعتمد على عمليات انتظار شبكة طويلة (`I/O-Bound`): استدعاء نموذج لغوي يستغرق ثانية، والبحث في مخزن متجهات يستغرق 100 ميلي ثانية.  
-إذا نُفّذت هذه الاستدعاءات بشكل متسلسل متزامن (`Synchronous / Blocking`) فسيغلق الخادم أبوابه أمام بقية المستخدمين! تمنح **FastAPI** مع **`asyncio`** قدرة فائقة على معالجة عشرات الطلبات المتزامنة معاً مع تحديد السقف الآمن عبر **`asyncio.Semaphore`** وتوثيق العقود البرمجية بـ **Pydantic**.
+إذا نُفّذت هذه الاستدعاءات بشكل متسلسل متزامن (`Synchronous / Blocking`) فسيغلق الخادم أبوابه أمام بقية المستخدمين! تمنح **FastAPI** مع **`asyncio`** قدرة فائقة على معالجة عشرات الطلبات المتزامنة معاً مع تحديد السقف الآمن عبر **`asyncio.Semaphore`** وتوثيق العقود البرمجية باستخدام **Pydantic**.
 
 ---
 
@@ -29,15 +29,15 @@
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
 1. التمييز بين المهام المقيدة بالشبكة (`I/O-bound`) والمهام المقيدة بالمعالج (`CPU-bound`) واختيار `async def` مقابل `def` في FastAPI.
-2. تسريع استدعاءات الدفعات (`Batch AI Requests`) عبر `asyncio.gather` مع ضبط التوازي بـ `asyncio.Semaphore`.
+2. تسريع استدعاءات الدفعات (`Batch AI Requests`) عبر `asyncio.gather` مع ضبط التوازي عبر `asyncio.Semaphore`.
 3. تصميم عقود طلبات واستجابات FastAPI واضحة تتحقق من المدخلات وتفرض مهلاً زمنية (`asyncio.wait_for`).
-4. تجنّب الكود الحاجب (`time.sleep`, `requests.get`) داخل حلقات الأحداث غير المتزامنة (`Event Loop`).
+4. تجنّب الكود الحاجب (`time.sleep`، و`requests.get`) داخل حلقات الأحداث غير المتزامنة (`Event Loop`).
 
 ---
 
 ## 3. الشرح المفاهيمي والتقني المركز
 
-### مقارنة التنفيذ المتسلسل مقابل غير المتزامن المحكوم بـ Semaphore
+### مقارنة التنفيذ المتسلسل مقابل غير المتزامن المحكوم عبر `Semaphore`
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 | الخطأ الشائع | أثره الخطير في الخدمة | الحل الصحيح |
 | :--- | :--- | :--- |
-| استخدام `time.sleep()` أو `requests.post()` داخل `async def` | يجمّد الـ Event Loop بالكامل ويعطل جميع المستخدمين! | استخدام `await asyncio.sleep()` و`httpx.AsyncClient` |
+| استخدام `time.sleep()` أو `requests.post()` داخل `async def` | يجمّد حلقة الأحداث (`Event Loop`) بالكامل ويعطل جميع المستخدمين! | استخدام `await asyncio.sleep()` و`httpx.AsyncClient` |
 | إطلاق `asyncio.gather()` على 500 طلب دفعة واحدة بدون سقف | يتلقى النظام حظر `429 Rate Limit` فورياً | تقييد التزامن عبر `async with asyncio.Semaphore(max_concurrency)` |
 
 ---
@@ -75,7 +75,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يقيس المثال عملياً الفرق بين معالجة دفعة من `6` استعلامات بالطريقة المتسلسلة مقابل التنفيذ غير المتزامن المضبوط بـ `asyncio.Semaphore` ومهلة `asyncio.wait_for` مع نموذج محاكاة عقد خدمة FastAPI.
+يقيس المثال عملياً الفرق بين معالجة دفعة من `6` استعلامات بالطريقة المتسلسلة مقابل التنفيذ غير المتزامن المضبوط عبر `asyncio.Semaphore` ومهلة `asyncio.wait_for` مع نموذج محاكاة عقد خدمة FastAPI.
 
 1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
 2. التشغيل المحلي:
@@ -87,14 +87,14 @@ flowchart LR
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — إضافة مهلة زمنية ومعالجة الإخفاق الجزئي (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — مقارنة حدود التوازي وعزل الأخطاء عبر `return_exceptions=True` (`assignment.md`)](assignment.md)**
 
 ---
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] فهم أثر `blocking I/O` على Event Loop وكيفية استبداله بـ `await`.
-- [ ] استخدام `asyncio.Semaphore` لمنع إغراق مزوّد الـ API بالطلبات المتزامنة.
+- [ ] فهم أثر `blocking I/O` على Event Loop وكيفية استبداله بالكلمة المفتاحية `await`.
+- [ ] استخدام `asyncio.Semaphore` لمنع إغراق مزوّد الواجهة البرمجية (`API`) بالطلبات المتزامنة.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/async_ai_service.py`](examples/async_ai_service.py) وإتمام [`assignment.md`](assignment.md).
 
 ---

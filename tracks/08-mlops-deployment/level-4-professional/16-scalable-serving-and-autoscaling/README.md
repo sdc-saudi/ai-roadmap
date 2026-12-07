@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 في أحمال الإنتاج المتغيرة قد يرتفع معدل الطلبات (`RPS`) خلال دقائق إلى عشرة أضعاف في ساعات الذروة ثم يهبط ليلاً.  
-توازن خدمات التقديم القابلة للتوسع بين الأداء والتكلفة عبر آليتين متكاملتين: **التجميع الدفعي الديناميكي (`Dynamic Micro-Batching`)** لتعظيم استغلال المعالج أو الـ GPU لكل دفعة، و**التوسع الأفقي التلقائي (`HPA-Style Autoscaling`)** مع نافذة تهدئة (`Cooldown`) تمنع تذبذب النسخ (`Flapping`) وتحافظ على حد الـ `p95 SLO`.
+توازن خدمات التقديم القابلة للتوسع بين الأداء والتكلفة عبر آليتين متكاملتين: **التجميع الدفعي الديناميكي (`Dynamic Micro-Batching`)** لتعظيم استغلال المعالج أو بطاقة الرسوميات (`GPU`) لكل دفعة، و**التوسع الأفقي التلقائي (`HPA-Style Autoscaling`)** مع نافذة تهدئة (`Cooldown`) تمنع تذبذب النسخ (`Flapping`) وتحافظ على حد الكمون المئيني (`p95 SLO`).
 
 ---
 
@@ -29,7 +29,7 @@
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
 1. تطبيق **التجميع الدفعي الديناميكي (`Micro-Batching`)** وفق حد أقصى لحجم الدفعة (`max_batch_size`) ومهلة انتظار قصوى (`max_wait_ms`).
-2. نمذجة **خوارزمية توسع تلقائي شبيهة بـ Kubernetes HPA** تعتمد على نسبة الإشغال (`Target Utilization`) وعمق الطابور (`Queue Depth`).
+2. نمذجة **خوارزمية توسع تلقائي شبيهة بنظام `Kubernetes HPA`** تعتمد على نسبة الإشغال (`Target Utilization`) وعمق الطابور (`Queue Depth`).
 3. منع تذبذب عدد النسخ (`Thrashing / Flapping`) عبر تطبيق **استقرار الصعود وتبريد الهبوط (`Cooldown Window`)**.
 4. قياس الكمون **`p95`** ومعدل الاستغلال مقابل حدود اتفاقية الخدمة (`SLO`) عبر موجة حمل كاملة.
 
@@ -42,17 +42,15 @@
 ```mermaid
 flowchart LR
     REQ["Incoming Traffic (RPS)"] --> Q["Request Queue"]
-    Q --> MB["Dynamic Micro-Batcher
-(max_batch=8, wait<=12ms)"]
+    Q --> MB["Dynamic Micro-Batcher<br/>(max_batch=8, wait<=12ms)"]
     MB --> REP["Model Replicas (1..N)"]
-    Q --> HPA["HPA Controller
-(Utilization + Queue Pressure)"]
-    HPA --> COOLCooldown Elapsed?
+    Q --> HPA["HPA Controller<br/>(Utilization + Queue Pressure)"]
+    HPA --> COOL{"Cooldown Elapsed?"}
     COOL -- "Yes" --> SCALE["Scale Replicas Up / Down"]
     COOL -- "No" --> HOLD["Hold Replica Count"]
 ```
 
-### متغيرات التحكم الأساسية في الـ HPA والتجميع الدفعي
+### متغيرات التحكم الأساسية في التوسع التلقائي (`HPA`) والتجميع الدفعي
 
 | المعامل | الدور الهندسي | أثر الإفراط أو التفريط |
 | :--- | :--- | :--- |
@@ -83,7 +81,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يحاكي التطبيق موجة حمل تصاعدية ثم هابطة (`18` فترة زمنية)، ويطبّق محرك `MicroBatcher` مع متحكم `HPAAutoscaler` لحساب النسخ المطلوبة وتثبيت الـ `p95` تحت `SLO = 180ms`.
+يحاكي التطبيق موجة حمل تصاعدية ثم هابطة (`18` فترة زمنية)، ويطبّق محرك `MicroBatcher` مع متحكم `HPAAutoscaler` لحساب النسخ المطلوبة وتثبيت الكمون `p95` تحت `SLO = 180ms`.
 
 1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:
@@ -102,7 +100,7 @@ flowchart LR
 ## 7. مراجعة سريعة قبل الانتقال
 
 - [ ] فهم العلاقة بين حجم الدفعة وزمن الانتظار والقدرة الاستيعابية (`Throughput`).
-- [ ] استيعاب دور نافذة التبريد (`Cooldown`) في استقرار الـ `HPA`.
+- [ ] استيعاب دور نافذة التبريد (`Cooldown`) في استقرار التوسع التلقائي (`HPA`).
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/autoscaling_serving_simulator.py`](examples/autoscaling_serving_simulator.py) وإتمام [`assignment.md`](assignment.md).
 
 ---

@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/eda_unicode_charts.py`](examples/eda_unicode_charts.py) (أو [`notebook.ipynb`](notebook.ipynb) على Colab) وتتبع مخرجاته بالتفصيل.
 2. **الخطوة 2:** أضف دالة `correlation_matrix(records)` تعيد قاموساً متداخلاً لمعامل `Pearson r` بين الأعمدة العددية الثلاثة.
-3. **الخطوة 3:** استخدم `render_histogram` لرسم توزيع `completion_pct` بـ `5` فئات (`bins=5`).
+3. **الخطوة 3:** استخدم `render_histogram` لرسم توزيع `completion_pct` باستخدام `5` فئات (`bins=5`).
 4. **الخطوة 4:** أضف سطراً يطبع المدينة الأعلى في متوسط `study_hours_wk` ويتحقق من تطابقها مع أعلى نسبة إتمام.
 
 ---

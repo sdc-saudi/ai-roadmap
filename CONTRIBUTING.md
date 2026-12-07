@@ -30,12 +30,12 @@ python3 scripts/sync_indexes.py
 | `notebook.ipynb` | [`templates/notebook-template.ipynb`](templates/notebook-template.ipynb) | كل محطة بصيغة `colab_notebook` |
 | `examples/` | أمثلة `.py` نظيفة وموثقة | جميع المحطات البرمجية |
 | `assignment.md` | [`templates/assignment-template.md`](templates/assignment-template.md) | جميع المحطات |
-| `project/README.md` | [`templates/project-readme-template.md`](templates/project-readme-template.md) | مشاريع المستويات الـ 32 |
+| `project/README.md` | [`templates/project-readme-template.md`](templates/project-readme-template.md) | جميع مشاريع المستويات (32 مشروعاً) |
 
 ### قواعد الجودة والتحرير
 1. **اللغة والأسلوب:**
    - شرح عربي رصين وسلس ومباشر بعيداً عن الحشو والترجمة الحرفية الركيكة.
-   - إبقاء المصطلحات التقنية القياسية وعناوين المحطات والأكواد باللغة الإنجليزية (مثلاً: `Embeddings`, `RAG`, `Overfitting`, `Prompt Injection`).
+   - إبقاء المصطلحات التقنية القياسية وعناوين المحطات والأكواد باللغة الإنجليزية (مثلاً: `Embeddings`، `RAG`، `Overfitting`، `Prompt Injection`).
 2. **الخطاب العام الموجّه للجميع (`Public Community Tone`):**
    - كتابة جميع صفحات المتعلمين بصيغة موجهة لكافة أعضاء المجتمع وبأسلوب موضوعي واضح (تجنّب الملاحظات الداخلية أو مراحل البناء أو إشارات التحويل من ملفات سابقة في صفحات التعلم).
 3. **صلاحية Google Colab المجاني:**

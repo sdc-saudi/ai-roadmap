@@ -17,7 +17,7 @@
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
 - [ ] يسجل `progressive` انحراف أوزان أقل بكثير من `aggressive_finetune`.
-- [ ] تتجاوز دقة التحقق لـ `frozen_probe` و`progressive` دقة التدريب من الصفر على عينة الـ `20` مثالاً.
+- [ ] تتجاوز دقة التحقق لاستراتيجيتَي `frozen_probe` و`progressive` دقة التدريب من الصفر على العينة المحدودة ذات `20` مثالاً.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
   python3 examples/transfer_learning_stages.py

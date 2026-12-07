@@ -19,7 +19,7 @@
 | **08** | [التعلّم غير الخاضع للإشراف — **Unsupervised learning**](08-unsupervised-learning/README.md) | Colab Notebook | [`kmeans_pca_clustering.py`](08-unsupervised-learning/examples/kmeans_pca_clustering.py) |
 | **09** | [البيانات غير المتوازنة ومعايرة الاحتمالات — **Imbalanced data and calibration**](09-imbalanced-data-and-calibration/README.md) | Colab Notebook | [`imbalanced_calibration.py`](09-imbalanced-data-and-calibration/examples/imbalanced_calibration.py) |
 | **10** | [قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis**](10-explainability-and-error-analysis/README.md) | Colab Notebook | [`explainability_error_analysis.py`](10-explainability-and-error-analysis/examples/explainability_error_analysis.py) |
-| **🏁** | [**مشروع المستوى: مقارنة معيارية لـ 3 نماذج مع الضبط — Benchmark 3 models with tuning**](project-benchmark-3-models-tuning/README.md) | Capstone Project | [`starter/benchmark_suite.py`](project-benchmark-3-models-tuning/starter/benchmark_suite.py) |
+| **🏁** | [**مشروع المستوى: مقارنة معيارية لثلاثة نماذج مع الضبط — Benchmark 3 models with tuning**](project-benchmark-3-models-tuning/README.md) | Capstone Project | [`starter/benchmark_suite.py`](project-benchmark-3-models-tuning/starter/benchmark_suite.py) |
 
 ---
 

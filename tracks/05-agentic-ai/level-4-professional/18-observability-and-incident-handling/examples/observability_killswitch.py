@@ -36,6 +36,17 @@ class ObservabilityMonitor:
 
     def evaluate_window(self, events: list[AgentRunEvent]) -> dict[str, object]:
         n = len(events)
+        if n == 0:
+            return {
+                "window_size": 0,
+                "error_rate": 0.0,
+                "loop_rate": 0.0,
+                "p95_steps": 0,
+                "p95_latency_ms": 0.0,
+                "severity": "HEALTHY",
+                "kill_switch_active": self.kill_switch_active,
+                "triggers": [],
+            }
         error_rate = round(sum(1 for e in events if e.error) / n, 4)
         loop_rate = round(sum(1 for e in events if e.loop_stopped) / n, 4)
         p95_steps = int(percentile_95([float(e.steps) for e in events]))

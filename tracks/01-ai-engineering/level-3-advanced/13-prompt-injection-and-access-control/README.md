@@ -19,7 +19,7 @@
 
 ## 1. نبذة وأهمية الموضوع
 
-في أنظمة الشركات، ليس كل مستخدم مخوّلاً برؤية كل الوثائق (مثل رواتب الموظفين أو عقود الموردين السرية). كما أن وضع نص غير موثوق داخل سياق النموذج يعرض النظام لـ **حقن الأوامر المباشر (`Direct Injection`)** من المستخدم أو **غير المباشر (`Indirect Injection`)** المختبئ داخل مستند أو صفحة ويب!  
+في أنظمة الشركات، ليس كل مستخدم مخوّلاً برؤية كل الوثائق (مثل رواتب الموظفين أو عقود الموردين السرية). كما أن وضع نص غير موثوق داخل سياق النموذج يعرض النظام لهجمات **حقن الأوامر المباشر (`Direct Injection`)** من المستخدم أو **غير المباشر (`Indirect Injection`)** المختبئ داخل مستند أو صفحة ويب!  
 الحماية المعمارية الصحيحة لا تعتمد على الطلب من النموذج «*من فضلك لا تكشف الأسرار*»، بل على **تصفية الصلاحيات على مستوى قاعدة البيانات قبل الاسترجاع (`RBAC Pre-Filtering`)** وعزل وتعقيم المحتوى غير الموثوق (`Data Quarantine`).
 
 ---
@@ -60,7 +60,7 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) — مبادئ عزل التعليمات بالـ Delimiters.
+- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) — مبادئ عزل التعليمات باستخدام الفواصل (`Delimiters`).
 - [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — فصل أمان تطبيقات الذكاء التوليدي.
 - [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — فحص المدخلات والمخرجات في الأنظمة الإنتاجية.
 
@@ -72,7 +72,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-ينفّذ المثال محرك استرجاع محمي بـ **RBAC** ومضاد لـ **Direct & Indirect Injection**: يحظر محاولات تجاوز التعليمات، يمنع المستخدم العادي من رؤية مستندات `hr_admin`، ويعقم أمراً خبيثاً مدسوساً داخل وثيقة عامة.
+ينفّذ المثال محرك استرجاع محمي بنظام الصلاحيات (`RBAC`) ومضاد لهجمات **Direct & Indirect Injection**: يحظر محاولات تجاوز التعليمات، يمنع المستخدم العادي من رؤية مستندات `hr_admin`، ويعقم أمراً خبيثاً مدسوساً داخل وثيقة عامة.
 
 1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
 2. التشغيل المحلي:

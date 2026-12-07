@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/agent_test_suite.py`](examples/agent_test_suite.py) ولاحظ نجاح الحالات الثلاث وفشل الحالة السلبية `SCN-NEG` عمداً.
 2. **الخطوة 2:** أضف سيناريو `SCN-04` يختبر فشل `max_steps` عندما يرجع الوكيل `steps=5` لسيناريو حده `max_steps=3`.
-3. **الخطوة 3:** أضف تحققاً في `evaluate_scenario` يرفض أي `ToolInvocation` لـ `get_order` إذا كانت قيمة `order_id` فارغة.
+3. **الخطوة 3:** أضف تحققاً في `evaluate_scenario` يرفض أي `ToolInvocation` لأداة `get_order` إذا كانت قيمة `order_id` فارغة.
 
 ---
 

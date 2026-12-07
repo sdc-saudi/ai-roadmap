@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 عندما يتجاوز حجم النموذج والدفعات قدرات بطاقة رسوميات واحدة بالدقة الكاملة (`FP32`)، يصبح **التدريب بالدقة المختلطة (`Automatic Mixed Precision`)** و**التدريب الموزع (`DDP`)** أداتين أساسيتين لمضاعفة السرعة وتوفير نصف الذاكرة.  
-تكمن البراعة الهندسية في معرفة حدود النطاق العددي بين `FP16` (يحتاج `Dynamic GradScaler` لمنع تلاشي التدرجات الصغيرة) و`BF16` (يحافظ على مجال الأس العشري لـ `FP32`)، مع مطابقة حسابات **تراكم التدرجات (`Gradient Accumulation`)** ومزامنة `AllReduce`.
+تكمن البراعة الهندسية في معرفة حدود النطاق العددي بين `FP16` (يحتاج `Dynamic GradScaler` لمنع تلاشي التدرجات الصغيرة) و`BF16` (يحافظ على مجال الأس العشري لصيغة `FP32`)، مع مطابقة حسابات **تراكم التدرجات (`Gradient Accumulation`)** ومزامنة `AllReduce`.
 
 ---
 
@@ -71,7 +71,7 @@ flowchart LR
 - [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — Automatic Mixed Precision (AMP)](https://pytorch.org/docs/stable/amp.html) — المرجع الرسمي لـ `autocast` و`GradScaler` واختيار `FP16` مقابل `BF16`.
+- [PyTorch Documentation — Automatic Mixed Precision (AMP)](https://pytorch.org/docs/stable/amp.html) — المرجع الرسمي لاستخدام `autocast` و`GradScaler` واختيار `FP16` مقابل `BF16`.
 - [PyTorch Tutorials — Getting Started with Distributed Data Parallel](https://pytorch.org/tutorials/intermediate/ddp_tutorial.html) — دليل إعداد العمليات الموزعة وتفادي أخطاء المزامنة في `DDP`.
 
 ---

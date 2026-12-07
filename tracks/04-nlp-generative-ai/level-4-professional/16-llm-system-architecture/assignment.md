@@ -8,8 +8,8 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/llm_gateway_architecture.py`](examples/llm_gateway_architecture.py) وراجع مسارات `telemetry` الخمسة.
-2. **الخطوة 2:** حدّث `SemanticCache` و`LLMGateway.handle(prompt, role='member')` بحيث لا تتطابق مدخلات الكاش إلا داخل نفس الـ `role`.
-3. **الخطوة 3:** أضف دالة `gateway_savings_report(telemetry, baseline_pro_cost=0.012)` تحسب التكلفة الفعلية مقابل تكلفة إرسال جميع الطلبات الآمنة لـ `Pro`.
+2. **الخطوة 2:** حدّث `SemanticCache` و`LLMGateway.handle(prompt, role='member')` بحيث لا تتطابق مدخلات الكاش إلا ضمن الدور (`role`) نفسه.
+3. **الخطوة 3:** أضف دالة `gateway_savings_report(telemetry, baseline_pro_cost=0.012)` تحسب التكلفة الفعلية مقابل تكلفة إرسال جميع الطلبات الآمنة إلى مستوى `Pro`.
 4. **الخطوة 4:** اختبر إرسال نفس السؤال أولاً بصلاحية `'admin'` ثم بصلاحية `'guest'` وتأكد من عدم حدوث `cache hit` مشترك بين الدورين.
 
 ---

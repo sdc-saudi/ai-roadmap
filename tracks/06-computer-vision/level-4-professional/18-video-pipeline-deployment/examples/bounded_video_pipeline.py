@@ -53,8 +53,9 @@ def simulate_video_queue_policy(
             lags_ms.append(round(finish_ms - pkt.arrival_ms, 2))
             processed_ids.append(pkt.frame_id)
 
+    policy_mode = "drop_oldest" if drop_oldest else "drop_newest"
     return {
-        "policy": "unbounded_fifo" if max_queue_size is None else f"bounded_{max_queue_size}_drop_oldest",
+        "policy": "unbounded_fifo" if max_queue_size is None else f"bounded_{max_queue_size}_{policy_mode}",
         "produced": num_frames,
         "processed": len(processed_ids),
         "skipped_frames": dropped_skips,

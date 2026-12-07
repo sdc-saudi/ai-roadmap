@@ -28,7 +28,7 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. قياس مؤشرات استدلال الـ LLM الجوهرية: **`TTFT` (Time To First Token)** و**`Tokens/sec`** و**`Total Latency`**.
+1. قياس مؤشرات استدلال النماذج اللغوية (`LLM`) الجوهرية: **`TTFT` (Time To First Token)** و**`Tokens/sec`** و**`Total Latency`**.
 2. وسم التتبعات بإصدارات **`prompt_version`** و**`model_version`** ومعرّف المستأجر (`tenant_id`) لمراقبة التحديثات بدقة.
 3. حساب **التكلفة التراكمية لكل مستأجر (`Cost per Tenant`)** ومراقبة اقتراب سقف الفوترة.
 4. بناء **مخطط توزيع زمني (`Latency Histogram`)** وحساب المئين **`p95`** للمقارنة بين نسختين قبل الترقية الكاملة.
@@ -41,14 +41,11 @@
 
 ```mermaid
 flowchart LR
-    REQ["Prompt + Tenant + Prompt/Model Version"] --> TTFT["Measure TTFT
-زمن أول رمز"]
-    TTFT --> GEN["Stream Output Tokens
-حساب Tokens/sec"]
+    REQ["Prompt + Tenant + Prompt/Model Version"] --> TTFT["Measure TTFT<br/>زمن أول رمز"]
+    TTFT --> GEN["Stream Output Tokens<br/>حساب Tokens/sec"]
     GEN --> TAG["Attach Version & Cost Tags"]
     TAG --> HIST["Latency Histogram + p95 + Tenant Spend"]
-    HIST --> CMP["Version Comparison Gate
-v1 vs v2"]
+    HIST --> CMP["Version Comparison Gate<br/>v1 vs v2"]
 ```
 
 ### مؤشرات الرصد الأساسية في LLMOps
@@ -64,7 +61,7 @@ v1 vs v2"]
 | الخطأ الشائع | أثره الفعلي | كيف يتم تجنبه؟ |
 | :--- | :--- | :--- |
 | الاكتفاء بمتوسط الزمن (`Mean Latency`) دون `p95` والهيستوغرام | يخفي المتوسط بطئاً شديداً يضرب شريحة من الطلبات الطويلة | تسجيل هيستوغرام السلال وحساب `p95` و`p99` باستمرار |
-| نشر `Prompt` أطول دون تسجيل `prompt_version` في التتبع | ارتفاع مفاجئ في الفاتورة أو الـ `TTFT` دون معرفة أي تغيير تسبب به | إلزام وسم كل Trace بـ `prompt_version` و`model_version` |
+| نشر `Prompt` أطول دون تسجيل `prompt_version` في التتبع | ارتفاع مفاجئ في الفاتورة أو زمن أول رمز (`TTFT`) دون معرفة أي تغيير تسبب به | إلزام وسم كل تتبع (`Trace`) بحقلَي `prompt_version` و`model_version` |
 
 ---
 
@@ -75,7 +72,7 @@ v1 vs v2"]
 - [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تشغيل ومراقبة تطبيقات النماذج اللغوية في الإنتاج (LLMOps & Observability).
 
 ### ب) مصادر إضافية مختارة
-- [OpenTelemetry — Observability Primer (Traces & Metrics)](https://opentelemetry.io/docs/concepts/observability-primer/) — الأساس القياسي لبناء الـ Spans والـ Histograms ومؤشرات الأداء.
+- [OpenTelemetry — Observability Primer (Traces & Metrics)](https://opentelemetry.io/docs/concepts/observability-primer/) — الأساس القياسي لبناء مقاطع التتبع (`Spans`) والتوزيعات التكرارية (`Histograms`) ومؤشرات الأداء.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل تحديات الكمون والتكلفة وإدارة نسخ الأوامر في الإنتاج.
 
 ---

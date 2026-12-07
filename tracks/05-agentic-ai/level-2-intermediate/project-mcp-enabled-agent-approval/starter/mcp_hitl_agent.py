@@ -115,6 +115,8 @@ class MCPApprovalAgent:
 
     def resolve_approval(self, approval_id: str, approved: bool, reviewer: str) -> dict[str, Any]:
         cp = self.pending[approval_id]
+        if cp.status != "PENDING":
+            return {"status": "already_resolved", "approval_id": approval_id, "final_status": cp.status}
         cp.reviewer = reviewer
         if not approved:
             cp.status = "REJECTED"

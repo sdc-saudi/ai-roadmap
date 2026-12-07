@@ -37,7 +37,7 @@
 
 ## 3. الشرح المفاهيمي والتقني المركز
 
-### خطوات البحث الدلالي والـ Cosine Similarity
+### خطوات البحث الدلالي وتشابه جيب التمام (`Cosine Similarity`)
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ flowchart LR
 $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\|\mathbf{a}\| \|\mathbf{b}\|}$$
 
 - تتراوح القيمة بين `-1` و`+1` (وعادة بين `0` و`1` في تمثيلات النصوص الموجبة).
-- عند تطبيع المتجهات مسبقاً ليصبح طول كل متجه `1` (`Unit Norm`)، يصبح الـ `Cosine Similarity` مساوياً تماماً لحاصل الضرب النقطي (`Dot Product`)!
+- عند تطبيع المتجهات مسبقاً ليصبح طول كل متجه `1` (`Unit Norm`)، يصبح معامل `Cosine Similarity` مساوياً تماماً لحاصل الضرب النقطي (`Dot Product`)!
 
 ### أبرز الأخطاء الشائعة في الواقع
 
@@ -75,7 +75,7 @@ $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \math
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يبني المثال محرك بحث ثنائي اللغة بدون اعتماديات خارجية يجمع بين **تطبيع العربية** وتمثيل الكلمات مع الـ **Character N-grams (TF-IDF)** وحساب `Cosine Similarity` لترتيب وثائق SDC وإرجاع أعلى `Top-K` نتائج.
+يبني المثال محرك بحث ثنائي اللغة بدون اعتماديات خارجية يجمع بين **تطبيع العربية** وتمثيل الكلمات عبر المقاطع الحرفية (**Character N-grams / TF-IDF**) وحساب `Cosine Similarity` لترتيب وثائق SDC وإرجاع أعلى `Top-K` نتائج.
 
 1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
 2. التشغيل المحلي:
@@ -87,7 +87,7 @@ $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \math
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — إضافة أوزان تشابه وعتبة ثقة للنتائج (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — تطبيق عتبة التشابه `min_score` وإضافة وثيقة `RAG citations` (`assignment.md`)](assignment.md)**
 
 ---
 

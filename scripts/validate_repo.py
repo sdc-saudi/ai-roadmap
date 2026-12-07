@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate repository structure, curriculum.yaml, relative links, notebooks, and Python code."""
+"""Validate repository structure, curriculum.yaml, links, Mermaid, tables, certs, notebooks, and Python code."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 from urllib.parse import unquote
 
 import yaml
@@ -23,6 +23,13 @@ TEMPLATE_DIR = "templates"
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 FENCE_RE = re.compile(r"(```.*?```|~~~.*?~~~)", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
+UNESCAPED_QUOTE_RE = re.compile(r'(?<!\\)"')
+UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
+FLOWCHART_ARROW_SPLIT_RE = re.compile(
+    r"--\s+[^>\n]*?-->|-->\|[^|\n]*\||-->|-\.->\|[^|\n]*\||-\.->|==>\|[^|\n]*\||==>"
+)
+VALID_MERMAID_NODE_RE = re.compile(r"^[A-Za-z0-9_.-]+(?:\s*(?:\[|\(|\{|>).*)?$")
+CLASS_SUFFIX_RE = re.compile(r":::[A-Za-z0-9_-]+$")
 
 
 def strip_code(markdown_text: str) -> str:
@@ -31,8 +38,36 @@ def strip_code(markdown_text: str) -> str:
     return INLINE_CODE_RE.sub("", cleaned)
 
 
+def iter_non_template_markdown(root: Path) -> Iterator[Path]:
+    """Yield all non-template Markdown files inside the repository."""
+    for md_path in sorted(root.rglob("*.md")):
+        rel_parts = md_path.relative_to(root).parts
+        if any(part in IGNORE_DIRS for part in rel_parts):
+            continue
+        if rel_parts[0] == TEMPLATE_DIR:
+            continue
+        yield md_path
+
+
+def _split_top_level_amp(expr: str) -> list[str]:
+    """Split a Mermaid node expression on '&' only outside brackets/braces/parens."""
+    parts: list[str] = []
+    depth = 0
+    start = 0
+    for idx, ch in enumerate(expr):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}" and depth > 0:
+            depth -= 1
+        elif ch == "&" and depth == 0:
+            parts.append(expr[start:idx])
+            start = idx + 1
+    parts.append(expr[start:])
+    return parts
+
+
 def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> dict[str, int]:
-    """Validate curriculum.yaml schema, counts, uniqueness, and ready-item files."""
+    """Validate curriculum.yaml schema, counts, uniqueness, ready-item files, and capstone certs."""
     repo = data.get("repo", {})
     colab_base = repo.get("colab_base", "")
     if not colab_base.startswith("https://colab.research.google.com/github/"):
@@ -126,6 +161,7 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                     )
 
             proj = lvl.get("project")
+            cert = lvl.get("certification")
             if proj:
                 total_projects += 1
                 p_slug = proj.get("slug", "")
@@ -138,8 +174,14 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                     proj_readme = root / "tracks" / t_slug / l_slug / p_slug / "README.md"
                     if not proj_readme.is_file():
                         errors.append(f"Ready project missing README.md: {proj_readme.relative_to(root)}")
+                    elif cert and cert.get("name"):
+                        cert_name = str(cert["name"]).strip()
+                        if cert_name and cert_name not in proj_readme.read_text(encoding="utf-8"):
+                            errors.append(
+                                f"Ready project missing exact certification.name ({cert_name!r}): "
+                                f"{proj_readme.relative_to(root)}"
+                            )
 
-            cert = lvl.get("certification")
             if cert:
                 total_certs += 1
                 if cert.get("status") not in VALID_CERT_STATUSES:
@@ -193,20 +235,13 @@ def validate_markdown_links(root: Path, errors: list[str]) -> tuple[int, int]:
     links_checked = 0
     root_resolved = root.resolve()
 
-    for md_path in sorted(root.rglob("*.md")):
-        rel_parts = md_path.relative_to(root).parts
-        if any(part in IGNORE_DIRS for part in rel_parts):
-            continue
-        if rel_parts[0] == TEMPLATE_DIR:
-            continue
-
+    for md_path in iter_non_template_markdown(root):
         md_files += 1
         content = strip_code(md_path.read_text(encoding="utf-8"))
         for match in LINK_RE.finditer(content):
             raw_target = match.group(1).strip()
             if not raw_target:
                 continue
-            # Strip optional markdown link title
             target = raw_target.split()[0].strip("<>")
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
@@ -225,6 +260,107 @@ def validate_markdown_links(root: Path, errors: list[str]) -> tuple[int, int]:
                 errors.append(f"{md_path.relative_to(root)}: broken relative link -> {target}")
 
     return md_files, links_checked
+
+
+def validate_mermaid_blocks(root: Path, errors: list[str]) -> int:
+    """Validate Mermaid fenced blocks for unbalanced quotes and stripped-brace node arrows."""
+    block_count = 0
+    for md_path in iter_non_template_markdown(root):
+        rel = md_path.relative_to(root)
+        lines = md_path.read_text(encoding="utf-8").splitlines()
+        in_mermaid = False
+        mermaid_start = 0
+        diagram_type = ""
+
+        for line_no, line in enumerate(lines, start=1):
+            stripped = line.strip()
+            if not in_mermaid:
+                if stripped.startswith("```mermaid") or stripped.startswith("~~~mermaid"):
+                    in_mermaid = True
+                    mermaid_start = line_no
+                    diagram_type = ""
+                    block_count += 1
+                continue
+
+            if stripped.startswith("```") or stripped.startswith("~~~"):
+                in_mermaid = False
+                continue
+
+            if not stripped or stripped.startswith("%%"):
+                continue
+
+            if not diagram_type:
+                diagram_type = stripped.split()[0]
+                continue
+
+            if len(UNESCAPED_QUOTE_RE.findall(stripped)) % 2 != 0:
+                errors.append(
+                    f"{rel}:{line_no}: Mermaid unbalanced double quote (use <br/> inside single-line quoted labels)"
+                )
+                continue
+
+            if diagram_type in ("flowchart", "graph"):
+                no_quotes = re.sub(r'"[^"]*"', '""', stripped)
+                if "-->" not in no_quotes:
+                    continue
+                segments = FLOWCHART_ARROW_SPLIT_RE.split(no_quotes)
+                for seg_idx, segment in enumerate(segments):
+                    expr = segment.strip()
+                    if not expr:
+                        errors.append(f"{rel}:{line_no}: Mermaid malformed arrow expression -> {stripped}")
+                        continue
+                    for sub in _split_top_level_amp(expr):
+                        node = CLASS_SUFFIX_RE.sub("", sub.strip()).strip()
+                        if not VALID_MERMAID_NODE_RE.match(node):
+                            role = "source" if seg_idx == 0 else "target"
+                            errors.append(
+                                f"{rel}:{line_no}: Mermaid invalid {role} node syntax ({node!r}) -> {stripped}"
+                            )
+
+        if in_mermaid:
+            errors.append(f"{rel}:{mermaid_start}: Unclosed ```mermaid code block")
+
+    return block_count
+
+
+def validate_markdown_tables(root: Path, errors: list[str]) -> int:
+    """Validate that Markdown table rows match their header unescaped '|' column count."""
+    table_count = 0
+    for md_path in iter_non_template_markdown(root):
+        rel = md_path.relative_to(root)
+        lines = md_path.read_text(encoding="utf-8").splitlines()
+        fence_marker: str | None = None
+        header_pipes: int | None = None
+        header_line = 0
+
+        for line_no, line in enumerate(lines, start=1):
+            stripped = line.strip()
+            if stripped.startswith(("```", "~~~")):
+                marker = stripped[:3]
+                if fence_marker is None:
+                    fence_marker = marker
+                elif fence_marker == marker:
+                    fence_marker = None
+                header_pipes = None
+                continue
+            if fence_marker is not None:
+                continue
+
+            if stripped.startswith("|") and stripped.endswith("|") and len(stripped) >= 2:
+                pipes = len(UNESCAPED_PIPE_RE.findall(stripped))
+                if header_pipes is None:
+                    header_pipes = pipes
+                    header_line = line_no
+                    table_count += 1
+                elif pipes != header_pipes:
+                    errors.append(
+                        f"{rel}:{line_no}: Markdown table row has {pipes} unescaped '|' "
+                        f"(expected {header_pipes} matching header at line {header_line})"
+                    )
+            else:
+                header_pipes = None
+
+    return table_count
 
 
 def validate_notebooks(root: Path, errors: list[str]) -> int:
@@ -298,6 +434,8 @@ def main() -> int:
 
     stats = validate_manifest(data, root, errors)
     md_files, links_checked = validate_markdown_links(root, errors)
+    mermaid_blocks = validate_mermaid_blocks(root, errors)
+    table_count = validate_markdown_tables(root, errors)
     nb_count = validate_notebooks(root, errors)
     py_count = validate_python_files(root, errors)
 
@@ -309,6 +447,8 @@ def main() -> int:
     print(f"Capstone projects    : {stats['projects']}")
     print(f"Certifications       : {stats['certs']}")
     print(f"Markdown files       : {md_files} ({links_checked} relative links verified)")
+    print(f"Mermaid blocks       : {mermaid_blocks}")
+    print(f"Markdown tables      : {table_count}")
     print(f"Notebooks (.ipynb)   : {nb_count}")
     print(f"Python files (.py)   : {py_count}")
 

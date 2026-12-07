@@ -87,7 +87,7 @@ $$\text{RRF}(d) = \sum_{r \in \text{Rankers}} \frac{1}{k + \text{rank}_r(d)}, \q
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — اختبار استعلامات الأكواد وتجربة الثابت `k` في RRF (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — إضافة وثيقة `D5` وضبط أوزان `rrf_fuse()` لترتيب رموز الأعطال (`assignment.md`)](assignment.md)**
 
 ---
 

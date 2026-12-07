@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/ner_classify_summarize.py`](examples/ner_classify_summarize.py) ولاحظ مخرجات `bio` و`entities`.
 2. **الخطوة 2:** أضف كياناً مركباً من كلمتين مثل `'المملكة العربية'` أو `'Saudi Cloud'` إلى قوائم `NER` وتحقق من وسم الكلمة الأولى `B-` والثانية `I-` ودمجهما في كيان واحد.
-3. **الخطوة 3:** أضف دالة `entity_counts_by_label(entities)` تُرجع قاموساً بعدد كل نوع كيان (`ORG`, `LOC`, `TECH`, `DATE`).
+3. **الخطوة 3:** أضف دالة `entity_counts_by_label(entities)` تُرجع قاموساً بعدد كل نوع كيان (`ORG`، `LOC`، `TECH`، `DATE`).
 4. **الخطوة 4:** اختبر `textrank_summarize` عندما يحتوي النص على جملتين متطابقتين تقريباً وراقب اختيار الجمل.
 
 ---

@@ -36,8 +36,8 @@ class Track:
         cy0 = 0.5 * (self.box[1] + self.box[3])
         cx1 = 0.5 * (det_box[0] + det_box[2])
         cy1 = 0.5 * (det_box[1] + det_box[3])
-        self.vx = 0.5 * self.vx + 0.5 * (cx1 - cx0)
-        self.vy = 0.5 * self.vy + 0.5 * (cy1 - cy0)
+        self.vx += 0.5 * (cx1 - cx0)
+        self.vy += 0.5 * (cy1 - cy0)
         self.box = tuple(float(v) for v in det_box)  # type: ignore[assignment]
         self.missed = 0
 

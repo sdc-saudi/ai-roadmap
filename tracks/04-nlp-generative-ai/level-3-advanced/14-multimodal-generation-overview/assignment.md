@@ -37,7 +37,7 @@
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
 1. استدعِ `build_multimodal_payload` داخل `try ... except ValueError`، ثم استنسخ `ImageAttachment` بقيمة `detail='low'` في فرع `except`.
-2. في `WEBP`: يبدأ الملف بـ `b'RIFF'` في أول 4 بايتات و`b'WEBP'` عند البايت `8:12`.
+2. في صيغة `WEBP`: يبدأ الملف بتوقيع `b'RIFF'` في أول 4 بايتات وتوقيع `b'WEBP'` عند البايت `8:12`.
 
 </details>
 

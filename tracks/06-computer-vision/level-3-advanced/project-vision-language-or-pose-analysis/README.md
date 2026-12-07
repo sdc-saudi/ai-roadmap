@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Vision-language or pose-analysis project` | مشروع رؤية-لغة أو تحليل وضعية الجسم
 
 > **المسار:** الرؤية الحاسوبية (`Computer Vision`) · **المستوى:** المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `NVIDIA computer vision certification` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)](https://www.nvidia.com/en-us/learn/certification/generative-ai-multimodal-associate/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

@@ -27,8 +27,8 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. تحديد مخاطر الخصوصية في تدفقات الرؤية (`Faces`, `License Plates`, `Biometric Embeddings`, `Raw Retention`).
-2. تطبيق **طمس البكسلة غير العكوس (`Irreversible Block Pixelation`)** على مناطق الـ `PII` مباشرة بعد الكشف.
+1. تحديد مخاطر الخصوصية في تدفقات الرؤية (`Faces`، `License Plates`، `Biometric Embeddings`، `Raw Retention`).
+2. تطبيق **طمس البكسلة غير العكوس (`Irreversible Block Pixelation`)** على مناطق البيانات الحساسة (`PII`) مباشرة بعد الكشف.
 3. برمجة **بوابة تدقيق خصوصية وسلامة آلية (`Privacy Release Gate`)** تفحص تباين المناطق الحساسة، مدة الاحتفاظ، وحفظ البصمات الحيوية.
 4. تحليل دراسة حالة تشغيلية وإصدار قرار حوكمة موثق (`BLOCKED` مقابل `APPROVED`) وفق ضوابط `PDPL`.
 

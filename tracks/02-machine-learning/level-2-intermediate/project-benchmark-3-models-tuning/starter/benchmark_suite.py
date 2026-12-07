@@ -188,8 +188,8 @@ def stratified_folds(y: list[int], k: int = 4, seed: int = 42) -> list[list[int]
     for i, yi in enumerate(y):
         by_c[yi].append(i)
     folds: list[list[int]] = [[] for _ in range(k)]
-    for idxs in by_c.values():
-        arr = list(idxs)
+    for c in sorted(by_c):
+        arr = list(by_c[c])
         rng.shuffle(arr)
         for p, i in enumerate(arr):
             folds[p % k].append(i)

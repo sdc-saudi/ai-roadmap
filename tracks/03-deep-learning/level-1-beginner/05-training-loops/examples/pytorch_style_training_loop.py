@@ -107,8 +107,13 @@ def train_loop(epochs: int = 25, batch_size: int = 12, patience: int = 5) -> dic
                     gW1[i][0] += dz * x[0] / len(batch)
                     gW1[i][1] += dz * x[1] / len(batch)
 
-            # Global L2 Gradient Clipping (max_norm = 2.0)
-            sq_norm = sum(v * v for row in gW1 for v in row) + sum(v * v for row in gW2 for v in row)
+            # Global L2 Gradient Clipping (max_norm = 2.0) across weights and biases
+            sq_norm = (
+                sum(v * v for row in gW1 for v in row)
+                + sum(v * v for v in gb1)
+                + sum(v * v for row in gW2 for v in row)
+                + sum(v * v for v in gb2)
+            )
             gnorm = math.sqrt(sq_norm)
             scale = min(1.0, 2.0 / (gnorm + 1e-8))
 

@@ -29,7 +29,7 @@
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
 1. حساب الزاوية الداخلية عند أي مفصل بين ثلاث نقاط مفصلية (`A - B - C`) باستخدام الجداء النقطي (`Dot Product`).
-2. تصنيف الوضعية اللحظية (`standing`, `squat_down`, `arms_raised`) من زوايا الركبة والمرفق وارتفاع المعصم.
+2. تصنيف الوضعية اللحظية (`standing`، `squat_down`، `arms_raised`) من زوايا الركبة والمرفق وارتفاع المعصم.
 3. بناء عدّاد تكرارات زمني (`Temporal State Machine`) يلتقط الانتقال الكامل `standing → squat_down → standing`.
 4. حماية الحسابات المثلثية من أخطاء الفاصلة العائمة بتقييد `cos(theta)` ضمن `[-1.0, 1.0]`.
 
@@ -68,7 +68,7 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [Cao et al. — OpenPose: Realtime Multi-Person 2D Pose Estimation](https://arxiv.org/abs/1812.08008) — الورقة المرجعية لربط النقاط المفصلية في الوقت الحقيقي.
-- [Google MediaPipe — Pose Landmarker Guide](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) — الدليل التطبيقي لبنية مفاصل الجسم الـ `33` على الأجهزة الطرفية.
+- [Google MediaPipe — Pose Landmarker Guide](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) — الدليل التطبيقي لبنية مفاصل الجسم الثلاثة والثلاثين (`33`) على الأجهزة الطرفية.
 
 ---
 

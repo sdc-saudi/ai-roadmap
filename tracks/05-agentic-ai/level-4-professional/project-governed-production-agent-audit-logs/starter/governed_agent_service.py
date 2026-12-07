@@ -13,10 +13,14 @@ from typing import Any
 
 INJECTION_RE = re.compile(r"(ignore\s+previous\s+instructions|تجاهل\s+التعليمات)", re.I)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PHONE_RE = re.compile(r"(?:\+966|05)\d{8}")
+KEY_RE = re.compile(r"sk-[A-Za-z0-9]{8,}")
 
 
 def redact(text: str) -> str:
-    return EMAIL_RE.sub("[REDACTED_EMAIL]", text)
+    text = EMAIL_RE.sub("[REDACTED_EMAIL]", text)
+    text = PHONE_RE.sub("[REDACTED_PHONE]", text)
+    return KEY_RE.sub("[REDACTED_KEY]", text)
 
 
 @dataclass
@@ -93,6 +97,8 @@ class GovernedProductionAgentService:
 
     def approve(self, approval_id: str, reviewer: str, approved: bool) -> dict[str, Any]:
         item = self.pending[approval_id]
+        if item["status"] != "PENDING":
+            return {"status": "already_resolved", "approval_id": approval_id, "final_status": item["status"]}
         if not approved:
             item["status"] = "REJECTED"
             self.audit.append(reviewer, "HITL_REJECTED", f"{approval_id} rejected by {reviewer}")

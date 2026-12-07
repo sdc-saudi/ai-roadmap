@@ -5,7 +5,7 @@
 # مشروع المستوى المتوسط — `CI/CD model deployment` | نشر آلي للنموذج عبر CI/CD
 
 > **المسار:** النشر وعمليات التعلّم الآلي (`MLOps & AI Deployment`) · **المستوى:** المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Cloud fundamentals credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [AWS Certified Cloud Practitioner (Cloud Fundamentals)](https://aws.amazon.com/certification/certified-cloud-practitioner/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -59,7 +59,7 @@ flowchart LR
 
 ## 6. قائمة تسليم المشروع وبناء معرض الأعمال (Portfolio)
 
-- [ ] رفع المشروع على GitHub مع ملف workflow لـ `GitHub Actions` وتقرير خط النشر.
+- [ ] رفع المشروع على GitHub مع ملف سير عمل `GitHub Actions` وتقرير خط النشر.
 - [ ] تحقيق كافة نقاط التقييم الذاتي (≥ 80/100).
 - [ ] تحديث التقدم في [`PROGRESS-TRACKER.md`](../../../../PROGRESS-TRACKER.md) قبل الانتقال إلى [المستوى المتقدم](../../level-3-advanced/README.md).
 

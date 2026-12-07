@@ -15,7 +15,7 @@
 3. **الخطوة 3 (إحداث تعارض مقصود وحلّه):**
    - أنشئ فرعاً جديداً `feat/update-note`، عدّل نفس السطر في `notes.txt` إلى `version=2-feature` واعمل `commit`.
    - ارجع إلى `main` (`git switch main`) وعدّل نفس السطر في `notes.txt` إلى `version=2-main` واعمل `commit`.
-   - شغّل `git merge feat/update-note` لتلاحظ ظهور `CONFLICT`، ثم افتح الملف، واحذف علامات التعارض (`<<<<<<<`, `=======`, `>>>>>>>`) محتفظاً بالنص النهائي الصحيح، ثم نفّذ `git add notes.txt && git commit --no-edit`.
+   - شغّل `git merge feat/update-note` لتلاحظ ظهور `CONFLICT`، ثم افتح الملف، واحذف علامات التعارض (`<<<<<<<`، `=======`، `>>>>>>>`) محتفظاً بالنص النهائي الصحيح، ثم نفّذ `git add notes.txt && git commit --no-edit`.
 4. **الخطوة 4:** اعرض الشجرة النهائية عبر:
    ```bash
    git log --oneline --graph --decorate

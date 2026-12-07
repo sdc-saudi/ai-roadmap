@@ -5,7 +5,7 @@
 # مشروع المستوى المحترف — `Executive analytics dashboard with lineage` | لوحة تحليلات تنفيذية مع تتبع مصدر البيانات
 
 > **المسار:** علم البيانات والتحليل (`Data Science & Analytics`) · **المستوى:** المحترف (`Professional`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Advanced analytics credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Advanced Data Analytics Certificate](https://grow.google/certificates/advanced-data-analytics/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 
 يوفر مجلد [`starter/`](starter/) نقطة بداية نظيفة وقابلة للتشغيل الفوري:
 - [`starter/README.md`](starter/README.md) — دليل التشغيل السريع وخطوات التطوير.
-- [`starter/executive_dashboard_lineage.py`](starter/executive_dashboard_lineage.py) — منصة تحليلات تنفيذية متكاملة تجمع طبقات SQLite، عقود الجودة، طبقة المؤشرات الذهبية، تتبع الـ Lineage، وملخص SCQA.
+- [`starter/executive_dashboard_lineage.py`](starter/executive_dashboard_lineage.py) — منصة تحليلات تنفيذية متكاملة تجمع طبقات SQLite، عقود الجودة، طبقة المؤشرات الذهبية، تتبع مصدر البيانات (`Lineage`)، وملخص SCQA.
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 | المعيار | الوزن | الوصف |
 | :--- | :---: | :--- |
 | **هندسة المستودع والطبقات الحتمية** | 25% | نموذج `stg -> mart` نظيف بدون تكرار وتطابق `SHA-256` عند إعادة التشغيل |
-| **عقود الجودة وتتبع الـ Lineage** | 30% | اجتياز الاختبارات المرجعية وتتبع جميع الأعمدة الخام المغذية لكل KPI |
+| **عقود الجودة وتتبع المصدر (`Lineage`)** | 30% | اجتياز الاختبارات المرجعية وتتبع جميع الأعمدة الخام المغذية لكل KPI |
 | **حوكمة المؤشرات وأطر القرار** | 25% | مواصفة `Gold` موثقة + ربط النتائج بقرار `RICE / EV` أو توصية صريحة |
 | **جودة المذكرة التنفيذية والاختبارات** | 20% | وضوح السرد التنفيذي (`BLUF`) واجتياز جميع الاختبارات الآلية |
 

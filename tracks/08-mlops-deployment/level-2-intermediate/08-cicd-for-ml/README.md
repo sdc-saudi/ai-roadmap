@@ -43,7 +43,7 @@
 flowchart LR
     PR["Pull Request<br/>Code / Config / Model"] --> G1["Gate 1: Code & Workflow Lint"]
     G1 --> G2["Gate 2: Schema & Behavioral Tests"]
-    G2 --> G3Gate 3: Regression Gate<br/>Challenger >= Champion & SLA?
+    G2 --> G3{"Gate 3: Regression Gate<br/>Challenger >= Champion & SLA?"}
     G3 -- "Fail" --> BLK["Block Promotion"]
     G3 -- "Pass" --> G4["Gate 4: Smoke Check -> Ready for Registry"]
 ```
@@ -61,7 +61,7 @@ flowchart LR
 | الخطأ الشائع | أثره في الإنتاج | كيف يتم تجنبه؟ |
 | :--- | :--- | :--- |
 | اعتماد عتبة نجاح ثابتة دون مقارنتها بالنموذج البطل الحالي | قد ينشر نموذج جديد أضعف من النسخة العاملة في الإنتاج | مقارنة المرشح مباشرة بقياسات `Champion` وميزانية الكمون (`P95`) |
-| تشغيل التدريب الكامل على ملايين الصفوف في كل تعديل صغير داخل PR | بطء خط الـ CI لعشرات الساعات وتعطيل المطورين | تقسيم الفحص: اختبارات حتمية سريعة عند كل PR وتدريب أوسع بعد الدمج |
+| تشغيل التدريب الكامل على ملايين الصفوف في كل تعديل صغير داخل PR | بطء خط التكامل المستمر (`CI`) لعشرات الساعات وتعطيل المطورين | تقسيم الفحص: اختبارات حتمية سريعة عند كل PR وتدريب أوسع بعد الدمج |
 
 ---
 
@@ -79,7 +79,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يضم التطبيق ملف سير العمل [`examples/ml_ci_workflow.reference.yml`](examples/ml_ci_workflow.reference.yml)، ومشغّل بوابات الـ CI [`examples/ml_ci_runner.py`](examples/ml_ci_runner.py) الذي ينفذ المراحل الأربع المتسلسلة ويختبر نموذجاً مرشحاً ناجحاً وآخر راسباً بسبب تراجع الدقة وبطء الكمون.
+يضم التطبيق ملف سير العمل [`examples/ml_ci_workflow.reference.yml`](examples/ml_ci_workflow.reference.yml)، ومشغّل بوابات التكامل المستمر (`CI`) [`examples/ml_ci_runner.py`](examples/ml_ci_runner.py) الذي ينفذ المراحل الأربع المتسلسلة ويختبر نموذجاً مرشحاً ناجحاً وآخر راسباً بسبب تراجع الدقة وبطء الكمون.
 
 1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:
@@ -91,7 +91,7 @@ flowchart LR
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — إضافة بوابة منع تسرب البيانات (`Data Leakage Gate`) في خط الـ CI (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — إضافة بوابة منع تسرب البيانات (`Data Leakage Gate`) في خط التكامل المستمر `CI` (`assignment.md`)](assignment.md)**
 
 ---
 

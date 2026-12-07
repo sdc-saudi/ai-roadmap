@@ -128,7 +128,7 @@ def main() -> int:
     print(json.dumps(report, indent=2))
 
     assert clean_acc == 1.0 and clean_reps == 2
-    assert noisy_acc >= 0.875 and gap <= 0.125
+    assert noisy_acc >= 0.90 and gap <= 0.10
     print("Starter Level 3 VLM & pose checks passed!")
     return 0
 

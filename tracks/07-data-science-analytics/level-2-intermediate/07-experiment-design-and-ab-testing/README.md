@@ -89,7 +89,7 @@ flowchart LR
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] حساب حجم العينة لكل مجموعة انطلاقاً من `baseline`, `MDE`, `alpha`, `power`.
+- [ ] حساب حجم العينة لكل مجموعة انطلاقاً من `baseline` و`MDE` و`alpha` و`power`.
 - [ ] تشغيل فحص `SRM` كبوابة إلزامية تسبق قراءة أي نتيجة تحويل.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/ab_power_and_srm.py`](examples/ab_power_and_srm.py) وإتمام [`assignment.md`](assignment.md).
 

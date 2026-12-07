@@ -43,13 +43,13 @@
 flowchart LR
     RAW["Raw Text (Arabic + English)"] --> NFKC["NFKC + Strip Tashkeel/Tatweel"]
     NFKC --> UNI["Unify Alef (أ إ آ -> ا), Yeh (ى -> ي), Digits"]
-    UNI --> BPE["BPE Subword Merging (</w> boundaries)"]
+    UNI --> BPE["BPE Subword Merging (word-end /w boundaries)"]
     BPE --> IDS["Subword Tokens Ready for Embeddings/LM"]
 ```
 
 ### لماذا يهم التقطيع الفرعي (`BPE`) في العربية؟
 - **ثراء التصريف واللواصق:** الكلمة العربية الواحدة قد تجمع سابقة ولاحقة وجذراً (`وبمعالجتها`)، لذا يكتفي التقطيع بالكلمات بقاموس هائل، بينما يفكّك `BPE` اللواصق مع إبقاء الجذر سليماً.
-- **تكلفة الـ Tokens في الـ LLMs:** كلما زادت الرموز غير المدمجة لنص عربي، زادت فاتورة الاستدعاء وتقلصت نافذة السياق الفعلي.
+- **تكلفة الرموز (`Tokens`) في النماذج اللغوية الكبيرة (`LLMs`):** كلما زادت الرموز غير المدمجة لنص عربي، زادت فاتورة الاستدعاء وتقلصت نافذة السياق الفعلي.
 
 ### أبرز الأخطاء الشائعة في الواقع
 
@@ -68,7 +68,7 @@ flowchart LR
 - [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face NLP Course — Tokenizers & BPE](https://huggingface.co/learn/nlp-course/chapter2/4) — شرح تفصيلي لأنواع التقطيع الفرعي (`BPE`, `WordPiece`, `Unigram`).
+- [Hugging Face NLP Course — Tokenizers & BPE](https://huggingface.co/learn/nlp-course/chapter2/4) — شرح تفصيلي لأنواع التقطيع الفرعي (`BPE`، `WordPiece`، `Unigram`).
 - [Jurafsky & Martin — Speech and Language Processing (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — المرجع الأكاديمي القياسي في تطبيع النصوص وخوارزمية BPE.
 
 ---

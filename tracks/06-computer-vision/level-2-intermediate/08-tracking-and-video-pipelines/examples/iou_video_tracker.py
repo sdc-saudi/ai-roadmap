@@ -42,8 +42,8 @@ class Track:
         cy_old = 0.5 * (self.box[1] + self.box[3])
         cx_new = 0.5 * (det_box[0] + det_box[2])
         cy_new = 0.5 * (det_box[1] + det_box[3])
-        self.vx = 0.5 * self.vx + 0.5 * (cx_new - cx_old)
-        self.vy = 0.5 * self.vy + 0.5 * (cy_new - cy_old)
+        self.vx += 0.5 * (cx_new - cx_old)
+        self.vy += 0.5 * (cy_new - cy_old)
         self.box = det_box
         self.missed = 0
         self.hits += 1

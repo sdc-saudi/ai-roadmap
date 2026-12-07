@@ -17,7 +17,7 @@
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
 - [ ] احتساب `retained_mrr_sar` بدقة داخل `compute_kpi_tree()`.
-- [ ] رفض أي `KPISpec` بدون `owner` أو بنوع مخالف لـ `leading/lagging`.
+- [ ] رفض أي `KPISpec` بدون `owner` أو بنوع مخالف لقيم `leading/lagging`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
   python3 examples/kpi_tree_builder.py

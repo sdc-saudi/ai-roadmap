@@ -10,6 +10,8 @@ import statistics
 
 def population_stability_index(expected: list[float], actual: list[float], n_bins: int = 5) -> float:
     """Compute PSI comparing reference training feature distribution against live traffic."""
+    if not expected or not actual or n_bins <= 0:
+        raise ValueError("expected and actual must be non-empty and n_bins > 0.")
     lo, hi = min(expected), max(expected)
     if lo == hi:
         return 0.0
@@ -32,6 +34,8 @@ def population_stability_index(expected: list[float], actual: list[float], n_bin
 
 
 def two_sample_ks_stat(sample_a: list[float], sample_b: list[float]) -> float:
+    if not sample_a or not sample_b:
+        raise ValueError("Both sample_a and sample_b must be non-empty.")
     combined = sorted(set(sample_a + sample_b))
     na, nb = len(sample_a), len(sample_b)
     sa, sb = sorted(sample_a), sorted(sample_b)

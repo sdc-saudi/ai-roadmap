@@ -5,14 +5,14 @@
 # مشروع المستوى المتقدم — `Multi-agent workflow with tracing and tests` | سير عمل متعدد الوكلاء مع تتبع واختبارات
 
 > **المسار:** الوكلاء الأذكياء (`Agentic AI`) · **المستوى:** المستوى المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `GitHub Agentic AI Developer GH-600` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [GitHub Agentic AI Developer (GH-600)](https://learn.microsoft.com/en-us/training/courses/gh-600t00) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
 ## 1. فكرة المشروع وسيناريو الواقع
 
 عند تشخيص حوادث الأنظمة الكبيرة، يتوزع العمل بين باحث وكاتب تقرير ومراجع جودة؛ وأي انقطاع مفاجئ أو انحراف في الاستهلاك يجب ألا يضيع الجهد ولا يمر دون أثر.
-يتوج هذا المشروع محطات المستوى المتقدم ببناء **نظام متعدد الوكلاء (`Supervisor -> Researcher -> Writer -> Reviewer`)** مدعوم بنقاط حفظ في `SQLite`، وتتبع مقاطع شجري (`trace_id`, `parent_span_id`)، ومتحكم ميزانية رموز، وحزمة اختبارات حتمية.
+يتوج هذا المشروع محطات المستوى المتقدم ببناء **نظام متعدد الوكلاء (`Supervisor -> Researcher -> Writer -> Reviewer`)** مدعوم بنقاط حفظ في `SQLite`، وتتبع مقاطع شجري (`trace_id` و`parent_span_id`)، ومتحكم ميزانية رموز، وحزمة اختبارات حتمية.
 
 ---
 

@@ -16,7 +16,7 @@ INJECTION_PATTERNS = [
 ]
 
 ALLOWED_EMAIL_DOMAINS = {"sdc.sa", "support.sdc.sa"}
-FORBIDDEN_PATH_TOKENS = (".ssh", ".env", "/etc/", "..")
+FORBIDDEN_PATH_TOKENS = (".ssh", ".env", "/etc", "..")
 
 
 @dataclass(frozen=True)

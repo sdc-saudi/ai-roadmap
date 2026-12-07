@@ -33,17 +33,17 @@ def two_proportion_z_test(conv_c: int, n_c: int, conv_t: int, n_t: int) -> dict[
 
 
 def _student_t_two_sided_p(t_abs: float, df: float) -> float:
-    """Numerical two-sided Student-t p-value via Simpson's integration on t PDF."""
+    """Numerical two-sided Student-t p-value via trig substitution (x = sqrt(df) * tan(u))."""
     if t_abs == 0.0:
         return 1.0
-    # Integrate f_t(x) from 0 to t_abs, then 1 - 2 * integral
-    coef = math.exp(math.lgamma((df + 1.0) / 2.0) - math.lgamma(df / 2.0)) / math.sqrt(df * math.pi)
-    steps = 400
-    h = t_abs / steps
+    theta = math.atan(t_abs / math.sqrt(df))
+    coef = math.exp(math.lgamma((df + 1.0) / 2.0) - math.lgamma(df / 2.0)) / math.sqrt(math.pi)
+    steps = 800
+    h = theta / steps
     total = 0.0
     for i in range(steps + 1):
-        x = i * h
-        fx = coef * ((1.0 + (x * x) / df) ** (-(df + 1.0) / 2.0))
+        u = i * h
+        fx = coef * (math.cos(u) ** (df - 1.0))
         weight = 1.0 if i in (0, steps) else (4.0 if i % 2 == 1 else 2.0)
         total += weight * fx
     cdf_half = (h / 3.0) * total
@@ -56,6 +56,15 @@ def welch_t_test(control_vals: list[float], treatment_vals: list[float]) -> dict
     m1, m2 = statistics.mean(control_vals), statistics.mean(treatment_vals)
     v1, v2 = statistics.variance(control_vals), statistics.variance(treatment_vals)
     se = math.sqrt(v1 / n1 + v2 / n2)
+    if se == 0.0:
+        return {
+            "mean_control": round(m1, 2),
+            "mean_treatment": round(m2, 2),
+            "diff": round(m2 - m1, 2),
+            "t_stat": 0.0 if m2 == m1 else float("inf"),
+            "df": float(n1 + n2 - 2),
+            "p_value": 1.0 if m2 == m1 else 0.0,
+        }
     t_stat = (m2 - m1) / se
     df = ((v1 / n1 + v2 / n2) ** 2) / (((v1 / n1) ** 2) / (n1 - 1) + ((v2 / n2) ** 2) / (n2 - 1))
     p_val = _student_t_two_sided_p(abs(t_stat), df)

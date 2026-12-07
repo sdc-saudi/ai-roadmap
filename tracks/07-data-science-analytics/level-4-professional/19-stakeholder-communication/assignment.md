@@ -7,9 +7,9 @@
 
 ## المطلوب تنفيذه (Task)
 
-1. **الخطوة 1:** شغّل [`worksheet.md`](worksheet.md) والسكربت [`examples/executive_memo_auditor.py`](examples/executive_memo_auditor.py) وتتبع مخرجاته بالتفصيل.
+1. **الخطوة 1:** افتح ورقة العمل [`worksheet.md`](worksheet.md) وشغّل السكربت [`examples/executive_memo_auditor.py`](examples/executive_memo_auditor.py) وتتبع مخرجاته بالتفصيل.
 2. **الخطوة 2:** استكمل الخانات الفارغة في [`worksheet.md`](worksheet.md) استناداً لمخرجات `executive_memo_auditor.py`.
-3. **الخطوة 3:** أنشئ كائن `MemoSpec` جديداً باسم `q4_capacity_memo` يعرض توصية زيادة مخزون المستودع بـ `18%` مع تكلفته والأثر المتوقع والمخاطر.
+3. **الخطوة 3:** أنشئ كائن `MemoSpec` جديداً باسم `q4_capacity_memo` يعرض توصية زيادة مخزون المستودع بنسبة `18%` مع تكلفته والأثر المتوقع والمخاطر.
 4. **الخطوة 4:** شغّل `audit_executive_memo(q4_capacity_memo)` وتأكد عبر `assert` من حصولها على `100/100` (`READY_FOR_EXEC`).
 
 ---

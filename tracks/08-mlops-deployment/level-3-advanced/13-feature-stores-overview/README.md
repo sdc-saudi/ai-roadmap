@@ -41,12 +41,9 @@
 
 ```mermaid
 flowchart LR
-    EVT["Timestamped Feature Events"] --> OFF["Offline Store
-History Table (SQLite)"]
-    EVT --> ONL["Online Store
-Latest Materialized Row"]
-    LBL["Training Labels (entity, label_ts)"] --> PIT["Point-in-Time Join
-(event_ts <= label_ts)"]
+    EVT["Timestamped Feature Events"] --> OFF["Offline Store<br/>History Table (SQLite)"]
+    EVT --> ONL["Online Store<br/>Latest Materialized Row"]
+    LBL["Training Labels (entity, label_ts)"] --> PIT["Point-in-Time Join<br/>(event_ts <= label_ts)"]
     OFF --> PIT
     ONL --> TTL["Online Lookup + TTL Guard"]
     PIT --> TRN["Leakage-Free Training Set"]
@@ -65,8 +62,8 @@ Latest Materialized Row"]
 
 | الخطأ الشائع | أثره الفعلي | كيف يتم تجنبه؟ |
 | :--- | :--- | :--- |
-| استخدام أحدث جدول خصائص عند تدريب أحداث قديمة | تسرب بيانات المستقبل (`Data Leakage`) ونتائج تدريب وهمية تنهار في الإنتاج | إلزام خط التدريب باستعلام `As-Of` مقيّد بـ `event_ts <= label_ts` |
-| قبول قيمة مخزّنة في الـ `Online Store` دون فحص عمرها | قرارات مبنية على رصيد أو سلوك منتهي الصلاحية بعد توقف خط التحديث | تخزين `ttl_seconds` والتحقق من `now_ts - event_ts <= ttl_seconds` عند كل قراءة |
+| استخدام أحدث جدول خصائص عند تدريب أحداث قديمة | تسرب بيانات المستقبل (`Data Leakage`) ونتائج تدريب وهمية تنهار في الإنتاج | إلزام خط التدريب باستعلام `As-Of` مقيّد بالشرط `event_ts <= label_ts` |
+| قبول قيمة مخزّنة في المخزن المتصل (`Online Store`) دون فحص عمرها | قرارات مبنية على رصيد أو سلوك منتهي الصلاحية بعد توقف خط التحديث | تخزين `ttl_seconds` والتحقق من `now_ts - event_ts <= ttl_seconds` عند كل قراءة |
 
 ---
 

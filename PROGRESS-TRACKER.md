@@ -9,7 +9,7 @@
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
-2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق الـ Colab Notebook وإتمام الواجب الخفيف.
+2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق دفتر Colab وإتمام الواجب الخفيف.
 3. أضف رابط حلك أو مشروعك بجانب اسم المشروع لتوثيق تقدمك وبناء معرض أعمالك (Portfolio).
 
 ---
@@ -28,7 +28,7 @@
 - [ ] [07. واجهات البرمجة و JSON — APIs & JSON](00-station-zero/07-apis-and-json/README.md)
 
 ### حسب الحاجة (As Needed)
-- [ ] [08. التعامل مع البيانات بـ NumPy و Pandas — NumPy & Pandas](00-station-zero/08-numpy-and-pandas/README.md)
+- [ ] [08. التعامل مع البيانات باستخدام NumPy وPandas — NumPy & Pandas](00-station-zero/08-numpy-and-pandas/README.md)
 - [ ] [09. قواعد البيانات و SQL — SQL & databases](00-station-zero/09-sql-and-databases/README.md)
 - [ ] [10. تصوير البيانات — Data visualization](00-station-zero/10-data-visualization/README.md)
 
@@ -83,7 +83,7 @@
 - [ ] [08. التعلّم غير الخاضع للإشراف — Unsupervised learning](tracks/02-machine-learning/level-2-intermediate/08-unsupervised-learning/README.md)
 - [ ] [09. البيانات غير المتوازنة ومعايرة الاحتمالات — Imbalanced data and calibration](tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/README.md)
 - [ ] [10. قابلية التفسير وتحليل الأخطاء — Explainability and error analysis](tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/README.md)
-- [ ] [🏁 **مشروع المستوى:** مقارنة معيارية لـ 3 نماذج مع الضبط — Benchmark 3 models with tuning](tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning/README.md)
+- [ ] [🏁 **مشروع المستوى:** مقارنة معيارية لثلاثة نماذج مع الضبط — Benchmark 3 models with tuning](tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning/README.md)
 
 ### المستوى المتقدم (Advanced)
 - [ ] [11. السلاسل الزمنية والتنبؤ — Time series and forecasting](tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting/README.md)

@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Fine-tune and benchmark advanced model` | ضبط دقيق ومقارنة معيارية لنموذج متقدم
 
 > **المسار:** التعلّم العميق (`Deep Learning`) · **المستوى:** المستوى المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `NVIDIA NCA credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [NVIDIA-Certified Associate (NCA)](https://www.nvidia.com/en-us/learn/certification/) *(الحالة: موثّقة ✅ — راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

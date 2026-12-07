@@ -15,8 +15,8 @@ def stratified_kfold_indices(y: list[int], k: int = 5, seed: int = 42) -> list[l
     for idx, label in enumerate(y):
         by_cls[label].append(idx)
     folds: list[list[int]] = [[] for _ in range(k)]
-    for idxs in by_cls.values():
-        shuffled = list(idxs)
+    for cls in sorted(by_cls):
+        shuffled = list(by_cls[cls])
         rng.shuffle(shuffled)
         for pos, idx in enumerate(shuffled):
             folds[pos % k].append(idx)

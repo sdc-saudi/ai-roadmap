@@ -28,7 +28,7 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. بناء حزمة تشويه بصرية مضبوطة (`dim_indoor`, `noisy_sensor`, `partial_occlusion`) لقياس المتانة.
+1. بناء حزمة تشويه بصرية مضبوطة (`dim_indoor`، `noisy_sensor`، `partial_occlusion`) لقياس المتانة.
 2. كشف تحيز النموذج المعتمد على عتبات سطوع مطلقة عندما ينخفض أداء الإضاءة الخافتة رغم ثبات المتوسط الظاهري.
 3. تطبيق **التطبيع لكل صورة (`Per-Image Normalization`)** والسمات الهندسية الثابتة لرفع أداء الشرائح الضعيفة.
 4. إصدار حكم تدقيق آلي (`PASS` مقابل `BIAS_ALERT`) استناداً إلى فجوة التفاوت القصوى (`<= 10%`).
@@ -43,7 +43,7 @@
 flowchart LR
     DATA["Evaluation Slices<br/>Daylight · Dim Indoor · Noisy · Occluded"] --> RUN["Run Model Predictions"]
     RUN --> MET["Compute Per-Slice Accuracy<br/>& Disparity Gap (Max - Min)"]
-    MET --> GATEGap <= 10%?
+    MET --> GATE{"Gap <= 10%?"}
     GATE -- "No" --> ALERT["BIAS_ALERT -> Normalize & Augment"]
     GATE -- "Yes" --> PASS["PASS -> Eligible for Production"]
 ```

@@ -59,6 +59,8 @@ def pr_auc_score(y_true: list[int], y_scores: list[float]) -> float:
 
 
 def classification_report(y_true: list[int], y_scores: list[float], threshold: float = 0.5) -> dict[str, float]:
+    if not y_true or len(y_true) != len(y_scores):
+        raise ValueError("y_true and y_scores must be non-empty and equal length.")
     preds = [1 if p >= threshold else 0 for p in y_scores]
     cm = confusion_matrix(y_true, preds)
     tp, fp, tn, fn = cm["tp"], cm["fp"], cm["tn"], cm["fn"]
@@ -77,6 +79,8 @@ def classification_report(y_true: list[int], y_scores: list[float], threshold: f
 
 
 def regression_report(y_true: list[float], y_pred: list[float]) -> dict[str, float]:
+    if not y_true or len(y_true) != len(y_pred):
+        raise ValueError("y_true and y_pred must be non-empty and equal length.")
     n = len(y_true)
     mae = sum(abs(yt - yp) for yt, yp in zip(y_true, y_pred)) / n
     rmse = math.sqrt(sum((yt - yp) ** 2 for yt, yp in zip(y_true, y_pred)) / n)

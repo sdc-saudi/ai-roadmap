@@ -9,14 +9,14 @@
 
 1. **الخطوة 1:** شغّل [`examples/ai_tracer.py`](examples/ai_tracer.py) وتفحّص ملف `JSONL` الناتج وكيف رُصدت مرحلة `llm_generate` كأعلى عنق زجاجة في `p95`.
 2. **الخطوة 2:** أضف نمط Regex لإخفاء أرقام الجوال السعودية (`05xxxxxxxx` أو `+9665xxxxxxxx`) داخل `sanitize_attrs()`.
-3. **الخطوة 3:** أضف `with tracer.span("tr-err", "validate_json")` يرفع `ValueError` متعمّدة داخل كتلة `try/except`، وتحقق من أن `AITracer` سجّل `status="error"` لهذا الـ Span ولم يفقده.
+3. **الخطوة 3:** أضف `with tracer.span("tr-err", "validate_json")` يرفع `ValueError` متعمّدة داخل كتلة `try/except`، وتحقق من أن `AITracer` سجّل `status="error"` لمقطع التتبع (`Span`) هذا ولم يفقده.
 
 ---
 
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
 - [ ] عدم ظهور أي رقم جوال أو إيميل أو مفتاح API في مخرجات `to_jsonl()`.
-- [ ] الـ Span الفاشل يُسجَّل بالزمن الفعلي وحالة `status="error"`.
+- [ ] مقطع التتبع (`Span`) الفاشل يُسجَّل بالزمن الفعلي وحالة `status="error"`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
   python3 examples/ai_tracer.py
@@ -27,7 +27,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. بفضل `finally:` في `AITracer.span`، يتم حفظ الـ Span تلقائياً حتى عندما يقع استثناء، ثم يعاد تمرير الاستثناء للمستدعي دون إخفائه.
+1. بفضل `finally:` في `AITracer.span`، يتم حفظ مقطع التتبع (`Span`) تلقائياً حتى عند وقوع استثناء، ثم يعاد تمرير الاستثناء للمستدعي دون إخفائه.
 
 </details>
 

@@ -19,8 +19,8 @@
 
 ## 1. نبذة وأهمية الموضوع
 
-عندما ينجح وكيلان في الوصول للإجابة الصحيحة، لكن أحدهما استغرق خطوتين بـ 800 رمز والآخر استدعى أداة خاطئة وتسبب في 3 خطوات إضافية، فإنهما ليسا متساويين أبداً!
-يتيح **التتبع الهيكلي (`Span Tracing`)** ربط كل استدعاء نموذج أو أداة بمعرّف تتبع أب (`trace_id`, `parent_span_id`)، بينما تقيس مؤشرات المسار (**`Tool Precision / Recall` و`Step Efficiency`**) جودة الأداء الفعلي.
+عندما ينجح وكيلان في الوصول للإجابة الصحيحة، لكن أحدهما استغرق خطوتين بتكلفة 800 رمز والآخر استدعى أداة خاطئة وتسبب في 3 خطوات إضافية، فإنهما ليسا متساويين أبداً!
+يتيح **التتبع الهيكلي (`Span Tracing`)** ربط كل استدعاء نموذج أو أداة بمعرّف تتبع أب (`trace_id` و`parent_span_id`)، بينما تقيس مؤشرات المسار (**`Tool Precision / Recall` و`Step Efficiency`**) جودة الأداء الفعلي.
 
 ---
 
@@ -28,7 +28,7 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. بناء مسجل مقاطع شجري (`Span Tracer`) يربط `span_id` بـ `parent_span_id` ومعرف التتبع `trace_id`.
+1. بناء مسجل مقاطع شجري (`Span Tracer`) يربط `span_id` بالمعرّف الأب `parent_span_id` ومعرف التتبع `trace_id`.
 2. حساب دقة اختيار الأدوات (`tool_precision` و`tool_recall`) مقارنة بالأدوات المتوقعة.
 3. قياس كفاءة الخطوات (`step_efficiency = optimal_steps / actual_llm_steps`) واستهلاك الرموز والزمن.
 4. مقارنة مسار مثالي بمسار صاخب لإبراز التراجع غير المرئي عند النظر للنتيجة النهائية فقط.
@@ -72,7 +72,7 @@ flowchart TD
 - [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — استخدام البيانات الموثقة لتحليل الأعطال وتحسين الأوامر والأدوات.
 
 ### ب) مصادر إضافية مختارة
-- [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لهيكلة `trace_id`, `span_id`, و`parent_span_id`.
+- [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لهيكلة `trace_id`، `span_id`، و`parent_span_id`.
 - [OpenAI Platform — Evaluation Best Practices](https://platform.openai.com/docs/guides/evals) — بناء مقاييس تقييم آلية لتدفقات النماذج.
 
 ---
@@ -98,7 +98,7 @@ flowchart TD
 ## 7. مراجعة سريعة قبل الانتقال
 
 - [ ] تسجيل مسار الوكيل بهيكلة `trace_id` و`parent_span_id`.
-- [ ] حساب `tool_precision`, `tool_recall`, و`step_efficiency`.
+- [ ] حساب `tool_precision`، `tool_recall`، و`step_efficiency`.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/agent_tracer_evaluator.py`](examples/agent_tracer_evaluator.py) وإتمام [`assignment.md`](assignment.md).
 
 ---

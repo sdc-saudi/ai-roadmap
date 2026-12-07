@@ -100,7 +100,7 @@ flowchart TD
 ## 7. مراجعة سريعة قبل الانتقال
 
 - [ ] تنفيذ حلقة `Think -> Act -> Observe` كاملة بوضوح.
-- [ ] حماية الحلقة بـ `max_steps` وكاشف التكرار.
+- [ ] حماية الحلقة بسقف الخطوات (`max_steps`) وكاشف التكرار.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/single_agent_react.py`](examples/single_agent_react.py) وإتمام [`assignment.md`](assignment.md)، ثم الانتقال إلى [**مشروع المستوى المبتدئ**](../project-single-agent-safe-tool/README.md).
 
 ---

@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/reproducible_ablation_harness.py`](examples/reproducible_ablation_harness.py) وتفحّص نتائج خط الأساس مقابل `+Residual`.
-2. **الخطوة 2:** أضف تكويناً ثالثاً `ablation_no_dropout` (مع `use_residual=True, dropout=0.0`) وادرس أثر إزالة الـ `Dropout` على المتوسط والتشتت.
+2. **الخطوة 2:** أضف تكويناً ثالثاً `ablation_no_dropout` (مع `use_residual=True, dropout=0.0`) وادرس أثر إزالة طبقة الإسقاط العشوائي (`Dropout`) على المتوسط والتشتت.
 3. **الخطوة 3:** أضف دالة `is_significant_lift(rep_a, rep_b)` تتحقق من أن الفرق بين المتوسطين أكبر من مجموع هامشي الثقة (`ci95_a + ci95_b`).
 4. **الخطوة 4:** أنشئ قائمة بجميع تقارير الاستبعاد وحولها لتمثيل `JSON` منظم عبر `json.dumps(..., indent=2)`.
 

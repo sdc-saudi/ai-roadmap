@@ -2,10 +2,10 @@
 
 ---
 
-# مشروع المستوى المتوسط — `Benchmark 3 models with tuning` | مقارنة معيارية لـ 3 نماذج مع الضبط
+# مشروع المستوى المتوسط — `Benchmark 3 models with tuning` | مقارنة معيارية لثلاثة نماذج مع الضبط
 
 > **المسار:** تعلّم الآلة (`Machine Learning`) · **المستوى:** المستوى المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** `AWS Certified AI Practitioner` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [AWS Certified AI Practitioner (AIF-C01)](https://aws.amazon.com/certification/certified-ai-practitioner/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -13,7 +13,7 @@
 
 اختيار النموذج الأفضل في المشاريع الاحترافية لا يتم بالحدس؛ بل عبر **مقارنة معيارية عادلة (`Apples-to-Apples Benchmark`)** تختبر عدة عائلات من النماذج على نفس طيّات التحقق المتقاطع، مع قياس الترتيب (`ROC-AUC`) وجودة الاحتمال (`Brier Score`) وزمن التنفيذ.
 
-يقارن هذا المشروع `3` عائلات خوارزمية مبنية من الصفر (`LogisticRegression`, `RandomForest`, `GradientBoosting`) على طيّات `4-Fold Stratified CV` متطابقة ويصدر لوحة ترتيب (`Leaderboard`) لاختيار الفائز.
+يقارن هذا المشروع `3` عائلات خوارزمية مبنية من الصفر (`LogisticRegression`، و`RandomForest`، و`GradientBoosting`) على طيّات `4-Fold Stratified CV` متطابقة ويصدر لوحة ترتيب (`Leaderboard`) لاختيار الفائز.
 
 ---
 

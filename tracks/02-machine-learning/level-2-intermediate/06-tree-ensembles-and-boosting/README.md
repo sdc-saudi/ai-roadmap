@@ -32,7 +32,7 @@
 
 1. فهم بناء شجرة القرار (`RegressionTree`) باختيار نقطة القطع المثلى لتقليل خطأ التربيع (`SSE`).
 2. بناء غابة عشوائية (`RandomForestClassifier`) تعتمد على التمهيد العشوائي وانتقاء مجموعة فرعية من الخصائص (`max_features`).
-3. تنفيذ التعزيز التدرجي (`GradientBoostingClassifier`) عبر تحديث احتمالات `Log-Odds` خطوة بخطوة بـ `Learning Rate`.
+3. تنفيذ التعزيز التدرجي (`GradientBoostingClassifier`) عبر تحديث احتمالات `Log-Odds` خطوة بخطوة بمعدل التعلّم (`Learning Rate`).
 4. مقارنة شجرة واحدة ضحلة أمام الغابة العشوائية والتعزيز التدرجي على بيانات غير خطية.
 
 ---
@@ -48,16 +48,16 @@ flowchart LR
     DATA --> GB1["Tree 1 (تتعلّم النمط العام)"]
     GB1 --> RES1["حساب البواقي (y - p)"]
     RES1 --> GB2["Tree 2 (تصحّح أخطاء Tree 1)"]
-    GB2 --> SUM["مجموع مرجّح بـ lr -> خفض Bias"]
+    GB2 --> SUM["مجموع مرجّح بمعامل التعلم (lr) -> خفض Bias"]
 ```
 
 ### مقارنة المعاملات والسلوك
 
 | النموذج | آلية العمل | أهم معاملات الضبط | الخطر الرئيسي |
 | :--- | :--- | :--- | :--- |
-| `Single Tree` | تقسيم هرمي واحد | `max_depth`, `min_samples_split` | حساسية عالية لتغير البيانات (`High Variance`) |
-| `Random Forest` | أشجار متوازية مستقلة | `n_estimators`, `max_features`, `max_depth` | بطء الاستدلال مع المئات من الأشجار العميقة |
-| `Gradient Boosting` | أشجار متتابعة على البواقي | `n_estimators`, `lr`, `max_depth (2-4)` | فرط التخصيص إذا زادت الأشجار دون تقليص `lr` |
+| `Single Tree` | تقسيم هرمي واحد | `max_depth`، و`min_samples_split` | حساسية عالية لتغير البيانات (`High Variance`) |
+| `Random Forest` | أشجار متوازية مستقلة | `n_estimators`، و`max_features`، و`max_depth` | بطء الاستدلال مع المئات من الأشجار العميقة |
+| `Gradient Boosting` | أشجار متتابعة على البواقي | `n_estimators`، و`lr`، و`max_depth (2-4)` | فرط التخصيص إذا زادت الأشجار دون تقليص `lr` |
 
 ### أبرز الأخطاء الشائعة في الواقع
 
@@ -82,7 +82,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-ينفّذ المثال ثلاثة نماذج كاملة من الصفر ببايثون القياسية (`RegressionTree`, `RandomForestClassifier`, `GradientBoostingClassifier`) على مسألة تصنيف غير خطية لإبراز التفوق الكاسح للمجمّعات على الشجرة المفردة.
+ينفّذ المثال ثلاثة نماذج كاملة من الصفر ببايثون القياسية (`RegressionTree`، و`RandomForestClassifier`، و`GradientBoostingClassifier`) على مسألة تصنيف غير خطية لإبراز التفوق الكاسح للمجمّعات على الشجرة المفردة.
 
 1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:

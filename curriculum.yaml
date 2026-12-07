@@ -106,7 +106,7 @@ station_zero:
         - number: 8
           slug: 08-numpy-and-pandas
           title_en: NumPy & Pandas
-          title_ar: التعامل مع البيانات بـ NumPy و Pandas
+          title_ar: التعامل مع البيانات باستخدام NumPy وPandas
           skills: [Arrays, frames, cleaning]
           format: colab_notebook
           estimated_minutes: 60
@@ -575,7 +575,7 @@ tracks:
         project:
           slug: project-benchmark-3-models-tuning
           title_en: Benchmark 3 models with tuning
-          title_ar: مقارنة معيارية لـ 3 نماذج مع الضبط
+          title_ar: مقارنة معيارية لثلاثة نماذج مع الضبط
           status: ready
         certification:
           name: "AWS Certified AI Practitioner (AIF-C01)"
@@ -733,7 +733,7 @@ tracks:
     station_count: 20
     target_phase: Phase 3
     status: ready
-    summary_ar: فهم وتطبيق الشبكات العصبية العميقة بـ PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
+    summary_ar: فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
     next_tracks: [04-nlp-generative-ai, 06-computer-vision]
     levels:
       - slug: level-1-beginner
@@ -1065,7 +1065,7 @@ tracks:
     station_count: 20
     target_phase: Phase 4
     status: ready
-    summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بـ LoRA واختبارات الهلوسة والسلامة.
+    summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA واختبارات الهلوسة والسلامة.
     next_tracks: [01-ai-engineering, 03-deep-learning]
     levels:
       - slug: level-1-beginner
@@ -1657,7 +1657,7 @@ tracks:
     station_count: 20
     target_phase: Phase 4
     status: ready
-    summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية-اللغة حتى النشر الفوري على الطرفية (Edge).
+    summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية واللغة حتى النشر الفوري على الطرفية (Edge).
     next_tracks: [03-deep-learning, 04-nlp-generative-ai]
     levels:
       - slug: level-1-beginner
@@ -2231,7 +2231,7 @@ tracks:
           name: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)"
           url: https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/
           status: verified
-          note_ar: "إعداد ونمذجة البيانات وبناء لوحات الأعمال الاحترافية بـ Power BI"
+          note_ar: "إعداد ونمذجة البيانات وبناء لوحات الأعمال الاحترافية باستخدام Power BI"
       - slug: level-4-professional
         number: 4
         title_ar: المستوى المحترف
@@ -2311,7 +2311,7 @@ tracks:
           name: "Google Advanced Data Analytics Certificate"
           url: https://grow.google/certificates/advanced-data-analytics/
           status: verified
-          note_ar: "شهادة متقدمة في الإحصاء الاستدلالي والنمذجة التنبؤية بـ Python"
+          note_ar: "شهادة متقدمة في الإحصاء الاستدلالي والنمذجة التنبؤية بلغة Python"
 
   - number: 8
     slug: 08-mlops-deployment
@@ -2321,7 +2321,7 @@ tracks:
     station_count: 20
     target_phase: Phase 5
     status: ready
-    summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI و Docker و CI/CD ومراقبة الانحراف وعمليات LLMOps.
+    summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI وDocker وCI/CD ومراقبة الانحراف وعمليات LLMOps.
     next_tracks: [01-ai-engineering]
     levels:
       - slug: level-1-beginner

@@ -5,7 +5,7 @@
 # مشروع المستوى المبتدئ — `Dockerized model API` | واجهة برمجة لنموذج داخل حاوية Docker
 
 > **المسار:** النشر وعمليات التعلّم الآلي (`MLOps & AI Deployment`) · **المستوى:** المبتدئ (`Beginner`)  
-> **الشهادة المقترحة بعد الإنجاز:** `GitHub Foundations GH-900` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [GitHub Foundations (GH-900)](https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -29,7 +29,7 @@ flowchart LR
 
 ## 3. المتطلبات الأساسية (Core Requirements)
 
-1. **فحص الجاهزية والبيئة:** التحقق من متغيرات التشغيل (`APP_ENV`, `PORT`) ومطابقة بصمة `SHA-256` للنموذج قبل تحويل `/ready` إلى `200 OK`.
+1. **فحص الجاهزية والبيئة:** التحقق من متغيرات التشغيل (`APP_ENV` و`PORT`) ومطابقة بصمة `SHA-256` للنموذج قبل تحويل `/ready` إلى `200 OK`.
 2. **واجهة REST محصّنة:** توفير مسارات `/health` و`/ready` و`/predict` مع التحقق الصارم من المخطط (`422` للمدخلات الخاطئة و`503` قبل الجاهزية).
 3. **حاوية إنتاجية آمنة:** ملف `Dockerfile` متعدد المراحل بمستخدم غير جذري، ترتيب طبقات يحفظ الذاكرة، عدم تضمين أسرار، و`HEALTHCHECK`.
 4. **الاختبارات الآلية والتوثيق:** تغطية اختبارات العقد والسلوك والحتمية وتشغيلها دون أخطاء.
@@ -41,7 +41,7 @@ flowchart LR
 يوفر مجلد [`starter/`](starter/) نقطة انطلاق عملية جاهزة للتشغيل والتطوير:
 - [`starter/README.md`](starter/README.md) — دليل التشغيل السريع وخطوات التطوير.
 - [`starter/model_api.py`](starter/model_api.py) — نواة الخدمة التحققية، عميل الاختبار داخل الذاكرة، وفحص الحاوية.
-- [`starter/Dockerfile.reference`](starter/Dockerfile.reference) — قالب `Dockerfile` متعدد المراحل جاهز للاستخدام الإنتاجي.
+- [`starter/Dockerfile.reference`](starter/Dockerfile.reference) — ملف `Dockerfile` مرجعي متعدد المراحل جاهز للاستخدام الإنتاجي.
 
 ---
 

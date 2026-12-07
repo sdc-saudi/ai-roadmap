@@ -31,7 +31,7 @@
 1. اكتشاف المفاتيح المسربة عبر **التعابير النمطية (`Regex`)** و**مقياس إنتروبيا شانون (`Shannon Entropy`)** لالتقاط الرموز العشوائية غير المعنونة.
 2. بناء **مخزن أسرار (`SecretVault`)** يتحقق من عمر المفتاح ويرفض المفاتيح منتهية الصلاحية وفق **سياسة التدوير (`Key Rotation Age`)**.
 3. تطبيق **وسيط تنقيح تلقائي للسجلات (`Log Redaction Middleware`)** يمسح أي مفتاح أو كلمة مرور من السجلات المتداخلة (`Nested JSON Logs`) قبل الكتابة.
-4. حظر الإطلاق في بوابة الـ CI عند اكتشاف أي سر مكشوف في الكود أو الإعدادات.
+4. حظر الإطلاق في بوابة التكامل المستمر (`CI`) عند اكتشاف أي سر مكشوف في الكود أو الإعدادات.
 
 ---
 
@@ -41,12 +41,9 @@
 
 ```mermaid
 flowchart LR
-    CODE["Code / Config Diff"] --> SCN["1. Regex + Entropy Scanner
-فحص التسريب قبل الدمج"]
-    VLT["2. Env / Vault Loader
-التحقق من عمر التدوير <= 90d"] --> APP["ML Service Runtime"]
-    APP --> MID["3. Log Redaction Middleware
-تنقيح الأسرار المتداخلة"]
+    CODE["Code / Config Diff"] --> SCN["1. Regex + Entropy Scanner<br/>فحص التسريب قبل الدمج"]
+    VLT["2. Env / Vault Loader<br/>التحقق من عمر التدوير <= 90d"] --> APP["ML Service Runtime"]
+    APP --> MID["3. Log Redaction Middleware<br/>تنقيح الأسرار المتداخلة"]
     MID --> LOG["Safe JSON Telemetry"]
 ```
 

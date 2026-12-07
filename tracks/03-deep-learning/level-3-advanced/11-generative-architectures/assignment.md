@@ -10,7 +10,7 @@
 1. **الخطوة 1:** شغّل [`examples/vae_and_diffusion_basics.py`](examples/vae_and_diffusion_basics.py) وتفحّص جدول تغيّر `signal` و`noise` عبر الزمن.
 2. **الخطوة 2:** اكتب دالة `cosine_alpha_bar(t, T, s=0.008)` وفق صيغة `Nichol & Dhariwal`: `f(t) = cos(((t/T + s) / (1 + s)) * pi / 2)^2` ثم التطبيع على `f(0)`.
 3. **الخطوة 3:** قارن قيم `alpha_bar` عند منتصف المسار (`t = 50`) ونهايته (`t = 99`) بين الجدول الخطي وجدول `Cosine`.
-4. **الخطوة 4:** اختبر جدولة `beta_warmup` لـ `VAE ELBO` بتغيير `beta` من `0.0` إلى `1.0` وقارن `total_loss`.
+4. **الخطوة 4:** اختبر جدولة `beta_warmup` لدالة خسارة `VAE ELBO` بتغيير `beta` من `0.0` إلى `1.0` وقارن `total_loss`.
 
 ---
 

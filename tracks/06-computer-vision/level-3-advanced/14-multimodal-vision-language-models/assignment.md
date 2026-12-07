@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/clip_zero_shot_vlm.py`](examples/clip_zero_shot_vlm.py) ولاحظ احتمالات التصنيف الصفري بالإنجليزية والعربية.
-2. **الخطوة 2:** أضف دالة `ensemble_text_embedding(templates)` التي تحسب `encode_text_clip` لقائمة قوالب، ثم تحسب متوسطها وتعيد تطبيعه بـ `l2_normalize`.
+2. **الخطوة 2:** أضف دالة `ensemble_text_embedding(templates)` التي تحسب `encode_text_clip` لقائمة قوالب، ثم تحسب متوسطها وتعيد تطبيعه بدالة `l2_normalize`.
 3. **الخطوة 3:** أضف دالة `search_images_by_text(query, image_bank)` التي تقارن متجه الاستعلام النصي بمجموعة مشاهد مفهرسة وترتبها تنازلياً حسب التشابه.
 4. **الخطوة 4:** مرّر الاستعلام `"غابة green nature"` وتحقق من عودة صورة `"green_forest"` في المرتبة الأولى.
 

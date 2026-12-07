@@ -27,7 +27,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. انسخ دالة `accuracy(y_te, gb.predict_proba(X_te))` داخل حلقة الـ `lr` لطباعة جدول مقارنة سريع.
+1. انسخ دالة `accuracy(y_te, gb.predict_proba(X_te))` داخل حلقة معامل التعلّم `lr` لطباعة جدول مقارنة سريع.
 
 </details>
 

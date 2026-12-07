@@ -64,7 +64,7 @@ class MCPServer:
 
         req_id = req.get("id")
         method = req["method"]
-        params = req.get("params") or {}
+        params = {} if req.get("params") is None else req.get("params")
         if not isinstance(params, dict):
             return self._err(req_id, -32602, "params must be an object")
 

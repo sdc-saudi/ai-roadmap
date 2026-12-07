@@ -5,7 +5,7 @@
 # مشروع المستوى المبتدئ — `Predictive model with leakage-safe split` | نموذج تنبؤي بتقسيم آمن من التسرب
 
 > **المسار:** تعلّم الآلة (`Machine Learning`) · **المستوى:** المستوى المبتدئ (`Beginner`)  
-> **الشهادة المقترحة بعد الإنجاز:** `IBM SkillsBuild AI credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [IBM SkillsBuild AI Credential](https://skillsbuild.org/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

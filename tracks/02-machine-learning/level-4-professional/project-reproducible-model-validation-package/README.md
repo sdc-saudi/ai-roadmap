@@ -5,7 +5,7 @@
 # مشروع المستوى المحترف — `Reproducible model validation package` | حزمة تحقق قابلة للتكرار للنماذج
 
 > **المسار:** تعلّم الآلة (`Machine Learning`) · **المستوى:** المستوى المحترف (`Professional`)  
-> **الشهادة المقترحة بعد الإنجاز:** `Google Professional ML Engineer` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 
@@ -53,8 +53,8 @@ flowchart LR
 | المعيار | الوزن | الوصف |
 | :--- | :---: | :--- |
 | **التكرار الحتمي ومنع التسرب** | 25% | تطابق إعادة التشغيل وبصمة `SHA-256` وفحص `zero_leakage` |
-| **بوابات الجودة والمعايرة والزمن** | 25% | قياس `ROC-AUC`, `Brier Score`, و`p95_latency_ms` آلياً |
-| **تدقيق العدالة والمتانة والانحراف** | 25% | قياس `TPR Gap`, `noise_flip_rate`, و`max_psi_drift` |
+| **بوابات الجودة والمعايرة والزمن** | 25% | قياس `ROC-AUC`، و`Brier Score`، و`p95_latency_ms` آلياً |
+| **تدقيق العدالة والمتانة والانحراف** | 25% | قياس `TPR Gap`، و`noise_flip_rate`، و`max_psi_drift` |
 | **تصميم الحزمة والاختبارات والتوثيق** | 25% | واجهات نظيفة وتغطية حالات الرفض والقبول في `starter/` |
 
 ---
@@ -62,7 +62,7 @@ flowchart LR
 ## 6. الخطوة التالية بعد إتمام المسار
 
 تهانينا بإتمام **مسار تعلّم الآلة (`Machine Learning`)**! لمتابعة التعمق التخصصي في الخريطة:
-- [**المسار 03 — التعلّم العميق (`Deep Learning`)**](../../../03-deep-learning/README.md) — الشبكات العصبية العميقة والمحولات (`Transformers`) والتدريب الموزع بـ PyTorch.
+- [**المسار 03 — التعلّم العميق (`Deep Learning`)**](../../../03-deep-learning/README.md) — الشبكات العصبية العميقة والمحولات (`Transformers`) والتدريب الموزع بإطار `PyTorch`.
 - [**المسار 07 — علم البيانات والتحليل (`Data Science & Analytics`)**](../../../07-data-science-analytics/README.md) — تصميم التجارب (`A/B Testing`) والسرد القصصي بالبيانات وحوكمة المؤشرات.
 - راجع حالة الشهادات والتقدم في [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md) و[`PROGRESS-TRACKER.md`](../../../../PROGRESS-TRACKER.md).
 

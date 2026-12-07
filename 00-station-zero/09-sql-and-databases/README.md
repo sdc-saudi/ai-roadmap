@@ -8,7 +8,7 @@
 
 | البند | التفاصيل |
 | :--- | :--- |
-| **المجموعة** | حسب الحاجة (`As Needed` — أساسية لمسار `07` ومهمة لمسارات `01`, `02`, `08`) |
+| **المجموعة** | حسب الحاجة (`As Needed` — أساسية لمسار `07` ومهمة لمسارات `01`، `02`، `08`) |
 | **الصيغة** | دفتر Colab تفاعلي (`Colab Notebook` عبر `sqlite3` المدمج) |
 | **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
 | **المتطلب السابق** | [الوحدة 02 — أساسيات بايثون](../02-python/README.md) |
@@ -19,7 +19,7 @@
 
 ## 1. نبذة وأهمية الموضوع
 
-قبل بناء نموذج تنبؤ أو لوحة مؤشرات، توجد البيانات الحقيقية غالباً داخل **قواعد بيانات علائقية** (`PostgreSQL`, `SQLite`, `BigQuery`) وليس ملفات CSV جاهزة.  
+قبل بناء نموذج تنبؤ أو لوحة مؤشرات، توجد البيانات الحقيقية غالباً داخل **قواعد بيانات علائقية** (`PostgreSQL`، `SQLite`، `BigQuery`) وليس ملفات CSV جاهزة.  
 يمكّن إتقان استعلامات `SQL` النظيفة—وخاصة `JOIN`، و`GROUP BY`، و`CTEs (WITH)`، ودوال النوافذ `ROW_NUMBER()`—من استخراج البيانات بدقة من المصدر وتفادي أخطاء مضاعفة الصفوف أو ثغرات الحقن البرمجي (`SQL Injection`).
 
 ---
@@ -72,7 +72,7 @@ erDiagram
 | الخطأ الشائع | أثره على البيانات أو الأمن | الحل الصحيح |
 | :--- | :--- | :--- |
 | دمج جداول بعلاقة `1-to-Many` دون تجميع مسبق (`JOIN Fan-out`) | تتضاعف مبالغ المبيعات أو عدد المستخدمين وتنتج تقارير خاطئة | جمّع الجدول التفصيلي داخل CTE أولاً ثم اعمل `JOIN` |
-| وضع متغير داخل الاستعلام بـ `f"SELECT ... {city}"` | ثغرة **SQL Injection** خطيرة! | استخدم علامات الاستفهام المعلمية `cursor.execute(sql, (city,))` |
+| وضع متغير داخل الاستعلام عبر `f"SELECT ... {city}"` | ثغرة **SQL Injection** خطيرة! | استخدم علامات الاستفهام المعلمية `cursor.execute(sql, (city,))` |
 | استخدام `INNER JOIN` عند البحث عن عناصر غير نشطة | تختفي كل الصفوف التي ليس لها مطابقة في الجدول الثاني! | استخدم `LEFT JOIN` مع شرط `WHERE right_table.id IS NULL` |
 
 ---
@@ -84,8 +84,8 @@ erDiagram
 
 ### ب) مصادر إضافية مختارة
 - [SQLite Official Documentation](https://www.sqlite.org/lang.html) — مرجع خفيف ودقيق لصياغة SQL القياسية ودوال النوافذ.
-- [SQLBolt — Interactive SQL Lessons](https://sqlbolt.com/) — تمارين تفاعلية مباشرة في المتصفح من الصفر حتى الـ Joins والتجميع.
-- [Mode SQL Tutorial (Intermediate & Window Functions)](https://mode.com/sql-tutorial/) — شروحات تطبيقية ممتازة لـ `CTEs` و`Window Functions`.
+- [SQLBolt — Interactive SQL Lessons](https://sqlbolt.com/) — تمارين تفاعلية مباشرة في المتصفح من الصفر حتى عمليات الدمج (Joins) والتجميع.
+- [Mode SQL Tutorial (Intermediate & Window Functions)](https://mode.com/sql-tutorial/) — شروحات تطبيقية ممتازة لاستعلامات `CTEs` ودوال النوافذ (`Window Functions`).
 
 ---
 
@@ -102,7 +102,7 @@ python3 examples/sdc_analytics_sql.py
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-اكتب 3 استعلامات تحليلية حقيقية (`Completion Rate`, `LEFT JOIN Inactive Users`, `Top-2 Courses via ROW_NUMBER`) في 25 دقيقة عبر:
+اكتب 3 استعلامات تحليلية حقيقية (`Completion Rate`، `LEFT JOIN Inactive Users`، `Top-2 Courses via ROW_NUMBER`) في 25 دقيقة عبر:
 - 📄 **[افتح ملف الواجب الخفيف هنا (`assignment.md`)](assignment.md)**
 
 ---

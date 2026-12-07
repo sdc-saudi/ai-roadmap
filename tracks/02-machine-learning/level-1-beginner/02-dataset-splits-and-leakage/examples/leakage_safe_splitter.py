@@ -45,8 +45,8 @@ def stratified_split(
     train: list[SampleRecord] = []
     val: list[SampleRecord] = []
     test: list[SampleRecord] = []
-    for grp in by_label.values():
-        items = list(grp)
+    for lbl in sorted(by_label):
+        items = list(by_label[lbl])
         rng.shuffle(items)
         n = len(items)
         n_test = int(round(n * test_ratio))

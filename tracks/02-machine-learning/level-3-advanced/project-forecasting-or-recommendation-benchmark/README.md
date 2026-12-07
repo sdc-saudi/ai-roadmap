@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Forecasting or recommendation benchmark` | مشروع معياري للتنبؤ أو التوصية
 
 > **المسار:** تعلّم الآلة (`Machine Learning`) · **المستوى:** المستوى المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** `AWS ML Engineer Associate` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [AWS Certified Machine Learning Engineer – Associate (MLA-C01)](https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/tool_calling_dispatcher.py`](examples/tool_calling_dispatcher.py) وتتبع رسائل `ToolResult` لكل من الحالات السليمة والخاطئة.
 2. **الخطوة 2:** أضف دالة `estimate_retry_wait(attempt: int, base_seconds: float = 1.5)` ترفض `attempt < 1`.
-3. **الخطوة 3:** سجّل الدالة في `build_default_registry()` واختبر استدعاءها بـ `JSON` سليم وبمعامل `attempt=0`.
+3. **الخطوة 3:** سجّل الدالة في `build_default_registry()` واختبر استدعاءها بصيغة `JSON` سليمة وبمعامل `attempt=0`.
 
 ---
 

@@ -42,7 +42,7 @@
 ```mermaid
 flowchart LR
     LB["Load Balancer<br/>Active Traffic"] -->|"100% Initially"| BLUE["Blue Revision (v1)<br/>2 Ready Replicas"]
-    NEW["Green Revision (v2)<br/>Booting..."] --> PROBEReadiness Probe<br/>/ready == 200?
+    NEW["Green Revision (v2)<br/>Booting..."] --> PROBE{"Readiness Probe<br/>/ready == 200?"}
     PROBE -- "Pass" --> SW["Switch Traffic 100% -> Green<br/>0 Dropped Requests"]
     PROBE -- "Fail" --> ABORT["Abort Rollout -> Keep 100% on Blue"]
 ```

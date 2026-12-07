@@ -8,14 +8,14 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/ci_gate_check.py`](examples/ci_gate_check.py) وتفحّص الفحوصات الأربع على [`examples/Dockerfile.reference`](examples/Dockerfile.reference).
-2. **الخطوة 2:** أضف قاعدة جديدة داخل `audit_dockerfile()` تتحقق من أن `COPY requirements.txt` يأتي **قبل** `COPY app/` أو `COPY . .` لتحسين سرعة بناء الصورة في الـ CI.
+2. **الخطوة 2:** أضف قاعدة جديدة داخل `audit_dockerfile()` تتحقق من أن `COPY requirements.txt` يأتي **قبل** `COPY app/` أو `COPY . .` لتحسين سرعة بناء الصورة في التكامل المستمر (`CI`).
 3. **الخطوة 3:** أنشئ سلسلة `Dockerfile` تجريبية تنسخ التطبيق بالكامل قبل تثبيت المتطلبات، وتأكد من كشف المدقق لهذا الخطأ.
 
 ---
 
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
-- [ ] [`examples/Dockerfile.reference`](examples/Dockerfile.reference) يجتاز المدقق الجديد بـ `0` ملاحظات.
+- [ ] [`examples/Dockerfile.reference`](examples/Dockerfile.reference) يجتاز المدقق الجديد دون أي ملاحظات (`0`).
 - [ ] يتم كشف وجود مفاتيح سرية أو تشغيل بصلاحية `root` أو غياب `HEALTHCHECK`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
@@ -27,7 +27,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. يمكنك تحديد موقع أول ظهور لـ `COPY requirements` وموقع أول `pip install` باستخدام `enumerate(lines)` والتأكد من أن فهرس `requirements` أصغر من فهرس `COPY app/` أو `COPY .`.
+1. يمكنك تحديد موقع أول ظهور للأمر `COPY requirements` وموقع أول `pip install` باستخدام `enumerate(lines)` والتأكد من أن فهرس `requirements` أصغر من فهرس `COPY app/` أو `COPY .`.
 
 </details>
 

@@ -16,7 +16,7 @@
 
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
-- [ ] احتساب `mean_e2e_lag_ms` بدقة وبقاء قيمتها أقل في وضع `bounded_2_drop_oldest` مقارنة بـ `unbounded_fifo`.
+- [ ] احتساب `mean_e2e_lag_ms` بدقة وبقاء قيمتها أقل في وضع `bounded_2_drop_oldest` مقارنة بسياسة `unbounded_fifo`.
 - [ ] إثبات أن `drop_oldest=True` يلتقط الإطار الأخير في السلسلة بتأخير أقل من `drop_newest`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash

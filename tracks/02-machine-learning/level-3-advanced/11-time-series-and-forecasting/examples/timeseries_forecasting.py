@@ -44,6 +44,8 @@ def holt_winters_additive(
     gamma: float = 0.25,
 ) -> list[float]:
     """Additive Holt-Winters (level + trend + seasonality)."""
+    if season <= 0 or len(train) < 2 * season:
+        raise ValueError("train must contain at least two full seasons with season > 0.")
     init_level = statistics.mean(train[:season])
     init_trend = (statistics.mean(train[season : 2 * season]) - init_level) / season
     seasonals = [train[i] - init_level for i in range(season)]

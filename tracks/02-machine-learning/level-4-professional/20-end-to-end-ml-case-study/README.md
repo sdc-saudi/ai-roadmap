@@ -21,7 +21,7 @@
 
 تربط هذه المحطة الختامية جميع مهارات المسار من المحطة `01` إلى `19` داخل دراسة حالة واقعية متكاملة: **التنبؤ بتسرب عملاء خدمة سحابية (`B2B SaaS Customer Churn`)**.
 
-يمر النظام بـ `7` مراحل متسلسلة ومنضبطة: صياغة المشكلة ومصفوفة التكلفة، تقسيم المجموعات الآمن، المعالجة داخل حيز التدريب فقط، المقارنة أمام خط الأساس، تحسين عتبة التكلفة، تفسير الأهمية وتدقيق الشرائح، وبصمة البيانات.
+يمر النظام عبر سبع مراحل متسلسلة ومنضبطة: صياغة المشكلة ومصفوفة التكلفة، تقسيم المجموعات الآمن، المعالجة داخل حيز التدريب فقط، المقارنة أمام خط الأساس، تحسين عتبة التكلفة، تفسير الأهمية وتدقيق الشرائح، وبصمة البيانات.
 
 ---
 
@@ -32,7 +32,7 @@
 1. ربط كافة مراحل دورة حياة تعلّم الآلة (`Framing -> Split -> Prep -> Train -> Threshold -> Explain -> Audit`) في نظام واحد.
 2. تطبيق تقسيم المجموعات الآمن (`Train / Calibration / Test`) مع التحقق من انعدام تداخل العملاء.
 3. موازنة تكلفة فقدان العميل (`FN=120`) مقابل تكلفة عرض الاحتفاظ (`FP=15`) عند اختيار العتبة.
-4. توليد تقرير تدقيق يشمل `dataset_sha`, `ROC-AUC`, `Permutation Importance`, ودقة الشرائح (`SMB` vs `Enterprise`).
+4. توليد تقرير تدقيق يشمل `dataset_sha`، و`ROC-AUC`، و`Permutation Importance`، ودقة الشرائح (`SMB` vs `Enterprise`).
 
 ---
 
@@ -46,7 +46,7 @@ flowchart LR
     S2 --> S3["3. Train-Only Scaling"]
     S3 --> S4["4. Model vs Dummy Baseline"]
     S4 --> S5["5. Cost-Optimal Threshold (Cal Set)"]
-    S5 --> S6["6. Permutation Imp + Segment Audit"]
+    S5 --> S6["6. Permutation Imp + Segment Audit + SHA-256"]
 ```
 
 ### قائمة المراجعة المعمارية للحالة الدراسية
@@ -73,7 +73,7 @@ flowchart LR
 - [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
 
 ### ب) مصادر إضافية مختارة
-- [Google — Rules of Machine Learning (End-to-End Best Practices)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية الـ 43 لبناء أنظمة تعلّم آلة ناضجة من الفكرة إلى المراقبة.
+- [Google — Rules of Machine Learning (End-to-End Best Practices)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية الثلاث والأربعون لبناء أنظمة تعلّم آلة ناضجة من الفكرة إلى المراقبة.
 - [Made With ML — End-to-End ML Systems](https://madewithml.com/) — منهجية هندسية شاملة لدمج البيانات والتدريب والاختبار والتقييم.
 
 ---
@@ -98,7 +98,7 @@ flowchart LR
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] تتبّع كل مرحلة من المراحل الست في دراسة الحالة دون أي تسرب بيانات.
+- [ ] تتبّع كل مرحلة من المراحل المتكاملة في دراسة الحالة دون أي تسرب بيانات.
 - [ ] التحقق من توافق العتبة الاقتصادية مع مصفوفة التكلفة المعرّفة.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/e2e_churn_case_study.py`](examples/e2e_churn_case_study.py) وإتمام [`assignment.md`](assignment.md)، ثم الانتقال إلى [**المشروع الختامي للمسار**](../project-reproducible-model-validation-package/README.md).
 

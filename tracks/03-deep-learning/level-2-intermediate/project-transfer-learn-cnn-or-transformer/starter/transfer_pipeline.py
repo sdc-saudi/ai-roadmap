@@ -76,9 +76,10 @@ def run_experiment(mode: str, epochs: int = 35) -> dict[str, float | str | int]:
             err = p - y
             model.head_b -= lr_h * err
             for i in range(len(model.head_w)):
+                old_w = model.head_w[i]
                 model.head_w[i] -= lr_h * err * feats[i]
                 if eff_f > 0.0:
-                    grad_scale = err * model.head_w[i] * (1.0 - feats[i] ** 2)
+                    grad_scale = err * old_w * (1.0 - feats[i] ** 2)
                     model.filters[i][1] -= eff_f * grad_scale * 0.5
 
     correct, loss = 0, 0.0

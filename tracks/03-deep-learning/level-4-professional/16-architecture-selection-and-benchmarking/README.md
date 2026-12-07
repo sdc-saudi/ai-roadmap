@@ -70,7 +70,7 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [PyTorch Tutorials — PyTorch Profiler Recipe](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الطريقة القياسية لتتبع زمن وذاكرة كل عامل داخل `PyTorch`.
-- [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — تحليل المفاضلة بين التحيز الاستقرائي للـ `CNN` ومرونة `Transformer` عبر حجم البيانات.
+- [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — تحليل المفاضلة بين التحيز الاستقرائي في الشبكات الالتفافية (`CNN`) ومرونة معمارية `Transformer` عبر حجم البيانات.
 
 ---
 

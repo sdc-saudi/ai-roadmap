@@ -55,7 +55,7 @@ flowchart LR
 | 09 | [البيانات غير المتوازنة ومعايرة الاحتمالات — **Imbalanced data and calibration**](level-2-intermediate/09-imbalanced-data-and-calibration/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/notebook.ipynb) | ✅ متاح |
 | 10 | [قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis**](level-2-intermediate/10-explainability-and-error-analysis/README.md) | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/notebook.ipynb) | ✅ متاح |
 
-> 🏁 **مشروع المستوى المتوسط:** [مقارنة معيارية لـ 3 نماذج مع الضبط — **Benchmark 3 models with tuning**](level-2-intermediate/project-benchmark-3-models-tuning/README.md)  
+> 🏁 **مشروع المستوى المتوسط:** [مقارنة معيارية لثلاثة نماذج مع الضبط — **Benchmark 3 models with tuning**](level-2-intermediate/project-benchmark-3-models-tuning/README.md)  
 > 🎓 **الشهادة المقترحة:** [AWS Certified AI Practitioner (AIF-C01)](https://aws.amazon.com/certification/certified-ai-practitioner/) (✅ موثّقة)
 
 ---
@@ -92,5 +92,5 @@ flowchart LR
 
 ## مسارات مقترحة للمتابعة بعد الإتمام
 
-- [**المسار 03 — التعلّم العميق (Deep Learning)**](../03-deep-learning/README.md) — فهم وتطبيق الشبكات العصبية العميقة بـ PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
+- [**المسار 03 — التعلّم العميق (Deep Learning)**](../03-deep-learning/README.md) — فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
 - [**المسار 07 — علم البيانات والتحليل (Data Science & Analytics)**](../07-data-science-analytics/README.md) — تحويل البيانات الخام إلى قرارات أعمال واضحة عبر SQL وبايثون وتصميم التجارب (A/B Testing) والسرد القصصي بالبيانات وحوكمة المؤشرات.

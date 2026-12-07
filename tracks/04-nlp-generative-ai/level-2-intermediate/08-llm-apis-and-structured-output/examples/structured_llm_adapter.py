@@ -65,7 +65,7 @@ def validate_nlp_schema(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(data["entities"], list) or not all(isinstance(x, str) for x in data["entities"]):
         raise ValueError("Field 'entities' must be a list of strings")
     conf = data["confidence"]
-    if not isinstance(conf, (int, float)) or not (0.0 <= float(conf) <= 1.0):
+    if isinstance(conf, bool) or not isinstance(conf, (int, float)) or not (0.0 <= float(conf) <= 1.0):
         raise ValueError(f"Confidence out of range [0, 1]: {conf}")
     if not isinstance(data["summary"], str) or not data["summary"].strip():
         raise ValueError("Field 'summary' must be a non-empty string")

@@ -60,12 +60,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تحسين الكفاءة والتكلفة في تطبيقات الـ LLM.
+- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تحسين الكفاءة والتكلفة في تطبيقات النماذج اللغوية (`LLM`).
 - [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — اختيار النماذج المناسبة لمراحل السلسلة المختلفة.
 
 ### ب) مصادر إضافية مختارة
 - [OpenAI — Prompt Caching & Latency Optimization](https://platform.openai.com/docs/guides/prompt-caching) — تقليل تكلفة وزمن معالجة البادئات المتكررة.
-- [Redis — Semantic Caching Architecture](https://redis.io/glossary/semantic-caching/) — مبادئ تصميم الذاكرة المؤقتة الدلالية وإدارة الـ TTL.
+- [Redis — Semantic Caching Architecture](https://redis.io/glossary/semantic-caching/) — مبادئ تصميم الذاكرة المؤقتة الدلالية وإدارة مدة الصلاحية (`TTL`).
 
 ---
 
@@ -83,7 +83,7 @@ flowchart LR
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — اختبار انتهاء TTL ومنع التسرب بين الأدوار (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — اختبار انتهاء `TTL` وإضافة تجاوز الكاش للاستعلامات اللحظية (`assignment.md`)](assignment.md)**
 
 ---
 

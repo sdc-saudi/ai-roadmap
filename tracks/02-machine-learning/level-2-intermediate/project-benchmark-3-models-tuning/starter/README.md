@@ -1,6 +1,6 @@
 # Starter Kit — Benchmark 3 models with tuning
 
-منصة مقارنة معيارية (`Benchmark Suite`) لتقييم 3 عائلات نماذج (`Logistic`, `RandomForest`, `GradientBoosting`) على طيّات تحقق متطابقة ببايثون القياسية.
+منصة مقارنة معيارية (`Benchmark Suite`) لتقييم 3 عائلات نماذج (`Logistic`، و`RandomForest`، و`GradientBoosting`) على طيّات تحقق متطابقة ببايثون القياسية.
 
 ## التشغيل السريع
 

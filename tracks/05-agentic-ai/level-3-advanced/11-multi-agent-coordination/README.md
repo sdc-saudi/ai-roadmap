@@ -28,7 +28,7 @@
 
 بنهاية هذه المحطة تكون الحصيلة العملية:
 
-1. تصميم معمارية `Supervisor + Specialists` (`Researcher`, `Coder`, `Reviewer`) بمسؤوليات معزولة.
+1. تصميم معمارية `Supervisor + Specialists` (`Researcher`، `Coder`، `Reviewer`) بمسؤوليات معزولة.
 2. تعريف عقد تسليم مهيكل (`HandoffMessage`) يوضح المرسل والمستقبل ورقم الجولة والحمولة.
 3. بناء حلقة مراجعة وتصحيح مقيدة بعدد جولات أقصى (`max_rounds`).
 4. التصعيد المنضبط (`escalated_max_rounds`) إذا فشل الفريق في استيفاء المعايير ضمن السقف.
@@ -83,7 +83,7 @@ flowchart TD
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يطبّق المثال منسّق `SupervisorCoordinator` يدير ثلاثة وكلاء (`Researcher`, `Coder`, `Reviewer`) مع جولة إصلاح تلقائية ثم اختبار تصعيد عند تجاوز سقف الجولات.
+يطبّق المثال منسّق `SupervisorCoordinator` يدير ثلاثة وكلاء (`Researcher`، `Coder`، `Reviewer`) مع جولة إصلاح تلقائية ثم اختبار تصعيد عند تجاوز سقف الجولات.
 
 1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:

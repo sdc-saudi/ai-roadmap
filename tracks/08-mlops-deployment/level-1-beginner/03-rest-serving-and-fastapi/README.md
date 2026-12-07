@@ -20,7 +20,7 @@
 ## 1. نبذة وأهمية الموضوع
 
 تحويل النموذج من دالة محلية إلى خدمة إنتاجية يبدأ بتعريف واجهة برمجة قياسية (**REST API**) تعتمد على عقد بيانات صارم (**Schema Validation**) وفصل واضح بين فحص الحياة (`Liveness`)، الجاهزية (`Readiness`)، والاستدلال (`Inference`).  
-نمط **FastAPI + Pydantic** يفرض فحص الأنواع قبل وصول المدخلات للنموذج، ويرد برموز حالة HTTP معيارية (`200 OK`, `422 Unprocessable Entity`, `503 Service Unavailable`) بدلاً من سقوط الخادم بأخطاء `500` غامضة.
+نمط **FastAPI + Pydantic** يفرض فحص الأنواع قبل وصول المدخلات للنموذج، ويرد برموز حالة HTTP معيارية (`200 OK` و`422 Unprocessable Entity` و`503 Service Unavailable`) بدلاً من سقوط الخادم بأخطاء `500` غامضة.
 
 ---
 
@@ -41,9 +41,9 @@
 
 ```mermaid
 flowchart LR
-    REQ["HTTP Request<br/>POST /predict"] --> RDYModel Loaded?
+    REQ["HTTP Request<br/>POST /predict"] --> RDY{"Model Loaded?"}
     RDY -- "No" --> S503["503 Service Unavailable"]
-    RDY -- "Yes" --> VALSchema Valid?<br/>4 finite floats
+    RDY -- "Yes" --> VAL{"Schema Valid?<br/>4 finite floats"}
     VAL -- "No" --> S422["422 Unprocessable Entity"]
     VAL -- "Yes" --> INF["Run Inference + Measure ms"]
     INF --> S200["200 OK (JSON Prediction)"]
@@ -74,13 +74,13 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [FastAPI Official Documentation — First Steps & Request Body](https://fastapi.tiangolo.com/tutorial/first-steps/) — المرجع الرسمي لتصميم المسارات والتوثيق التلقائي والتحقق من المدخلات.
-- [MDN Web Docs — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — الدليل المعياري لرموز الاستجابة `200`, `422`, `503` وتطبيقاتها.
+- [MDN Web Docs — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — الدليل المعياري لرموز الاستجابة `200` و`422` و`503` وتطبيقاتها.
 
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يبني السكربت موجّه REST يشبه بنية FastAPI بالكامل بمكتبات بايثون القياسية: يدير حالة الجاهزية (`/health`, `/ready`)، يتحقق من مخطط الطلب (`/predict`) مع رموز `200 / 422 / 503`، ويختبرها عبر عميل اختبارات داخل الذاكرة دون فتح أي منفذ شبكة.
+يبني السكربت موجّه REST يشبه بنية FastAPI بالكامل بمكتبات بايثون القياسية: يدير حالة الجاهزية (`/health` و`/ready`)، يتحقق من مخطط الطلب (`/predict`) مع رموز `200 / 422 / 503`، ويختبرها عبر عميل اختبارات داخل الذاكرة دون فتح أي منفذ شبكة.
 
 1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:

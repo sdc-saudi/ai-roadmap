@@ -20,8 +20,8 @@
 | كتابة ملف `README` واضح وتوثيق متطلبات إعادة التشغيل | `04` التوثيق والكتابة التقنية |
 | التفريق العملي بين AI وML وDL ودورة حياة النظام | `05` أساسيات الذكاء الاصطناعي |
 | حماية الخصوصية وقياس التحيز وأمن تطبيقات النماذج اللغوية | `06` الذكاء الاصطناعي المسؤول والأمن |
-| التعامل مع REST APIs وJSON والمصادقة (لمسارات التطبيق `01`, `05`, `08`) | `07` APIs & JSON |
-| تحليل البيانات والرسوم البيانية وSQL (لمسارات البيانات `02`, `07`) | `08` · `09` · `10` (حسب الحاجة) |
+| التعامل مع REST APIs وJSON والمصادقة (لمسارات التطبيق `01`، `05`، `08`) | `07` APIs & JSON |
+| تحليل البيانات والرسوم البيانية وSQL (لمسارات البيانات `02` و`07`) | `08` · `09` · `10` (حسب الحاجة) |
 
 ---
 
@@ -46,7 +46,7 @@
 
 | # | الوحدة | المهارات الأساسية | الصيغة | المدة | المصدر الأساسي | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :--- | :-: | :---: |
-| 08 | [التعامل مع البيانات بـ NumPy و Pandas — **NumPy & Pandas**](08-numpy-and-pandas/README.md) | `Arrays`, `frames`, `cleaning` | Colab Notebook | 60د | [Kaggle Learn](https://www.kaggle.com/learn) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/08-numpy-and-pandas/notebook.ipynb) | ✅ متاح |
+| 08 | [التعامل مع البيانات باستخدام NumPy وPandas — **NumPy & Pandas**](08-numpy-and-pandas/README.md) | `Arrays`, `frames`, `cleaning` | Colab Notebook | 60د | [Kaggle Learn](https://www.kaggle.com/learn) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/08-numpy-and-pandas/notebook.ipynb) | ✅ متاح |
 | 09 | [قواعد البيانات و SQL — **SQL & databases**](09-sql-and-databases/README.md) | `Queries`, `joins`, `data models` | Colab Notebook | 55د | [Microsoft Learn — Power BI & Data Modeling](https://learn.microsoft.com/ar-sa/training/powerplatform/power-bi) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/09-sql-and-databases/notebook.ipynb) | ✅ متاح |
 | 10 | [تصوير البيانات — **Data visualization**](10-data-visualization/README.md) | `Matplotlib`, `charts`, `storytelling` | Colab Notebook | 45د | [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/10-data-visualization/notebook.ipynb) | ✅ متاح |
 

@@ -9,6 +9,6 @@ python3 realtime_vision_app.py
 ```
 
 ## خطوات الإكمال الإنتاجي
-1. اربط دالة `RealtimeVisionApp.process_stream()` بمصدر فيديو فعلي (`RTSP / Camera`) عبر خيط قراءة مستقل.
+1. اربط دالة `RealtimeVisionApp.run_stream()` بمصدر فيديو فعلي (`RTSP / Camera`) عبر خيط قراءة مستقل.
 2. أضف تصدير مقاييس Prometheus/JSONL الدورية لمراقبة `queue_skips` و`p95_ms` لحظياً.
 3. أرفق بطاقة النموذج وسياسة خصوصية `PDPL` في مستودع المشروع قبل نشر الحاوية.

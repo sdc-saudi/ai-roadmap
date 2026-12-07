@@ -10,7 +10,7 @@
 1. **الخطوة 1:** شغّل [`examples/rest_serving_sim.py`](examples/rest_serving_sim.py) وراجع سلوك `/health` و`/ready` و`/predict` قبل تحميل النموذج وبعده.
 2. **الخطوة 2:** أضف مسار `POST /predict/batch` داخل `ModelServiceRouter.handle()` يستقبل قائمة `items` (بحد أقصى `16` عنصراً) ويتحقق من كل عنصر باستخدام `PredictRequest.model_validate()`.
 3. **الخطوة 3:** ارفض أي طلب دفعي فارغ أو يتجاوز `16` عنصراً برمز حالة `422`.
-4. **الخطوة 4:** أضف ترويسة `x-request-id` إلى `HTTPResponse.headers` في طلبات `/predict` و`/predict/batch` ثم اختبر المسار الجديد بـ `assert`.
+4. **الخطوة 4:** أضف ترويسة `x-request-id` إلى `HTTPResponse.headers` في طلبات `/predict` و`/predict/batch` ثم اختبر المسار الجديد باستخدام `assert`.
 
 ---
 

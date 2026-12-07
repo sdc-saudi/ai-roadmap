@@ -51,6 +51,9 @@ def calibrate_equal_opportunity_thresholds(
     thresholds: dict[str, float] = {}
     for g in sorted(set(groups)):
         pos_probs = [probs[i] for i in range(len(y_true)) if groups[i] == g and y_true[i] == 1]
+        if not pos_probs:
+            thresholds[g] = 0.5
+            continue
         best_t, best_err = 0.5, float("inf")
         for step in range(15, 85, 2):
             t = step / 100.0

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 
 PixelRGB = tuple[int, int, int]
@@ -87,13 +88,13 @@ def encode_ppm_p6(img: ImageRGB) -> bytes:
 
 def decode_ppm_p6(blob: bytes) -> ImageRGB:
     """Decode binary Netpbm PPM (P6) bytes back into an RGB grid."""
-    parts = blob.split(maxsplit=4)
-    if len(parts) < 5 or parts[0] != b"P6":
+    m = re.match(rb"^P6\s+(\d+)\s+(\d+)\s+(\d+)\s", blob)
+    if not m:
         raise ValueError("Invalid PPM P6 header.")
-    w, h, maxval = int(parts[1]), int(parts[2]), int(parts[3])
+    w, h, maxval = int(m.group(1)), int(m.group(2)), int(m.group(3))
     if maxval != 255:
         raise ValueError("Only 8-bit maxval=255 is supported.")
-    raw = parts[4]
+    raw = blob[m.end():]
     if len(raw) != w * h * 3:
         raise ValueError("Pixel payload size mismatch.")
     out: ImageRGB = []
@@ -117,11 +118,15 @@ def encode_pgm_p5(gray: ImageGray) -> bytes:
 
 def decode_pgm_p5(blob: bytes) -> ImageGray:
     """Decode binary Netpbm PGM (P5) bytes back into a grayscale grid."""
-    parts = blob.split(maxsplit=4)
-    if len(parts) < 5 or parts[0] != b"P5":
+    m = re.match(rb"^P5\s+(\d+)\s+(\d+)\s+(\d+)\s", blob)
+    if not m:
         raise ValueError("Invalid PGM P5 header.")
-    w, h = int(parts[1]), int(parts[2])
-    raw = parts[4]
+    w, h, maxval = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if maxval != 255:
+        raise ValueError("Only 8-bit maxval=255 is supported.")
+    raw = blob[m.end():]
+    if len(raw) != w * h:
+        raise ValueError("Pixel payload size mismatch.")
     return [[raw[r * w + c] for c in range(w)] for r in range(h)]
 
 

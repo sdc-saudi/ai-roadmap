@@ -1,14 +1,14 @@
 # الواجب الخفيف — `Data quality and lineage` | جودة البيانات وتتبع مصدرها (Lineage)
 
 > **المدة المقترحة:** 20 دقيقة · **المستوى:** المتقدم (`Advanced`)  
-> **الهدف:** إضافة دالة `publish_gate(results)` تمنع نشر اللوحة عند فشل أي اختبار حرج، مع التحقق من خلو الـ DAG من الحلقات الدائرية.
+> **الهدف:** إضافة دالة `publish_gate(results)` تمنع نشر اللوحة عند فشل أي اختبار حرج، مع التحقق من خلو رسم `DAG` من الحلقات الدائرية.
 
 ---
 
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/data_contracts_and_lineage.py`](examples/data_contracts_and_lineage.py) (أو [`notebook.ipynb`](notebook.ipynb) على Colab) وتتبع مخرجاته بالتفصيل.
-2. **الخطوة 2:** أضف دالة `assert_acyclic(self)` إلى `LineageDAG` تكتشف وتمنع إضافة دورة مثل `(A -> B -> A)` بـ `ValueError`.
+2. **الخطوة 2:** أضف دالة `assert_acyclic(self)` إلى `LineageDAG` تكتشف وتمنع إضافة دورة مثل `(A -> B -> A)` برفع `ValueError`.
 3. **الخطوة 3:** أضف دالة `publish_gate(results)` تعيد `'BLOCK_PUBLISH'` مع أسماء القواعد الفاشلة إذا لم تنجح جميع العقود.
 4. **الخطوة 4:** اختبر إضافة حافة دائرية متعمدة وتأكد من رفضها قبل استخدام الرسم.
 

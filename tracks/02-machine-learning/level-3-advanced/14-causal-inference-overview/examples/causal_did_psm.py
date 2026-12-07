@@ -27,6 +27,8 @@ def ipw_ate(y: list[float], t: list[int], prop: list[float]) -> float:
     """Horvitz-Thompson / Hajek stabilized Inverse Probability Weighting ATE."""
     w1_sum = sum(ti / e for ti, e in zip(t, prop))
     w0_sum = sum((1 - ti) / (1.0 - e) for ti, e in zip(t, prop))
+    if w1_sum == 0 or w0_sum == 0:
+        raise ValueError("Both treated and control samples are required for IPW.")
     ey1 = sum((ti * yi) / e for ti, yi, e in zip(t, y, prop)) / w1_sum
     ey0 = sum(((1 - ti) * yi) / (1.0 - e) for ti, yi, e in zip(t, y, prop)) / w0_sum
     return round(ey1 - ey0, 3)

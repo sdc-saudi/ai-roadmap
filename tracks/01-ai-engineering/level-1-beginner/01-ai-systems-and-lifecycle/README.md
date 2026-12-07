@@ -30,7 +30,7 @@
 
 1. التمييز بين **النموذج (`Model`)** كعنصر وحيد وبين **نظام الذكاء الاصطناعي (`AI System`)** متعدد الطبقات.
 2. تصميم خط معالجة معياري (`InputGuard → PromptBuilder → ModelAdapter → OutputValidator → TelemetryLogger`).
-3. تتبع دورة حياة تطبيقات الـ LLM من الصياغة والتجربة (`Offline Eval`) إلى الإطلاق والمراقبة (`Online Monitoring`).
+3. تتبع دورة حياة تطبيقات النماذج اللغوية (`LLM`) من الصياغة والتجربة (`Offline Eval`) إلى الإطلاق والمراقبة (`Online Monitoring`).
 4. فصل منطق النظام عن مزوّد النموذج باستخدام نمط `Adapter` ليسهل تبديل النماذج مستقبلاً.
 
 ---
@@ -61,7 +61,7 @@ flowchart LR
 
 | الخطأ الشائع | أثره في الإنتاج | كيف يتم تجنبه؟ |
 | :--- | :--- | :--- |
-| ربط كود التطبيق مباشرة بـ SDK مزوّد واحد | يصعب الانتقال لنموذج أرخص أو أسرع لاحقاً | تغليف استدعاء النموذج داخل `ModelAdapter` بواجهة موحدة |
+| ربط كود التطبيق مباشرة بحزمة التطوير (`SDK`) لمزوّد واحد | يصعب الانتقال لنموذج أرخص أو أسرع لاحقاً | تغليف استدعاء النموذج داخل `ModelAdapter` بواجهة موحدة |
 | إطلاق النظام قبل وجود مجموعة تقييم (`Eval Set`) | يستحيل معرفة هل تحسن التعديل أم أفسد حالات سابقة | إنشاء مجموعة حالات اختبار مصغرة من اليوم الأول |
 | غياب تسجيل الزمن والرموز (`Telemetry`) | مفاجآت في الفاتورة وبطء غير مفهوم للمستخدمين | تسجيل `latency_ms` و`tokens` و`status` لكل طلب |
 
@@ -75,13 +75,13 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [Anthropic — Building Effective Agents & AI Workflows](https://www.anthropic.com/research/building-effective-agents) — مرجع عملي لاختيار المعمارية البسيطة أولاً حول النماذج.
-- [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — قائمة الممارسات القياسية لنقل تطبيقات الـ LLM إلى الإنتاج.
+- [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — قائمة الممارسات القياسية لنقل تطبيقات النماذج اللغوية (`LLM`) إلى الإنتاج.
 
 ---
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يحتوي التطبيق على محاكٍ كامل لخط معالجة نظام ذكاء اصطناعي بطبقاته الخمس (`InputGuard`, `PromptBuilder`, `ModelAdapter`, `OutputValidator`, `TelemetryLogger`) يعمل مجاناً بوضع `Offline Mock` مع قابلية ربط نموذج حي عند توفير مفتاح API.
+يحتوي التطبيق على محاكٍ كامل لخط معالجة نظام ذكاء اصطناعي بطبقاته الخمس (`InputGuard`، و`PromptBuilder`، و`ModelAdapter`، و`OutputValidator`، و`TelemetryLogger`) يعمل مجاناً بوضع `Offline Mock` مع قابلية ربط نموذج حي عند توفير مفتاح API.
 
 1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:
@@ -93,7 +93,7 @@ flowchart LR
 
 ## 6. الواجب الخفيف (`assignment.md`)
 
-- 📄 **[الواجب الخفيف — إضافة مرحلة تدقيق وتحويل الإخفاقات (`assignment.md`)](assignment.md)**
+- 📄 **[الواجب الخفيف — بناء محوّل `StrictPriorityAdapter` وتشديد دالة `validate_output` (`assignment.md`)](assignment.md)**
 
 ---
 

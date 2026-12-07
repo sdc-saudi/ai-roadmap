@@ -14,8 +14,8 @@ from pathlib import Path
 
 def chunk_words(text: str, chunk_size: int = 18, overlap: int = 4) -> list[str]:
     """Split text into overlapping word chunks."""
-    if overlap >= chunk_size:
-        raise ValueError("overlap must be smaller than chunk_size")
+    if chunk_size <= 0 or overlap < 0 or overlap >= chunk_size:
+        raise ValueError("chunk_size must be positive and 0 <= overlap < chunk_size")
     words = text.split()
     if len(words) <= chunk_size:
         return [" ".join(words)] if words else []

@@ -69,7 +69,7 @@ flowchart LR
 - [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
 
 ### ب) مصادر إضافية مختارة
-- [Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي مفتوح يشرح الـ DAGs والتحيز الإرباكي وDiD بأمثلة بايثون واضحة.
+- [Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي مفتوح يشرح الرسوم السببية (`DAGs`) والتحيز الإرباكي و`DiD` بأمثلة بايثون واضحة.
 - [The Effect — An Introduction to Research Design and Causality](https://theeffectbook.net/) — مرجع ممتاز لفهم المتغيرات المربكة والنماذج السببية والفرق في الفروق.
 
 ---
@@ -94,7 +94,7 @@ flowchart LR
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] رسم الـ `DAG` وتحديد المتغيرات المربكة قبل مقارنة أي مجموعتين غير عشوائيتين.
+- [ ] رسم المخطط السببي (`DAG`) وتحديد المتغيرات المربكة قبل مقارنة أي مجموعتين غير عشوائيتين.
 - [ ] التحقق من `Parallel Trends` باختبار `Placebo` قبل اعتماد نتيجة `DiD`.
 - [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/did_and_confounding_lab.py`](examples/did_and_confounding_lab.py) وإتمام [`assignment.md`](assignment.md).
 

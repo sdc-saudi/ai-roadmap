@@ -7,10 +7,10 @@
 
 ## المطلوب تنفيذه (Task)
 
-1. **الخطوة 1:** شغّل [`worksheet.md`](worksheet.md) والسكربت [`examples/decision_scoring_matrix.py`](examples/decision_scoring_matrix.py) وتتبع مخرجاته بالتفصيل.
+1. **الخطوة 1:** افتح ورقة العمل [`worksheet.md`](worksheet.md) وشغّل السكربت [`examples/decision_scoring_matrix.py`](examples/decision_scoring_matrix.py) وتتبع مخرجاته بالتفصيل.
 2. **الخطوة 2:** املأ القيم المحسوبة من تشغيل `decision_scoring_matrix.py` في جدول [`worksheet.md`](worksheet.md).
 3. **الخطوة 3:** أضف مبادرة رابعة إلى `candidates` باسم `'Self-Serve Export CSV'` (`reach=900, impact=1.0, confidence=0.95, effort=1.5, cost=12000`) بسيناريوهات مجموع احتمالها `1.0`.
-4. **الخطوة 4:** أضف فحص `assert` يتحقق من رفض `expected_net_value_sar()` بـ `ValueError` إذا كان مجموع الاحتمالات `0.9` بدلاً من `1.0`.
+4. **الخطوة 4:** أضف فحص `assert` يتحقق من رفض `expected_net_value_sar()` بإطلاق `ValueError` إذا كان مجموع الاحتمالات `0.9` بدلاً من `1.0`.
 
 ---
 

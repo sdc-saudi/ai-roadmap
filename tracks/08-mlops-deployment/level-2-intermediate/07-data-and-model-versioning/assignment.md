@@ -1,7 +1,7 @@
 # الواجب الخفيف — `Data and model versioning` | إدارة إصدارات البيانات والنماذج
 
 > **المدة المقترحة:** 25 دقيقة · **المستوى:** المتوسط (`Intermediate`)  
-> **الهدف:** إضافة التحقق من سلامة النسب (`verify_lineage`) لاكتشاف أي بصمة مفقودة أو تالفة في مخزن الكائنات.
+> **الهدف:** إضافة التحقق من سلامة النسب (`verify_integrity`) لاكتشاف أي بصمة مفقودة أو تالفة في مخزن الكائنات.
 
 ---
 
@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/content_version_store.py`](examples/content_version_store.py) ولاحظ كيف تم التخلص من تكرار `data/eval.csv` في المخزن.
 2. **الخطوة 2:** أضف دالة `verify_integrity(tag)` إلى `ContentVersionStore` تتحقق من وجود كل بصمات `manifest.files` و`manifest.model_hash` داخل `self.objects` ومن مطابقة `sha256_bytes(self.objects[h]) == h`.
-3. **الخطوة 3:** أضف اختباراً إيجابياً لـ `verify_integrity("v1.1.0")` ثم اختباراً سلبياً يحذف كائناً من `store.objects` ويتحقق من رفضه برسالة خطأ واضحة.
+3. **الخطوة 3:** أضف اختباراً إيجابياً للدالة `verify_integrity("v1.1.0")` ثم اختباراً سلبياً يحذف كائناً من `store.objects` ويتحقق من رفضه برسالة خطأ واضحة.
 
 ---
 

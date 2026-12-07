@@ -10,7 +10,7 @@
 1. **الخطوة 1:** شغّل [`examples/sqlite_feature_store.py`](examples/sqlite_feature_store.py) وتأكد من أن `point_in_time_join` عند `label_ts=300` يرجع `150.0` وليس القيمة المستقبلية `980.0`.
 2. **الخطوة 2:** أضف دالة `verify_parity(entity_id, feature_name, eval_ts)` تقارن القيمة العائدة من `point_in_time_join` عند `eval_ts` مع قيمة `online_feature_values`، وترجع `True` عند التطابق.
 3. **الخطوة 3:** حدّث `get_online_features` لتقبل معاملاً اختيارياً `fallback_defaults: dict[str, float]` تُستبدل به أي قيمة متقادمة (`stale=True`) مع وسم `"used_fallback": True`.
-4. **الخطوة 4:** اختبر السيناريو عند `now_ts=1200` وتأكد من تفعيل القيمة الافتراضية الآمنة لـ `spend_7d`.
+4. **الخطوة 4:** اختبر السيناريو عند `now_ts=1200` وتأكد من تفعيل القيمة الافتراضية الآمنة للخاصية `spend_7d`.
 
 ---
 

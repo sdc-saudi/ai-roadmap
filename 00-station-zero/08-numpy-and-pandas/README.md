@@ -8,7 +8,7 @@
 
 | البند | التفاصيل |
 | :--- | :--- |
-| **المجموعة** | حسب الحاجة (`As Needed` — أساسية لمسارات `02`, `03`, `06`, `07`) |
+| **المجموعة** | حسب الحاجة (`As Needed` — أساسية لمسارات `02`، `03`، `06`، `07`) |
 | **الصيغة** | دفتر Colab تفاعلي (`Colab Notebook`) |
 | **الوقت المتوقع** | 60 دقيقة (قراءة + تطبيق + واجب خفيف) |
 | **المتطلب السابق** | [الوحدة 02 — أساسيات بايثون](../02-python/README.md) |
@@ -29,7 +29,7 @@
 بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. تطبيق العمليات المتجهة (`Vectorization` و`Broadcasting`) في `NumPy` بدلاً من حلقات `for` البطيئة.
-2. فحص أشكال المصفوفات (`shape`, `dtype`, `axis`) وحساب التشابه الجيبي (`Cosine Similarity`) بين المتجهات.
+2. فحص أشكال المصفوفات (`shape`، `dtype`، `axis`) وحساب التشابه الجيبي (`Cosine Similarity`) بين المتجهات.
 3. تنظيف جدول بيانات واقعي في `Pandas` (إزالة التكرار، تحويل الأنواع، معالجة القيم المفقودة والشاذة).
 4. تلخيص البيانات باستخدام `groupby()` و`agg()` وتجنّب تحذير النسخ الشهير (`SettingWithCopyWarning`).
 
@@ -53,13 +53,13 @@ flowchart LR
 | المكتبة | وحدة البناء الأساسية | الأنسب لـ | مثال في الذكاء الاصطناعي |
 | :--- | :--- | :--- | :--- |
 | **`NumPy`** | `ndarray` (مصفوفات متجانسة سريعة جداً) | الجبر الخطي، المتجهات، والصور | حساب تشابه `Embeddings` أو تطبيع الميزات |
-| **`Pandas`** | `DataFrame` (جداول بأعمدة متعددة الأنواع) | استكشاف البيانات، التنظيف، والـ Joins | تحضير بيانات العملاء قبل تدريب `XGBoost` |
+| **`Pandas`** | `DataFrame` (جداول بأعمدة متعددة الأنواع) | استكشاف البيانات، التنظيف، وعمليات الدمج (Joins) | تحضير بيانات العملاء قبل تدريب `XGBoost` |
 
 ### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
 
 | الخطأ الشائع | أثره الخفي | الحل الصحيح |
 | :--- | :--- | :--- |
-| استخدام `for row in df.iterrows()` على آلاف الصفوف | بطء شديد يصل لـ 100× مقارنة بالعمليات المتجهة | استبدله بعمليات `NumPy`/`Pandas` المتجهة |
+| استخدام `for row in df.iterrows()` على آلاف الصفوف | بطء شديد يصل إلى 100× مقارنة بالعمليات المتجهة | استبدله بعمليات `NumPy`/`Pandas` المتجهة |
 | تعديل شريحة من الجدول مباشرة: `df[df.x > 0]["y"] = 1` | يطلق `SettingWithCopyWarning` وقد لا يُحفظ التعديل! | استخدم `.copy()` أو `.loc[mask, "col"] = val` دائماً |
 | تعويض القيم المفقودة بمتوسط كامل الجدول قبل تقسيم Train/Test | يسرّب معلومات الاختبار للتدريب (`Data Leakage`) | احسب المتوسط/الوسيط من `train` فقط ثم طبّقه على `test` |
 
@@ -68,10 +68,10 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المرجع الأساسي
-- [Kaggle Learn — Pandas & Data Micro-Courses](https://www.kaggle.com/learn) — دروس قصيرة وتفاعلية ممتازة لـ Pandas وتنظيف البيانات.
+- [Kaggle Learn — Pandas & Data Micro-Courses](https://www.kaggle.com/learn) — دروس قصيرة وتفاعلية ممتازة لمكتبة Pandas وتنظيف البيانات.
 
 ### ب) مصادر إضافية مختارة
-- [NumPy Official Quickstart](https://numpy.org/doc/stable/user/quickstart.html) — المرجع السريع لفهم المصفوفات والمحاور (`axis`) والـ Broadcasting.
+- [NumPy Official Quickstart](https://numpy.org/doc/stable/user/quickstart.html) — المرجع السريع لفهم المصفوفات والمحاور (`axis`) وآلية التعميم (`Broadcasting`).
 - [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — جولة عملية رسمية على أهم أوامر اختيار وتجميع البيانات.
 - [Pandas Indexing & Selecting Data (`loc` vs `iloc`)](https://pandas.pydata.org/docs/user_guide/indexing.html) — لفهم الفهرسة السليمة وتفادي `SettingWithCopyWarning`.
 

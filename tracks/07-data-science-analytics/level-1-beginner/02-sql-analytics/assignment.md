@@ -28,7 +28,7 @@
 <details>
 <summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. اربط `order_items` بـ `orders` وبـ `products` ثم صفّ `WHERE o.status = 'completed'`.
+1. اربط `order_items` بجدولي `orders` و`products` ثم صفّ `WHERE o.status = 'completed'`.
 2. لحساب `AOV` على مستوى الطلب: جمّع كل طلب في CTE أولاً ثم احسب `AVG(order_net_sar)` لكل `segment`.
 
 </details>

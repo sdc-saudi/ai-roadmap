@@ -71,7 +71,7 @@ flowchart LR
 
 ### ب) مصادر إضافية مختارة
 - [Howard et al. — MobileNets: Efficient CNNs for Mobile Vision](https://arxiv.org/abs/1704.04861) — الورقة المؤسسة للالتفاف العمقي القابل للفصل وتقليص `MACs`.
-- [PyTorch Documentation — Quantization](https://pytorch.org/docs/stable/quantization.html) — المرجع الرسمي لأنماط التكميم (`Dynamic`, `Static PTQ`, `QAT`) في `PyTorch`.
+- [PyTorch Documentation — Quantization](https://pytorch.org/docs/stable/quantization.html) — المرجع الرسمي لأنماط التكميم (`Dynamic`، `Static PTQ`، `QAT`) في `PyTorch`.
 
 ---
 

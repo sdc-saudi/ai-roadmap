@@ -17,7 +17,7 @@
 ## معايير النجاح والتحقق الذاتي (Self-Check)
 
 - [ ] نجاح جميع العناوين المعدّلة في اجتياز `audit_slide_title()`.
-- [ ] ظهور قسم `Risks & Caveats` بوضوح ورفض القائمة الفارغة بـ `ValueError`.
+- [ ] ظهور قسم `Risks & Caveats` بوضوح ورفض القائمة الفارغة بإطلاق `ValueError`.
 - [ ] نجاح التشغيل المحلي دون أخطاء:
   ```bash
   python3 examples/scqa_narrative_builder.py

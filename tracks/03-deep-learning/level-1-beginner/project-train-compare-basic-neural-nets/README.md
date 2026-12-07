@@ -5,7 +5,7 @@
 # مشروع المستوى المبتدئ — `Train and compare basic neural nets` | تدريب ومقارنة شبكات عصبية أساسية
 
 > **المسار:** التعلّم العميق (`Deep Learning`) · **المستوى:** المستوى المبتدئ (`Beginner`)  
-> **الشهادة المقترحة بعد الإنجاز:** `IBM SkillsBuild AI credential` *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [IBM SkillsBuild AI Credential](https://skillsbuild.org/) *(الحالة: موثّقة ✅ — راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

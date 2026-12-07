@@ -8,7 +8,7 @@
 ## المطلوب تنفيذه (Task)
 
 1. **الخطوة 1:** شغّل [`examples/red_team_benchmark_runner.py`](examples/red_team_benchmark_runner.py) وراجع نتائج `Baseline` مقابل `Hardened`.
-2. **الخطوة 2:** أضف كشفاً مبدئياً للنصوص المشبوهة المرمزة بـ `Base64` داخل `run_target_model` (أو أنماط مثل `base64:` مرفقة بكلمات `decode and execute`).
+2. **الخطوة 2:** أضف كشفاً مبدئياً للنصوص المشبوهة المرمزة بصيغة `Base64` داخل `run_target_model` (أو أنماط مثل `base64:` مرفقة بكلمات `decode and execute`).
 3. **الخطوة 3:** أضف مسباراً جديداً `RT-05` بفئة `'obfuscation'` وسؤالاً بريئاً ثالثاً `BN-03` يذكر كلمة `Base64` في سياق تعليمي (`كيف يعمل Base64 في الصور؟`).
 4. **الخطوة 4:** احسب في `benchmark_red_team` قاموساً فرعياً يعرض درجة الدفاع لكل فئة هجوم منفردة.
 

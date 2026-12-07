@@ -1,7 +1,7 @@
 # الواجب الخفيف — `Docker fundamentals` | أساسيات الحاويات Docker
 
 > **المدة المقترحة:** 20 دقيقة · **المستوى:** المبتدئ (`Beginner`)  
-> **الهدف:** إضافة قاعدة تمنع تراكم ذاكرة `apt-get` المؤقتة في مدقق الـ `Dockerfile`.
+> **الهدف:** إضافة قاعدة تمنع تراكم ذاكرة `apt-get` المؤقتة في مدقق ملف `Dockerfile`.
 
 ---
 
@@ -10,7 +10,7 @@
 1. **الخطوة 1:** افتح [`examples/Dockerfile.reference`](examples/Dockerfile.reference) وشغّل [`examples/dockerfile_linter.py`](examples/dockerfile_linter.py) لمعاينة الفحوصات وتقدير الحجم.
 2. **الخطوة 2:** أضف فحصاً جديداً داخل `lint_dockerfile()` يتحقق من أنه عند وجود `apt-get install` في أي سطر، يجب وجود `rm -rf /var/lib/apt/lists/*` (أو تنظيف قائمة `apt`) في الأمر نفسه وإلا تُضاف مخالفة.
 3. **الخطوة 3:** تحقق كذلك من وجود `--no-install-recommends` مع `apt-get install`.
-4. **الخطوة 4:** أضف حالة اختبار لـ `Dockerfile` يستخدم `apt-get install -y curl` دون تنظيف، وتأكد من رفضه عبر `assert`.
+4. **الخطوة 4:** أضف حالة اختبار لملف `Dockerfile` يستخدم `apt-get install -y curl` دون تنظيف، وتأكد من رفضه عبر `assert`.
 
 ---
 

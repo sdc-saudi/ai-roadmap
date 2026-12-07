@@ -37,6 +37,8 @@ class StandardScaler:
     stds: dict[str, float] = field(default_factory=dict)
 
     def fit(self, rows: list[dict[str, float]], cols: list[str]) -> "StandardScaler":
+        if not rows:
+            raise ValueError("Cannot fit StandardScaler on empty rows.")
         for c in cols:
             vals = [r[c] for r in rows]
             self.means[c] = statistics.mean(vals)

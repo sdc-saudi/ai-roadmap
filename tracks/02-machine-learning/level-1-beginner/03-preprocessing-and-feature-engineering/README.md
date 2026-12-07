@@ -81,7 +81,7 @@ flowchart LR
 
 ## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يطبّق المثال جميع المحوّلات (`MedianImputer`, `StandardScaler`, `OneHotEncoder`, `SmoothedTargetEncoder`) في بايثون القياسية مع اختبار مدينة غير مرئية (`Abha`) وقيم مفقودة في الاختبار.
+يطبّق المثال جميع المحوّلات (`MedianImputer`، و`StandardScaler`، و`OneHotEncoder`، و`SmoothedTargetEncoder`) في بايثون القياسية مع اختبار مدينة غير مرئية (`Abha`) وقيم مفقودة في الاختبار.
 
 1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
 2. التشغيل المحلي للسكربت المستقل:

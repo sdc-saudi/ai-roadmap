@@ -9,7 +9,7 @@
 
 1. **الخطوة 1:** شغّل [`examples/load_and_slo_tester.py`](examples/load_and_slo_tester.py) ولاحظ كيف فشل التقرير الثاني في اجتياز SLO عند ارتفاع نسبة الأخطاء إلى `10%`.
 2. **الخطوة 2:** اختبر `run_load_test` مع `total_requests=60` عند قيمتي `concurrency=2` و`concurrency=10` وقارن بين `RPS` و`p95_ms`.
-3. **الخطوة 3:** أضف إلى `SLOConfig` حداً أقصى لـ `max_p99_ms=120.0` وتأكد من شموله في قرار `slo_passed`.
+3. **الخطوة 3:** أضف إلى `SLOConfig` الحد الأقصى `max_p99_ms=120.0` وتأكد من شموله في قرار `slo_passed`.
 
 ---
 

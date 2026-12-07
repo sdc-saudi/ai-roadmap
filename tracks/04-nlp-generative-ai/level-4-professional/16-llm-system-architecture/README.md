@@ -44,7 +44,7 @@ flowchart LR
     REQ["Client Request"] --> GRD["1. Input Guardrail<br/>(Length & Injection)"]
     GRD -- "Blocked" --> BLK["403 Blocked ($0)"]
     GRD -- "Safe" --> CACHE{"2. Semantic Cache<br/>(Sim >= 0.88)?"}
-    CACHE -- "Hit" --> HIT["Cached Reply ($0 · <1ms)"]
+    CACHE -- "Hit" --> HIT["Cached Reply ($0 · < 1ms)"]
     CACHE -- "Miss" --> RTR["3. Complexity Router<br/>(Mini vs Pro)"]
     RTR --> PRV{"4. Primary Provider OK?"}
     PRV -- "Yes" --> OUT["Reply + Telemetry"]
@@ -71,7 +71,7 @@ flowchart LR
 - [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المرجع التأسيسي لأنظمة النماذج اللغوية وتقييمها المتقدم.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents & LLM Workflows](https://www.anthropic.com/research/building-effective-agents) — دليل عملي لتصميم الأنظمة الموجهة بالـ Router والخطوط المعيارية حول النماذج.
+- [Anthropic — Building Effective Agents & LLM Workflows](https://www.anthropic.com/research/building-effective-agents) — دليل عملي لتصميم الأنظمة الموجهة بالموجّه (`Router`) والخطوط المعيارية حول النماذج.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل معماري شامل لتحديات التكلفة والكمون والاعتمادية في الإنتاج.
 
 ---
