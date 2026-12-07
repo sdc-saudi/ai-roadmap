@@ -29,3 +29,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# GitHub Pages build staging/output
+_pages_docs/
+_pages_site/
+_pages_mkdocs.yml

@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://sdc-saudi.github.io/ai-roadmap/">🌐 الموقع التفاعلي</a></strong> ·
   <strong><a href="START-HERE.md">🚀 ابدأ هنا</a></strong> ·
   <strong><a href="00-station-zero/README.md">🧭 محطة صفر</a></strong> ·
   <strong><a href="PROGRESS-TRACKER.md">✅ متتبع التقدم</a></strong> ·

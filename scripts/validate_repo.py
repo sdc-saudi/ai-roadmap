@@ -17,7 +17,7 @@ VALID_FORMATS = {"colab_notebook", "hands_on_lab", "case_study_worksheet"}
 VALID_STATUSES = {"planned", "in_progress", "ready"}
 VALID_CERT_STATUSES = {"pending_verification", "verified", "portfolio_recommended"}
 
-IGNORE_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+IGNORE_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", "_pages_docs", "_pages_site"}
 TEMPLATE_DIR = "templates"
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
