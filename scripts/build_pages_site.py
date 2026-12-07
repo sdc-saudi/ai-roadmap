@@ -55,9 +55,12 @@ FORMAT_LABELS = {
     "project": "مشروع مستوى (Project)",
 }
 
-CODE_CHUNK_RE = re.compile(r"(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`)")
-MD_LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))")
-HTML_ATTR_RE = re.compile(r"""(\b(?:href|src)\s*=\s*")([^"]+)(")""")
+FENCE_CHUNK_RE = re.compile(r"(```[\s\S]*?```|~~~[\s\S]*?~~~)")
+NON_FENCE_TOKEN_RE = re.compile(
+    r"(!?\[(?:`[^`\n]+`|!\[[^\]\n]*\]\([^)\n]*\)|[^\]\n])*\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))"
+    r"|(`[^`\n]+`)"
+    r"""|(\b(?:href|src)\s*=\s*")([^"]+)(")"""
+)
 
 
 def _safe_rmtree(target: Path, repo_root: Path) -> None:
@@ -259,31 +262,27 @@ def _rewrite_markdown_links(
     github_url: str,
     branch: str,
 ) -> str:
-    """Rewrite Markdown and HTML links while leaving code fences and inline code spans untouched."""
-    parts = CODE_CHUNK_RE.split(content)
+    """Rewrite Markdown and HTML links while leaving fenced code blocks and inline code spans untouched."""
+    parts = FENCE_CHUNK_RE.split(content)
     out: list[str] = []
+
+    def _token_sub(match: re.Match[str]) -> str:
+        if match.group(4) is not None:
+            return match.group(4)
+        if match.group(1) is not None:
+            prefix, target, suffix = match.group(1), match.group(2), match.group(3)
+        else:
+            prefix, target, suffix = match.group(5), match.group(6), match.group(7)
+        rewritten = _resolve_target(
+            target, src_repo_rel, src_stage_rel, repo_root, staged_mds, github_url, branch
+        )
+        return f"{prefix}{rewritten}{suffix}"
+
     for idx, part in enumerate(parts):
         if idx % 2 == 1:
             out.append(part)
             continue
-
-        def _md_sub(match: re.Match[str]) -> str:
-            prefix, target, suffix = match.groups()
-            rewritten = _resolve_target(
-                target, src_repo_rel, src_stage_rel, repo_root, staged_mds, github_url, branch
-            )
-            return f"{prefix}{rewritten}{suffix}"
-
-        def _html_sub(match: re.Match[str]) -> str:
-            prefix, target, suffix = match.groups()
-            rewritten = _resolve_target(
-                target, src_repo_rel, src_stage_rel, repo_root, staged_mds, github_url, branch
-            )
-            return f"{prefix}{rewritten}{suffix}"
-
-        updated = MD_LINK_RE.sub(_md_sub, part)
-        updated = HTML_ATTR_RE.sub(_html_sub, updated)
-        out.append(updated)
+        out.append(NON_FENCE_TOKEN_RE.sub(_token_sub, part))
     return "".join(out)
 
 
@@ -857,40 +856,39 @@ def verify_staged_site(
             if rel != "PROGRESS-TRACKER.md":
                 unit_bars_found.add(m.group(1))
 
-        chunks = CODE_CHUNK_RE.split(txt)
+        chunks = FENCE_CHUNK_RE.split(txt)
         is_generated_html_page = rel in {"index.md", "PROGRESS-TRACKER.md"}
         for idx, part in enumerate(chunks):
             if idx % 2 == 1:
                 continue
-            for m in MD_LINK_RE.finditer(part):
-                raw_target = m.group(2).strip()
-                if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+            for m in NON_FENCE_TOKEN_RE.finditer(part):
+                if m.group(4) is not None:
                     continue
-                base = unquote(raw_target.split("#", 1)[0])
-                if not base:
-                    continue
-                norm = posixpath.normpath(posixpath.join(posixpath.dirname(rel) or ".", base))
-                if norm not in staged_all:
-                    errors.append(f"{rel}: broken staged Markdown link -> {raw_target} (resolved {norm})")
-
-            for m in HTML_ATTR_RE.finditer(part):
-                raw_target = m.group(2).strip()
-                if raw_target.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
-                    continue
-                base = unquote(raw_target.split("#", 1)[0])
-                if not base:
-                    continue
-                if is_generated_html_page:
-                    base_dir = "" if rel == "index.md" else "PROGRESS-TRACKER"
+                if m.group(1) is not None:
+                    raw_target = m.group(2).strip()
+                    if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                        continue
+                    base = unquote(raw_target.split("#", 1)[0])
+                    if not base:
+                        continue
+                    norm = posixpath.normpath(posixpath.join(posixpath.dirname(rel) or ".", base))
+                    if norm not in staged_all:
+                        errors.append(f"{rel}: broken staged Markdown link -> {raw_target} (resolved {norm})")
                 else:
-                    base_dir = posixpath.dirname(rel) or "."
-                norm = posixpath.normpath(posixpath.join(base_dir, base))
-                if base.endswith("/") and not norm.endswith("/"):
-                    norm_dir = norm + "/"
-                else:
-                    norm_dir = norm
-                if norm not in staged_all and norm_dir not in valid_url_dirs:
-                    errors.append(f"{rel}: broken HTML attr target -> {raw_target} (resolved {norm})")
+                    raw_target = m.group(6).strip()
+                    if raw_target.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
+                        continue
+                    base = unquote(raw_target.split("#", 1)[0])
+                    if not base:
+                        continue
+                    if is_generated_html_page:
+                        base_dir = "" if rel == "index.md" else "PROGRESS-TRACKER"
+                    else:
+                        base_dir = posixpath.dirname(rel) or "."
+                    norm = posixpath.normpath(posixpath.join(base_dir, base))
+                    norm_dir = norm + "/" if base.endswith("/") and not norm.endswith("/") else norm
+                    if norm not in staged_all and norm_dir not in valid_url_dirs:
+                        errors.append(f"{rel}: broken HTML attr target -> {raw_target} (resolved {norm})")
 
     expected_ids = {u["id"] for u in ordered_units}
     if unit_bars_found != expected_ids:
