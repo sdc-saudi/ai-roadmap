@@ -434,7 +434,7 @@ tracks:
     prerequisites: Python + data handling
     station_count: 20
     target_phase: Phase 3
-    status: planned
+    status: ready
     summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات إلى الحوكمة والتحقق الإنتاجي.
     next_tracks: [03-deep-learning, 07-data-science-analytics]
     levels:
@@ -448,7 +448,7 @@ tracks:
             title_en: Problem framing & ML workflow
             title_ar: صياغة المشكلة وسير عمل تعلّم الآلة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -459,7 +459,7 @@ tracks:
             title_en: Dataset splits and leakage
             title_ar: تقسيم البيانات ومنع تسرب البيانات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -470,7 +470,7 @@ tracks:
             title_en: Preprocessing & feature engineering
             title_ar: المعالجة المسبقة وهندسة الخصائص
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -481,7 +481,7 @@ tracks:
             title_en: Regression and classification
             title_ar: الانحدار والتصنيف
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -492,7 +492,7 @@ tracks:
             title_en: Metrics and baselines
             title_ar: مقاييس التقييم وخطوط الأساس
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -502,7 +502,7 @@ tracks:
           slug: project-predictive-model-leakage-safe-split
           title_en: Predictive model with leakage-safe split
           title_ar: نموذج تنبؤي بتقسيم آمن من التسرب
-          status: planned
+          status: ready
         certification:
           name: IBM SkillsBuild AI credential
           status: pending_verification
@@ -517,7 +517,7 @@ tracks:
             title_en: Tree ensembles and boosting
             title_ar: نماذج الأشجار والتعزيز (Boosting)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -528,7 +528,7 @@ tracks:
             title_en: Hyperparameter tuning and CV
             title_ar: ضبط المعاملات الفائقة والتحقق المتقاطع
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -539,7 +539,7 @@ tracks:
             title_en: Unsupervised learning
             title_ar: التعلّم غير الخاضع للإشراف
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -550,7 +550,7 @@ tracks:
             title_en: Imbalanced data and calibration
             title_ar: البيانات غير المتوازنة ومعايرة الاحتمالات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -561,7 +561,7 @@ tracks:
             title_en: Explainability and error analysis
             title_ar: قابلية التفسير وتحليل الأخطاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -571,7 +571,7 @@ tracks:
           slug: project-benchmark-3-models-tuning
           title_en: Benchmark 3 models with tuning
           title_ar: مقارنة معيارية لـ 3 نماذج مع الضبط
-          status: planned
+          status: ready
         certification:
           name: AWS Certified AI Practitioner
           status: pending_verification
@@ -586,7 +586,7 @@ tracks:
             title_en: Time series and forecasting
             title_ar: السلاسل الزمنية والتنبؤ
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -597,7 +597,7 @@ tracks:
             title_en: Recommender systems
             title_ar: أنظمة التوصية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -608,7 +608,7 @@ tracks:
             title_en: Anomaly detection
             title_ar: كشف الشذوذ
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -619,7 +619,7 @@ tracks:
             title_en: Causal inference overview
             title_ar: مدخل إلى الاستدلال السببي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -630,7 +630,7 @@ tracks:
             title_en: Robustness and fairness
             title_ar: المتانة والعدالة في النماذج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -640,7 +640,7 @@ tracks:
           slug: project-forecasting-or-recommendation-benchmark
           title_en: Forecasting or recommendation benchmark
           title_ar: مشروع معياري للتنبؤ أو التوصية
-          status: planned
+          status: ready
         certification:
           name: AWS ML Engineer Associate
           status: pending_verification
@@ -655,7 +655,7 @@ tracks:
             title_en: Experiment tracking and reproducibility
             title_ar: تتبع التجارب وقابلية التكرار
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -666,7 +666,7 @@ tracks:
             title_en: Efficient training and pipelines
             title_ar: التدريب الفعّال وخطوط المعالجة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -677,7 +677,7 @@ tracks:
             title_en: Model governance and audit
             title_ar: حوكمة النماذج والتدقيق
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -688,7 +688,7 @@ tracks:
             title_en: Production model validation
             title_ar: التحقق من النماذج في بيئة الإنتاج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -701,7 +701,7 @@ tracks:
             title_en: End-to-end ML case study
             title_ar: دراسة حالة شاملة لتعلّم الآلة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning Specialization — Andrew Ng (3 courses)
                 url: https://www.deeplearning.ai/specializations/machine-learning
@@ -711,7 +711,7 @@ tracks:
           slug: project-reproducible-model-validation-package
           title_en: Reproducible model validation package
           title_ar: حزمة تحقق قابلة للتكرار للنماذج
-          status: planned
+          status: ready
         certification:
           name: Google Professional ML Engineer
           status: pending_verification
@@ -724,7 +724,7 @@ tracks:
     prerequisites: Python + ML concepts
     station_count: 20
     target_phase: Phase 3
-    status: planned
+    status: ready
     summary_ar: فهم وتطبيق الشبكات العصبية العميقة بـ PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
     next_tracks: [04-nlp-generative-ai, 06-computer-vision]
     levels:
@@ -738,7 +738,7 @@ tracks:
             title_en: Tensors and autodiff
             title_ar: الموترات والتفاضل التلقائي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -751,7 +751,7 @@ tracks:
             title_en: Neural network fundamentals
             title_ar: أساسيات الشبكات العصبية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -764,7 +764,7 @@ tracks:
             title_en: Losses and optimizers
             title_ar: دوال الخسارة والمحسّنات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -777,7 +777,7 @@ tracks:
             title_en: Backpropagation implementation
             title_ar: بناء الانتشار العكسي برمجياً
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -790,7 +790,7 @@ tracks:
             title_en: Training loops
             title_ar: حلقات التدريب في PyTorch
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -802,7 +802,7 @@ tracks:
           slug: project-train-compare-basic-neural-nets
           title_en: Train and compare basic neural nets
           title_ar: تدريب ومقارنة شبكات عصبية أساسية
-          status: planned
+          status: ready
         certification:
           name: IBM SkillsBuild AI credential
           status: pending_verification
@@ -817,7 +817,7 @@ tracks:
             title_en: Regularization and normalization
             title_ar: التنظيم والتطبيع (Regularization & Normalization)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -830,7 +830,7 @@ tracks:
             title_en: CNN architectures
             title_ar: معماريات الشبكات الالتفافية (CNNs)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -843,7 +843,7 @@ tracks:
             title_en: Sequence models
             title_ar: نماذج التسلسلات الزمنية والنصية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -856,7 +856,7 @@ tracks:
             title_en: Attention and Transformers
             title_ar: آلية الانتباه والمحولات (Transformers)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -869,7 +869,7 @@ tracks:
             title_en: Transfer learning
             title_ar: نقل التعلّم (Transfer Learning)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -881,7 +881,7 @@ tracks:
           slug: project-transfer-learn-cnn-or-transformer
           title_en: Transfer-learn CNN or transformer
           title_ar: تطبيق نقل التعلّم على CNN أو Transformer
-          status: planned
+          status: ready
         certification:
           name: NVIDIA DLI completion credential
           status: pending_verification
@@ -896,7 +896,7 @@ tracks:
             title_en: Generative architectures
             title_ar: المعماريات التوليدية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -909,7 +909,7 @@ tracks:
             title_en: Representation and contrastive learning
             title_ar: تعلّم التمثيلات والتعلّم التبايني
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -922,7 +922,7 @@ tracks:
             title_en: Distributed and mixed precision training
             title_ar: التدريب الموزع والدقة المختلطة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -935,7 +935,7 @@ tracks:
             title_en: Fine-tuning strategies
             title_ar: استراتيجيات الضبط الدقيق (Fine-Tuning)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -948,7 +948,7 @@ tracks:
             title_en: Debugging and interpretability
             title_ar: تشخيص الأخطاء وقابلية التفسير العميقة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -960,7 +960,7 @@ tracks:
           slug: project-fine-tune-benchmark-advanced-model
           title_en: Fine-tune and benchmark advanced model
           title_ar: ضبط دقيق ومقارنة معيارية لنموذج متقدم
-          status: planned
+          status: ready
         certification:
           name: NVIDIA NCA credential
           status: pending_verification
@@ -975,7 +975,7 @@ tracks:
             title_en: Architecture selection and benchmarking
             title_ar: اختيار المعمارية والقياس المعياري
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -988,7 +988,7 @@ tracks:
             title_en: Efficient inference and compression
             title_ar: الاستدلال الفعّال وضغط النماذج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -1001,7 +1001,7 @@ tracks:
             title_en: Training at scale
             title_ar: التدريب على نطاق واسع
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -1014,7 +1014,7 @@ tracks:
             title_en: Safety and model cards
             title_ar: السلامة وبطاقات النماذج (Model Cards)
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -1027,7 +1027,7 @@ tracks:
             title_en: Reproducible research project
             title_ar: مشروع بحثي قابل لإعادة الإنتاج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Deep Learning Specialization
                 url: https://www.deeplearning.ai/specializations/deep-learning
@@ -1039,7 +1039,7 @@ tracks:
           slug: project-optimize-document-scalable-dl-pipeline
           title_en: Optimize and document scalable DL pipeline
           title_ar: تحسين وتوثيق خط تعلّم عميق قابل للتوسع
-          status: planned
+          status: ready
         certification:
           name: Advanced portfolio / verify relevant certification
           status: pending_verification
@@ -1964,7 +1964,7 @@ tracks:
     prerequisites: Python or SQL
     station_count: 20
     target_phase: Phase 3
-    status: planned
+    status: ready
     summary_ar: تحويل البيانات الخام إلى قرارات أعمال واضحة عبر SQL وبايثون وتصميم التجارب (A/B Testing) والسرد القصصي بالبيانات وحوكمة المؤشرات.
     next_tracks: [02-machine-learning]
     levels:
@@ -1978,7 +1978,7 @@ tracks:
             title_en: Data questions and KPIs
             title_ar: صياغة أسئلة البيانات ومؤشرات الأداء (KPIs)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -1991,7 +1991,7 @@ tracks:
             title_en: SQL analytics
             title_ar: التحليل باستخدام SQL
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2004,7 +2004,7 @@ tracks:
             title_en: Data cleaning and profiling
             title_ar: تنظيف البيانات وتوصيفها
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2017,7 +2017,7 @@ tracks:
             title_en: EDA and visualization
             title_ar: التحليل الاستكشافي وتصوير البيانات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2030,7 +2030,7 @@ tracks:
             title_en: Descriptive statistics application
             title_ar: تطبيق الإحصاء الوصفي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2042,7 +2042,7 @@ tracks:
           slug: project-eda-report-and-dashboard
           title_en: EDA report and dashboard
           title_ar: تقرير تحليل استكشافي ولوحة مؤشرات
-          status: planned
+          status: ready
         certification:
           name: IBM SkillsBuild data credential
           status: pending_verification
@@ -2057,7 +2057,7 @@ tracks:
             title_en: Dashboard design and BI
             title_ar: تصميم لوحات المؤشرات وذكاء الأعمال (BI)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2070,7 +2070,7 @@ tracks:
             title_en: Experiment design and A/B testing
             title_ar: تصميم التجارب واختبارات A/B
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2083,7 +2083,7 @@ tracks:
             title_en: Statistical inference application
             title_ar: تطبيق الاستدلال الإحصائي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2096,7 +2096,7 @@ tracks:
             title_en: Data storytelling
             title_ar: سرد القصص بالبيانات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2109,7 +2109,7 @@ tracks:
             title_en: Analytical project workflow
             title_ar: منهجية إدارة المشاريع التحليلية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2121,7 +2121,7 @@ tracks:
           slug: project-ab-testing-and-kpi-analysis
           title_en: A/B testing and KPI analysis
           title_ar: تحليل اختبارات A/B ومؤشرات الأداء
-          status: planned
+          status: ready
         certification:
           name: Google Data Analytics certificate
           status: pending_verification
@@ -2136,7 +2136,7 @@ tracks:
             title_en: Time series analysis
             title_ar: تحليل السلاسل الزمنية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2149,7 +2149,7 @@ tracks:
             title_en: Segmentation and cohort analysis
             title_ar: التجزئة وتحليل المجموعات (Cohort Analysis)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2162,7 +2162,7 @@ tracks:
             title_en: Causal reasoning for analytics
             title_ar: التفكير السببي في التحليلات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2175,7 +2175,7 @@ tracks:
             title_en: Advanced SQL and data modeling
             title_ar: SQL المتقدمة ونمذجة البيانات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2188,7 +2188,7 @@ tracks:
             title_en: Data quality and lineage
             title_ar: جودة البيانات وتتبع مصدرها (Lineage)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Python for Data Analytics (95 videos)
                 url: https://www.deeplearning.ai/courses/python-for-data-analytics
@@ -2200,7 +2200,7 @@ tracks:
           slug: project-cohort-or-forecasting-analysis
           title_en: Cohort or forecasting analysis
           title_ar: تحليل المجموعات أو التنبؤ بالسلاسل الزمنية
-          status: planned
+          status: ready
         certification:
           name: Microsoft Power BI PL-300
           status: pending_verification
@@ -2215,7 +2215,7 @@ tracks:
             title_en: Analytics engineering and reproducibility
             title_ar: هندسة التحليلات وقابلية التكرار
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2228,7 +2228,7 @@ tracks:
             title_en: Metrics governance
             title_ar: حوكمة مؤشرات الأداء
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2241,7 +2241,7 @@ tracks:
             title_en: Decision frameworks
             title_ar: أطر اتخاذ القرار المبني على البيانات
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2254,7 +2254,7 @@ tracks:
             title_en: Stakeholder communication
             title_ar: التواصل مع أصحاب المصلحة
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2267,7 +2267,7 @@ tracks:
             title_en: End-to-end analytics product
             title_ar: منتج تحليلي متكامل
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Data Analytics Specialization — DeepLearning.AI
                 url: https://www.deeplearning.ai/specializations/data-analytics
@@ -2279,7 +2279,7 @@ tracks:
           slug: project-executive-analytics-dashboard-lineage
           title_en: Executive analytics dashboard with lineage
           title_ar: لوحة تحليلات تنفيذية مع تتبع مصدر البيانات
-          status: planned
+          status: ready
         certification:
           name: Advanced analytics credential
           status: pending_verification

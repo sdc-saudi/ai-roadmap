@@ -70,70 +70,70 @@
 ## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow
-- [ ] 02. تقسيم البيانات ومنع تسرب البيانات — Dataset splits and leakage
-- [ ] 03. المعالجة المسبقة وهندسة الخصائص — Preprocessing & feature engineering
-- [ ] 04. الانحدار والتصنيف — Regression and classification
-- [ ] 05. مقاييس التقييم وخطوط الأساس — Metrics and baselines
-- [ ] 🏁 **مشروع المستوى:** نموذج تنبؤي بتقسيم آمن من التسرب — Predictive model with leakage-safe split
+- [ ] [01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow](tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow/README.md)
+- [ ] [02. تقسيم البيانات ومنع تسرب البيانات — Dataset splits and leakage](tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/README.md)
+- [ ] [03. المعالجة المسبقة وهندسة الخصائص — Preprocessing & feature engineering](tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering/README.md)
+- [ ] [04. الانحدار والتصنيف — Regression and classification](tracks/02-machine-learning/level-1-beginner/04-regression-and-classification/README.md)
+- [ ] [05. مقاييس التقييم وخطوط الأساس — Metrics and baselines](tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/README.md)
+- [ ] [🏁 **مشروع المستوى:** نموذج تنبؤي بتقسيم آمن من التسرب — Predictive model with leakage-safe split](tracks/02-machine-learning/level-1-beginner/project-predictive-model-leakage-safe-split/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. نماذج الأشجار والتعزيز (Boosting) — Tree ensembles and boosting
-- [ ] 07. ضبط المعاملات الفائقة والتحقق المتقاطع — Hyperparameter tuning and CV
-- [ ] 08. التعلّم غير الخاضع للإشراف — Unsupervised learning
-- [ ] 09. البيانات غير المتوازنة ومعايرة الاحتمالات — Imbalanced data and calibration
-- [ ] 10. قابلية التفسير وتحليل الأخطاء — Explainability and error analysis
-- [ ] 🏁 **مشروع المستوى:** مقارنة معيارية لـ 3 نماذج مع الضبط — Benchmark 3 models with tuning
+- [ ] [06. نماذج الأشجار والتعزيز (Boosting) — Tree ensembles and boosting](tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting/README.md)
+- [ ] [07. ضبط المعاملات الفائقة والتحقق المتقاطع — Hyperparameter tuning and CV](tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv/README.md)
+- [ ] [08. التعلّم غير الخاضع للإشراف — Unsupervised learning](tracks/02-machine-learning/level-2-intermediate/08-unsupervised-learning/README.md)
+- [ ] [09. البيانات غير المتوازنة ومعايرة الاحتمالات — Imbalanced data and calibration](tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/README.md)
+- [ ] [10. قابلية التفسير وتحليل الأخطاء — Explainability and error analysis](tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/README.md)
+- [ ] [🏁 **مشروع المستوى:** مقارنة معيارية لـ 3 نماذج مع الضبط — Benchmark 3 models with tuning](tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. السلاسل الزمنية والتنبؤ — Time series and forecasting
-- [ ] 12. أنظمة التوصية — Recommender systems
-- [ ] 13. كشف الشذوذ — Anomaly detection
-- [ ] 14. مدخل إلى الاستدلال السببي — Causal inference overview
-- [ ] 15. المتانة والعدالة في النماذج — Robustness and fairness
-- [ ] 🏁 **مشروع المستوى:** مشروع معياري للتنبؤ أو التوصية — Forecasting or recommendation benchmark
+- [ ] [11. السلاسل الزمنية والتنبؤ — Time series and forecasting](tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting/README.md)
+- [ ] [12. أنظمة التوصية — Recommender systems](tracks/02-machine-learning/level-3-advanced/12-recommender-systems/README.md)
+- [ ] [13. كشف الشذوذ — Anomaly detection](tracks/02-machine-learning/level-3-advanced/13-anomaly-detection/README.md)
+- [ ] [14. مدخل إلى الاستدلال السببي — Causal inference overview](tracks/02-machine-learning/level-3-advanced/14-causal-inference-overview/README.md)
+- [ ] [15. المتانة والعدالة في النماذج — Robustness and fairness](tracks/02-machine-learning/level-3-advanced/15-robustness-and-fairness/README.md)
+- [ ] [🏁 **مشروع المستوى:** مشروع معياري للتنبؤ أو التوصية — Forecasting or recommendation benchmark](tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. تتبع التجارب وقابلية التكرار — Experiment tracking and reproducibility
-- [ ] 17. التدريب الفعّال وخطوط المعالجة — Efficient training and pipelines
-- [ ] 18. حوكمة النماذج والتدقيق — Model governance and audit
-- [ ] 19. التحقق من النماذج في بيئة الإنتاج — Production model validation
-- [ ] 20. دراسة حالة شاملة لتعلّم الآلة — End-to-end ML case study
-- [ ] 🏁 **مشروع المستوى:** حزمة تحقق قابلة للتكرار للنماذج — Reproducible model validation package
+- [ ] [16. تتبع التجارب وقابلية التكرار — Experiment tracking and reproducibility](tracks/02-machine-learning/level-4-professional/16-experiment-tracking-and-reproducibility/README.md)
+- [ ] [17. التدريب الفعّال وخطوط المعالجة — Efficient training and pipelines](tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines/README.md)
+- [ ] [18. حوكمة النماذج والتدقيق — Model governance and audit](tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit/README.md)
+- [ ] [19. التحقق من النماذج في بيئة الإنتاج — Production model validation](tracks/02-machine-learning/level-4-professional/19-production-model-validation/README.md)
+- [ ] [20. دراسة حالة شاملة لتعلّم الآلة — End-to-end ML case study](tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/README.md)
+- [ ] [🏁 **مشروع المستوى:** حزمة تحقق قابلة للتكرار للنماذج — Reproducible model validation package](tracks/02-machine-learning/level-4-professional/project-reproducible-model-validation-package/README.md)
 
 ## 03. [التعلّم العميق — Deep Learning](tracks/03-deep-learning/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. الموترات والتفاضل التلقائي — Tensors and autodiff
-- [ ] 02. أساسيات الشبكات العصبية — Neural network fundamentals
-- [ ] 03. دوال الخسارة والمحسّنات — Losses and optimizers
-- [ ] 04. بناء الانتشار العكسي برمجياً — Backpropagation implementation
-- [ ] 05. حلقات التدريب في PyTorch — Training loops
-- [ ] 🏁 **مشروع المستوى:** تدريب ومقارنة شبكات عصبية أساسية — Train and compare basic neural nets
+- [ ] [01. الموترات والتفاضل التلقائي — Tensors and autodiff](tracks/03-deep-learning/level-1-beginner/01-tensors-and-autodiff/README.md)
+- [ ] [02. أساسيات الشبكات العصبية — Neural network fundamentals](tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals/README.md)
+- [ ] [03. دوال الخسارة والمحسّنات — Losses and optimizers](tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers/README.md)
+- [ ] [04. بناء الانتشار العكسي برمجياً — Backpropagation implementation](tracks/03-deep-learning/level-1-beginner/04-backpropagation-implementation/README.md)
+- [ ] [05. حلقات التدريب في PyTorch — Training loops](tracks/03-deep-learning/level-1-beginner/05-training-loops/README.md)
+- [ ] [🏁 **مشروع المستوى:** تدريب ومقارنة شبكات عصبية أساسية — Train and compare basic neural nets](tracks/03-deep-learning/level-1-beginner/project-train-compare-basic-neural-nets/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. التنظيم والتطبيع (Regularization & Normalization) — Regularization and normalization
-- [ ] 07. معماريات الشبكات الالتفافية (CNNs) — CNN architectures
-- [ ] 08. نماذج التسلسلات الزمنية والنصية — Sequence models
-- [ ] 09. آلية الانتباه والمحولات (Transformers) — Attention and Transformers
-- [ ] 10. نقل التعلّم (Transfer Learning) — Transfer learning
-- [ ] 🏁 **مشروع المستوى:** تطبيق نقل التعلّم على CNN أو Transformer — Transfer-learn CNN or transformer
+- [ ] [06. التنظيم والتطبيع (Regularization & Normalization) — Regularization and normalization](tracks/03-deep-learning/level-2-intermediate/06-regularization-and-normalization/README.md)
+- [ ] [07. معماريات الشبكات الالتفافية (CNNs) — CNN architectures](tracks/03-deep-learning/level-2-intermediate/07-cnn-architectures/README.md)
+- [ ] [08. نماذج التسلسلات الزمنية والنصية — Sequence models](tracks/03-deep-learning/level-2-intermediate/08-sequence-models/README.md)
+- [ ] [09. آلية الانتباه والمحولات (Transformers) — Attention and Transformers](tracks/03-deep-learning/level-2-intermediate/09-attention-and-transformers/README.md)
+- [ ] [10. نقل التعلّم (Transfer Learning) — Transfer learning](tracks/03-deep-learning/level-2-intermediate/10-transfer-learning/README.md)
+- [ ] [🏁 **مشروع المستوى:** تطبيق نقل التعلّم على CNN أو Transformer — Transfer-learn CNN or transformer](tracks/03-deep-learning/level-2-intermediate/project-transfer-learn-cnn-or-transformer/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. المعماريات التوليدية — Generative architectures
-- [ ] 12. تعلّم التمثيلات والتعلّم التبايني — Representation and contrastive learning
-- [ ] 13. التدريب الموزع والدقة المختلطة — Distributed and mixed precision training
-- [ ] 14. استراتيجيات الضبط الدقيق (Fine-Tuning) — Fine-tuning strategies
-- [ ] 15. تشخيص الأخطاء وقابلية التفسير العميقة — Debugging and interpretability
-- [ ] 🏁 **مشروع المستوى:** ضبط دقيق ومقارنة معيارية لنموذج متقدم — Fine-tune and benchmark advanced model
+- [ ] [11. المعماريات التوليدية — Generative architectures](tracks/03-deep-learning/level-3-advanced/11-generative-architectures/README.md)
+- [ ] [12. تعلّم التمثيلات والتعلّم التبايني — Representation and contrastive learning](tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning/README.md)
+- [ ] [13. التدريب الموزع والدقة المختلطة — Distributed and mixed precision training](tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training/README.md)
+- [ ] [14. استراتيجيات الضبط الدقيق (Fine-Tuning) — Fine-tuning strategies](tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies/README.md)
+- [ ] [15. تشخيص الأخطاء وقابلية التفسير العميقة — Debugging and interpretability](tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability/README.md)
+- [ ] [🏁 **مشروع المستوى:** ضبط دقيق ومقارنة معيارية لنموذج متقدم — Fine-tune and benchmark advanced model](tracks/03-deep-learning/level-3-advanced/project-fine-tune-benchmark-advanced-model/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. اختيار المعمارية والقياس المعياري — Architecture selection and benchmarking
-- [ ] 17. الاستدلال الفعّال وضغط النماذج — Efficient inference and compression
-- [ ] 18. التدريب على نطاق واسع — Training at scale
-- [ ] 19. السلامة وبطاقات النماذج (Model Cards) — Safety and model cards
-- [ ] 20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project
-- [ ] 🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline
+- [ ] [16. اختيار المعمارية والقياس المعياري — Architecture selection and benchmarking](tracks/03-deep-learning/level-4-professional/16-architecture-selection-and-benchmarking/README.md)
+- [ ] [17. الاستدلال الفعّال وضغط النماذج — Efficient inference and compression](tracks/03-deep-learning/level-4-professional/17-efficient-inference-and-compression/README.md)
+- [ ] [18. التدريب على نطاق واسع — Training at scale](tracks/03-deep-learning/level-4-professional/18-training-at-scale/README.md)
+- [ ] [19. السلامة وبطاقات النماذج (Model Cards) — Safety and model cards](tracks/03-deep-learning/level-4-professional/19-safety-and-model-cards/README.md)
+- [ ] [20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project](tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/README.md)
+- [ ] [🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline](tracks/03-deep-learning/level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)
 
 ## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
 
@@ -240,36 +240,36 @@
 ## 07. [علم البيانات والتحليل — Data Science & Analytics](tracks/07-data-science-analytics/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. صياغة أسئلة البيانات ومؤشرات الأداء (KPIs) — Data questions and KPIs
-- [ ] 02. التحليل باستخدام SQL — SQL analytics
-- [ ] 03. تنظيف البيانات وتوصيفها — Data cleaning and profiling
-- [ ] 04. التحليل الاستكشافي وتصوير البيانات — EDA and visualization
-- [ ] 05. تطبيق الإحصاء الوصفي — Descriptive statistics application
-- [ ] 🏁 **مشروع المستوى:** تقرير تحليل استكشافي ولوحة مؤشرات — EDA report and dashboard
+- [ ] [01. صياغة أسئلة البيانات ومؤشرات الأداء (KPIs) — Data questions and KPIs](tracks/07-data-science-analytics/level-1-beginner/01-data-questions-and-kpis/README.md)
+- [ ] [02. التحليل باستخدام SQL — SQL analytics](tracks/07-data-science-analytics/level-1-beginner/02-sql-analytics/README.md)
+- [ ] [03. تنظيف البيانات وتوصيفها — Data cleaning and profiling](tracks/07-data-science-analytics/level-1-beginner/03-data-cleaning-and-profiling/README.md)
+- [ ] [04. التحليل الاستكشافي وتصوير البيانات — EDA and visualization](tracks/07-data-science-analytics/level-1-beginner/04-eda-and-visualization/README.md)
+- [ ] [05. تطبيق الإحصاء الوصفي — Descriptive statistics application](tracks/07-data-science-analytics/level-1-beginner/05-descriptive-statistics-application/README.md)
+- [ ] [🏁 **مشروع المستوى:** تقرير تحليل استكشافي ولوحة مؤشرات — EDA report and dashboard](tracks/07-data-science-analytics/level-1-beginner/project-eda-report-and-dashboard/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. تصميم لوحات المؤشرات وذكاء الأعمال (BI) — Dashboard design and BI
-- [ ] 07. تصميم التجارب واختبارات A/B — Experiment design and A/B testing
-- [ ] 08. تطبيق الاستدلال الإحصائي — Statistical inference application
-- [ ] 09. سرد القصص بالبيانات — Data storytelling
-- [ ] 10. منهجية إدارة المشاريع التحليلية — Analytical project workflow
-- [ ] 🏁 **مشروع المستوى:** تحليل اختبارات A/B ومؤشرات الأداء — A/B testing and KPI analysis
+- [ ] [06. تصميم لوحات المؤشرات وذكاء الأعمال (BI) — Dashboard design and BI](tracks/07-data-science-analytics/level-2-intermediate/06-dashboard-design-and-bi/README.md)
+- [ ] [07. تصميم التجارب واختبارات A/B — Experiment design and A/B testing](tracks/07-data-science-analytics/level-2-intermediate/07-experiment-design-and-ab-testing/README.md)
+- [ ] [08. تطبيق الاستدلال الإحصائي — Statistical inference application](tracks/07-data-science-analytics/level-2-intermediate/08-statistical-inference-application/README.md)
+- [ ] [09. سرد القصص بالبيانات — Data storytelling](tracks/07-data-science-analytics/level-2-intermediate/09-data-storytelling/README.md)
+- [ ] [10. منهجية إدارة المشاريع التحليلية — Analytical project workflow](tracks/07-data-science-analytics/level-2-intermediate/10-analytical-project-workflow/README.md)
+- [ ] [🏁 **مشروع المستوى:** تحليل اختبارات A/B ومؤشرات الأداء — A/B testing and KPI analysis](tracks/07-data-science-analytics/level-2-intermediate/project-ab-testing-and-kpi-analysis/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. تحليل السلاسل الزمنية — Time series analysis
-- [ ] 12. التجزئة وتحليل المجموعات (Cohort Analysis) — Segmentation and cohort analysis
-- [ ] 13. التفكير السببي في التحليلات — Causal reasoning for analytics
-- [ ] 14. SQL المتقدمة ونمذجة البيانات — Advanced SQL and data modeling
-- [ ] 15. جودة البيانات وتتبع مصدرها (Lineage) — Data quality and lineage
-- [ ] 🏁 **مشروع المستوى:** تحليل المجموعات أو التنبؤ بالسلاسل الزمنية — Cohort or forecasting analysis
+- [ ] [11. تحليل السلاسل الزمنية — Time series analysis](tracks/07-data-science-analytics/level-3-advanced/11-time-series-analysis/README.md)
+- [ ] [12. التجزئة وتحليل المجموعات (Cohort Analysis) — Segmentation and cohort analysis](tracks/07-data-science-analytics/level-3-advanced/12-segmentation-and-cohort-analysis/README.md)
+- [ ] [13. التفكير السببي في التحليلات — Causal reasoning for analytics](tracks/07-data-science-analytics/level-3-advanced/13-causal-reasoning-for-analytics/README.md)
+- [ ] [14. SQL المتقدمة ونمذجة البيانات — Advanced SQL and data modeling](tracks/07-data-science-analytics/level-3-advanced/14-advanced-sql-and-data-modeling/README.md)
+- [ ] [15. جودة البيانات وتتبع مصدرها (Lineage) — Data quality and lineage](tracks/07-data-science-analytics/level-3-advanced/15-data-quality-and-lineage/README.md)
+- [ ] [🏁 **مشروع المستوى:** تحليل المجموعات أو التنبؤ بالسلاسل الزمنية — Cohort or forecasting analysis](tracks/07-data-science-analytics/level-3-advanced/project-cohort-or-forecasting-analysis/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. هندسة التحليلات وقابلية التكرار — Analytics engineering and reproducibility
-- [ ] 17. حوكمة مؤشرات الأداء — Metrics governance
-- [ ] 18. أطر اتخاذ القرار المبني على البيانات — Decision frameworks
-- [ ] 19. التواصل مع أصحاب المصلحة — Stakeholder communication
-- [ ] 20. منتج تحليلي متكامل — End-to-end analytics product
-- [ ] 🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage
+- [ ] [16. هندسة التحليلات وقابلية التكرار — Analytics engineering and reproducibility](tracks/07-data-science-analytics/level-4-professional/16-analytics-engineering-and-reproducibility/README.md)
+- [ ] [17. حوكمة مؤشرات الأداء — Metrics governance](tracks/07-data-science-analytics/level-4-professional/17-metrics-governance/README.md)
+- [ ] [18. أطر اتخاذ القرار المبني على البيانات — Decision frameworks](tracks/07-data-science-analytics/level-4-professional/18-decision-frameworks/README.md)
+- [ ] [19. التواصل مع أصحاب المصلحة — Stakeholder communication](tracks/07-data-science-analytics/level-4-professional/19-stakeholder-communication/README.md)
+- [ ] [20. منتج تحليلي متكامل — End-to-end analytics product](tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/README.md)
+- [ ] [🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage](tracks/07-data-science-analytics/level-4-professional/project-executive-analytics-dashboard-lineage/README.md)
 
 ## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`20` محطة)
 
