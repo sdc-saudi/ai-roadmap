@@ -1052,7 +1052,7 @@ tracks:
     prerequisites: Python + ML basics
     station_count: 20
     target_phase: Phase 4
-    status: planned
+    status: ready
     summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بـ LoRA واختبارات الهلوسة والسلامة.
     next_tracks: [01-ai-engineering, 03-deep-learning]
     levels:
@@ -1066,7 +1066,7 @@ tracks:
             title_en: Text normalization and tokenization
             title_ar: تطبيع النصوص وتقطيعها (Tokenization)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1077,7 +1077,7 @@ tracks:
             title_en: Text representations and embeddings
             title_ar: تمثيلات النصوص والتضمينات (Embeddings)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1088,7 +1088,7 @@ tracks:
             title_en: NLP tasks and metrics
             title_ar: مهام معالجة اللغة ومقاييس تقييمها
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1099,7 +1099,7 @@ tracks:
             title_en: Language models basics
             title_ar: أساسيات النماذج اللغوية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1110,7 +1110,7 @@ tracks:
             title_en: Prompting and model usage
             title_ar: هندسة الأوامر واستخدام النماذج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: ChatGPT Prompt Engineering for Developers
                 url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
@@ -1122,7 +1122,7 @@ tracks:
           slug: project-text-classifier-or-summarizer
           title_en: Text classifier or summarizer
           title_ar: مصنّف نصوص أو ملخص ذكي
-          status: planned
+          status: ready
         certification:
           name: NVIDIA NCA-GENL
           status: pending_verification
@@ -1137,7 +1137,7 @@ tracks:
             title_en: Transformer NLP pipelines
             title_ar: خطوط معالجة اللغة المعتمدة على المحولات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1148,7 +1148,7 @@ tracks:
             title_en: NER, classification and summarization
             title_ar: استخراج الكيانات والتصنيف والتلخيص
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1159,7 +1159,7 @@ tracks:
             title_en: LLM APIs and structured output
             title_ar: واجهات النماذج اللغوية والمخرجات المهيكلة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -1170,7 +1170,7 @@ tracks:
             title_en: RAG fundamentals
             title_ar: أساسيات التوليد المعزز بالاسترجاع (RAG)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Retrieval Augmented Generation — DeepLearning.AI
                 url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
@@ -1183,7 +1183,7 @@ tracks:
             title_en: Generation evaluation
             title_ar: تقييم جودة النصوص المولّدة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Evaluating and Debugging Generative AI
                 url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
@@ -1195,7 +1195,7 @@ tracks:
           slug: project-grounded-rag-assistant
           title_en: Grounded RAG assistant
           title_ar: مساعد RAG موثّق بالمصادر
-          status: planned
+          status: ready
         certification:
           name: Google Cloud Generative AI Leader
           status: pending_verification
@@ -1210,7 +1210,7 @@ tracks:
             title_en: Fine-tuning, PEFT and LoRA
             title_ar: الضبط الدقيق وتقنيات PEFT و LoRA
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1221,7 +1221,7 @@ tracks:
             title_en: Advanced RAG and reranking
             title_ar: تقنيات RAG المتقدمة وإعادة الترتيب
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Retrieval Augmented Generation — DeepLearning.AI
                 url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
@@ -1234,7 +1234,7 @@ tracks:
             title_en: Hallucination and groundedness tests
             title_ar: اختبارات الهلوسة والالتزام بالمصدر
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1245,7 +1245,7 @@ tracks:
             title_en: Multimodal generation overview
             title_ar: مدخل إلى التوليد متعدد الوسائط
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1256,7 +1256,7 @@ tracks:
             title_en: Safety and bias assessment
             title_ar: تقييم السلامة والتحيز
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1266,7 +1266,7 @@ tracks:
           slug: project-fine-tuned-llm-with-evaluation
           title_en: Fine-tuned LLM with evaluation
           title_ar: نموذج لغوي مضبوط بدقة مع تقييم شامل
-          status: planned
+          status: ready
         certification:
           name: Databricks Generative AI certification
           status: pending_verification
@@ -1281,7 +1281,7 @@ tracks:
             title_en: LLM system architecture
             title_ar: معمارية أنظمة النماذج اللغوية الكبيرة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -1292,7 +1292,7 @@ tracks:
             title_en: Inference efficiency and quantization
             title_ar: كفاءة الاستدلال والتكميم (Quantization)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1303,7 +1303,7 @@ tracks:
             title_en: Benchmarking and red teaming
             title_ar: القياس المعياري واختبار الاختراق (Red Teaming)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1314,7 +1314,7 @@ tracks:
             title_en: Data governance and privacy
             title_ar: حوكمة البيانات والخصوصية
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1325,7 +1325,7 @@ tracks:
             title_en: Production GenAI application
             title_ar: تطبيق ذكاء توليدي في بيئة الإنتاج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Natural Language Processing Specialization (4 courses)
                 url: https://www.deeplearning.ai/specializations/natural-language-processing
@@ -1335,7 +1335,7 @@ tracks:
           slug: project-production-genai-service-safety-tests
           title_en: Production GenAI service with safety tests
           title_ar: خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة
-          status: planned
+          status: ready
         certification:
           name: NVIDIA NCP-GENL
           status: pending_verification
@@ -1348,7 +1348,7 @@ tracks:
     prerequisites: Python + APIs + LLM basics
     station_count: 20
     target_phase: Phase 4
-    status: planned
+    status: ready
     summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة الإنتاجية.
     next_tracks: [01-ai-engineering, 04-nlp-generative-ai]
     levels:
@@ -1362,7 +1362,7 @@ tracks:
             title_en: Agent vs workflow
             title_ar: الفرق بين الوكيل وسير العمل الثابت
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1373,7 +1373,7 @@ tracks:
             title_en: Tool/function calling
             title_ar: استدعاء الأدوات والدوال (Tool Calling)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1384,7 +1384,7 @@ tracks:
             title_en: APIs and JSON schemas
             title_ar: واجهات البرمجة ومخططات JSON للأدوات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1395,7 +1395,7 @@ tracks:
             title_en: State and context management
             title_ar: إدارة الحالة والسياق
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1406,7 +1406,7 @@ tracks:
             title_en: Single-agent mini workflow
             title_ar: سير عمل مصغر لوكيل واحد
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1416,7 +1416,7 @@ tracks:
           slug: project-single-agent-safe-tool
           title_en: Single agent with one safe tool
           title_ar: وكيل واحد مزود بأداة آمنة
-          status: planned
+          status: ready
         certification:
           name: Oracle Agentic AI Foundations
           status: pending_verification
@@ -1431,7 +1431,7 @@ tracks:
             title_en: Planning and orchestration
             title_ar: التخطيط والتنسيق (Planning & Orchestration)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1442,7 +1442,7 @@ tracks:
             title_en: MCP concepts and servers
             title_ar: مفاهيم وخوادم بروتوكول MCP
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1453,7 +1453,7 @@ tracks:
             title_en: Memory and retrieval
             title_ar: الذاكرة والاسترجاع للوكلاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1464,7 +1464,7 @@ tracks:
             title_en: Human-in-the-loop approvals
             title_ar: الموافقات البشرية داخل الحلقة (HITL)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1475,7 +1475,7 @@ tracks:
             title_en: Agent test cases
             title_ar: حالات اختبار الوكلاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1485,7 +1485,7 @@ tracks:
           slug: project-mcp-enabled-agent-approval
           title_en: MCP-enabled agent with approval step
           title_ar: وكيل يدعم MCP مع خطوة موافقة بشرية
-          status: planned
+          status: ready
         certification:
           name: GitHub Copilot GH-300
           status: pending_verification
@@ -1500,7 +1500,7 @@ tracks:
             title_en: Multi-agent coordination
             title_ar: تنسيق الوكلاء المتعددين
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1511,7 +1511,7 @@ tracks:
             title_en: Long-running agents and recovery
             title_ar: الوكلاء طويلو التشغيل والتعافي من الأخطاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1522,7 +1522,7 @@ tracks:
             title_en: Agent evaluation and tracing
             title_ar: تقييم وتتبع مسارات الوكلاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1533,7 +1533,7 @@ tracks:
             title_en: Prompt injection and tool security
             title_ar: حقن الأوامر وأمن الأدوات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1544,7 +1544,7 @@ tracks:
             title_en: Cost and latency budgets
             title_ar: ميزانيات التكلفة وزمن الاستجابة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1554,7 +1554,7 @@ tracks:
           slug: project-multi-agent-workflow-tracing-tests
           title_en: Multi-agent workflow with tracing and tests
           title_ar: سير عمل متعدد الوكلاء مع تتبع واختبارات
-          status: planned
+          status: ready
         certification:
           name: GitHub Agentic AI Developer GH-600
           status: pending_verification
@@ -1569,7 +1569,7 @@ tracks:
             title_en: Reliable production orchestration
             title_ar: التنسيق الإنتاجي الموثوق
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1580,7 +1580,7 @@ tracks:
             title_en: Permissions and sandboxing
             title_ar: الصلاحيات والعزل الأمني (Sandboxing)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1591,7 +1591,7 @@ tracks:
             title_en: Observability and incident handling
             title_ar: المراقبة والتعامل مع الحوادث
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1602,7 +1602,7 @@ tracks:
             title_en: Governance and audit trails
             title_ar: الحوكمة وسجلات التدقيق (Audit Trails)
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1613,7 +1613,7 @@ tracks:
             title_en: End-to-end agent product
             title_ar: منتج وكيل ذكي متكامل
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Agentic AI — Andrew Ng (31 videos)
                 url: https://www.deeplearning.ai/courses/agentic-ai
@@ -1623,7 +1623,7 @@ tracks:
           slug: project-governed-production-agent-audit-logs
           title_en: Governed production agent with audit logs
           title_ar: وكيل إنتاجي محكوم مع سجلات تدقيق
-          status: planned
+          status: ready
         certification:
           name: NVIDIA NCP-AAI
           status: pending_verification
@@ -1636,7 +1636,7 @@ tracks:
     prerequisites: Python + image basics
     station_count: 20
     target_phase: Phase 4
-    status: planned
+    status: ready
     summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية-اللغة حتى النشر الفوري على الطرفية (Edge).
     next_tracks: [03-deep-learning, 04-nlp-generative-ai]
     levels:
@@ -1650,7 +1650,7 @@ tracks:
             title_en: Image formats and pixel operations
             title_ar: صيغ الصور والعمليات على البكسلات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1663,7 +1663,7 @@ tracks:
             title_en: OpenCV and image processing
             title_ar: مكتبة OpenCV ومعالجة الصور
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1676,7 +1676,7 @@ tracks:
             title_en: Feature extraction and augmentation
             title_ar: استخراج الميزات وتكثير البيانات (Augmentation)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1689,7 +1689,7 @@ tracks:
             title_en: Image classification basics
             title_ar: أساسيات تصنيف الصور
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1702,7 +1702,7 @@ tracks:
             title_en: Vision evaluation metrics
             title_ar: مقاييس التقييم في الرؤية الحاسوبية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1714,7 +1714,7 @@ tracks:
           slug: project-image-classifier-and-evaluation
           title_en: Image classifier and evaluation
           title_ar: مصنّف صور مع تقييم متكامل
-          status: planned
+          status: ready
         certification:
           name: IBM SkillsBuild AI credential
           status: pending_verification
@@ -1729,7 +1729,7 @@ tracks:
             title_en: Object detection
             title_ar: كشف الأجسام (Object Detection)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1742,7 +1742,7 @@ tracks:
             title_en: Semantic and instance segmentation
             title_ar: التجزئة الدلالية وتجزئة الكائنات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1755,7 +1755,7 @@ tracks:
             title_en: Tracking and video pipelines
             title_ar: التتبع وخطوط معالجة الفيديو
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1768,7 +1768,7 @@ tracks:
             title_en: OCR and document vision
             title_ar: التعرف الضوئي على النصوص ورؤية المستندات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1781,7 +1781,7 @@ tracks:
             title_en: Transfer learning for vision
             title_ar: نقل التعلّم في الرؤية الحاسوبية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1793,7 +1793,7 @@ tracks:
           slug: project-object-detection-tracking-prototype
           title_en: Object detection and tracking prototype
           title_ar: نموذج أولي لكشف الأجسام وتتبعها
-          status: planned
+          status: ready
         certification:
           name: NVIDIA DLI computer vision credential
           status: pending_verification
@@ -1808,7 +1808,7 @@ tracks:
             title_en: Vision Transformers
             title_ar: محولات الرؤية (ViT)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1821,7 +1821,7 @@ tracks:
             title_en: Pose estimation and action recognition
             title_ar: تقدير وضعية الجسم والتعرف على الأفعال
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1834,7 +1834,7 @@ tracks:
             title_en: 3D vision and depth overview
             title_ar: مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1847,7 +1847,7 @@ tracks:
             title_en: Multimodal vision-language models
             title_ar: نماذج الرؤية واللغة متعددة الوسائط (VLMs)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1860,7 +1860,7 @@ tracks:
             title_en: Robustness and dataset bias
             title_ar: المتانة وتحيز مجموعات البيانات البصرية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1872,7 +1872,7 @@ tracks:
           slug: project-vision-language-or-pose-analysis
           title_en: Vision-language or pose-analysis project
           title_ar: مشروع رؤية-لغة أو تحليل وضعية الجسم
-          status: planned
+          status: ready
         certification:
           name: NVIDIA computer vision certification
           status: pending_verification
@@ -1887,7 +1887,7 @@ tracks:
             title_en: Edge inference and optimization
             title_ar: الاستدلال على الأجهزة الطرفية والتحسين
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1900,7 +1900,7 @@ tracks:
             title_en: Real-time performance profiling
             title_ar: قياس وتحليل الأداء في الوقت الحقيقي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1913,7 +1913,7 @@ tracks:
             title_en: Video pipeline deployment
             title_ar: نشر خطوط معالجة الفيديو
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1926,7 +1926,7 @@ tracks:
             title_en: Privacy and vision safety
             title_ar: الخصوصية وسلامة أنظمة الرؤية
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1939,7 +1939,7 @@ tracks:
             title_en: Production vision system
             title_ar: نظام رؤية حاسوبية جاهز للإنتاج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: fast.ai Practical Deep Learning for Coders
                 url: https://course.fast.ai/
@@ -1951,7 +1951,7 @@ tracks:
           slug: project-real-time-vision-application
           title_en: Real-time vision application
           title_ar: تطبيق رؤية حاسوبية في الوقت الحقيقي
-          status: planned
+          status: ready
         certification:
           name: Advanced portfolio / verify relevant certification
           status: pending_verification

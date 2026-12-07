@@ -87,9 +87,9 @@ flowchart TD
 | **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 19 | 4 | ✅ متاح |
 | **02** | [**تعلّم الآلة**](tracks/02-machine-learning/README.md) | Machine Learning | `Python + data handling` | 20 | 4 | ✅ متاح |
 | **03** | [**التعلّم العميق**](tracks/03-deep-learning/README.md) | Deep Learning | `Python + ML concepts` | 20 | 4 | ✅ متاح |
-| **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + ML basics` | 20 | 4 | ⏳ قريباً |
-| **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + LLM basics` | 20 | 4 | ⏳ قريباً |
-| **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + image basics` | 20 | 4 | ⏳ قريباً |
+| **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + ML basics` | 20 | 4 | ✅ متاح |
+| **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + LLM basics` | 20 | 4 | ✅ متاح |
+| **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + image basics` | 20 | 4 | ✅ متاح |
 | **07** | [**علم البيانات والتحليل**](tracks/07-data-science-analytics/README.md) | Data Science & Analytics | `Python or SQL` | 20 | 4 | ✅ متاح |
 | **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + model lifecycle` | 20 | 4 | ⏳ قريباً |
 

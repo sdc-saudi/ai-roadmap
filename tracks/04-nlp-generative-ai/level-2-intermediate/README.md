@@ -1,0 +1,26 @@
+[🏠 الرئيسية](../../../README.md) · [🗺️ فهرس المسار](../README.md) · [⬅️ المستوى المبتدئ](../level-1-beginner/README.md) · [المستوى التالي ➡️](../level-3-advanced/README.md)
+
+---
+
+# المستوى الثاني: المتوسط — `Level 2: Intermediate`
+
+> **المسار:** اللغة والذكاء التوليدي (`NLP & Generative AI`) · **المحطات:** `06` – `10` · **المشروع الختامي:** [`project-grounded-rag-assistant`](project-grounded-rag-assistant/README.md)
+
+ينتقل هذا المستوى من التأسيس اللغوي إلى بناء تطبيقات **المحولات والنماذج اللغوية الكبيرة (`LLMs`)** في الواقع العملي: فهم خطوط معالجة المحولات وآلية الانتباه الذاتي، تنفيذ مهام `NER` والتصنيف والتلخيص (`TextRank`)، فرض المخرجات المهيكلة من واجهات النماذج مع إعادة الإصلاح التلقائي، بناء أنظمة **التوليد المعزز بالاسترجاع (`RAG`)** الموثّقة بالاستشهادات، وأخيراً تقييم جودة التوليد آلياً.
+
+---
+
+## محطات المستوى ومشروعه الختامي
+
+| # | المحطة | الصيغة | التطبيق العملي |
+| :-: | :--- | :--- | :--- |
+| **06** | [خطوط معالجة اللغة المعتمدة على المحولات — **Transformer NLP pipelines**](06-transformer-nlp-pipelines/README.md) | Colab Notebook | [`transformer_pipeline_sim.py`](06-transformer-nlp-pipelines/examples/transformer_pipeline_sim.py) |
+| **07** | [استخراج الكيانات والتصنيف والتلخيص — **NER, classification and summarization**](07-ner-classification-and-summarization/README.md) | Colab Notebook | [`ner_classify_summarize.py`](07-ner-classification-and-summarization/examples/ner_classify_summarize.py) |
+| **08** | [واجهات النماذج اللغوية والمخرجات المهيكلة — **LLM APIs and structured output**](08-llm-apis-and-structured-output/README.md) | Colab Notebook | [`structured_llm_adapter.py`](08-llm-apis-and-structured-output/examples/structured_llm_adapter.py) |
+| **09** | [أساسيات التوليد المعزز بالاسترجاع (RAG) — **RAG fundamentals**](09-rag-fundamentals/README.md) | Colab Notebook | [`grounded_rag_engine.py`](09-rag-fundamentals/examples/grounded_rag_engine.py) |
+| **10** | [تقييم جودة النصوص المولّدة — **Generation evaluation**](10-generation-evaluation/README.md) | Colab Notebook | [`generation_eval_harness.py`](10-generation-evaluation/examples/generation_eval_harness.py) |
+| **🏁** | [**مشروع المستوى: مساعد RAG موثّق بالمصادر — Grounded RAG assistant**](project-grounded-rag-assistant/README.md) | Capstone Project | [`starter/grounded_rag_assistant.py`](project-grounded-rag-assistant/starter/grounded_rag_assistant.py) |
+
+---
+
+[🗺️ العودة إلى فهرس المسار](../README.md) · [ابدأ بالمحطة 06 ➡️](06-transformer-nlp-pipelines/README.md)

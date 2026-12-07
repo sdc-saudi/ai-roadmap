@@ -138,104 +138,104 @@
 ## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization
-- [ ] 02. تمثيلات النصوص والتضمينات (Embeddings) — Text representations and embeddings
-- [ ] 03. مهام معالجة اللغة ومقاييس تقييمها — NLP tasks and metrics
-- [ ] 04. أساسيات النماذج اللغوية — Language models basics
-- [ ] 05. هندسة الأوامر واستخدام النماذج — Prompting and model usage
-- [ ] 🏁 **مشروع المستوى:** مصنّف نصوص أو ملخص ذكي — Text classifier or summarizer
+- [ ] [01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization](tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization/README.md)
+- [ ] [02. تمثيلات النصوص والتضمينات (Embeddings) — Text representations and embeddings](tracks/04-nlp-generative-ai/level-1-beginner/02-text-representations-and-embeddings/README.md)
+- [ ] [03. مهام معالجة اللغة ومقاييس تقييمها — NLP tasks and metrics](tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics/README.md)
+- [ ] [04. أساسيات النماذج اللغوية — Language models basics](tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics/README.md)
+- [ ] [05. هندسة الأوامر واستخدام النماذج — Prompting and model usage](tracks/04-nlp-generative-ai/level-1-beginner/05-prompting-and-model-usage/README.md)
+- [ ] [🏁 **مشروع المستوى:** مصنّف نصوص أو ملخص ذكي — Text classifier or summarizer](tracks/04-nlp-generative-ai/level-1-beginner/project-text-classifier-or-summarizer/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. خطوط معالجة اللغة المعتمدة على المحولات — Transformer NLP pipelines
-- [ ] 07. استخراج الكيانات والتصنيف والتلخيص — NER, classification and summarization
-- [ ] 08. واجهات النماذج اللغوية والمخرجات المهيكلة — LLM APIs and structured output
-- [ ] 09. أساسيات التوليد المعزز بالاسترجاع (RAG) — RAG fundamentals
-- [ ] 10. تقييم جودة النصوص المولّدة — Generation evaluation
-- [ ] 🏁 **مشروع المستوى:** مساعد RAG موثّق بالمصادر — Grounded RAG assistant
+- [ ] [06. خطوط معالجة اللغة المعتمدة على المحولات — Transformer NLP pipelines](tracks/04-nlp-generative-ai/level-2-intermediate/06-transformer-nlp-pipelines/README.md)
+- [ ] [07. استخراج الكيانات والتصنيف والتلخيص — NER, classification and summarization](tracks/04-nlp-generative-ai/level-2-intermediate/07-ner-classification-and-summarization/README.md)
+- [ ] [08. واجهات النماذج اللغوية والمخرجات المهيكلة — LLM APIs and structured output](tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output/README.md)
+- [ ] [09. أساسيات التوليد المعزز بالاسترجاع (RAG) — RAG fundamentals](tracks/04-nlp-generative-ai/level-2-intermediate/09-rag-fundamentals/README.md)
+- [ ] [10. تقييم جودة النصوص المولّدة — Generation evaluation](tracks/04-nlp-generative-ai/level-2-intermediate/10-generation-evaluation/README.md)
+- [ ] [🏁 **مشروع المستوى:** مساعد RAG موثّق بالمصادر — Grounded RAG assistant](tracks/04-nlp-generative-ai/level-2-intermediate/project-grounded-rag-assistant/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. الضبط الدقيق وتقنيات PEFT و LoRA — Fine-tuning, PEFT and LoRA
-- [ ] 12. تقنيات RAG المتقدمة وإعادة الترتيب — Advanced RAG and reranking
-- [ ] 13. اختبارات الهلوسة والالتزام بالمصدر — Hallucination and groundedness tests
-- [ ] 14. مدخل إلى التوليد متعدد الوسائط — Multimodal generation overview
-- [ ] 15. تقييم السلامة والتحيز — Safety and bias assessment
-- [ ] 🏁 **مشروع المستوى:** نموذج لغوي مضبوط بدقة مع تقييم شامل — Fine-tuned LLM with evaluation
+- [ ] [11. الضبط الدقيق وتقنيات PEFT و LoRA — Fine-tuning, PEFT and LoRA](tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora/README.md)
+- [ ] [12. تقنيات RAG المتقدمة وإعادة الترتيب — Advanced RAG and reranking](tracks/04-nlp-generative-ai/level-3-advanced/12-advanced-rag-and-reranking/README.md)
+- [ ] [13. اختبارات الهلوسة والالتزام بالمصدر — Hallucination and groundedness tests](tracks/04-nlp-generative-ai/level-3-advanced/13-hallucination-and-groundedness-tests/README.md)
+- [ ] [14. مدخل إلى التوليد متعدد الوسائط — Multimodal generation overview](tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview/README.md)
+- [ ] [15. تقييم السلامة والتحيز — Safety and bias assessment](tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/README.md)
+- [ ] [🏁 **مشروع المستوى:** نموذج لغوي مضبوط بدقة مع تقييم شامل — Fine-tuned LLM with evaluation](tracks/04-nlp-generative-ai/level-3-advanced/project-fine-tuned-llm-with-evaluation/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. معمارية أنظمة النماذج اللغوية الكبيرة — LLM system architecture
-- [ ] 17. كفاءة الاستدلال والتكميم (Quantization) — Inference efficiency and quantization
-- [ ] 18. القياس المعياري واختبار الاختراق (Red Teaming) — Benchmarking and red teaming
-- [ ] 19. حوكمة البيانات والخصوصية — Data governance and privacy
-- [ ] 20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application
-- [ ] 🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests
+- [ ] [16. معمارية أنظمة النماذج اللغوية الكبيرة — LLM system architecture](tracks/04-nlp-generative-ai/level-4-professional/16-llm-system-architecture/README.md)
+- [ ] [17. كفاءة الاستدلال والتكميم (Quantization) — Inference efficiency and quantization](tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/README.md)
+- [ ] [18. القياس المعياري واختبار الاختراق (Red Teaming) — Benchmarking and red teaming](tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/README.md)
+- [ ] [19. حوكمة البيانات والخصوصية — Data governance and privacy](tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy/README.md)
+- [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
+- [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
 
 ## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. الفرق بين الوكيل وسير العمل الثابت — Agent vs workflow
-- [ ] 02. استدعاء الأدوات والدوال (Tool Calling) — Tool/function calling
-- [ ] 03. واجهات البرمجة ومخططات JSON للأدوات — APIs and JSON schemas
-- [ ] 04. إدارة الحالة والسياق — State and context management
-- [ ] 05. سير عمل مصغر لوكيل واحد — Single-agent mini workflow
-- [ ] 🏁 **مشروع المستوى:** وكيل واحد مزود بأداة آمنة — Single agent with one safe tool
+- [ ] [01. الفرق بين الوكيل وسير العمل الثابت — Agent vs workflow](tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow/README.md)
+- [ ] [02. استدعاء الأدوات والدوال (Tool Calling) — Tool/function calling](tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling/README.md)
+- [ ] [03. واجهات البرمجة ومخططات JSON للأدوات — APIs and JSON schemas](tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas/README.md)
+- [ ] [04. إدارة الحالة والسياق — State and context management](tracks/05-agentic-ai/level-1-beginner/04-state-and-context-management/README.md)
+- [ ] [05. سير عمل مصغر لوكيل واحد — Single-agent mini workflow](tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow/README.md)
+- [ ] [🏁 **مشروع المستوى:** وكيل واحد مزود بأداة آمنة — Single agent with one safe tool](tracks/05-agentic-ai/level-1-beginner/project-single-agent-safe-tool/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. التخطيط والتنسيق (Planning & Orchestration) — Planning and orchestration
-- [ ] 07. مفاهيم وخوادم بروتوكول MCP — MCP concepts and servers
-- [ ] 08. الذاكرة والاسترجاع للوكلاء — Memory and retrieval
-- [ ] 09. الموافقات البشرية داخل الحلقة (HITL) — Human-in-the-loop approvals
-- [ ] 10. حالات اختبار الوكلاء — Agent test cases
-- [ ] 🏁 **مشروع المستوى:** وكيل يدعم MCP مع خطوة موافقة بشرية — MCP-enabled agent with approval step
+- [ ] [06. التخطيط والتنسيق (Planning & Orchestration) — Planning and orchestration](tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/README.md)
+- [ ] [07. مفاهيم وخوادم بروتوكول MCP — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
+- [ ] [08. الذاكرة والاسترجاع للوكلاء — Memory and retrieval](tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/README.md)
+- [ ] [09. الموافقات البشرية داخل الحلقة (HITL) — Human-in-the-loop approvals](tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/README.md)
+- [ ] [10. حالات اختبار الوكلاء — Agent test cases](tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases/README.md)
+- [ ] [🏁 **مشروع المستوى:** وكيل يدعم MCP مع خطوة موافقة بشرية — MCP-enabled agent with approval step](tracks/05-agentic-ai/level-2-intermediate/project-mcp-enabled-agent-approval/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. تنسيق الوكلاء المتعددين — Multi-agent coordination
-- [ ] 12. الوكلاء طويلو التشغيل والتعافي من الأخطاء — Long-running agents and recovery
-- [ ] 13. تقييم وتتبع مسارات الوكلاء — Agent evaluation and tracing
-- [ ] 14. حقن الأوامر وأمن الأدوات — Prompt injection and tool security
-- [ ] 15. ميزانيات التكلفة وزمن الاستجابة — Cost and latency budgets
-- [ ] 🏁 **مشروع المستوى:** سير عمل متعدد الوكلاء مع تتبع واختبارات — Multi-agent workflow with tracing and tests
+- [ ] [11. تنسيق الوكلاء المتعددين — Multi-agent coordination](tracks/05-agentic-ai/level-3-advanced/11-multi-agent-coordination/README.md)
+- [ ] [12. الوكلاء طويلو التشغيل والتعافي من الأخطاء — Long-running agents and recovery](tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery/README.md)
+- [ ] [13. تقييم وتتبع مسارات الوكلاء — Agent evaluation and tracing](tracks/05-agentic-ai/level-3-advanced/13-agent-evaluation-and-tracing/README.md)
+- [ ] [14. حقن الأوامر وأمن الأدوات — Prompt injection and tool security](tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security/README.md)
+- [ ] [15. ميزانيات التكلفة وزمن الاستجابة — Cost and latency budgets](tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets/README.md)
+- [ ] [🏁 **مشروع المستوى:** سير عمل متعدد الوكلاء مع تتبع واختبارات — Multi-agent workflow with tracing and tests](tracks/05-agentic-ai/level-3-advanced/project-multi-agent-workflow-tracing-tests/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. التنسيق الإنتاجي الموثوق — Reliable production orchestration
-- [ ] 17. الصلاحيات والعزل الأمني (Sandboxing) — Permissions and sandboxing
-- [ ] 18. المراقبة والتعامل مع الحوادث — Observability and incident handling
-- [ ] 19. الحوكمة وسجلات التدقيق (Audit Trails) — Governance and audit trails
-- [ ] 20. منتج وكيل ذكي متكامل — End-to-end agent product
-- [ ] 🏁 **مشروع المستوى:** وكيل إنتاجي محكوم مع سجلات تدقيق — Governed production agent with audit logs
+- [ ] [16. التنسيق الإنتاجي الموثوق — Reliable production orchestration](tracks/05-agentic-ai/level-4-professional/16-reliable-production-orchestration/README.md)
+- [ ] [17. الصلاحيات والعزل الأمني (Sandboxing) — Permissions and sandboxing](tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing/README.md)
+- [ ] [18. المراقبة والتعامل مع الحوادث — Observability and incident handling](tracks/05-agentic-ai/level-4-professional/18-observability-and-incident-handling/README.md)
+- [ ] [19. الحوكمة وسجلات التدقيق (Audit Trails) — Governance and audit trails](tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails/README.md)
+- [ ] [20. منتج وكيل ذكي متكامل — End-to-end agent product](tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/README.md)
+- [ ] [🏁 **مشروع المستوى:** وكيل إنتاجي محكوم مع سجلات تدقيق — Governed production agent with audit logs](tracks/05-agentic-ai/level-4-professional/project-governed-production-agent-audit-logs/README.md)
 
 ## 06. [الرؤية الحاسوبية — Computer Vision](tracks/06-computer-vision/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. صيغ الصور والعمليات على البكسلات — Image formats and pixel operations
-- [ ] 02. مكتبة OpenCV ومعالجة الصور — OpenCV and image processing
-- [ ] 03. استخراج الميزات وتكثير البيانات (Augmentation) — Feature extraction and augmentation
-- [ ] 04. أساسيات تصنيف الصور — Image classification basics
-- [ ] 05. مقاييس التقييم في الرؤية الحاسوبية — Vision evaluation metrics
-- [ ] 🏁 **مشروع المستوى:** مصنّف صور مع تقييم متكامل — Image classifier and evaluation
+- [ ] [01. صيغ الصور والعمليات على البكسلات — Image formats and pixel operations](tracks/06-computer-vision/level-1-beginner/01-image-formats-and-pixel-operations/README.md)
+- [ ] [02. مكتبة OpenCV ومعالجة الصور — OpenCV and image processing](tracks/06-computer-vision/level-1-beginner/02-opencv-and-image-processing/README.md)
+- [ ] [03. استخراج الميزات وتكثير البيانات (Augmentation) — Feature extraction and augmentation](tracks/06-computer-vision/level-1-beginner/03-feature-extraction-and-augmentation/README.md)
+- [ ] [04. أساسيات تصنيف الصور — Image classification basics](tracks/06-computer-vision/level-1-beginner/04-image-classification-basics/README.md)
+- [ ] [05. مقاييس التقييم في الرؤية الحاسوبية — Vision evaluation metrics](tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics/README.md)
+- [ ] [🏁 **مشروع المستوى:** مصنّف صور مع تقييم متكامل — Image classifier and evaluation](tracks/06-computer-vision/level-1-beginner/project-image-classifier-and-evaluation/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. كشف الأجسام (Object Detection) — Object detection
-- [ ] 07. التجزئة الدلالية وتجزئة الكائنات — Semantic and instance segmentation
-- [ ] 08. التتبع وخطوط معالجة الفيديو — Tracking and video pipelines
-- [ ] 09. التعرف الضوئي على النصوص ورؤية المستندات — OCR and document vision
-- [ ] 10. نقل التعلّم في الرؤية الحاسوبية — Transfer learning for vision
-- [ ] 🏁 **مشروع المستوى:** نموذج أولي لكشف الأجسام وتتبعها — Object detection and tracking prototype
+- [ ] [06. كشف الأجسام (Object Detection) — Object detection](tracks/06-computer-vision/level-2-intermediate/06-object-detection/README.md)
+- [ ] [07. التجزئة الدلالية وتجزئة الكائنات — Semantic and instance segmentation](tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation/README.md)
+- [ ] [08. التتبع وخطوط معالجة الفيديو — Tracking and video pipelines](tracks/06-computer-vision/level-2-intermediate/08-tracking-and-video-pipelines/README.md)
+- [ ] [09. التعرف الضوئي على النصوص ورؤية المستندات — OCR and document vision](tracks/06-computer-vision/level-2-intermediate/09-ocr-and-document-vision/README.md)
+- [ ] [10. نقل التعلّم في الرؤية الحاسوبية — Transfer learning for vision](tracks/06-computer-vision/level-2-intermediate/10-transfer-learning-for-vision/README.md)
+- [ ] [🏁 **مشروع المستوى:** نموذج أولي لكشف الأجسام وتتبعها — Object detection and tracking prototype](tracks/06-computer-vision/level-2-intermediate/project-object-detection-tracking-prototype/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. محولات الرؤية (ViT) — Vision Transformers
-- [ ] 12. تقدير وضعية الجسم والتعرف على الأفعال — Pose estimation and action recognition
-- [ ] 13. مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق — 3D vision and depth overview
-- [ ] 14. نماذج الرؤية واللغة متعددة الوسائط (VLMs) — Multimodal vision-language models
-- [ ] 15. المتانة وتحيز مجموعات البيانات البصرية — Robustness and dataset bias
-- [ ] 🏁 **مشروع المستوى:** مشروع رؤية-لغة أو تحليل وضعية الجسم — Vision-language or pose-analysis project
+- [ ] [11. محولات الرؤية (ViT) — Vision Transformers](tracks/06-computer-vision/level-3-advanced/11-vision-transformers/README.md)
+- [ ] [12. تقدير وضعية الجسم والتعرف على الأفعال — Pose estimation and action recognition](tracks/06-computer-vision/level-3-advanced/12-pose-estimation-and-action-recognition/README.md)
+- [ ] [13. مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق — 3D vision and depth overview](tracks/06-computer-vision/level-3-advanced/13-3d-vision-and-depth-overview/README.md)
+- [ ] [14. نماذج الرؤية واللغة متعددة الوسائط (VLMs) — Multimodal vision-language models](tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models/README.md)
+- [ ] [15. المتانة وتحيز مجموعات البيانات البصرية — Robustness and dataset bias](tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias/README.md)
+- [ ] [🏁 **مشروع المستوى:** مشروع رؤية-لغة أو تحليل وضعية الجسم — Vision-language or pose-analysis project](tracks/06-computer-vision/level-3-advanced/project-vision-language-or-pose-analysis/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. الاستدلال على الأجهزة الطرفية والتحسين — Edge inference and optimization
-- [ ] 17. قياس وتحليل الأداء في الوقت الحقيقي — Real-time performance profiling
-- [ ] 18. نشر خطوط معالجة الفيديو — Video pipeline deployment
-- [ ] 19. الخصوصية وسلامة أنظمة الرؤية — Privacy and vision safety
-- [ ] 20. نظام رؤية حاسوبية جاهز للإنتاج — Production vision system
-- [ ] 🏁 **مشروع المستوى:** تطبيق رؤية حاسوبية في الوقت الحقيقي — Real-time vision application
+- [ ] [16. الاستدلال على الأجهزة الطرفية والتحسين — Edge inference and optimization](tracks/06-computer-vision/level-4-professional/16-edge-inference-and-optimization/README.md)
+- [ ] [17. قياس وتحليل الأداء في الوقت الحقيقي — Real-time performance profiling](tracks/06-computer-vision/level-4-professional/17-real-time-performance-profiling/README.md)
+- [ ] [18. نشر خطوط معالجة الفيديو — Video pipeline deployment](tracks/06-computer-vision/level-4-professional/18-video-pipeline-deployment/README.md)
+- [ ] [19. الخصوصية وسلامة أنظمة الرؤية — Privacy and vision safety](tracks/06-computer-vision/level-4-professional/19-privacy-and-vision-safety/README.md)
+- [ ] [20. نظام رؤية حاسوبية جاهز للإنتاج — Production vision system](tracks/06-computer-vision/level-4-professional/20-production-vision-system/README.md)
+- [ ] [🏁 **مشروع المستوى:** تطبيق رؤية حاسوبية في الوقت الحقيقي — Real-time vision application](tracks/06-computer-vision/level-4-professional/project-real-time-vision-application/README.md)
 
 ## 07. [علم البيانات والتحليل — Data Science & Analytics](tracks/07-data-science-analytics/README.md) (`20` محطة)
 
