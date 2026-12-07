@@ -91,7 +91,7 @@ flowchart TD
 | **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + LLM basics` | 20 | 4 | ✅ متاح |
 | **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + image basics` | 20 | 4 | ✅ متاح |
 | **07** | [**علم البيانات والتحليل**](tracks/07-data-science-analytics/README.md) | Data Science & Analytics | `Python or SQL` | 20 | 4 | ✅ متاح |
-| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + model lifecycle` | 20 | 4 | ⏳ قريباً |
+| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + model lifecycle` | 20 | 4 | ✅ متاح |
 
 ---
 

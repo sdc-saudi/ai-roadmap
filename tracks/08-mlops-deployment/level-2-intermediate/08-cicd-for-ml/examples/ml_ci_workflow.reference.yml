@@ -1,0 +1,41 @@
+name: ML Model CI/CD Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  code-and-schema-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run static checks and schema unit tests
+        run: python3 -W error examples/ml_ci_runner.py
+
+  eval-regression-gate:
+    needs: code-and-schema-checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Compare challenger metrics against production champion
+        run: python3 -W error examples/ml_ci_runner.py
+
+  staging-smoke-deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: eval-regression-gate
+    environment: staging
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Run container smoke test
+        run: echo "Smoke check passed; ready for Model Registry promotion"

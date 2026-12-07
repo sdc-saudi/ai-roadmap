@@ -2292,7 +2292,7 @@ tracks:
     prerequisites: Python + Git + Linux + model lifecycle
     station_count: 20
     target_phase: Phase 5
-    status: planned
+    status: ready
     summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI و Docker و CI/CD ومراقبة الانحراف وعمليات LLMOps.
     next_tracks: [01-ai-engineering]
     levels:
@@ -2306,7 +2306,7 @@ tracks:
             title_en: Linux and CLI for deployment
             title_ar: أساسيات لينكس وسطر الأوامر للنشر
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2317,7 +2317,7 @@ tracks:
             title_en: Python environments and packaging
             title_ar: بيئات بايثون وتحزيم الحزم
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2328,7 +2328,7 @@ tracks:
             title_en: REST serving and FastAPI
             title_ar: تقديم النماذج عبر REST و FastAPI
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2339,7 +2339,7 @@ tracks:
             title_en: Docker fundamentals
             title_ar: أساسيات الحاويات Docker
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2350,7 +2350,7 @@ tracks:
             title_en: Testing and reproducibility
             title_ar: الاختبارات وقابلية التكرار
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2360,7 +2360,7 @@ tracks:
           slug: project-dockerized-model-api
           title_en: Dockerized model API
           title_ar: واجهة برمجة لنموذج داخل حاوية Docker
-          status: planned
+          status: ready
         certification:
           name: GitHub Foundations GH-900
           status: pending_verification
@@ -2375,7 +2375,7 @@ tracks:
             title_en: Experiment tracking
             title_ar: تتبع التجارب البرمجية
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2386,7 +2386,7 @@ tracks:
             title_en: Data and model versioning
             title_ar: إدارة إصدارات البيانات والنماذج
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2397,7 +2397,7 @@ tracks:
             title_en: CI/CD for ML
             title_ar: التكامل والتسليم المستمر لتعلّم الآلة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2408,7 +2408,7 @@ tracks:
             title_en: Model registry and pipelines
             title_ar: سجل النماذج وخطوط التشغيل (Pipelines)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2419,7 +2419,7 @@ tracks:
             title_en: Cloud deployment basics
             title_ar: أساسيات النشر السحابي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2429,7 +2429,7 @@ tracks:
           slug: project-cicd-model-deployment
           title_en: CI/CD model deployment
           title_ar: نشر آلي للنموذج عبر CI/CD
-          status: planned
+          status: ready
         certification:
           name: Cloud fundamentals credential
           status: pending_verification
@@ -2444,7 +2444,7 @@ tracks:
             title_en: Orchestration and scheduled retraining
             title_ar: التنسيق وإعادة التدريب المجدول
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2455,7 +2455,7 @@ tracks:
             title_en: Monitoring and drift detection
             title_ar: المراقبة وكشف انحراف البيانات والنماذج (Drift)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2466,7 +2466,7 @@ tracks:
             title_en: Feature stores overview
             title_ar: مدخل إلى مخازن الخصائص (Feature Stores)
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2477,7 +2477,7 @@ tracks:
             title_en: Security and secrets management
             title_ar: الأمن وإدارة الأسرار والمفاتيح
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2488,7 +2488,7 @@ tracks:
             title_en: LLMOps and inference observability
             title_ar: عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2498,7 +2498,7 @@ tracks:
           slug: project-monitoring-and-drift-alerts
           title_en: Monitoring and drift alerts
           title_ar: نظام مراقبة وتنبيهات انحراف النماذج
-          status: planned
+          status: ready
         certification:
           name: AI-300 / Databricks ML Associate
           status: pending_verification
@@ -2513,7 +2513,7 @@ tracks:
             title_en: Scalable serving and autoscaling
             title_ar: التقديم القابل للتوسع والتوسع التلقائي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2524,7 +2524,7 @@ tracks:
             title_en: Reliability and disaster recovery
             title_ar: الاعتمادية والتعافي من الكوارث
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2535,7 +2535,7 @@ tracks:
             title_en: Cost and performance optimization
             title_ar: تحسين التكلفة والأداء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2546,7 +2546,7 @@ tracks:
             title_en: Governance and release gates
             title_ar: الحوكمة وبوابات الإطلاق الإنتاجي
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2557,7 +2557,7 @@ tracks:
             title_en: Production ML platform project
             title_ar: مشروع منصة تعلّم آلي إنتاجية متكاملة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Machine Learning in Production (41 videos)
                 url: https://www.deeplearning.ai/courses/machine-learning-in-production
@@ -2567,7 +2567,7 @@ tracks:
           slug: project-scalable-model-serving-platform
           title_en: Scalable model serving platform
           title_ar: منصة قابلة للتوسع لتقديم النماذج
-          status: planned
+          status: ready
         certification:
           name: Google Professional ML Engineer
           status: pending_verification

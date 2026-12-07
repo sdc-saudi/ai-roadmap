@@ -274,33 +274,33 @@
 ## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. أساسيات لينكس وسطر الأوامر للنشر — Linux and CLI for deployment
-- [ ] 02. بيئات بايثون وتحزيم الحزم — Python environments and packaging
-- [ ] 03. تقديم النماذج عبر REST و FastAPI — REST serving and FastAPI
-- [ ] 04. أساسيات الحاويات Docker — Docker fundamentals
-- [ ] 05. الاختبارات وقابلية التكرار — Testing and reproducibility
-- [ ] 🏁 **مشروع المستوى:** واجهة برمجة لنموذج داخل حاوية Docker — Dockerized model API
+- [ ] [01. أساسيات لينكس وسطر الأوامر للنشر — Linux and CLI for deployment](tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/README.md)
+- [ ] [02. بيئات بايثون وتحزيم الحزم — Python environments and packaging](tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/README.md)
+- [ ] [03. تقديم النماذج عبر REST و FastAPI — REST serving and FastAPI](tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi/README.md)
+- [ ] [04. أساسيات الحاويات Docker — Docker fundamentals](tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/README.md)
+- [ ] [05. الاختبارات وقابلية التكرار — Testing and reproducibility](tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility/README.md)
+- [ ] [🏁 **مشروع المستوى:** واجهة برمجة لنموذج داخل حاوية Docker — Dockerized model API](tracks/08-mlops-deployment/level-1-beginner/project-dockerized-model-api/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 06. تتبع التجارب البرمجية — Experiment tracking
-- [ ] 07. إدارة إصدارات البيانات والنماذج — Data and model versioning
-- [ ] 08. التكامل والتسليم المستمر لتعلّم الآلة — CI/CD for ML
-- [ ] 09. سجل النماذج وخطوط التشغيل (Pipelines) — Model registry and pipelines
-- [ ] 10. أساسيات النشر السحابي — Cloud deployment basics
-- [ ] 🏁 **مشروع المستوى:** نشر آلي للنموذج عبر CI/CD — CI/CD model deployment
+- [ ] [06. تتبع التجارب البرمجية — Experiment tracking](tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking/README.md)
+- [ ] [07. إدارة إصدارات البيانات والنماذج — Data and model versioning](tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning/README.md)
+- [ ] [08. التكامل والتسليم المستمر لتعلّم الآلة — CI/CD for ML](tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/README.md)
+- [ ] [09. سجل النماذج وخطوط التشغيل (Pipelines) — Model registry and pipelines](tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines/README.md)
+- [ ] [10. أساسيات النشر السحابي — Cloud deployment basics](tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/README.md)
+- [ ] [🏁 **مشروع المستوى:** نشر آلي للنموذج عبر CI/CD — CI/CD model deployment](tracks/08-mlops-deployment/level-2-intermediate/project-cicd-model-deployment/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 11. التنسيق وإعادة التدريب المجدول — Orchestration and scheduled retraining
-- [ ] 12. المراقبة وكشف انحراف البيانات والنماذج (Drift) — Monitoring and drift detection
-- [ ] 13. مدخل إلى مخازن الخصائص (Feature Stores) — Feature stores overview
-- [ ] 14. الأمن وإدارة الأسرار والمفاتيح — Security and secrets management
-- [ ] 15. عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال — LLMOps and inference observability
-- [ ] 🏁 **مشروع المستوى:** نظام مراقبة وتنبيهات انحراف النماذج — Monitoring and drift alerts
+- [ ] [11. التنسيق وإعادة التدريب المجدول — Orchestration and scheduled retraining](tracks/08-mlops-deployment/level-3-advanced/11-orchestration-and-scheduled-retraining/README.md)
+- [ ] [12. المراقبة وكشف انحراف البيانات والنماذج (Drift) — Monitoring and drift detection](tracks/08-mlops-deployment/level-3-advanced/12-monitoring-and-drift-detection/README.md)
+- [ ] [13. مدخل إلى مخازن الخصائص (Feature Stores) — Feature stores overview](tracks/08-mlops-deployment/level-3-advanced/13-feature-stores-overview/README.md)
+- [ ] [14. الأمن وإدارة الأسرار والمفاتيح — Security and secrets management](tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management/README.md)
+- [ ] [15. عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال — LLMOps and inference observability](tracks/08-mlops-deployment/level-3-advanced/15-llmops-and-inference-observability/README.md)
+- [ ] [🏁 **مشروع المستوى:** نظام مراقبة وتنبيهات انحراف النماذج — Monitoring and drift alerts](tracks/08-mlops-deployment/level-3-advanced/project-monitoring-and-drift-alerts/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 16. التقديم القابل للتوسع والتوسع التلقائي — Scalable serving and autoscaling
-- [ ] 17. الاعتمادية والتعافي من الكوارث — Reliability and disaster recovery
-- [ ] 18. تحسين التكلفة والأداء — Cost and performance optimization
-- [ ] 19. الحوكمة وبوابات الإطلاق الإنتاجي — Governance and release gates
-- [ ] 20. مشروع منصة تعلّم آلي إنتاجية متكاملة — Production ML platform project
-- [ ] 🏁 **مشروع المستوى:** منصة قابلة للتوسع لتقديم النماذج — Scalable model serving platform
+- [ ] [16. التقديم القابل للتوسع والتوسع التلقائي — Scalable serving and autoscaling](tracks/08-mlops-deployment/level-4-professional/16-scalable-serving-and-autoscaling/README.md)
+- [ ] [17. الاعتمادية والتعافي من الكوارث — Reliability and disaster recovery](tracks/08-mlops-deployment/level-4-professional/17-reliability-and-disaster-recovery/README.md)
+- [ ] [18. تحسين التكلفة والأداء — Cost and performance optimization](tracks/08-mlops-deployment/level-4-professional/18-cost-and-performance-optimization/README.md)
+- [ ] [19. الحوكمة وبوابات الإطلاق الإنتاجي — Governance and release gates](tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates/README.md)
+- [ ] [20. مشروع منصة تعلّم آلي إنتاجية متكاملة — Production ML platform project](tracks/08-mlops-deployment/level-4-professional/20-production-ml-platform-project/README.md)
+- [ ] [🏁 **مشروع المستوى:** منصة قابلة للتوسع لتقديم النماذج — Scalable model serving platform](tracks/08-mlops-deployment/level-4-professional/project-scalable-model-serving-platform/README.md)
