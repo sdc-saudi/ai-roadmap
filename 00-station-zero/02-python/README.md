@@ -17,16 +17,16 @@
 
 ---
 
-## 1. نبذة ولماذا يهمك هذا الموضوع؟
+## 1. نبذة وأهمية الموضوع
 
 لغة **Python** هي اللغة المشتركة لكل مسارات الذكاء الاصطناعي، لكن كتابة كود يعمل لمرة واحدة داخل Notebook تختلف كثيراً عن كتابة كود هندسي منظم يُقرأ ويُختبر ويُنشر في الإنتاج.  
-إتقانك لـ **Functions**، و**Type Hints** (`list[str]`, `X | None`)، و**`dataclasses`**، و**Comprehensions & Generators** هو الفارق الحقيقي الذي يجعل أدوات مثل `FastAPI` و`Pydantic` و`PyTorch` طبيعية وسهلة بالنسبة لك منذ اليوم الأول.
+إتقان **Functions**، و**Type Hints** (`list[str]`, `X | None`)، و**`dataclasses`**، و**Comprehensions & Generators** هو الفارق الحقيقي الذي يجعل أدوات مثل `FastAPI` و`Pydantic` و`PyTorch` طبيعية وسلسة منذ اليوم الأول.
 
 ---
 
-## 2. أهداف التعلم (Learning Objectives)
+## 2. الأهداف العملية لهذه الوحدة
 
-بنهاية هذه الوحدة ستكون قادراً على:
+بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. كتابة دوال نظيفة وصغيرة تستخدم **Type Hints** الحديثة (`Python 3.10+`) وتوثيق Docstrings واضح.
 2. تمثيل السجلات والبيانات المهيكلة باستخدام `@dataclass` بدلاً من القواميس العشوائية (`dict`).
@@ -69,10 +69,10 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع المعتمد في خريطة SDC (PDF)
+### أ) المرجع الأساسي
 - [Python Official Tutorial](https://docs.python.org/3/tutorial/) — راجع الفصول `4` و`5` و`6` (الدوال، هياكل البيانات، والوحدات والحزم).
 
-### ب) مصادر مركزة خاصة بهذه الوحدة
+### ب) مصادر إضافية مختارة
 - [Python `typing` Official Documentation](https://docs.python.org/3/library/typing.html) — الدليل الرسمي لـ Type Hints والأنواع الحديثة.
 - [Python `dataclasses` Documentation](https://docs.python.org/3/library/dataclasses.html) — كيفية بناء هياكل بيانات واضحة وقابلة للصيانة.
 - [PEP 8 — Style Guide for Python Code](https://peps.python.org/pep-0008/) — قواعد تنسيق كود بايثون القياسية في المشاريع الاحترافية.
@@ -99,9 +99,9 @@ python3 examples/typed_pipeline.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] أكتب دوال بايثون بـ Type Hints كاملة ودقيقة.
-- [ ] أفهم سبب خطورة `items=[]` كمعامل افتراضي وكيف أصلحه بـ `None`.
-- [ ] شغّلت [`notebook.ipynb`](notebook.ipynb) و[`examples/typed_pipeline.py`](examples/typed_pipeline.py) وأتممت [`assignment.md`](assignment.md).
+- [ ] كتابة دوال بايثون بـ Type Hints كاملة ودقيقة.
+- [ ] فهم خطورة `items=[]` كمعامل افتراضي ومعالجتها باستخدام `None`.
+- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/typed_pipeline.py`](examples/typed_pipeline.py) وإتمام [`assignment.md`](assignment.md).
 
 ---
 

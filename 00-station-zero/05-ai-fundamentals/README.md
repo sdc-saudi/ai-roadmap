@@ -17,16 +17,16 @@
 
 ---
 
-## 1. نبذة ولماذا يهمك هذا الموضوع؟
+## 1. نبذة وأهمية الموضوع
 
-كثير من المشاريع تفشل قبل أن تبدأ بسبب استخدام تقنية ضخمة لمشكلة لا تحتاجها—مثل استدعاء نموذج لغوي مكلف لمهمة تحلّها قاعدة بسيطة أو شجرة قرار (`Decision Tree`).  
-فهمك الواضح للفرق بين **AI** و**Machine Learning** و**Deep Learning** و**Generative AI**، وفهم **دورة حياة النظام (AI Lifecycle)** والقيود الحقيقية لكل منها، يمنحك بوصلة معمارية سليمة قبل اختيار أي مسار تخصصي.
+كثير من المشاريع تتعثر قبل أن تبدأ بسبب استخدام تقنية ضخمة لمشكلة لا تحتاجها—مثل استدعاء نموذج لغوي مكلف لمهمة تحلّها قاعدة بسيطة أو شجرة قرار (`Decision Tree`).  
+يوفّر الفهم الواضح للفرق بين **AI** و**Machine Learning** و**Deep Learning** و**Generative AI**، إلى جانب فهم **دورة حياة النظام (AI Lifecycle)** وقيود كل نهج، بوصلة معمارية دقيقة قبل الانطلاق في أي مسار تخصصي.
 
 ---
 
-## 2. أهداف التعلم (Learning Objectives)
+## 2. الأهداف العملية لهذه الوحدة
 
-بنهاية هذه الوحدة ستكون قادراً على:
+بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. التمييز بدقة بين `Artificial Intelligence` و`Machine Learning` و`Deep Learning` و`Generative AI`.
 2. اختيار النهج الأنسب للمشكلة (قواعد ثابتة vs ML تقليدي vs تعلم عميق vs نماذج لغوية LLMs).
@@ -76,10 +76,10 @@ flowchart TB
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع المعتمد في خريطة SDC (PDF)
-- [Microsoft Learn (Arabic) — مسارات التعلّم الرسمية بالعربية](https://learn.microsoft.com/ar-sa/training/) — ابحث عن مسار **أساسيات الذكاء الاصطناعي (AI Fundamentals)** للتطبيق المتدرج بالعربية.
+### أ) المرجع الأساسي
+- [Microsoft Learn (Arabic) — مسارات التعلّم الرسمية بالعربية](https://learn.microsoft.com/ar-sa/training/) — مسار **أساسيات الذكاء الاصطناعي (AI Fundamentals)** للتطبيق المتدرج بالعربية.
 
-### ب) مصادر مركزة خاصة بهذه الوحدة
+### ب) مصادر إضافية مختارة
 - [Google Machine Learning Crash Course — Framing & Problem Setup](https://developers.google.com/machine-learning/crash-course) — مدخل عملي ممتع لصياغة مشاكل تعلّم الآلة.
 - [Elements of AI](https://www.elementsofai.com/) — مساق تأسيس مفاهيمي مجاني يشرح حدود الذكاء الاصطناعي ومفاهيمه بدقة.
 - [Rules of Machine Learning (Google)](https://developers.google.com/machine-learning/guides/rules-of-ml) — قواعد ذهبية لبناء أنظمة ML من خط الأساس الأول.
@@ -109,9 +109,9 @@ python3 examples/rules_vs_ml_demo.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] أستطيع رسم وشرح الفرق بين AI و ML و DL و GenAI.
-- [ ] أعرف لماذا نبدأ دائماً بـ Baseline بسيط قبل النماذج المعقدة.
-- [ ] شغّلت [`notebook.ipynb`](notebook.ipynb) و[`examples/rules_vs_ml_demo.py`](examples/rules_vs_ml_demo.py) وأتممت [`assignment.md`](assignment.md).
+- [ ] التمييز الواضح بين AI وML وDL وGenAI وحدود كل منها.
+- [ ] فهم أهمية البدء بخط أساس (`Baseline`) بسيط قبل النماذج المعقدة.
+- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/rules_vs_ml_demo.py`](examples/rules_vs_ml_demo.py) وإتمام [`assignment.md`](assignment.md).
 
 ---
 

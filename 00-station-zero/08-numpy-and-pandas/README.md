@@ -17,16 +17,16 @@
 
 ---
 
-## 1. نبذة ولماذا يهمك هذا الموضوع؟
+## 1. نبذة وأهمية الموضوع
 
-في الواقع العملي، البيانات لا تأتي نظيفة أبداً! ستواجه صفوفاً مكررة، قيماً مفقودة (`NaN`)، أرقاماً مخزنة كنصوص مثل `"150 SAR"`، وأوقاتاً غير موحدة.  
-تمنحك **NumPy** العمليات المتجهة السريعة (`Vectorization`) التي تُبنى عليها مصفوفات التعلّم العميق وحسابات التشابه (`Cosine Similarity`)، بينما تمنحك **Pandas** أدوات تنظيف وتجميع الجداول (`DataFrames`) لتحويل البيانات الفوضوية إلى مدخلات نظيفة جاهزة للتحليل والنماذج.
+في المشاريع الواقعية، نادراً ما تكون البيانات نظيفة؛ إذ تظهر فيها صفوف مكررة، وقيم مفقودة (`NaN`)، وأرقام مخزنة كنصوص مثل `"150 SAR"`، وتنسيقات غير موحدة.  
+توفر مكتبة **NumPy** العمليات المتجهة السريعة (`Vectorization`) التي تُبنى عليها مصفوفات التعلّم العميق وحسابات التشابه (`Cosine Similarity`)، بينما توفر **Pandas** أدوات تنظيف وتجميع الجداول (`DataFrames`) لتحويل البيانات الفوضوية إلى مدخلات نظيفة جاهزة للتحليل والنماذج.
 
 ---
 
-## 2. أهداف التعلم (Learning Objectives)
+## 2. الأهداف العملية لهذه الوحدة
 
-بنهاية هذه الوحدة ستكون قادراً على:
+بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. تطبيق العمليات المتجهة (`Vectorization` و`Broadcasting`) في `NumPy` بدلاً من حلقات `for` البطيئة.
 2. فحص أشكال المصفوفات (`shape`, `dtype`, `axis`) وحساب التشابه الجيبي (`Cosine Similarity`) بين المتجهات.
@@ -67,10 +67,10 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع المعتمد في خريطة SDC (PDF)
+### أ) المرجع الأساسي
 - [Kaggle Learn — Pandas & Data Micro-Courses](https://www.kaggle.com/learn) — دروس قصيرة وتفاعلية ممتازة لـ Pandas وتنظيف البيانات.
 
-### ب) مصادر مركزة خاصة بهذه الوحدة
+### ب) مصادر إضافية مختارة
 - [NumPy Official Quickstart](https://numpy.org/doc/stable/user/quickstart.html) — المرجع السريع لفهم المصفوفات والمحاور (`axis`) والـ Broadcasting.
 - [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — جولة عملية رسمية على أهم أوامر اختيار وتجميع البيانات.
 - [Pandas Indexing & Selecting Data (`loc` vs `iloc`)](https://pandas.pydata.org/docs/user_guide/indexing.html) — لفهم الفهرسة السليمة وتفادي `SettingWithCopyWarning`.
@@ -98,9 +98,9 @@ python3 examples/clean_orders_pipeline.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] أعرف الفرق العملي بين `loc` و`iloc` وتجنّب `SettingWithCopyWarning`.
-- [ ] أفهم متى أستبدل الحلقات بعمليات `NumPy` المتجهة.
-- [ ] شغّلت [`notebook.ipynb`](notebook.ipynb) على Colab وأتممت [`assignment.md`](assignment.md).
+- [ ] التمييز العملي بين `loc` و`iloc` وتجنّب `SettingWithCopyWarning`.
+- [ ] معرفة مواضع استبدال الحلقات بعمليات `NumPy` المتجهة.
+- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) على Colab وإتمام [`assignment.md`](assignment.md).
 
 ---
 

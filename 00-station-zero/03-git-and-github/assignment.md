@@ -7,7 +7,7 @@
 
 ## المطلوب تنفيذه (Task)
 
-1. **الخطوة 1:** شغّل المثال المرجعي وشاهد شجرة الفروع الناتجة:
+1. **الخطوة 1:** شغّل المثال التطبيقي وشاهد شجرة الفروع الناتجة:
    ```bash
    python3 examples/git_workflow_demo.py
    ```
@@ -28,7 +28,7 @@
 - [ ] اختفت علامات `<<<<<<<` و`>>>>>>>` بالكامل من ملف `notes.txt` بعد الحل.
 - [ ] أمر `git status` بعد الدمج يطبع `nothing to commit, working tree clean`.
 - [ ] شجرة `git log --oneline --graph` تُظهر تفرّع المسارين ثم التقاءهما في Merge Commit.
-- [ ] راجعت [`examples/ml-project.gitignore`](examples/ml-project.gitignore) وفهمت سبب تجاهل ملفات `.env` و`*.pt`.
+- [ ] مراجعة [`examples/ml-project.gitignore`](examples/ml-project.gitignore) وفهم سبب تجاهل ملفات `.env` و`*.pt`.
 
 ---
 

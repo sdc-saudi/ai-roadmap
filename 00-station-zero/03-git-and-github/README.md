@@ -15,16 +15,16 @@
 
 ---
 
-## 1. نبذة ولماذا يهمك هذا الموضوع؟
+## 1. نبذة وأهمية الموضوع
 
-في مشاريع الذكاء الاصطناعي والبيانات، ستجرّب عشرات التعديلات على النماذج والبيانات والـ Prompts. بدون **Git و GitHub** تفقد النسخة التي كانت تعمل قبل ساعة، ويتحول العمل الجماعي إلى إرسال ملفات باسم `final_v3_really_final.py`.  
-علاوة على ذلك، حسابك على GitHub هو **سيرتك الذاتية العملية**؛ فبقدرتك على استخدام الفروع (`Branches`)، وكتابة رسائل Commit واضحة، وفتح `Pull Requests` نظيفة، تصبح جاهزاً فوراً للمساهمة في هذا المستودع وفي أي فريق هندسي.
+في مشاريع الذكاء الاصطناعي والبيانات، تتراكم عشرات التعديلات على النماذج والبيانات والـ Prompts. بدون **Git و GitHub** يصعب الرجوع إلى النسخة المستقرة، ويتحول العمل الجماعي إلى فوضى نسخ مكررة مثل `final_v3_really_final.py`.  
+كما يشكّل حساب GitHub السجل العملي الأبرز لأعمال المطور؛ فإتقان الفروع (`Branches`)، ورسائل Commit الواضحة، وفتح `Pull Requests` نظيفة يهيئ العضو فوراً للعمل في أي فريق هندسي أو المساهمة في المشاريع المفتوحة.
 
 ---
 
-## 2. أهداف التعلم (Learning Objectives)
+## 2. الأهداف العملية لهذه الوحدة
 
-بنهاية هذه الوحدة ستكون قادراً على:
+بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. فهم المناطق الأربع في Git (`Working Directory`, `Staging Area`, `Local Repo`, `Remote Repo`).
 2. العمل بأسلوب الفروع الآمن (`Feature Branch Workflow`) بعيداً عن التعديل المباشر على `main`.
@@ -72,10 +72,10 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع المعتمد في خريطة SDC (PDF)
+### أ) المرجع الأساسي
 - [Pro Git Book (v2)](https://git-scm.com/book/en/v2) — راجع الفصول `1` و`2` و`3` (الأساسيات، الفروع، وحل التعارضات).
 
-### ب) مصادر مركزة خاصة بهذه الوحدة
+### ب) مصادر إضافية مختارة
 - [GitHub Docs — Collaborating with Pull Requests](https://docs.github.com/en/pull-requests) — الدليل الرسمي لفتح ومراجعة الـ Pull Requests.
 - [Learn Git Branching (Interactive)](https://learngitbranching.js.org/) — محاكاة بصرية تفاعلية ممتازة لفهم الفروع والدمج (`merge` و`rebase`).
 - [Conventional Commits Specification](https://www.conventionalcommits.org/) — المعيار المبسط لكتابة رسائل Commit احترافية.
@@ -102,9 +102,9 @@ python3 examples/git_workflow_demo.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] أميّز بين `Working Tree` و`Staging` و`Commit` و`Remote`.
-- [ ] أعرف كيف أحمي `.env` و`.venv` والبيانات الكبيرة عبر `.gitignore`.
-- [ ] شغّلت [`examples/git_workflow_demo.py`](examples/git_workflow_demo.py) وأتممت [`assignment.md`](assignment.md).
+- [ ] التمييز بين `Working Tree` و`Staging` و`Commit` و`Remote`.
+- [ ] حماية `.env` و`.venv` والبيانات الكبيرة عبر `.gitignore`.
+- [ ] تشغيل [`examples/git_workflow_demo.py`](examples/git_workflow_demo.py) وإتمام [`assignment.md`](assignment.md).
 
 ---
 

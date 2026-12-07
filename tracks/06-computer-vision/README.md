@@ -12,8 +12,8 @@
 | **المتطلب المسبق (قبل البدء)** | `Python + image basics` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
 | **إجمالي المحطات** | `20` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
-| **مرحلة البناء المخططة** | `Phase 4` · 🚧 قيد الإعداد |
-| **المرجع الرسمي** | [تحميل ملف الـ PDF الرسمي](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
+| **حالة المسار** | ⏳ قريباً (خريطة المحطات والمصادر التعليمية متاحة الآن) |
+| **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
 
 ---
 
@@ -32,60 +32,60 @@ flowchart LR
 
 ## 1. المستوى المبتدئ — *Beginner*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 01 | صيغ الصور والعمليات على البكسلات — **Image formats and pixel operations** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 02 | مكتبة OpenCV ومعالجة الصور — **OpenCV and image processing** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 03 | استخراج الميزات وتكثير البيانات (Augmentation) — **Feature extraction and augmentation** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 04 | أساسيات تصنيف الصور — **Image classification basics** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 05 | مقاييس التقييم في الرؤية الحاسوبية — **Vision evaluation metrics** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
+| 01 | صيغ الصور والعمليات على البكسلات — **Image formats and pixel operations** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 02 | مكتبة OpenCV ومعالجة الصور — **OpenCV and image processing** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 03 | استخراج الميزات وتكثير البيانات (Augmentation) — **Feature extraction and augmentation** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 04 | أساسيات تصنيف الصور — **Image classification basics** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 05 | مقاييس التقييم في الرؤية الحاسوبية — **Vision evaluation metrics** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المبتدئ:** مصنّف صور مع تقييم متكامل — **Image classifier and evaluation** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المبتدئ:** مصنّف صور مع تقييم متكامل — **Image classifier and evaluation** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `IBM SkillsBuild AI credential` (🔍 قيد التحقق)
 
 ---
 
 ## 2. المستوى المتوسط — *Intermediate*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 06 | كشف الأجسام (Object Detection) — **Object detection** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 07 | التجزئة الدلالية وتجزئة الكائنات — **Semantic and instance segmentation** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 08 | التتبع وخطوط معالجة الفيديو — **Tracking and video pipelines** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 09 | التعرف الضوئي على النصوص ورؤية المستندات — **OCR and document vision** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 10 | نقل التعلّم في الرؤية الحاسوبية — **Transfer learning for vision** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
+| 06 | كشف الأجسام (Object Detection) — **Object detection** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 07 | التجزئة الدلالية وتجزئة الكائنات — **Semantic and instance segmentation** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 08 | التتبع وخطوط معالجة الفيديو — **Tracking and video pipelines** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 09 | التعرف الضوئي على النصوص ورؤية المستندات — **OCR and document vision** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 10 | نقل التعلّم في الرؤية الحاسوبية — **Transfer learning for vision** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المتوسط:** نموذج أولي لكشف الأجسام وتتبعها — **Object detection and tracking prototype** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المتوسط:** نموذج أولي لكشف الأجسام وتتبعها — **Object detection and tracking prototype** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `NVIDIA DLI computer vision credential` (🔍 قيد التحقق)
 
 ---
 
 ## 3. المستوى المتقدم — *Advanced*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 11 | محولات الرؤية (ViT) — **Vision Transformers** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 12 | تقدير وضعية الجسم والتعرف على الأفعال — **Pose estimation and action recognition** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 13 | مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق — **3D vision and depth overview** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 14 | نماذج الرؤية واللغة متعددة الوسائط (VLMs) — **Multimodal vision-language models** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 15 | المتانة وتحيز مجموعات البيانات البصرية — **Robustness and dataset bias** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
+| 11 | محولات الرؤية (ViT) — **Vision Transformers** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 12 | تقدير وضعية الجسم والتعرف على الأفعال — **Pose estimation and action recognition** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 13 | مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق — **3D vision and depth overview** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 14 | نماذج الرؤية واللغة متعددة الوسائط (VLMs) — **Multimodal vision-language models** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 15 | المتانة وتحيز مجموعات البيانات البصرية — **Robustness and dataset bias** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المتقدم:** مشروع رؤية-لغة أو تحليل وضعية الجسم — **Vision-language or pose-analysis project** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المتقدم:** مشروع رؤية-لغة أو تحليل وضعية الجسم — **Vision-language or pose-analysis project** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `NVIDIA computer vision certification` (🔍 قيد التحقق)
 
 ---
 
 ## 4. المستوى المحترف — *Professional*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 16 | الاستدلال على الأجهزة الطرفية والتحسين — **Edge inference and optimization** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 17 | قياس وتحليل الأداء في الوقت الحقيقي — **Real-time performance profiling** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 18 | نشر خطوط معالجة الفيديو — **Video pipeline deployment** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 19 | الخصوصية وسلامة أنظمة الرؤية — **Privacy and vision safety** | Case Study Worksheet | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
-| 20 | نظام رؤية حاسوبية جاهز للإنتاج — **Production vision system** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | 🚧 قيد الإعداد |
+| 16 | الاستدلال على الأجهزة الطرفية والتحسين — **Edge inference and optimization** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 17 | قياس وتحليل الأداء في الوقت الحقيقي — **Real-time performance profiling** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 18 | نشر خطوط معالجة الفيديو — **Video pipeline deployment** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 19 | الخصوصية وسلامة أنظمة الرؤية — **Privacy and vision safety** | Case Study Worksheet | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
+| 20 | نظام رؤية حاسوبية جاهز للإنتاج — **Production vision system** | Colab Notebook | [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) · [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) · [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المحترف:** تطبيق رؤية حاسوبية في الوقت الحقيقي — **Real-time vision application** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المحترف:** تطبيق رؤية حاسوبية في الوقت الحقيقي — **Real-time vision application** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `Advanced portfolio / verify relevant certification` (🔍 قيد التحقق)
 
 ---

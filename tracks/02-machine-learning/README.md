@@ -12,8 +12,8 @@
 | **المتطلب المسبق (قبل البدء)** | `Python + data handling` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
 | **إجمالي المحطات** | `20` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
-| **مرحلة البناء المخططة** | `Phase 3` · 🚧 قيد الإعداد |
-| **المرجع الرسمي** | [تحميل ملف الـ PDF الرسمي](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
+| **حالة المسار** | ⏳ قريباً (خريطة المحطات والمصادر التعليمية متاحة الآن) |
+| **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
 
 ---
 
@@ -32,60 +32,60 @@ flowchart LR
 
 ## 1. المستوى المبتدئ — *Beginner*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 01 | صياغة المشكلة وسير عمل تعلّم الآلة — **Problem framing & ML workflow** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 02 | تقسيم البيانات ومنع تسرب البيانات — **Dataset splits and leakage** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 03 | المعالجة المسبقة وهندسة الخصائص — **Preprocessing & feature engineering** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 04 | الانحدار والتصنيف — **Regression and classification** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 05 | مقاييس التقييم وخطوط الأساس — **Metrics and baselines** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
+| 01 | صياغة المشكلة وسير عمل تعلّم الآلة — **Problem framing & ML workflow** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 02 | تقسيم البيانات ومنع تسرب البيانات — **Dataset splits and leakage** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 03 | المعالجة المسبقة وهندسة الخصائص — **Preprocessing & feature engineering** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 04 | الانحدار والتصنيف — **Regression and classification** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 05 | مقاييس التقييم وخطوط الأساس — **Metrics and baselines** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المبتدئ:** نموذج تنبؤي بتقسيم آمن من التسرب — **Predictive model with leakage-safe split** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المبتدئ:** نموذج تنبؤي بتقسيم آمن من التسرب — **Predictive model with leakage-safe split** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `IBM SkillsBuild AI credential` (🔍 قيد التحقق)
 
 ---
 
 ## 2. المستوى المتوسط — *Intermediate*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 06 | نماذج الأشجار والتعزيز (Boosting) — **Tree ensembles and boosting** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 07 | ضبط المعاملات الفائقة والتحقق المتقاطع — **Hyperparameter tuning and CV** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 08 | التعلّم غير الخاضع للإشراف — **Unsupervised learning** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 09 | البيانات غير المتوازنة ومعايرة الاحتمالات — **Imbalanced data and calibration** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 10 | قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
+| 06 | نماذج الأشجار والتعزيز (Boosting) — **Tree ensembles and boosting** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 07 | ضبط المعاملات الفائقة والتحقق المتقاطع — **Hyperparameter tuning and CV** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 08 | التعلّم غير الخاضع للإشراف — **Unsupervised learning** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 09 | البيانات غير المتوازنة ومعايرة الاحتمالات — **Imbalanced data and calibration** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 10 | قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المتوسط:** مقارنة معيارية لـ 3 نماذج مع الضبط — **Benchmark 3 models with tuning** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المتوسط:** مقارنة معيارية لـ 3 نماذج مع الضبط — **Benchmark 3 models with tuning** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `AWS Certified AI Practitioner` (🔍 قيد التحقق)
 
 ---
 
 ## 3. المستوى المتقدم — *Advanced*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 11 | السلاسل الزمنية والتنبؤ — **Time series and forecasting** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 12 | أنظمة التوصية — **Recommender systems** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 13 | كشف الشذوذ — **Anomaly detection** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 14 | مدخل إلى الاستدلال السببي — **Causal inference overview** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 15 | المتانة والعدالة في النماذج — **Robustness and fairness** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
+| 11 | السلاسل الزمنية والتنبؤ — **Time series and forecasting** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 12 | أنظمة التوصية — **Recommender systems** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 13 | كشف الشذوذ — **Anomaly detection** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 14 | مدخل إلى الاستدلال السببي — **Causal inference overview** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 15 | المتانة والعدالة في النماذج — **Robustness and fairness** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المتقدم:** مشروع معياري للتنبؤ أو التوصية — **Forecasting or recommendation benchmark** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المتقدم:** مشروع معياري للتنبؤ أو التوصية — **Forecasting or recommendation benchmark** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `AWS ML Engineer Associate` (🔍 قيد التحقق)
 
 ---
 
 ## 4. المستوى المحترف — *Professional*
 
-| # | المحطة | الصيغة | المصادر المرجعية (PDF) | Colab | الحالة |
+| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :--- | :-: | :---: |
-| 16 | تتبع التجارب وقابلية التكرار — **Experiment tracking and reproducibility** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 17 | التدريب الفعّال وخطوط المعالجة — **Efficient training and pipelines** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 18 | حوكمة النماذج والتدقيق — **Model governance and audit** | Case Study Worksheet | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 19 | التحقق من النماذج في بيئة الإنتاج — **Production model validation** | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Machine Learning Specialization](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
-| 20 | دراسة حالة شاملة لتعلّم الآلة — **End-to-end ML case study** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | 🚧 قيد الإعداد |
+| 16 | تتبع التجارب وقابلية التكرار — **Experiment tracking and reproducibility** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 17 | التدريب الفعّال وخطوط المعالجة — **Efficient training and pipelines** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 18 | حوكمة النماذج والتدقيق — **Model governance and audit** | Case Study Worksheet | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 19 | التحقق من النماذج في بيئة الإنتاج — **Production model validation** | Colab Notebook | [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) · [Machine Learning Specialization](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
+| 20 | دراسة حالة شاملة لتعلّم الآلة — **End-to-end ML case study** | Colab Notebook | [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) · [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) | — | ⏳ قريباً |
 
-> 🏁 **مشروع المستوى المحترف:** حزمة تحقق قابلة للتكرار للنماذج — **Reproducible model validation package** (🚧 قيد الإعداد)  
+> 🏁 **مشروع المستوى المحترف:** حزمة تحقق قابلة للتكرار للنماذج — **Reproducible model validation package** (⏳ قريباً)  
 > 🎓 **الشهادة المقترحة:** `Google Professional ML Engineer` (🔍 قيد التحقق)
 
 ---

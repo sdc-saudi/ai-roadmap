@@ -17,16 +17,16 @@
 
 ---
 
-## 1. نبذة ولماذا يهمك هذا الموضوع؟
+## 1. نبذة وأهمية الموضوع
 
-قبل أن تبني نموذج تنبؤ أو لوحة مؤشرات، البيانات الحقيقية تعيش داخل **قواعد بيانات علائقية** (`PostgreSQL`, `SQLite`, `BigQuery`) وليس ملفات CSV جاهزة.  
-إتقانك لكتابة استعلامات `SQL` نظيفة—وخاصة `JOIN`، و`GROUP BY`، و`CTEs (WITH)`، ودوال النوافذ `ROW_NUMBER()`—يمكّنك من استخراج البيانات بدقة من المصدر وتفادي أخطاء مضاعفة الصفوف وتسرّب الحقن البرمجي (`SQL Injection`).
+قبل بناء نموذج تنبؤ أو لوحة مؤشرات، توجد البيانات الحقيقية غالباً داخل **قواعد بيانات علائقية** (`PostgreSQL`, `SQLite`, `BigQuery`) وليس ملفات CSV جاهزة.  
+يمكّن إتقان استعلامات `SQL` النظيفة—وخاصة `JOIN`، و`GROUP BY`، و`CTEs (WITH)`، ودوال النوافذ `ROW_NUMBER()`—من استخراج البيانات بدقة من المصدر وتفادي أخطاء مضاعفة الصفوف أو ثغرات الحقن البرمجي (`SQL Injection`).
 
 ---
 
-## 2. أهداف التعلم (Learning Objectives)
+## 2. الأهداف العملية لهذه الوحدة
 
-بنهاية هذه الوحدة ستكون قادراً على:
+بنهاية هذه الوحدة تكون الحصيلة العملية:
 
 1. تصميم نموذج علائقي بسيط بمفاتيح أساسية وأجنبية (`Primary Key` / `Foreign Key`).
 2. استخدام `INNER JOIN` و`LEFT JOIN` بدقة لاكتشاف السجلات المفقودة دون تضخيم الأرقام.
@@ -79,10 +79,10 @@ erDiagram
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع المعتمد في خريطة SDC (PDF)
+### أ) المرجع الأساسي
 - [Microsoft Learn — Power BI & Data Modeling](https://learn.microsoft.com/ar-sa/training/powerplatform/power-bi) — يشرح نمذجة البيانات والعلاقات (`Star Schema` / `PK-FK`) بالعربية.
 
-### ب) مصادر مركزة خاصة بهذه الوحدة
+### ب) مصادر إضافية مختارة
 - [SQLite Official Documentation](https://www.sqlite.org/lang.html) — مرجع خفيف ودقيق لصياغة SQL القياسية ودوال النوافذ.
 - [SQLBolt — Interactive SQL Lessons](https://sqlbolt.com/) — تمارين تفاعلية مباشرة في المتصفح من الصفر حتى الـ Joins والتجميع.
 - [Mode SQL Tutorial (Intermediate & Window Functions)](https://mode.com/sql-tutorial/) — شروحات تطبيقية ممتازة لـ `CTEs` و`Window Functions`.
@@ -109,9 +109,9 @@ python3 examples/sdc_analytics_sql.py
 
 ## 7. مراجعة سريعة قبل الانتقال
 
-- [ ] أميّز بدقة متى أستخدم `INNER JOIN` مقابل `LEFT JOIN`.
-- [ ] أكتب كل استعلامات Python بـ `Parameterized Queries` (`?`) وليس f-strings.
-- [ ] شغّلت [`notebook.ipynb`](notebook.ipynb) و[`examples/sdc_analytics_sql.py`](examples/sdc_analytics_sql.py) وأتممت [`assignment.md`](assignment.md).
+- [ ] التمييز الدقيق بين استخدام `INNER JOIN` و`LEFT JOIN`.
+- [ ] كتابة استعلامات Python باستخدام `Parameterized Queries` (`?`) بدلاً من `f-strings`.
+- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/sdc_analytics_sql.py`](examples/sdc_analytics_sql.py) وإتمام [`assignment.md`](assignment.md).
 
 ---
 
