@@ -4,7 +4,7 @@
 
 # المحطة 05 — `Single-agent mini workflow` | سير عمل مصغر لوكيل واحد
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

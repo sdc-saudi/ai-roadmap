@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Prompt injection and tool security` | حقن الأوامر وأمن الأدوات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

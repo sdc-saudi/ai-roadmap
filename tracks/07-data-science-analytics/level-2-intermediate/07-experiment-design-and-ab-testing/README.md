@@ -4,7 +4,7 @@
 
 # المحطة 07 — `Experiment design and A/B testing` | تصميم التجارب واختبارات A/B
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/07-experiment-design-and-ab-testing/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/07-experiment-design-and-ab-testing/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

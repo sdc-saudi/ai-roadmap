@@ -4,7 +4,7 @@
 
 # المحطة 09 — `Attention and Transformers` | آلية الانتباه والمحولات (Transformers)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/09-attention-and-transformers/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/09-attention-and-transformers/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

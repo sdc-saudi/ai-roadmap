@@ -4,7 +4,7 @@
 
 # المحطة 09 — `Human-in-the-loop approvals` | الموافقات البشرية داخل الحلقة (HITL)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

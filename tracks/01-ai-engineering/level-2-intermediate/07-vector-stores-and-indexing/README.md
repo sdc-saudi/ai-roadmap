@@ -4,7 +4,7 @@
 
 # المحطة 07 — `Vector stores and indexing` | مخازن المتجهات والفهرسة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

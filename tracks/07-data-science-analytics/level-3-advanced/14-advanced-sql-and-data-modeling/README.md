@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Advanced SQL and data modeling` | SQL المتقدمة ونمذجة البيانات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/14-advanced-sql-and-data-modeling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/14-advanced-sql-and-data-modeling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

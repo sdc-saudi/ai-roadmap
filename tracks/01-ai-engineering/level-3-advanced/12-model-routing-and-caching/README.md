@@ -4,7 +4,7 @@
 
 # المحطة 12 — `Model routing and caching` | توجيه النماذج والتخزين المؤقت
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

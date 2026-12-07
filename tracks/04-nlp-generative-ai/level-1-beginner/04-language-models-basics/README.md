@@ -4,7 +4,7 @@
 
 # المحطة 04 — `Language models basics` | أساسيات النماذج اللغوية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

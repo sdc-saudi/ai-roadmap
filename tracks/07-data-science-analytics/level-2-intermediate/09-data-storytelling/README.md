@@ -4,7 +4,7 @@
 
 # المحطة 09 — `Data storytelling` | سرد القصص بالبيانات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/09-data-storytelling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/09-data-storytelling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

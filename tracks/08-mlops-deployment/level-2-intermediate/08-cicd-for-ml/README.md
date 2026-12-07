@@ -4,7 +4,7 @@
 
 # المحطة 08 — `CI/CD for ML` | التكامل والتسليم المستمر لتعلّم الآلة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

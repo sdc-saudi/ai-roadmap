@@ -4,7 +4,7 @@
 
 # المحطة 03 — `Data cleaning and profiling` | تنظيف البيانات وتوصيفها
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/03-data-cleaning-and-profiling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/03-data-cleaning-and-profiling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

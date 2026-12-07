@@ -4,7 +4,7 @@
 
 # المحطة 06 — `Tree ensembles and boosting` | نماذج الأشجار والتعزيز (Boosting)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

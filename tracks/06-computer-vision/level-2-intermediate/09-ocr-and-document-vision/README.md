@@ -4,7 +4,7 @@
 
 # المحطة 09 — `OCR and document vision` | التعرف الضوئي على النصوص ورؤية المستندات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-2-intermediate/09-ocr-and-document-vision/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-2-intermediate/09-ocr-and-document-vision/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

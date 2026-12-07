@@ -4,7 +4,7 @@
 
 # الوحدة 09 — `SQL & databases` | قواعد البيانات ولغة SQL
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/09-sql-and-databases/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/00-station-zero/09-sql-and-databases/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

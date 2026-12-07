@@ -4,7 +4,7 @@
 
 # المحطة 08 — `Memory and retrieval` | الذاكرة والاسترجاع للوكلاء
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

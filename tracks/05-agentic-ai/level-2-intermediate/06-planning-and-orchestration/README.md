@@ -4,7 +4,7 @@
 
 # المحطة 06 — `Planning and orchestration` | التخطيط والتنسيق (Planning & Orchestration)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

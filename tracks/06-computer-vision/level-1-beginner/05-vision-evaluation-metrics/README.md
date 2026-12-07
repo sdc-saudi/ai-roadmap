@@ -4,7 +4,7 @@
 
 # المحطة 05 — `Vision evaluation metrics` | مقاييس التقييم في الرؤية الحاسوبية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

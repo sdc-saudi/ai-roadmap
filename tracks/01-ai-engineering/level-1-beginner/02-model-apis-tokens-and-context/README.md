@@ -4,7 +4,7 @@
 
 # المحطة 02 — `Model APIs, tokens & context` | واجهات النماذج والرموز والسياق
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/02-model-apis-tokens-and-context/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/02-model-apis-tokens-and-context/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

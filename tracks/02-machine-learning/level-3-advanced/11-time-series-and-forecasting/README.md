@@ -4,7 +4,7 @@
 
 # المحطة 11 — `Time series and forecasting` | السلاسل الزمنية والتنبؤ
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 17 — `Real-time performance profiling` | قياس وتحليل الأداء في الوقت الحقيقي
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-4-professional/17-real-time-performance-profiling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-4-professional/17-real-time-performance-profiling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

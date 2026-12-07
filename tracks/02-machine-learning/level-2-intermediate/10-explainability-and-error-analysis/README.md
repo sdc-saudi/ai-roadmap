@@ -4,7 +4,7 @@
 
 # المحطة 10 — `Explainability and error analysis` | قابلية التفسير وتحليل الأخطاء
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

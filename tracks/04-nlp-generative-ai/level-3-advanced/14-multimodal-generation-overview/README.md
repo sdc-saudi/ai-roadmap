@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Multimodal generation overview` | مدخل إلى التوليد متعدد الوسائط
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 13 — `3D vision and depth overview` | مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/13-3d-vision-and-depth-overview/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/13-3d-vision-and-depth-overview/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

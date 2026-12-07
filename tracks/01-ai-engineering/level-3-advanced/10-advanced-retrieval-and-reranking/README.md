@@ -4,7 +4,7 @@
 
 # المحطة 10 — `Advanced retrieval & reranking` | الاسترجاع المتقدم وإعادة الترتيب
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

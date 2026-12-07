@@ -4,7 +4,7 @@
 
 # المحطة XX — `<English Station Title>` | `<عنوان المحطة بالعربي>`
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/<track-slug>/<level-slug>/<station-slug>/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/<track-slug>/<level-slug>/<station-slug>/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

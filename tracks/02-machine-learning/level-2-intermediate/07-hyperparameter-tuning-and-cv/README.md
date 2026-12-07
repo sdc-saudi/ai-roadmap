@@ -4,7 +4,7 @@
 
 # المحطة 07 — `Hyperparameter tuning and CV` | ضبط المعاملات الفائقة والتحقق المتقاطع
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

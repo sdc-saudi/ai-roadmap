@@ -4,7 +4,7 @@
 
 # المحطة 20 — `Production GenAI application` | تطبيق ذكاء توليدي في بيئة الإنتاج
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

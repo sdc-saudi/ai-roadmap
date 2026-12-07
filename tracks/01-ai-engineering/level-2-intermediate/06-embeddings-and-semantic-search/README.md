@@ -4,7 +4,7 @@
 
 # المحطة 06 — `Embeddings and semantic search` | التمثيلات الدلالية والبحث الدلالي
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

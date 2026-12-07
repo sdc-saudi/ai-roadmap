@@ -4,7 +4,7 @@
 
 # المحطة 15 — `Debugging and interpretability` | تشخيص الأخطاء وقابلية التفسير العميقة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

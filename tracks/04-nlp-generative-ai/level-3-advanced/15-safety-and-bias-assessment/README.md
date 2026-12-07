@@ -4,7 +4,7 @@
 
 # المحطة 15 — `Safety and bias assessment` | تقييم السلامة والتحيز
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 02 — `Neural network fundamentals` | أساسيات الشبكات العصبية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 17 — `Permissions and sandboxing` | الصلاحيات والعزل الأمني (Sandboxing)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

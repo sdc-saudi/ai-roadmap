@@ -4,7 +4,7 @@
 
 # المحطة 09 — `RAG fundamentals` | أساسيات التوليد المعزز بالاسترجاع (RAG)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/09-rag-fundamentals/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/09-rag-fundamentals/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

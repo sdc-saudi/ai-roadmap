@@ -4,7 +4,7 @@
 
 # المحطة 17 — `Inference efficiency and quantization` | كفاءة الاستدلال والتكميم (Quantization)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

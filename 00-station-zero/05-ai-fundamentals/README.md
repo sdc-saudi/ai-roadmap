@@ -4,7 +4,7 @@
 
 # الوحدة 05 — `AI fundamentals` | أساسيات الذكاء الاصطناعي
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/05-ai-fundamentals/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/00-station-zero/05-ai-fundamentals/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

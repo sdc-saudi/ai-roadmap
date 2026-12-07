@@ -4,7 +4,7 @@
 
 # المحطة 02 — `Tool/function calling` | استدعاء الأدوات والدوال (Tool Calling)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

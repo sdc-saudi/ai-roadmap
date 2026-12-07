@@ -4,7 +4,7 @@
 
 # المحطة 16 — `Reliable production orchestration` | التنسيق الإنتاجي الموثوق
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/16-reliable-production-orchestration/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/16-reliable-production-orchestration/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

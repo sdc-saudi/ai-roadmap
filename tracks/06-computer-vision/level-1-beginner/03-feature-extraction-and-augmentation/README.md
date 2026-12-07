@@ -4,7 +4,7 @@
 
 # المحطة 03 — `Feature extraction and augmentation` | استخراج الميزات وتكثير البيانات (Augmentation)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/03-feature-extraction-and-augmentation/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/03-feature-extraction-and-augmentation/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

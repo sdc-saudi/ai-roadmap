@@ -4,7 +4,7 @@
 
 # المحطة 02 — `SQL analytics` | التحليل باستخدام SQL
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/02-sql-analytics/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/02-sql-analytics/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

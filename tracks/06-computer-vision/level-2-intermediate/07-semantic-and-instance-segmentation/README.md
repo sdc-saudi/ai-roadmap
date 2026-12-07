@@ -4,7 +4,7 @@
 
 # المحطة 07 — `Semantic and instance segmentation` | التجزئة الدلالية وتجزئة الكائنات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

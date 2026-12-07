@@ -4,7 +4,7 @@
 
 # المحطة 04 — `AI UX and error handling` | تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

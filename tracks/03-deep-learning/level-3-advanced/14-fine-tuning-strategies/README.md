@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Fine-tuning strategies` | استراتيجيات الضبط الدقيق (Fine-Tuning)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

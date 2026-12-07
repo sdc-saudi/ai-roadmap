@@ -54,7 +54,7 @@
 للعمل محلياً عبر VS Code أو الطرفية:
 
 ```bash
-git clone https://github.com/Saudi-Developers-Community/ai-roadmap.git
+git clone https://github.com/sdc-saudi/ai-roadmap.git
 cd ai-roadmap
 python3 -m venv .venv
 source .venv/bin/activate

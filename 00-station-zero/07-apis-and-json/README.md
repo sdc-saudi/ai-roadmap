@@ -4,7 +4,7 @@
 
 # الوحدة 07 — `APIs & JSON` | واجهات البرمجة وتنسيق JSON
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/07-apis-and-json/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/00-station-zero/07-apis-and-json/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

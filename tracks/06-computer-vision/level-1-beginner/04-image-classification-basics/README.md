@@ -4,7 +4,7 @@
 
 # المحطة 04 — `Image classification basics` | أساسيات تصنيف الصور
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/04-image-classification-basics/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/04-image-classification-basics/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

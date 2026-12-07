@@ -4,7 +4,7 @@
 
 # المحطة 13 — `Distributed and mixed precision training` | التدريب الموزع والدقة المختلطة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

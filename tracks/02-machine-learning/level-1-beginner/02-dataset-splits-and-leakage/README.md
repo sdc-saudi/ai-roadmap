@@ -4,7 +4,7 @@
 
 # المحطة 02 — `Dataset splits and leakage` | تقسيم البيانات ومنع تسرب البيانات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

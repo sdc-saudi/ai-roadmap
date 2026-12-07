@@ -4,7 +4,7 @@
 
 # المحطة 02 — `OpenCV and image processing` | مكتبة OpenCV ومعالجة الصور
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/02-opencv-and-image-processing/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/02-opencv-and-image-processing/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

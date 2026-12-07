@@ -4,7 +4,7 @@
 
 # المحطة 11 — `Fine-tuning, PEFT and LoRA` | الضبط الدقيق وتقنيات PEFT و LoRA
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

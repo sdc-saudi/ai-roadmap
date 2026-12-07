@@ -4,7 +4,7 @@
 
 # المحطة 01 — `Linux and CLI for deployment` | أساسيات لينكس وسطر الأوامر للنشر
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

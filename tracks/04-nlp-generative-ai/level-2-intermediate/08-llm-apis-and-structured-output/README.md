@@ -4,7 +4,7 @@
 
 # المحطة 08 — `LLM APIs and structured output` | واجهات النماذج اللغوية والمخرجات المهيكلة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

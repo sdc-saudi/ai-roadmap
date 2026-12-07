@@ -4,7 +4,7 @@
 
 # المحطة 01 — `AI systems & lifecycle` | أنظمة الذكاء الاصطناعي ودورة حياتها
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

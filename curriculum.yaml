@@ -1,10 +1,10 @@
 version: 1
 repo:
-  org: Saudi-Developers-Community
+  org: sdc-saudi
   name: ai-roadmap
   branch: main
-  github_url: https://github.com/Saudi-Developers-Community/ai-roadmap
-  colab_base: https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main
+  github_url: https://github.com/sdc-saudi/ai-roadmap
+  colab_base: https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main
   pdf_path: docs/SDC_AI_Roadmaps_WideRoad_Final.pdf
   committee_ar: لجنة الذكاء الاصطناعي — المجتمع السعودي للمطورين
   committee_en: SDC / AI Committee — Saudi Developers Community

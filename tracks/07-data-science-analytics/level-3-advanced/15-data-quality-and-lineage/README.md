@@ -4,7 +4,7 @@
 
 # المحطة 15 — `Data quality and lineage` | جودة البيانات وتتبع مصدرها (Lineage)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/15-data-quality-and-lineage/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/15-data-quality-and-lineage/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 16 — `Edge inference and optimization` | الاستدلال على الأجهزة الطرفية والتحسين
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-4-professional/16-edge-inference-and-optimization/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-4-professional/16-edge-inference-and-optimization/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

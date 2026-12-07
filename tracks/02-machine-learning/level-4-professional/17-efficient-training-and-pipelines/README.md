@@ -4,7 +4,7 @@
 
 # المحطة 17 — `Efficient training and pipelines` | التدريب الفعّال وخطوط المعالجة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

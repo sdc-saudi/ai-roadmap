@@ -4,7 +4,7 @@
 
 # المحطة 03 — `NLP tasks and metrics` | مهام معالجة اللغة ومقاييس تقييمها
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

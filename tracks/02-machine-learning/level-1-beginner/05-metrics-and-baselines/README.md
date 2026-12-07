@@ -4,7 +4,7 @@
 
 # المحطة 05 — `Metrics and baselines` | مقاييس التقييم وخطوط الأساس
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

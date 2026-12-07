@@ -4,7 +4,7 @@
 
 # المحطة 20 — `End-to-end analytics product` | منتج تحليلي متكامل
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

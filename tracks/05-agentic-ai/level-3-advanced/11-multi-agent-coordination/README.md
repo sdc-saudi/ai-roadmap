@@ -4,7 +4,7 @@
 
 # المحطة 11 — `Multi-agent coordination` | تنسيق الوكلاء المتعددين
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/11-multi-agent-coordination/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/11-multi-agent-coordination/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

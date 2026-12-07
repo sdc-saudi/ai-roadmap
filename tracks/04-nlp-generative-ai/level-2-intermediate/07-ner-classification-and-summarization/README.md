@@ -4,7 +4,7 @@
 
 # المحطة 07 — `NER, classification and summarization` | استخراج الكيانات والتصنيف والتلخيص
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/07-ner-classification-and-summarization/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-2-intermediate/07-ner-classification-and-summarization/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

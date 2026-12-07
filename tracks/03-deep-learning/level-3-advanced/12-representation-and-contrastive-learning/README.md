@@ -4,7 +4,7 @@
 
 # المحطة 12 — `Representation and contrastive learning` | تعلّم التمثيلات والتعلّم التبايني
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

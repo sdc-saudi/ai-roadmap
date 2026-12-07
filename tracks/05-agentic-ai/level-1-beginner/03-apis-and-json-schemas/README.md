@@ -4,7 +4,7 @@
 
 # المحطة 03 — `APIs and JSON schemas` | واجهات البرمجة ومخططات JSON للأدوات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

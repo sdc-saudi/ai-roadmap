@@ -4,7 +4,7 @@
 
 # المحطة 20 — `End-to-end ML case study` | دراسة حالة شاملة لتعلّم الآلة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

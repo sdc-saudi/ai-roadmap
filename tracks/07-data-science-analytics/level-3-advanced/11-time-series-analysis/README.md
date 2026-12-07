@@ -4,7 +4,7 @@
 
 # المحطة 11 — `Time series analysis` | تحليل السلاسل الزمنية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/11-time-series-analysis/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-3-advanced/11-time-series-analysis/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

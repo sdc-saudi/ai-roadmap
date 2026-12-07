@@ -4,7 +4,7 @@
 
 # المحطة 02 — `Python environments and packaging` | بيئات بايثون وتحزيم الحزم
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

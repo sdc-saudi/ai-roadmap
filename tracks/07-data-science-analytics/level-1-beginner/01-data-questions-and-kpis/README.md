@@ -4,7 +4,7 @@
 
 # المحطة 01 — `Data questions and KPIs` | صياغة أسئلة البيانات ومؤشرات الأداء (KPIs)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/01-data-questions-and-kpis/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-1-beginner/01-data-questions-and-kpis/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

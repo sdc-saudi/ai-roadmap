@@ -4,7 +4,7 @@
 
 # المحطة 13 — `Prompt injection and access control` | حقن الأوامر والتحكم بالوصول
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

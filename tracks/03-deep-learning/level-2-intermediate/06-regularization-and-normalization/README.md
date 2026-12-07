@@ -4,7 +4,7 @@
 
 # المحطة 06 — `Regularization and normalization` | التنظيم والتطبيع (Regularization & Normalization)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/06-regularization-and-normalization/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/06-regularization-and-normalization/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

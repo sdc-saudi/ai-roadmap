@@ -4,7 +4,7 @@
 
 # المحطة 08 — `Sequence models` | نماذج التسلسلات الزمنية والنصية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/08-sequence-models/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-2-intermediate/08-sequence-models/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

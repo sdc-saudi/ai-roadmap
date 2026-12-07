@@ -4,7 +4,7 @@
 
 # المحطة 16 — `Analytics engineering and reproducibility` | هندسة التحليلات وقابلية التكرار
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-4-professional/16-analytics-engineering-and-reproducibility/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-4-professional/16-analytics-engineering-and-reproducibility/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 09 — `Imbalanced data and calibration` | البيانات غير المتوازنة ومعايرة الاحتمالات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

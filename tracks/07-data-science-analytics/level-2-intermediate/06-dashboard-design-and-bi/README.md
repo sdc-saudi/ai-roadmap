@@ -4,7 +4,7 @@
 
 # المحطة 06 — `Dashboard design and BI` | تصميم لوحات المؤشرات وذكاء الأعمال (BI)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/06-dashboard-design-and-bi/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/07-data-science-analytics/level-2-intermediate/06-dashboard-design-and-bi/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

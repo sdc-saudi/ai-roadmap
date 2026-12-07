@@ -4,7 +4,7 @@
 
 # المحطة 17 — `Efficient inference and compression` | الاستدلال الفعّال وضغط النماذج
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-4-professional/17-efficient-inference-and-compression/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-4-professional/17-efficient-inference-and-compression/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 03 — `Preprocessing & feature engineering` | المعالجة المسبقة وهندسة الخصائص
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Tracing and observability` | التتبع والمراقبة اللحظية للأنظمة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

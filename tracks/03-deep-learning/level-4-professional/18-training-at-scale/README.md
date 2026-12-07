@@ -4,7 +4,7 @@
 
 # المحطة 18 — `Training at scale` | التدريب على نطاق واسع
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/03-deep-learning/level-4-professional/18-training-at-scale/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-4-professional/18-training-at-scale/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

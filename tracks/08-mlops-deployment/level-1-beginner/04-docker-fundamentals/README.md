@@ -4,7 +4,7 @@
 
 # المحطة 04 — `Docker fundamentals` | أساسيات الحاويات Docker
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

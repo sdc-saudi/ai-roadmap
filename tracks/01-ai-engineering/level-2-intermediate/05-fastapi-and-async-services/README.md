@@ -4,7 +4,7 @@
 
 # المحطة 05 — `FastAPI & async services` | خدمات FastAPI والبرمجة غير المتزامنة
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

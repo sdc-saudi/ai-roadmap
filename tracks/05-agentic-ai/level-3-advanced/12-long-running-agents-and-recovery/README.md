@@ -4,7 +4,7 @@
 
 # المحطة 12 — `Long-running agents and recovery` | الوكلاء طويلو التشغيل والتعافي من الأخطاء
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

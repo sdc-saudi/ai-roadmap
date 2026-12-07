@@ -4,7 +4,7 @@
 
 # المحطة 01 — `Image formats and pixel operations` | صيغ الصور والعمليات على البكسلات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/01-image-formats-and-pixel-operations/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-1-beginner/01-image-formats-and-pixel-operations/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

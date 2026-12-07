@@ -4,7 +4,7 @@
 
 # المحطة 15 — `Robustness and dataset bias` | المتانة وتحيز مجموعات البيانات البصرية
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

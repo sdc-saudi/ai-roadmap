@@ -4,7 +4,7 @@
 
 # المحطة 19 — `Production model validation` | التحقق من النماذج في بيئة الإنتاج
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/19-production-model-validation/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-4-professional/19-production-model-validation/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |

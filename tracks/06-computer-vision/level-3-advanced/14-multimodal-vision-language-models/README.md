@@ -4,7 +4,7 @@
 
 # المحطة 14 — `Multimodal vision-language models` | نماذج الرؤية واللغة متعددة الوسائط (VLMs)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models/notebook.ipynb)
 
 | البند | التفاصيل |
 | :--- | :--- |
