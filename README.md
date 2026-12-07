@@ -84,7 +84,7 @@ flowchart TD
 
 | # | المسار | Track | قبل البدء (Prerequisites) | المحطات | المشاريع | حالة المحتوى |
 | :-: | :--- | :--- | :--- | :-: | :-: | :---: |
-| **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 19 | 4 | ⏳ قريباً |
+| **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 19 | 4 | ✅ متاح |
 | **02** | [**تعلّم الآلة**](tracks/02-machine-learning/README.md) | Machine Learning | `Python + data handling` | 20 | 4 | ⏳ قريباً |
 | **03** | [**التعلّم العميق**](tracks/03-deep-learning/README.md) | Deep Learning | `Python + ML concepts` | 20 | 4 | ⏳ قريباً |
 | **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + ML basics` | 20 | 4 | ⏳ قريباً |

@@ -145,7 +145,7 @@ tracks:
     prerequisites: Python + Git + APIs
     station_count: 19
     target_phase: Phase 2
-    status: planned
+    status: ready
     summary_ar: بناء أنظمة وتطبيقات ذكاء اصطناعي متكاملة من واجهات النماذج وخطوط الاسترجاع (RAG) إلى التقييم والمراقبة والتوسع الإنتاجي.
     next_tracks: [04-nlp-generative-ai, 05-agentic-ai, 08-mlops-deployment]
     levels:
@@ -159,7 +159,7 @@ tracks:
             title_en: AI systems & lifecycle
             title_ar: أنظمة الذكاء الاصطناعي ودورة حياتها
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -170,7 +170,7 @@ tracks:
             title_en: Model APIs, tokens & context
             title_ar: واجهات النماذج والرموز والسياق
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Building Systems with the ChatGPT API
                 url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
@@ -181,7 +181,7 @@ tracks:
             title_en: Prompt design & structured output
             title_ar: هندسة الأوامر والمخرجات المهيكلة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Getting Structured LLM Output
                 url: https://www.deeplearning.ai/courses/getting-structured-llm-output
@@ -194,7 +194,7 @@ tracks:
             title_en: AI UX and error handling
             title_ar: تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -204,7 +204,7 @@ tracks:
           slug: project-ai-assistant-structured-output
           title_en: AI assistant with structured output
           title_ar: مساعد ذكي بمخرجات مهيكلة
-          status: planned
+          status: ready
         certification:
           name: AWS Certified AI Practitioner
           status: pending_verification
@@ -219,7 +219,7 @@ tracks:
             title_en: FastAPI & async services
             title_ar: خدمات FastAPI والبرمجة غير المتزامنة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Building Systems with the ChatGPT API
                 url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
@@ -230,7 +230,7 @@ tracks:
             title_en: Embeddings and semantic search
             title_ar: التمثيلات الدلالية والبحث الدلالي
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -241,7 +241,7 @@ tracks:
             title_en: Vector stores and indexing
             title_ar: مخازن المتجهات والفهرسة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Retrieval Augmented Generation — DeepLearning.AI
                 url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
@@ -254,7 +254,7 @@ tracks:
             title_en: RAG pipelines and citations
             title_ar: خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Retrieval Augmented Generation — DeepLearning.AI
                 url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
@@ -267,7 +267,7 @@ tracks:
             title_en: Evaluation datasets and regression
             title_ar: مجموعات التقييم واختبارات التراجع
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Building Systems with the ChatGPT API
                 url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
@@ -277,7 +277,7 @@ tracks:
           slug: project-document-qa-rag-citations
           title_en: Document Q&A RAG with citations
           title_ar: نظام سؤال وجواب على المستندات مع استشهادات
-          status: planned
+          status: ready
         certification:
           name: GitHub Copilot GH-300
           status: pending_verification
@@ -292,7 +292,7 @@ tracks:
             title_en: Advanced retrieval & reranking
             title_ar: الاسترجاع المتقدم وإعادة الترتيب
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Retrieval Augmented Generation — DeepLearning.AI
                 url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
@@ -305,7 +305,7 @@ tracks:
             title_en: Multimodal integrations
             title_ar: التكامل متعدد الوسائط
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -316,7 +316,7 @@ tracks:
             title_en: Model routing and caching
             title_ar: توجيه النماذج والتخزين المؤقت
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -327,7 +327,7 @@ tracks:
             title_en: Prompt injection and access control
             title_ar: حقن الأوامر والتحكم بالوصول
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: ChatGPT Prompt Engineering for Developers
                 url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
@@ -340,7 +340,7 @@ tracks:
             title_en: Tracing and observability
             title_ar: التتبع والمراقبة اللحظية للأنظمة
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Evaluating and Debugging Generative AI
                 url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
@@ -352,7 +352,7 @@ tracks:
           slug: project-multimodal-rag-eval-suite
           title_en: Multimodal RAG service with eval suite
           title_ar: خدمة RAG متعددة الوسائط مع حزمة تقييم
-          status: planned
+          status: ready
         certification:
           name: Azure AI Apps and Agents Developer AI-103
           status: pending_verification
@@ -367,7 +367,7 @@ tracks:
             title_en: Architecture and scalability
             title_ar: المعمارية وقابلية التوسع
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -378,7 +378,7 @@ tracks:
             title_en: CI/CD and containers
             title_ar: التكامل والتسليم المستمر والحاويات
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -389,7 +389,7 @@ tracks:
             title_en: Reliability and load testing
             title_ar: الاعتمادية واختبارات التحمل
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -400,7 +400,7 @@ tracks:
             title_en: Governance and cost optimization
             title_ar: الحوكمة وتحسين التكلفة
             format: case_study_worksheet
-            status: planned
+            status: ready
             resources:
               - title: Microsoft — Generative AI for Beginners (18 videos)
                 url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
@@ -411,7 +411,7 @@ tracks:
             title_en: Production evaluation and incident response
             title_ar: التقييم الإنتاجي والاستجابة للحوادث
             format: colab_notebook
-            status: planned
+            status: ready
             resources:
               - title: Building Systems with the ChatGPT API
                 url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
@@ -421,7 +421,7 @@ tracks:
           slug: project-production-ai-service-monitoring
           title_en: Production-ready AI service with monitoring
           title_ar: خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
-          status: planned
+          status: ready
         certification:
           name: AI-300 or cloud professional credential
           status: pending_verification

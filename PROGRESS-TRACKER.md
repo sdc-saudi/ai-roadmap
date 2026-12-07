@@ -37,35 +37,35 @@
 ## 01. [هندسة الذكاء الاصطناعي — AI Engineering](tracks/01-ai-engineering/README.md) (`19` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] 01. أنظمة الذكاء الاصطناعي ودورة حياتها — AI systems & lifecycle
-- [ ] 02. واجهات النماذج والرموز والسياق — Model APIs, tokens & context
-- [ ] 03. هندسة الأوامر والمخرجات المهيكلة — Prompt design & structured output
-- [ ] 04. تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء — AI UX and error handling
-- [ ] 🏁 **مشروع المستوى:** مساعد ذكي بمخرجات مهيكلة — AI assistant with structured output
+- [ ] [01. أنظمة الذكاء الاصطناعي ودورة حياتها — AI systems & lifecycle](tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle/README.md)
+- [ ] [02. واجهات النماذج والرموز والسياق — Model APIs, tokens & context](tracks/01-ai-engineering/level-1-beginner/02-model-apis-tokens-and-context/README.md)
+- [ ] [03. هندسة الأوامر والمخرجات المهيكلة — Prompt design & structured output](tracks/01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output/README.md)
+- [ ] [04. تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء — AI UX and error handling](tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling/README.md)
+- [ ] [🏁 **مشروع المستوى:** مساعد ذكي بمخرجات مهيكلة — AI assistant with structured output](tracks/01-ai-engineering/level-1-beginner/project-ai-assistant-structured-output/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] 05. خدمات FastAPI والبرمجة غير المتزامنة — FastAPI & async services
-- [ ] 06. التمثيلات الدلالية والبحث الدلالي — Embeddings and semantic search
-- [ ] 07. مخازن المتجهات والفهرسة — Vector stores and indexing
-- [ ] 08. خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات — RAG pipelines and citations
-- [ ] 09. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression
-- [ ] 🏁 **مشروع المستوى:** نظام سؤال وجواب على المستندات مع استشهادات — Document Q&A RAG with citations
+- [ ] [05. خدمات FastAPI والبرمجة غير المتزامنة — FastAPI & async services](tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/README.md)
+- [ ] [06. التمثيلات الدلالية والبحث الدلالي — Embeddings and semantic search](tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/README.md)
+- [ ] [07. مخازن المتجهات والفهرسة — Vector stores and indexing](tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/README.md)
+- [ ] [08. خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
+- [ ] [09. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression](tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression/README.md)
+- [ ] [🏁 **مشروع المستوى:** نظام سؤال وجواب على المستندات مع استشهادات — Document Q&A RAG with citations](tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations/README.md)
 
 ### المستوى المتقدم (Advanced)
-- [ ] 10. الاسترجاع المتقدم وإعادة الترتيب — Advanced retrieval & reranking
-- [ ] 11. التكامل متعدد الوسائط — Multimodal integrations
-- [ ] 12. توجيه النماذج والتخزين المؤقت — Model routing and caching
-- [ ] 13. حقن الأوامر والتحكم بالوصول — Prompt injection and access control
-- [ ] 14. التتبع والمراقبة اللحظية للأنظمة — Tracing and observability
-- [ ] 🏁 **مشروع المستوى:** خدمة RAG متعددة الوسائط مع حزمة تقييم — Multimodal RAG service with eval suite
+- [ ] [10. الاسترجاع المتقدم وإعادة الترتيب — Advanced retrieval & reranking](tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking/README.md)
+- [ ] [11. التكامل متعدد الوسائط — Multimodal integrations](tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations/README.md)
+- [ ] [12. توجيه النماذج والتخزين المؤقت — Model routing and caching](tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching/README.md)
+- [ ] [13. حقن الأوامر والتحكم بالوصول — Prompt injection and access control](tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control/README.md)
+- [ ] [14. التتبع والمراقبة اللحظية للأنظمة — Tracing and observability](tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability/README.md)
+- [ ] [🏁 **مشروع المستوى:** خدمة RAG متعددة الوسائط مع حزمة تقييم — Multimodal RAG service with eval suite](tracks/01-ai-engineering/level-3-advanced/project-multimodal-rag-eval-suite/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] 15. المعمارية وقابلية التوسع — Architecture and scalability
-- [ ] 16. التكامل والتسليم المستمر والحاويات — CI/CD and containers
-- [ ] 17. الاعتمادية واختبارات التحمل — Reliability and load testing
-- [ ] 18. الحوكمة وتحسين التكلفة — Governance and cost optimization
-- [ ] 19. التقييم الإنتاجي والاستجابة للحوادث — Production evaluation and incident response
-- [ ] 🏁 **مشروع المستوى:** خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — Production-ready AI service with monitoring
+- [ ] [15. المعمارية وقابلية التوسع — Architecture and scalability](tracks/01-ai-engineering/level-4-professional/15-architecture-and-scalability/README.md)
+- [ ] [16. التكامل والتسليم المستمر والحاويات — CI/CD and containers](tracks/01-ai-engineering/level-4-professional/16-cicd-and-containers/README.md)
+- [ ] [17. الاعتمادية واختبارات التحمل — Reliability and load testing](tracks/01-ai-engineering/level-4-professional/17-reliability-and-load-testing/README.md)
+- [ ] [18. الحوكمة وتحسين التكلفة — Governance and cost optimization](tracks/01-ai-engineering/level-4-professional/18-governance-and-cost-optimization/README.md)
+- [ ] [19. التقييم الإنتاجي والاستجابة للحوادث — Production evaluation and incident response](tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response/README.md)
+- [ ] [🏁 **مشروع المستوى:** خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — Production-ready AI service with monitoring](tracks/01-ai-engineering/level-4-professional/project-production-ai-service-monitoring/README.md)
 
 ## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`20` محطة)
 
