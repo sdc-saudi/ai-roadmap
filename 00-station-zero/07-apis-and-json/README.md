@@ -1,0 +1,115 @@
+[⬅️ الوحدة السابقة](../06-responsible-ai-and-security/README.md) · [🧭 محطة صفر](../README.md) · [🏠 الرئيسية](../../README.md) · [الوحدة التالية ➡️](../08-numpy-and-pandas/README.md)
+
+---
+
+# الوحدة 07 — `APIs & JSON` | واجهات البرمجة وتنسيق JSON
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main/00-station-zero/07-apis-and-json/notebook.ipynb)
+
+| البند | التفاصيل |
+| :--- | :--- |
+| **المجموعة** | إلزامية لمسارات التطبيق (`Applied Mandatory`: مسارات `01`, `05`, `08`) |
+| **الصيغة** | دفتر Colab تفاعلي (`Colab Notebook`) |
+| **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
+| **المتطلب السابق** | [الوحدة 02 — أساسيات بايثون](../02-python/README.md) و[الوحدة 06 — الأمان](../06-responsible-ai-and-security/README.md) |
+| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) + [`examples/rest_client_and_schema.py`](examples/rest_client_and_schema.py) |
+| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+
+---
+
+## 1. نبذة ولماذا يهمك هذا الموضوع؟
+
+في عالم هندسة الذكاء الاصطناعي والوكلاء الأذكياء (`Agentic AI`) ونشر النماذج (`MLOps`)، كل تفاعل مع نموذج لغوي أو خدمة استرجاع أو أداة خارجية يتم عبر **REST API** وحمولات **JSON**.  
+إتقانك لبنية طلب HTTP، وأكواد الحالة (`401` و`422` و`429` و`503`)، والتحقق من صحة الـ JSON (`Schema Validation`)، وإعادة المحاولة المحدودة (`Exponential Backoff`) يمنع تعطل تطبيقك عند أول ضغط على الخدمة أو تغير طفيف في استجابة النموذج.
+
+---
+
+## 2. أهداف التعلم (Learning Objectives)
+
+بنهاية هذه الوحدة ستكون قادراً على:
+
+1. قراءة وتكوين طلب REST API كامل (`Method`, `URL`, `Headers`, `JSON Body`, `Timeout`).
+2. تفسير رموز حالة HTTP الأساسية ومعالجة أخطاء المصادقة (`401`) وتجاوز الحد (`429`).
+3. تحويل البيانات العربية والإنجليزية من وإلى `JSON` بأمان (`ensure_ascii=False`) والتحقق من صحة البنية (`Schema Validation`).
+4. تطبيق دالة عميل موثوقة تستخدم **مهلة زمنية (`Timeout`)** وإعادة محاولة ذكية محدودة (`Bounded Retries`).
+
+---
+
+## 3. الشرح المفاهيمي والتقني المركز
+
+### أ) تشريح طلب واستجابة REST API
+
+```mermaid
+sequenceDiagram
+    participant C as "Python Client"
+    participant S as "AI / FastAPI Service"
+    C->>S: POST /v1/classify + Authorization Bearer + JSON Body
+    alt Invalid Token
+        S-->>C: 401 Unauthorized + Error JSON
+    else Rate Limited
+        S-->>C: 429 Too Many Requests (Retry with Backoff)
+    else Valid Request
+        S-->>C: 200 OK + Validated JSON Response
+    end
+```
+
+### ب) أهم رموز حالة HTTP في تطبيقات AI
+
+| الرمز | المعنى | التصرف الهندسي الصحيح |
+| :-: | :--- | :--- |
+| `200 / 201` | نجاح الطلب / تم الإنشاء | فكّر بتمرير النتيجة للتحقق من الـ Schema |
+| `400 / 422` | خطأ في المدخلات أو صيغة الحقول | لا تُعد المحاولة؛ أصلح بنية الـ JSON المرسلة |
+| `401 / 403` | مفتاح API مفقود/خاطئ أو صلاحية غير كافية | راجع الترويسة `Authorization: Bearer ...` والأسرار |
+| `429` | تجاوز حد الطلبات (`Rate Limit`) | انتظر بزيادة أُسّية (`Exponential Backoff`) مع حد أقصى للمحاولات |
+| `500 / 503` | عطل مؤقت في الخادم | أعد المحاولة بعد مهلة قصيرة مع تسجيل التنبيه |
+
+### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
+
+| الخطأ الشائع | أثره الخطير في الإنتاج | الحل الصحيح |
+| :--- | :--- | :--- |
+| استدعاء `urlopen` أو `requests.post` بدون `timeout=` | يتجمد التطبيق إلى ما لا نهاية إذا علّق الخادم | ضع `timeout=10` دائماً في كل طلب شبكة |
+| الثقة العمياء بأن استجابة النموذج تطابق الـ Schema | ينهار البرنامج بـ `KeyError` أو `TypeError` | افحص المفاتيح والأنواع (`validate_schema`) قبل استخدام البيانات |
+| نسيان `ensure_ascii=False` مع النصوص العربية | تتحول النصوص إلى `\u0627\u0644...` غير المقروءة | استخدم `json.dumps(obj, ensure_ascii=False)` عند الحفظ والعرض |
+
+---
+
+## 4. المصادر التعليمية المنتقاة
+
+### أ) المرجع المعتمد في خريطة SDC (PDF)
+- [FastAPI Official Documentation](https://fastapi.tiangolo.com/) — التوثيق المرجعي الأهم لفهم REST APIs، مخططات Pydantic، وأكواد HTTP في بايثون.
+
+### ب) مصادر مركزة خاصة بهذه الوحدة
+- [MDN Web Docs — An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview) — شرح واضح ودقيق لبروتوكول HTTP وترويساته وأكواد الحالة.
+- [JSON Schema — Getting Started](https://json-schema.org/learn/getting-started-step-by-step) — كيفية وصف قواعد الحقول والأنواع في ملفات JSON.
+- [Python `urllib.request` & `json` Docs](https://docs.python.org/3/library/json.html) — المرجع القياسي للتعامل مع JSON وطلبات الشبكة في بايثون.
+
+---
+
+## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+
+لضمان تجربة حقيقية بدون الحاجة لإنترنت أو مفاتيح مدفوعة، يطلق المثال **خادم HTTP محلي تجريبي مؤقت** على منفذ ديناميكي آمن (`port=0`) يوفّر نقطتي نهاية (`/health` و`/v1/classify`) ويحاكي `401` و`429` ثم يغلق الخادم بنظافة تامة!
+
+شغّل الدفتر عبر **`Open in Colab`** أو جرّب السكربت محلياً:
+
+```bash
+python3 examples/rest_client_and_schema.py
+```
+
+---
+
+## 6. الواجب الخفيف (`assignment.md`)
+
+اكتب مدقق JSON Schema صارماً ودالة إعادة محاولة محدودة في 25 دقيقة عبر:
+- 📄 **[افتح ملف الواجب الخفيف هنا (`assignment.md`)](assignment.md)**
+
+---
+
+## 7. مراجعة سريعة قبل الانتقال
+
+- [ ] أميّز بين أخطاء العميل (`400/401/422/429`) وأخطاء الخادم (`500/503`).
+- [ ] لا أرسل أي طلب HTTP دون `timeout` ولا أعتمد استجابة JSON دون فحص بنيتها.
+- [ ] شغّلت [`notebook.ipynb`](notebook.ipynb) و[`examples/rest_client_and_schema.py`](examples/rest_client_and_schema.py) وأتممت [`assignment.md`](assignment.md).
+
+---
+
+[⬅️ الوحدة السابقة](../06-responsible-ai-and-security/README.md) · [🧭 محطة صفر](../README.md) · [🏠 الرئيسية](../../README.md) · [الوحدة التالية ➡️](../08-numpy-and-pandas/README.md)

@@ -17,20 +17,20 @@
 ## 00. محطة صفر — Station Zero
 
 ### إلزامية لجميع المسارات (Mandatory for All Tracks)
-- [ ] 01. بيئات التطوير — Development environments (`00-station-zero/01-development-environments`)
-- [ ] 02. أساسيات لغة بايثون — Python (`00-station-zero/02-python`)
-- [ ] 03. التحكم بالإصدارات Git و GitHub — Git & GitHub (`00-station-zero/03-git-and-github`)
-- [ ] 04. التوثيق والكتابة التقنية — Documentation & technical writing (`00-station-zero/04-documentation-and-technical-writing`)
-- [ ] 05. أساسيات الذكاء الاصطناعي — AI fundamentals (`00-station-zero/05-ai-fundamentals`)
-- [ ] 06. الذكاء الاصطناعي المسؤول والأمن — Responsible AI & security (`00-station-zero/06-responsible-ai-and-security`)
+- [ ] [01. بيئات التطوير — Development environments](00-station-zero/01-development-environments/README.md)
+- [ ] [02. أساسيات لغة بايثون — Python](00-station-zero/02-python/README.md)
+- [ ] [03. التحكم بالإصدارات Git و GitHub — Git & GitHub](00-station-zero/03-git-and-github/README.md)
+- [ ] [04. التوثيق والكتابة التقنية — Documentation & technical writing](00-station-zero/04-documentation-and-technical-writing/README.md)
+- [ ] [05. أساسيات الذكاء الاصطناعي — AI fundamentals](00-station-zero/05-ai-fundamentals/README.md)
+- [ ] [06. الذكاء الاصطناعي المسؤول والأمن — Responsible AI & security](00-station-zero/06-responsible-ai-and-security/README.md)
 
 ### إلزامية لمسارات التطبيق (Mandatory for Applied Tracks)
-- [ ] 07. واجهات البرمجة و JSON — APIs & JSON (`00-station-zero/07-apis-and-json`)
+- [ ] [07. واجهات البرمجة و JSON — APIs & JSON](00-station-zero/07-apis-and-json/README.md)
 
 ### حسب الحاجة (As Needed)
-- [ ] 08. التعامل مع البيانات بـ NumPy و Pandas — NumPy & Pandas (`00-station-zero/08-numpy-and-pandas`)
-- [ ] 09. قواعد البيانات و SQL — SQL & databases (`00-station-zero/09-sql-and-databases`)
-- [ ] 10. تصوير البيانات — Data visualization (`00-station-zero/10-data-visualization`)
+- [ ] [08. التعامل مع البيانات بـ NumPy و Pandas — NumPy & Pandas](00-station-zero/08-numpy-and-pandas/README.md)
+- [ ] [09. قواعد البيانات و SQL — SQL & databases](00-station-zero/09-sql-and-databases/README.md)
+- [ ] [10. تصوير البيانات — Data visualization](00-station-zero/10-data-visualization/README.md)
 
 ---
 

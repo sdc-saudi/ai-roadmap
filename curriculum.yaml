@@ -25,7 +25,7 @@ station_zero:
           skills: [venv, notebooks, IDE, Linux basics]
           format: hands_on_lab
           estimated_minutes: 45
-          status: planned
+          status: ready
           resources:
             - title: Python Official Tutorial — Environments & Setup
               url: https://docs.python.org/3/tutorial/
@@ -36,7 +36,7 @@ station_zero:
           skills: [Functions, packages, environments, typing]
           format: colab_notebook
           estimated_minutes: 60
-          status: planned
+          status: ready
           resources:
             - title: Python Official Tutorial
               url: https://docs.python.org/3/tutorial/
@@ -47,7 +47,7 @@ station_zero:
           skills: [Repository, branches, commits, pull requests]
           format: hands_on_lab
           estimated_minutes: 45
-          status: planned
+          status: ready
           resources:
             - title: Pro Git Book (v2)
               url: https://git-scm.com/book/en/v2
@@ -58,7 +58,7 @@ station_zero:
           skills: [README, reproducibility, design notes]
           format: hands_on_lab
           estimated_minutes: 35
-          status: planned
+          status: ready
           resources:
             - title: Pro Git Book (v2) — Project Documentation Workflows
               url: https://git-scm.com/book/en/v2
@@ -69,7 +69,7 @@ station_zero:
           skills: [AI vs ML vs DL, limitations, lifecycle]
           format: colab_notebook
           estimated_minutes: 45
-          status: planned
+          status: ready
           resources:
             - title: Microsoft Learn (Arabic)
               url: https://learn.microsoft.com/ar-sa/training/
@@ -80,7 +80,7 @@ station_zero:
           skills: [Privacy, bias, safe data handling]
           format: colab_notebook
           estimated_minutes: 45
-          status: planned
+          status: ready
           resources:
             - title: OWASP Top 10 for Large Language Model Applications
               url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
@@ -95,7 +95,7 @@ station_zero:
           skills: [REST, HTTP, authentication, schemas]
           format: colab_notebook
           estimated_minutes: 50
-          status: planned
+          status: ready
           resources:
             - title: FastAPI Official Documentation
               url: https://fastapi.tiangolo.com/
@@ -110,7 +110,7 @@ station_zero:
           skills: [Arrays, frames, cleaning]
           format: colab_notebook
           estimated_minutes: 60
-          status: planned
+          status: ready
           resources:
             - title: Kaggle Learn
               url: https://www.kaggle.com/learn
@@ -121,7 +121,7 @@ station_zero:
           skills: [Queries, joins, data models]
           format: colab_notebook
           estimated_minutes: 55
-          status: planned
+          status: ready
           resources:
             - title: Microsoft Learn — Power BI & Data Modeling
               url: https://learn.microsoft.com/ar-sa/training/powerplatform/power-bi
@@ -132,7 +132,7 @@ station_zero:
           skills: [Matplotlib, charts, storytelling]
           format: colab_notebook
           estimated_minutes: 45
-          status: planned
+          status: ready
           resources:
             - title: Kaggle Learn — Data Visualization
               url: https://www.kaggle.com/learn

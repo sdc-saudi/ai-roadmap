@@ -1,0 +1,14 @@
+order_id,city,category,qty,unit_price,order_date
+1001,Riyadh,Electronics,1,450 SAR,2026-11-01
+1002,Jeddah,Books,2,75 SAR,2026-11-01
+1002,Jeddah,Books,2,75 SAR,2026-11-01
+1003,riyadh,Electronics,1,,2026-11-02
+1004,Dammam,Accessories,3,40 SAR,2026-11-02
+1005,Makkah,Books,-1,60 SAR,2026-11-03
+1006,Jeddah,Electronics,2,420 SAR,2026-11-03
+1007,Khobar,Accessories,4,35 SAR,2026-11-04
+1008,Riyadh,Books,1,85 SAR,2026-11-04
+1009,Dammam,Electronics,1,500 SAR,2026-11-05
+1010,Jeddah,Accessories,2,,2026-11-05
+1011,Riyadh,Books,3,70 SAR,2026-11-06
+1012,Abha,Electronics,1,460 SAR,2026-11-06

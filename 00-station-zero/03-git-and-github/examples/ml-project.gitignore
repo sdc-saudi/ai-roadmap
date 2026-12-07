@@ -1,0 +1,34 @@
+# Recommended .gitignore for AI & Data Science Projects
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & credentials (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Notebooks & scratch checkpoints
+.ipynb_checkpoints/
+
+# Large datasets & model checkpoints (use Hugging Face / DVC / object storage instead)
+data/raw/
+data/processed/
+*.csv
+!sample_*.csv
+*.parquet
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.ckpt
+
+# Logs & OS artifacts
+logs/
+*.log
+.DS_Store
+Thumbs.db
