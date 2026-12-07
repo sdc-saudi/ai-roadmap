@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SDC AI Committee Roadmap Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061D18"/>
+      <stop offset="55%" stop-color="#0B2E26"/>
+      <stop offset="100%" stop-color="#114538"/>
+    </linearGradient>
+    <linearGradient id="pathGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#86D957"/>
+      <stop offset="50%" stop-color="#B8F27C"/>
+      <stop offset="100%" stop-color="#F5C451"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="17" fill="none" stroke="#1E5D4C" stroke-width="1.5"/>
+
+  <!-- Subtle Isometric / Roadmap Grid on Left -->
+  <g opacity="0.22" stroke="#53B88C" stroke-width="1" fill="none">
+    <polygon points="180,65 320,125 180,185 40,125"/>
+    <polygon points="180,130 320,190 180,250 40,190"/>
+    <line x1="110" y1="95" x2="250" y2="155"/>
+    <line x1="250" y1="95" x2="110" y2="155"/>
+    <line x1="110" y1="160" x2="250" y2="220"/>
+    <line x1="250" y1="160" x2="110" y2="220"/>
+    <line x1="180" y1="65" x2="180" y2="250" stroke-dasharray="4 4"/>
+    <line x1="40" y1="125" x2="40" y2="190" stroke-dasharray="3 3"/>
+    <line x1="320" y1="125" x2="320" y2="190" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Glowing Roadmap Path -->
+  <path d="M 75 232 L 155 205 L 155 155 L 235 128 L 285 92"
+        fill="none" stroke="url(#pathGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M 75 232 L 155 205 L 155 155 L 235 128 L 285 92"
+        fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.85"/>
+
+  <!-- Path Stations -->
+  <circle cx="75" cy="232" r="7" fill="#0B2E26" stroke="#B8F27C" stroke-width="3"/>
+  <circle cx="155" cy="205" r="6" fill="#0B2E26" stroke="#B8F27C" stroke-width="2.5"/>
+  <circle cx="155" cy="155" r="6" fill="#0B2E26" stroke="#B8F27C" stroke-width="2.5"/>
+  <circle cx="235" cy="128" r="6" fill="#0B2E26" stroke="#B8F27C" stroke-width="2.5"/>
+
+  <!-- Gold Goal Pin -->
+  <g transform="translate(285, 72)">
+    <circle cx="0" cy="20" r="14" fill="#F5C451" opacity="0.22"/>
+    <path d="M0,-14 C-9,-14 -15,-7 -15,1 C-15,11 0,22 0,22 C0,22 15,11 15,1 C15,-7 9,-14 0,-14 Z" fill="#F5C451"/>
+    <circle cx="0" cy="1" r="5" fill="#08241E"/>
+  </g>
+
+  <!-- Decorative Nodes on Right Edge -->
+  <g opacity="0.16" fill="#B8F27C">
+    <circle cx="1145" cy="52" r="3"/>
+    <circle cx="1165" cy="70" r="2"/>
+    <circle cx="1125" cy="75" r="2.5"/>
+    <line x1="1145" y1="52" x2="1165" y2="70" stroke="#B8F27C" stroke-width="1"/>
+    <line x1="1145" y1="52" x2="1125" y2="75" stroke="#B8F27C" stroke-width="1"/>
+  </g>
+
+  <!-- Header Badge -->
+  <g transform="translate(1130, 56)">
+    <rect x="-235" y="-18" width="235" height="30" rx="15" fill="#134D3E" stroke="#367A66" stroke-width="1"/>
+    <text x="-117" y="2" text-anchor="middle" fill="#B8F27C" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="1.6">SDC / AI COMMITTEE</text>
+  </g>
+
+  <!-- Main Bilingual Titles (Right-Aligned for Arabic Community Hero) -->
+  <text x="1130" y="122" text-anchor="end" fill="#FFFFFF" font-family="'Segoe UI', 'Noto Sans Arabic', Tahoma, Arial, sans-serif" font-size="42" font-weight="800">خريطة طريق الذكاء الاصطناعي</text>
+  <text x="1130" y="166" text-anchor="end" fill="#B8F27C" font-family="'Segoe UI', Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="0.4">SDC AI Roadmap</text>
+
+  <!-- Subtitle -->
+  <text x="1130" y="206" text-anchor="end" fill="#D5ECE4" font-family="'Segoe UI', 'Noto Sans Arabic', Tahoma, Arial, sans-serif" font-size="16.5" font-weight="500">المجتمع السعودي للمطورين — 8 مسارات تخصصية · 4 مستويات · 169 محطة · 32 مشروعاً تطبيقياً</text>
+
+  <!-- Stats Pills -->
+  <g transform="translate(1130, 232)" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">
+    <rect x="-120" y="0" width="120" height="30" rx="15" fill="#08241E" stroke="#4D9C7E" stroke-width="1.2"/>
+    <text x="-60" y="19.5" text-anchor="middle" fill="#E6F7EF">8 Tracks</text>
+
+    <rect x="-255" y="0" width="125" height="30" rx="15" fill="#08241E" stroke="#4D9C7E" stroke-width="1.2"/>
+    <text x="-192.5" y="19.5" text-anchor="middle" fill="#E6F7EF">169 Stations</text>
+
+    <rect x="-395" y="0" width="130" height="30" rx="15" fill="#08241E" stroke="#4D9C7E" stroke-width="1.2"/>
+    <text x="-330" y="19.5" text-anchor="middle" fill="#E6F7EF">32 Projects</text>
+
+    <rect x="-545" y="0" width="140" height="30" rx="15" fill="#08241E" stroke="#B8F27C" stroke-width="1.2"/>
+    <text x="-475" y="19.5" text-anchor="middle" fill="#B8F27C">Colab + Practice</text>
+  </g>
+
+  <!-- Footer Tagline -->
+  <line x1="70" y1="283" x2="1130" y2="283" stroke="#225B4B" stroke-width="1"/>
+  <text x="70" y="303" text-anchor="start" fill="#89BAA8" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="2.2">LEARN / BUILD / SHARE</text>
+  <text x="1130" y="303" text-anchor="end" fill="#B8F27C" font-family="'Segoe UI', 'Noto Sans Arabic', Tahoma, Arial, sans-serif" font-size="13.5" font-weight="600">نتعلم مما نبني، ونبني مما نتعلم</text>
+</svg>

@@ -1,0 +1,36 @@
+name: "💡 اقتراح محتوى أو مصدر | Content Suggestion"
+description: اقتراح مصدر تعليمي دقيق، مثال برمجي، تمرين خفيف، أو تحسين في الشرح
+title: "[Content]: "
+labels: ["enhancement", "curriculum"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: المسار المستهدف
+      options:
+        - "00 — محطة صفر (Station Zero)"
+        - "01 — هندسة الذكاء الاصطناعي (AI Engineering)"
+        - "02 — تعلّم الآلة (Machine Learning)"
+        - "03 — التعلّم العميق (Deep Learning)"
+        - "04 — اللغة والذكاء التوليدي (NLP & Generative AI)"
+        - "05 — الوكلاء الأذكياء (Agentic AI)"
+        - "06 — الرؤية الحاسوبية (Computer Vision)"
+        - "07 — علم البيانات والتحليل (Data Science & Analytics)"
+        - "08 — النشر وعمليات التعلّم الآلي (MLOps & AI Deployment)"
+        - "عام / البنية والتوثيق"
+    validations:
+      required: true
+  - type: input
+    id: station
+    attributes:
+      label: اسم أو رقم المحطة
+      placeholder: "مثال: 07-vector-stores-and-indexing"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: تفاصيل الاقتراح (المصدر / المثال / التمرين)
+      placeholder: "اشرح الإضافة ولماذا تفيد العضو عملياً..."
+    validations:
+      required: true

@@ -1,0 +1,26 @@
+name: "🔗 بلاغ رابط معطوب | Broken Link Report"
+description: الإبلاغ عن رابط لا يعمل أو خطأ في توجيه محطة أو ملف Colab
+title: "[Link]: "
+labels: ["bug", "documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: الصفحة أو المحطة المتأثرة (Affected File / Station)
+      placeholder: "مثال: tracks/01-ai-engineering/README.md أو محطة 03"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: الرابط المعطوب (Broken URL / Path)
+      placeholder: "https://... أو المسار النسبي"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: ملاحظات إضافية أو الرابط البديل المقترح
+      placeholder: "اكتب أي تفاصيل تساعدنا على الإصلاح السريع..."
+    validations:
+      required: false

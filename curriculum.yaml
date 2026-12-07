@@ -1,0 +1,2574 @@
+version: 1
+repo:
+  org: Saudi-Developers-Community
+  name: ai-roadmap
+  branch: main
+  github_url: https://github.com/Saudi-Developers-Community/ai-roadmap
+  colab_base: https://colab.research.google.com/github/Saudi-Developers-Community/ai-roadmap/blob/main
+  pdf_path: docs/SDC_AI_Roadmaps_WideRoad_Final.pdf
+  committee_ar: لجنة الذكاء الاصطناعي — المجتمع السعودي للمطورين
+  committee_en: SDC / AI Committee — Saudi Developers Community
+
+station_zero:
+  title_ar: محطة صفر — المهارات الأساسية المشتركة
+  title_en: Station Zero — Shared Foundational Skills
+  description_ar: المهارات الأساسية المشتركة بين المسارات؛ ليست جميعها مطلوبة في كل مسار، وقد رُتّبت من الأساس إلى ما يليه بحسب الحاجة إليها.
+  groups:
+    - id: mandatory
+      title_ar: إلزامية لجميع المسارات
+      title_en: Mandatory for All Tracks
+      modules:
+        - number: 1
+          slug: 01-development-environments
+          title_en: Development environments
+          title_ar: بيئات التطوير
+          skills: [venv, notebooks, IDE, Linux basics]
+          format: hands_on_lab
+          estimated_minutes: 45
+          status: planned
+          resources:
+            - title: Python Official Tutorial — Environments & Setup
+              url: https://docs.python.org/3/tutorial/
+        - number: 2
+          slug: 02-python
+          title_en: Python
+          title_ar: أساسيات لغة بايثون
+          skills: [Functions, packages, environments, typing]
+          format: colab_notebook
+          estimated_minutes: 60
+          status: planned
+          resources:
+            - title: Python Official Tutorial
+              url: https://docs.python.org/3/tutorial/
+        - number: 3
+          slug: 03-git-and-github
+          title_en: Git & GitHub
+          title_ar: التحكم بالإصدارات Git و GitHub
+          skills: [Repository, branches, commits, pull requests]
+          format: hands_on_lab
+          estimated_minutes: 45
+          status: planned
+          resources:
+            - title: Pro Git Book (v2)
+              url: https://git-scm.com/book/en/v2
+        - number: 4
+          slug: 04-documentation-and-technical-writing
+          title_en: Documentation & technical writing
+          title_ar: التوثيق والكتابة التقنية
+          skills: [README, reproducibility, design notes]
+          format: hands_on_lab
+          estimated_minutes: 35
+          status: planned
+          resources:
+            - title: Pro Git Book (v2) — Project Documentation Workflows
+              url: https://git-scm.com/book/en/v2
+        - number: 5
+          slug: 05-ai-fundamentals
+          title_en: AI fundamentals
+          title_ar: أساسيات الذكاء الاصطناعي
+          skills: [AI vs ML vs DL, limitations, lifecycle]
+          format: colab_notebook
+          estimated_minutes: 45
+          status: planned
+          resources:
+            - title: Microsoft Learn (Arabic)
+              url: https://learn.microsoft.com/ar-sa/training/
+        - number: 6
+          slug: 06-responsible-ai-and-security
+          title_en: Responsible AI & security
+          title_ar: الذكاء الاصطناعي المسؤول والأمن
+          skills: [Privacy, bias, safe data handling]
+          format: colab_notebook
+          estimated_minutes: 45
+          status: planned
+          resources:
+            - title: OWASP Top 10 for Large Language Model Applications
+              url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+    - id: applied_mandatory
+      title_ar: إلزامية لمسارات التطبيق
+      title_en: Mandatory for Applied Tracks
+      modules:
+        - number: 7
+          slug: 07-apis-and-json
+          title_en: APIs & JSON
+          title_ar: واجهات البرمجة و JSON
+          skills: [REST, HTTP, authentication, schemas]
+          format: colab_notebook
+          estimated_minutes: 50
+          status: planned
+          resources:
+            - title: FastAPI Official Documentation
+              url: https://fastapi.tiangolo.com/
+    - id: as_needed
+      title_ar: حسب الحاجة
+      title_en: As Needed
+      modules:
+        - number: 8
+          slug: 08-numpy-and-pandas
+          title_en: NumPy & Pandas
+          title_ar: التعامل مع البيانات بـ NumPy و Pandas
+          skills: [Arrays, frames, cleaning]
+          format: colab_notebook
+          estimated_minutes: 60
+          status: planned
+          resources:
+            - title: Kaggle Learn
+              url: https://www.kaggle.com/learn
+        - number: 9
+          slug: 09-sql-and-databases
+          title_en: SQL & databases
+          title_ar: قواعد البيانات و SQL
+          skills: [Queries, joins, data models]
+          format: colab_notebook
+          estimated_minutes: 55
+          status: planned
+          resources:
+            - title: Microsoft Learn — Power BI & Data Modeling
+              url: https://learn.microsoft.com/ar-sa/training/powerplatform/power-bi
+        - number: 10
+          slug: 10-data-visualization
+          title_en: Data visualization
+          title_ar: تصوير البيانات
+          skills: [Matplotlib, charts, storytelling]
+          format: colab_notebook
+          estimated_minutes: 45
+          status: planned
+          resources:
+            - title: Kaggle Learn — Data Visualization
+              url: https://www.kaggle.com/learn
+
+tracks:
+  - number: 1
+    slug: 01-ai-engineering
+    title_ar: هندسة الذكاء الاصطناعي
+    title_en: AI Engineering
+    prerequisites: Python + Git + APIs
+    station_count: 19
+    target_phase: Phase 2
+    status: planned
+    summary_ar: بناء أنظمة وتطبيقات ذكاء اصطناعي متكاملة من واجهات النماذج وخطوط الاسترجاع (RAG) إلى التقييم والمراقبة والتوسع الإنتاجي.
+    next_tracks: [04-nlp-generative-ai, 05-agentic-ai, 08-mlops-deployment]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-ai-systems-and-lifecycle
+            title_en: AI systems & lifecycle
+            title_ar: أنظمة الذكاء الاصطناعي ودورة حياتها
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 2
+            slug: 02-model-apis-tokens-and-context
+            title_en: Model APIs, tokens & context
+            title_ar: واجهات النماذج والرموز والسياق
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 3
+            slug: 03-prompt-design-and-structured-output
+            title_en: Prompt design & structured output
+            title_ar: هندسة الأوامر والمخرجات المهيكلة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Getting Structured LLM Output
+                url: https://www.deeplearning.ai/courses/getting-structured-llm-output
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 4
+            slug: 04-ai-ux-and-error-handling
+            title_en: AI UX and error handling
+            title_ar: تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+        project:
+          slug: project-ai-assistant-structured-output
+          title_en: AI assistant with structured output
+          title_ar: مساعد ذكي بمخرجات مهيكلة
+          status: planned
+        certification:
+          name: AWS Certified AI Practitioner
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 5
+            slug: 05-fastapi-and-async-services
+            title_en: FastAPI & async services
+            title_ar: خدمات FastAPI والبرمجة غير المتزامنة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 6
+            slug: 06-embeddings-and-semantic-search
+            title_en: Embeddings and semantic search
+            title_ar: التمثيلات الدلالية والبحث الدلالي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 7
+            slug: 07-vector-stores-and-indexing
+            title_en: Vector stores and indexing
+            title_ar: مخازن المتجهات والفهرسة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Retrieval Augmented Generation — DeepLearning.AI
+                url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 8
+            slug: 08-rag-pipelines-and-citations
+            title_en: RAG pipelines and citations
+            title_ar: خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Retrieval Augmented Generation — DeepLearning.AI
+                url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 9
+            slug: 09-evaluation-datasets-and-regression
+            title_en: Evaluation datasets and regression
+            title_ar: مجموعات التقييم واختبارات التراجع
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-document-qa-rag-citations
+          title_en: Document Q&A RAG with citations
+          title_ar: نظام سؤال وجواب على المستندات مع استشهادات
+          status: planned
+        certification:
+          name: GitHub Copilot GH-300
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 10
+            slug: 10-advanced-retrieval-and-reranking
+            title_en: Advanced retrieval & reranking
+            title_ar: الاسترجاع المتقدم وإعادة الترتيب
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Retrieval Augmented Generation — DeepLearning.AI
+                url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 11
+            slug: 11-multimodal-integrations
+            title_en: Multimodal integrations
+            title_ar: التكامل متعدد الوسائط
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 12
+            slug: 12-model-routing-and-caching
+            title_en: Model routing and caching
+            title_ar: توجيه النماذج والتخزين المؤقت
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 13
+            slug: 13-prompt-injection-and-access-control
+            title_en: Prompt injection and access control
+            title_ar: حقن الأوامر والتحكم بالوصول
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: ChatGPT Prompt Engineering for Developers
+                url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 14
+            slug: 14-tracing-and-observability
+            title_en: Tracing and observability
+            title_ar: التتبع والمراقبة اللحظية للأنظمة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Evaluating and Debugging Generative AI
+                url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+        project:
+          slug: project-multimodal-rag-eval-suite
+          title_en: Multimodal RAG service with eval suite
+          title_ar: خدمة RAG متعددة الوسائط مع حزمة تقييم
+          status: planned
+        certification:
+          name: Azure AI Apps and Agents Developer AI-103
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 15
+            slug: 15-architecture-and-scalability
+            title_en: Architecture and scalability
+            title_ar: المعمارية وقابلية التوسع
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 16
+            slug: 16-cicd-and-containers
+            title_en: CI/CD and containers
+            title_ar: التكامل والتسليم المستمر والحاويات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 17
+            slug: 17-reliability-and-load-testing
+            title_en: Reliability and load testing
+            title_ar: الاعتمادية واختبارات التحمل
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 18
+            slug: 18-governance-and-cost-optimization
+            title_en: Governance and cost optimization
+            title_ar: الحوكمة وتحسين التكلفة
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+          - number: 19
+            slug: 19-production-evaluation-and-incident-response
+            title_en: Production evaluation and incident response
+            title_ar: التقييم الإنتاجي والاستجابة للحوادث
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Building Systems with the ChatGPT API
+                url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-production-ai-service-monitoring
+          title_en: Production-ready AI service with monitoring
+          title_ar: خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
+          status: planned
+        certification:
+          name: AI-300 or cloud professional credential
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 2
+    slug: 02-machine-learning
+    title_ar: تعلّم الآلة
+    title_en: Machine Learning
+    prerequisites: Python + data handling
+    station_count: 20
+    target_phase: Phase 3
+    status: planned
+    summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات إلى الحوكمة والتحقق الإنتاجي.
+    next_tracks: [03-deep-learning, 07-data-science-analytics]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-problem-framing-and-ml-workflow
+            title_en: Problem framing & ML workflow
+            title_ar: صياغة المشكلة وسير عمل تعلّم الآلة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 2
+            slug: 02-dataset-splits-and-leakage
+            title_en: Dataset splits and leakage
+            title_ar: تقسيم البيانات ومنع تسرب البيانات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 3
+            slug: 03-preprocessing-and-feature-engineering
+            title_en: Preprocessing & feature engineering
+            title_ar: المعالجة المسبقة وهندسة الخصائص
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 4
+            slug: 04-regression-and-classification
+            title_en: Regression and classification
+            title_ar: الانحدار والتصنيف
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 5
+            slug: 05-metrics-and-baselines
+            title_en: Metrics and baselines
+            title_ar: مقاييس التقييم وخطوط الأساس
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-predictive-model-leakage-safe-split
+          title_en: Predictive model with leakage-safe split
+          title_ar: نموذج تنبؤي بتقسيم آمن من التسرب
+          status: planned
+        certification:
+          name: IBM SkillsBuild AI credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-tree-ensembles-and-boosting
+            title_en: Tree ensembles and boosting
+            title_ar: نماذج الأشجار والتعزيز (Boosting)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 7
+            slug: 07-hyperparameter-tuning-and-cv
+            title_en: Hyperparameter tuning and CV
+            title_ar: ضبط المعاملات الفائقة والتحقق المتقاطع
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 8
+            slug: 08-unsupervised-learning
+            title_en: Unsupervised learning
+            title_ar: التعلّم غير الخاضع للإشراف
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 9
+            slug: 09-imbalanced-data-and-calibration
+            title_en: Imbalanced data and calibration
+            title_ar: البيانات غير المتوازنة ومعايرة الاحتمالات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 10
+            slug: 10-explainability-and-error-analysis
+            title_en: Explainability and error analysis
+            title_ar: قابلية التفسير وتحليل الأخطاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-benchmark-3-models-tuning
+          title_en: Benchmark 3 models with tuning
+          title_ar: مقارنة معيارية لـ 3 نماذج مع الضبط
+          status: planned
+        certification:
+          name: AWS Certified AI Practitioner
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-time-series-and-forecasting
+            title_en: Time series and forecasting
+            title_ar: السلاسل الزمنية والتنبؤ
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 12
+            slug: 12-recommender-systems
+            title_en: Recommender systems
+            title_ar: أنظمة التوصية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 13
+            slug: 13-anomaly-detection
+            title_en: Anomaly detection
+            title_ar: كشف الشذوذ
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 14
+            slug: 14-causal-inference-overview
+            title_en: Causal inference overview
+            title_ar: مدخل إلى الاستدلال السببي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 15
+            slug: 15-robustness-and-fairness
+            title_en: Robustness and fairness
+            title_ar: المتانة والعدالة في النماذج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-forecasting-or-recommendation-benchmark
+          title_en: Forecasting or recommendation benchmark
+          title_ar: مشروع معياري للتنبؤ أو التوصية
+          status: planned
+        certification:
+          name: AWS ML Engineer Associate
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-experiment-tracking-and-reproducibility
+            title_en: Experiment tracking and reproducibility
+            title_ar: تتبع التجارب وقابلية التكرار
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 17
+            slug: 17-efficient-training-and-pipelines
+            title_en: Efficient training and pipelines
+            title_ar: التدريب الفعّال وخطوط المعالجة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 18
+            slug: 18-model-governance-and-audit
+            title_en: Model governance and audit
+            title_ar: حوكمة النماذج والتدقيق
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 19
+            slug: 19-production-model-validation
+            title_en: Production model validation
+            title_ar: التحقق من النماذج في بيئة الإنتاج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Machine Learning Specialization
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 20
+            slug: 20-end-to-end-ml-case-study
+            title_en: End-to-end ML case study
+            title_ar: دراسة حالة شاملة لتعلّم الآلة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning Specialization — Andrew Ng (3 courses)
+                url: https://www.deeplearning.ai/specializations/machine-learning
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-reproducible-model-validation-package
+          title_en: Reproducible model validation package
+          title_ar: حزمة تحقق قابلة للتكرار للنماذج
+          status: planned
+        certification:
+          name: Google Professional ML Engineer
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 3
+    slug: 03-deep-learning
+    title_ar: التعلّم العميق
+    title_en: Deep Learning
+    prerequisites: Python + ML concepts
+    station_count: 20
+    target_phase: Phase 3
+    status: planned
+    summary_ar: فهم وتطبيق الشبكات العصبية العميقة بـ PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers) والتدريب الموزع والاستدلال الفعّال.
+    next_tracks: [04-nlp-generative-ai, 06-computer-vision]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-tensors-and-autodiff
+            title_en: Tensors and autodiff
+            title_ar: الموترات والتفاضل التلقائي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 2
+            slug: 02-neural-network-fundamentals
+            title_en: Neural network fundamentals
+            title_ar: أساسيات الشبكات العصبية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 3
+            slug: 03-losses-and-optimizers
+            title_en: Losses and optimizers
+            title_ar: دوال الخسارة والمحسّنات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 4
+            slug: 04-backpropagation-implementation
+            title_en: Backpropagation implementation
+            title_ar: بناء الانتشار العكسي برمجياً
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 5
+            slug: 05-training-loops
+            title_en: Training loops
+            title_ar: حلقات التدريب في PyTorch
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+        project:
+          slug: project-train-compare-basic-neural-nets
+          title_en: Train and compare basic neural nets
+          title_ar: تدريب ومقارنة شبكات عصبية أساسية
+          status: planned
+        certification:
+          name: IBM SkillsBuild AI credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-regularization-and-normalization
+            title_en: Regularization and normalization
+            title_ar: التنظيم والتطبيع (Regularization & Normalization)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 7
+            slug: 07-cnn-architectures
+            title_en: CNN architectures
+            title_ar: معماريات الشبكات الالتفافية (CNNs)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 8
+            slug: 08-sequence-models
+            title_en: Sequence models
+            title_ar: نماذج التسلسلات الزمنية والنصية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 9
+            slug: 09-attention-and-transformers
+            title_en: Attention and Transformers
+            title_ar: آلية الانتباه والمحولات (Transformers)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 10
+            slug: 10-transfer-learning
+            title_en: Transfer learning
+            title_ar: نقل التعلّم (Transfer Learning)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+        project:
+          slug: project-transfer-learn-cnn-or-transformer
+          title_en: Transfer-learn CNN or transformer
+          title_ar: تطبيق نقل التعلّم على CNN أو Transformer
+          status: planned
+        certification:
+          name: NVIDIA DLI completion credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-generative-architectures
+            title_en: Generative architectures
+            title_ar: المعماريات التوليدية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 12
+            slug: 12-representation-and-contrastive-learning
+            title_en: Representation and contrastive learning
+            title_ar: تعلّم التمثيلات والتعلّم التبايني
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 13
+            slug: 13-distributed-and-mixed-precision-training
+            title_en: Distributed and mixed precision training
+            title_ar: التدريب الموزع والدقة المختلطة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 14
+            slug: 14-fine-tuning-strategies
+            title_en: Fine-tuning strategies
+            title_ar: استراتيجيات الضبط الدقيق (Fine-Tuning)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 15
+            slug: 15-debugging-and-interpretability
+            title_en: Debugging and interpretability
+            title_ar: تشخيص الأخطاء وقابلية التفسير العميقة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+        project:
+          slug: project-fine-tune-benchmark-advanced-model
+          title_en: Fine-tune and benchmark advanced model
+          title_ar: ضبط دقيق ومقارنة معيارية لنموذج متقدم
+          status: planned
+        certification:
+          name: NVIDIA NCA credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-architecture-selection-and-benchmarking
+            title_en: Architecture selection and benchmarking
+            title_ar: اختيار المعمارية والقياس المعياري
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 17
+            slug: 17-efficient-inference-and-compression
+            title_en: Efficient inference and compression
+            title_ar: الاستدلال الفعّال وضغط النماذج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 18
+            slug: 18-training-at-scale
+            title_en: Training at scale
+            title_ar: التدريب على نطاق واسع
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 19
+            slug: 19-safety-and-model-cards
+            title_en: Safety and model cards
+            title_ar: السلامة وبطاقات النماذج (Model Cards)
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+          - number: 20
+            slug: 20-reproducible-research-project
+            title_en: Reproducible research project
+            title_ar: مشروع بحثي قابل لإعادة الإنتاج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+        project:
+          slug: project-optimize-document-scalable-dl-pipeline
+          title_en: Optimize and document scalable DL pipeline
+          title_ar: تحسين وتوثيق خط تعلّم عميق قابل للتوسع
+          status: planned
+        certification:
+          name: Advanced portfolio / verify relevant certification
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 4
+    slug: 04-nlp-generative-ai
+    title_ar: اللغة والذكاء التوليدي
+    title_en: NLP & Generative AI
+    prerequisites: Python + ML basics
+    station_count: 20
+    target_phase: Phase 4
+    status: planned
+    summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بـ LoRA واختبارات الهلوسة والسلامة.
+    next_tracks: [01-ai-engineering, 03-deep-learning]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-text-normalization-and-tokenization
+            title_en: Text normalization and tokenization
+            title_ar: تطبيع النصوص وتقطيعها (Tokenization)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 2
+            slug: 02-text-representations-and-embeddings
+            title_en: Text representations and embeddings
+            title_ar: تمثيلات النصوص والتضمينات (Embeddings)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 3
+            slug: 03-nlp-tasks-and-metrics
+            title_en: NLP tasks and metrics
+            title_ar: مهام معالجة اللغة ومقاييس تقييمها
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 4
+            slug: 04-language-models-basics
+            title_en: Language models basics
+            title_ar: أساسيات النماذج اللغوية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 5
+            slug: 05-prompting-and-model-usage
+            title_en: Prompting and model usage
+            title_ar: هندسة الأوامر واستخدام النماذج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: ChatGPT Prompt Engineering for Developers
+                url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-text-classifier-or-summarizer
+          title_en: Text classifier or summarizer
+          title_ar: مصنّف نصوص أو ملخص ذكي
+          status: planned
+        certification:
+          name: NVIDIA NCA-GENL
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-transformer-nlp-pipelines
+            title_en: Transformer NLP pipelines
+            title_ar: خطوط معالجة اللغة المعتمدة على المحولات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 7
+            slug: 07-ner-classification-and-summarization
+            title_en: NER, classification and summarization
+            title_ar: استخراج الكيانات والتصنيف والتلخيص
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 8
+            slug: 08-llm-apis-and-structured-output
+            title_en: LLM APIs and structured output
+            title_ar: واجهات النماذج اللغوية والمخرجات المهيكلة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+          - number: 9
+            slug: 09-rag-fundamentals
+            title_en: RAG fundamentals
+            title_ar: أساسيات التوليد المعزز بالاسترجاع (RAG)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Retrieval Augmented Generation — DeepLearning.AI
+                url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 10
+            slug: 10-generation-evaluation
+            title_en: Generation evaluation
+            title_ar: تقييم جودة النصوص المولّدة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Evaluating and Debugging Generative AI
+                url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-grounded-rag-assistant
+          title_en: Grounded RAG assistant
+          title_ar: مساعد RAG موثّق بالمصادر
+          status: planned
+        certification:
+          name: Google Cloud Generative AI Leader
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-fine-tuning-peft-and-lora
+            title_en: Fine-tuning, PEFT and LoRA
+            title_ar: الضبط الدقيق وتقنيات PEFT و LoRA
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 12
+            slug: 12-advanced-rag-and-reranking
+            title_en: Advanced RAG and reranking
+            title_ar: تقنيات RAG المتقدمة وإعادة الترتيب
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Retrieval Augmented Generation — DeepLearning.AI
+                url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 13
+            slug: 13-hallucination-and-groundedness-tests
+            title_en: Hallucination and groundedness tests
+            title_ar: اختبارات الهلوسة والالتزام بالمصدر
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 14
+            slug: 14-multimodal-generation-overview
+            title_en: Multimodal generation overview
+            title_ar: مدخل إلى التوليد متعدد الوسائط
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 15
+            slug: 15-safety-and-bias-assessment
+            title_en: Safety and bias assessment
+            title_ar: تقييم السلامة والتحيز
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-fine-tuned-llm-with-evaluation
+          title_en: Fine-tuned LLM with evaluation
+          title_ar: نموذج لغوي مضبوط بدقة مع تقييم شامل
+          status: planned
+        certification:
+          name: Databricks Generative AI certification
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-llm-system-architecture
+            title_en: LLM system architecture
+            title_ar: معمارية أنظمة النماذج اللغوية الكبيرة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Microsoft — Generative AI for Beginners (18 videos)
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+              - title: Natural Language Processing Specialization
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+          - number: 17
+            slug: 17-inference-efficiency-and-quantization
+            title_en: Inference efficiency and quantization
+            title_ar: كفاءة الاستدلال والتكميم (Quantization)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 18
+            slug: 18-benchmarking-and-red-teaming
+            title_en: Benchmarking and red teaming
+            title_ar: القياس المعياري واختبار الاختراق (Red Teaming)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 19
+            slug: 19-data-governance-and-privacy
+            title_en: Data governance and privacy
+            title_ar: حوكمة البيانات والخصوصية
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 20
+            slug: 20-production-genai-application
+            title_en: Production GenAI application
+            title_ar: تطبيق ذكاء توليدي في بيئة الإنتاج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Natural Language Processing Specialization (4 courses)
+                url: https://www.deeplearning.ai/specializations/natural-language-processing
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-production-genai-service-safety-tests
+          title_en: Production GenAI service with safety tests
+          title_ar: خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة
+          status: planned
+        certification:
+          name: NVIDIA NCP-GENL
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 5
+    slug: 05-agentic-ai
+    title_ar: الوكلاء الأذكياء
+    title_en: Agentic AI
+    prerequisites: Python + APIs + LLM basics
+    station_count: 20
+    target_phase: Phase 4
+    status: planned
+    summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة الإنتاجية.
+    next_tracks: [01-ai-engineering, 04-nlp-generative-ai]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-agent-vs-workflow
+            title_en: Agent vs workflow
+            title_ar: الفرق بين الوكيل وسير العمل الثابت
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 2
+            slug: 02-tool-function-calling
+            title_en: Tool/function calling
+            title_ar: استدعاء الأدوات والدوال (Tool Calling)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 3
+            slug: 03-apis-and-json-schemas
+            title_en: APIs and JSON schemas
+            title_ar: واجهات البرمجة ومخططات JSON للأدوات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 4
+            slug: 04-state-and-context-management
+            title_en: State and context management
+            title_ar: إدارة الحالة والسياق
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 5
+            slug: 05-single-agent-mini-workflow
+            title_en: Single-agent mini workflow
+            title_ar: سير عمل مصغر لوكيل واحد
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-single-agent-safe-tool
+          title_en: Single agent with one safe tool
+          title_ar: وكيل واحد مزود بأداة آمنة
+          status: planned
+        certification:
+          name: Oracle Agentic AI Foundations
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-planning-and-orchestration
+            title_en: Planning and orchestration
+            title_ar: التخطيط والتنسيق (Planning & Orchestration)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 7
+            slug: 07-mcp-concepts-and-servers
+            title_en: MCP concepts and servers
+            title_ar: مفاهيم وخوادم بروتوكول MCP
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 8
+            slug: 08-memory-and-retrieval
+            title_en: Memory and retrieval
+            title_ar: الذاكرة والاسترجاع للوكلاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 9
+            slug: 09-human-in-the-loop-approvals
+            title_en: Human-in-the-loop approvals
+            title_ar: الموافقات البشرية داخل الحلقة (HITL)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 10
+            slug: 10-agent-test-cases
+            title_en: Agent test cases
+            title_ar: حالات اختبار الوكلاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-mcp-enabled-agent-approval
+          title_en: MCP-enabled agent with approval step
+          title_ar: وكيل يدعم MCP مع خطوة موافقة بشرية
+          status: planned
+        certification:
+          name: GitHub Copilot GH-300
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-multi-agent-coordination
+            title_en: Multi-agent coordination
+            title_ar: تنسيق الوكلاء المتعددين
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 12
+            slug: 12-long-running-agents-and-recovery
+            title_en: Long-running agents and recovery
+            title_ar: الوكلاء طويلو التشغيل والتعافي من الأخطاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 13
+            slug: 13-agent-evaluation-and-tracing
+            title_en: Agent evaluation and tracing
+            title_ar: تقييم وتتبع مسارات الوكلاء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 14
+            slug: 14-prompt-injection-and-tool-security
+            title_en: Prompt injection and tool security
+            title_ar: حقن الأوامر وأمن الأدوات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 15
+            slug: 15-cost-and-latency-budgets
+            title_en: Cost and latency budgets
+            title_ar: ميزانيات التكلفة وزمن الاستجابة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-multi-agent-workflow-tracing-tests
+          title_en: Multi-agent workflow with tracing and tests
+          title_ar: سير عمل متعدد الوكلاء مع تتبع واختبارات
+          status: planned
+        certification:
+          name: GitHub Agentic AI Developer GH-600
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-reliable-production-orchestration
+            title_en: Reliable production orchestration
+            title_ar: التنسيق الإنتاجي الموثوق
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 17
+            slug: 17-permissions-and-sandboxing
+            title_en: Permissions and sandboxing
+            title_ar: الصلاحيات والعزل الأمني (Sandboxing)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 18
+            slug: 18-observability-and-incident-handling
+            title_en: Observability and incident handling
+            title_ar: المراقبة والتعامل مع الحوادث
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 19
+            slug: 19-governance-and-audit-trails
+            title_en: Governance and audit trails
+            title_ar: الحوكمة وسجلات التدقيق (Audit Trails)
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+          - number: 20
+            slug: 20-end-to-end-agent-product
+            title_en: End-to-end agent product
+            title_ar: منتج وكيل ذكي متكامل
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Agentic AI — Andrew Ng (31 videos)
+                url: https://www.deeplearning.ai/courses/agentic-ai
+              - title: Microsoft Generative AI for Beginners
+                url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+        project:
+          slug: project-governed-production-agent-audit-logs
+          title_en: Governed production agent with audit logs
+          title_ar: وكيل إنتاجي محكوم مع سجلات تدقيق
+          status: planned
+        certification:
+          name: NVIDIA NCP-AAI
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 6
+    slug: 06-computer-vision
+    title_ar: الرؤية الحاسوبية
+    title_en: Computer Vision
+    prerequisites: Python + image basics
+    station_count: 20
+    target_phase: Phase 4
+    status: planned
+    summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية-اللغة حتى النشر الفوري على الطرفية (Edge).
+    next_tracks: [03-deep-learning, 04-nlp-generative-ai]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-image-formats-and-pixel-operations
+            title_en: Image formats and pixel operations
+            title_ar: صيغ الصور والعمليات على البكسلات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 2
+            slug: 02-opencv-and-image-processing
+            title_en: OpenCV and image processing
+            title_ar: مكتبة OpenCV ومعالجة الصور
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 3
+            slug: 03-feature-extraction-and-augmentation
+            title_en: Feature extraction and augmentation
+            title_ar: استخراج الميزات وتكثير البيانات (Augmentation)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 4
+            slug: 04-image-classification-basics
+            title_en: Image classification basics
+            title_ar: أساسيات تصنيف الصور
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 5
+            slug: 05-vision-evaluation-metrics
+            title_en: Vision evaluation metrics
+            title_ar: مقاييس التقييم في الرؤية الحاسوبية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+        project:
+          slug: project-image-classifier-and-evaluation
+          title_en: Image classifier and evaluation
+          title_ar: مصنّف صور مع تقييم متكامل
+          status: planned
+        certification:
+          name: IBM SkillsBuild AI credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-object-detection
+            title_en: Object detection
+            title_ar: كشف الأجسام (Object Detection)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 7
+            slug: 07-semantic-and-instance-segmentation
+            title_en: Semantic and instance segmentation
+            title_ar: التجزئة الدلالية وتجزئة الكائنات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 8
+            slug: 08-tracking-and-video-pipelines
+            title_en: Tracking and video pipelines
+            title_ar: التتبع وخطوط معالجة الفيديو
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 9
+            slug: 09-ocr-and-document-vision
+            title_en: OCR and document vision
+            title_ar: التعرف الضوئي على النصوص ورؤية المستندات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 10
+            slug: 10-transfer-learning-for-vision
+            title_en: Transfer learning for vision
+            title_ar: نقل التعلّم في الرؤية الحاسوبية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+        project:
+          slug: project-object-detection-tracking-prototype
+          title_en: Object detection and tracking prototype
+          title_ar: نموذج أولي لكشف الأجسام وتتبعها
+          status: planned
+        certification:
+          name: NVIDIA DLI computer vision credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-vision-transformers
+            title_en: Vision Transformers
+            title_ar: محولات الرؤية (ViT)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 12
+            slug: 12-pose-estimation-and-action-recognition
+            title_en: Pose estimation and action recognition
+            title_ar: تقدير وضعية الجسم والتعرف على الأفعال
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 13
+            slug: 13-3d-vision-and-depth-overview
+            title_en: 3D vision and depth overview
+            title_ar: مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 14
+            slug: 14-multimodal-vision-language-models
+            title_en: Multimodal vision-language models
+            title_ar: نماذج الرؤية واللغة متعددة الوسائط (VLMs)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 15
+            slug: 15-robustness-and-dataset-bias
+            title_en: Robustness and dataset bias
+            title_ar: المتانة وتحيز مجموعات البيانات البصرية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+        project:
+          slug: project-vision-language-or-pose-analysis
+          title_en: Vision-language or pose-analysis project
+          title_ar: مشروع رؤية-لغة أو تحليل وضعية الجسم
+          status: planned
+        certification:
+          name: NVIDIA computer vision certification
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-edge-inference-and-optimization
+            title_en: Edge inference and optimization
+            title_ar: الاستدلال على الأجهزة الطرفية والتحسين
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 17
+            slug: 17-real-time-performance-profiling
+            title_en: Real-time performance profiling
+            title_ar: قياس وتحليل الأداء في الوقت الحقيقي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 18
+            slug: 18-video-pipeline-deployment
+            title_en: Video pipeline deployment
+            title_ar: نشر خطوط معالجة الفيديو
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 19
+            slug: 19-privacy-and-vision-safety
+            title_en: Privacy and vision safety
+            title_ar: الخصوصية وسلامة أنظمة الرؤية
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+          - number: 20
+            slug: 20-production-vision-system
+            title_en: Production vision system
+            title_ar: نظام رؤية حاسوبية جاهز للإنتاج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: fast.ai Practical Deep Learning for Coders
+                url: https://course.fast.ai/
+              - title: Deep Learning Specialization
+                url: https://www.deeplearning.ai/specializations/deep-learning
+              - title: PyTorch for Deep Learning
+                url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+        project:
+          slug: project-real-time-vision-application
+          title_en: Real-time vision application
+          title_ar: تطبيق رؤية حاسوبية في الوقت الحقيقي
+          status: planned
+        certification:
+          name: Advanced portfolio / verify relevant certification
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 7
+    slug: 07-data-science-analytics
+    title_ar: علم البيانات والتحليل
+    title_en: Data Science & Analytics
+    prerequisites: Python or SQL
+    station_count: 20
+    target_phase: Phase 3
+    status: planned
+    summary_ar: تحويل البيانات الخام إلى قرارات أعمال واضحة عبر SQL وبايثون وتصميم التجارب (A/B Testing) والسرد القصصي بالبيانات وحوكمة المؤشرات.
+    next_tracks: [02-machine-learning]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-data-questions-and-kpis
+            title_en: Data questions and KPIs
+            title_ar: صياغة أسئلة البيانات ومؤشرات الأداء (KPIs)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 2
+            slug: 02-sql-analytics
+            title_en: SQL analytics
+            title_ar: التحليل باستخدام SQL
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 3
+            slug: 03-data-cleaning-and-profiling
+            title_en: Data cleaning and profiling
+            title_ar: تنظيف البيانات وتوصيفها
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 4
+            slug: 04-eda-and-visualization
+            title_en: EDA and visualization
+            title_ar: التحليل الاستكشافي وتصوير البيانات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 5
+            slug: 05-descriptive-statistics-application
+            title_en: Descriptive statistics application
+            title_ar: تطبيق الإحصاء الوصفي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-eda-report-and-dashboard
+          title_en: EDA report and dashboard
+          title_ar: تقرير تحليل استكشافي ولوحة مؤشرات
+          status: planned
+        certification:
+          name: IBM SkillsBuild data credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-dashboard-design-and-bi
+            title_en: Dashboard design and BI
+            title_ar: تصميم لوحات المؤشرات وذكاء الأعمال (BI)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 7
+            slug: 07-experiment-design-and-ab-testing
+            title_en: Experiment design and A/B testing
+            title_ar: تصميم التجارب واختبارات A/B
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 8
+            slug: 08-statistical-inference-application
+            title_en: Statistical inference application
+            title_ar: تطبيق الاستدلال الإحصائي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 9
+            slug: 09-data-storytelling
+            title_en: Data storytelling
+            title_ar: سرد القصص بالبيانات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 10
+            slug: 10-analytical-project-workflow
+            title_en: Analytical project workflow
+            title_ar: منهجية إدارة المشاريع التحليلية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-ab-testing-and-kpi-analysis
+          title_en: A/B testing and KPI analysis
+          title_ar: تحليل اختبارات A/B ومؤشرات الأداء
+          status: planned
+        certification:
+          name: Google Data Analytics certificate
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-time-series-analysis
+            title_en: Time series analysis
+            title_ar: تحليل السلاسل الزمنية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 12
+            slug: 12-segmentation-and-cohort-analysis
+            title_en: Segmentation and cohort analysis
+            title_ar: التجزئة وتحليل المجموعات (Cohort Analysis)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 13
+            slug: 13-causal-reasoning-for-analytics
+            title_en: Causal reasoning for analytics
+            title_ar: التفكير السببي في التحليلات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 14
+            slug: 14-advanced-sql-and-data-modeling
+            title_en: Advanced SQL and data modeling
+            title_ar: SQL المتقدمة ونمذجة البيانات
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 15
+            slug: 15-data-quality-and-lineage
+            title_en: Data quality and lineage
+            title_ar: جودة البيانات وتتبع مصدرها (Lineage)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Python for Data Analytics (95 videos)
+                url: https://www.deeplearning.ai/courses/python-for-data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-cohort-or-forecasting-analysis
+          title_en: Cohort or forecasting analysis
+          title_ar: تحليل المجموعات أو التنبؤ بالسلاسل الزمنية
+          status: planned
+        certification:
+          name: Microsoft Power BI PL-300
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-analytics-engineering-and-reproducibility
+            title_en: Analytics engineering and reproducibility
+            title_ar: هندسة التحليلات وقابلية التكرار
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 17
+            slug: 17-metrics-governance
+            title_en: Metrics governance
+            title_ar: حوكمة مؤشرات الأداء
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 18
+            slug: 18-decision-frameworks
+            title_en: Decision frameworks
+            title_ar: أطر اتخاذ القرار المبني على البيانات
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 19
+            slug: 19-stakeholder-communication
+            title_en: Stakeholder communication
+            title_ar: التواصل مع أصحاب المصلحة
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+          - number: 20
+            slug: 20-end-to-end-analytics-product
+            title_en: End-to-end analytics product
+            title_ar: منتج تحليلي متكامل
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Data Analytics Specialization — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Data Analytics — DeepLearning.AI
+                url: https://www.deeplearning.ai/specializations/data-analytics
+              - title: Microsoft Machine Learning for Beginners
+                url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+        project:
+          slug: project-executive-analytics-dashboard-lineage
+          title_en: Executive analytics dashboard with lineage
+          title_ar: لوحة تحليلات تنفيذية مع تتبع مصدر البيانات
+          status: planned
+        certification:
+          name: Advanced analytics credential
+          status: pending_verification
+          note_ar: قيد التحقق
+
+  - number: 8
+    slug: 08-mlops-deployment
+    title_ar: النشر وعمليات التعلّم الآلي
+    title_en: MLOps & AI Deployment
+    prerequisites: Python + Git + Linux + model lifecycle
+    station_count: 20
+    target_phase: Phase 5
+    status: planned
+    summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI و Docker و CI/CD ومراقبة الانحراف وعمليات LLMOps.
+    next_tracks: [01-ai-engineering]
+    levels:
+      - slug: level-1-beginner
+        number: 1
+        title_ar: المستوى المبتدئ
+        title_en: Beginner
+        stations:
+          - number: 1
+            slug: 01-linux-and-cli-for-deployment
+            title_en: Linux and CLI for deployment
+            title_ar: أساسيات لينكس وسطر الأوامر للنشر
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 2
+            slug: 02-python-environments-and-packaging
+            title_en: Python environments and packaging
+            title_ar: بيئات بايثون وتحزيم الحزم
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 3
+            slug: 03-rest-serving-and-fastapi
+            title_en: REST serving and FastAPI
+            title_ar: تقديم النماذج عبر REST و FastAPI
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 4
+            slug: 04-docker-fundamentals
+            title_en: Docker fundamentals
+            title_ar: أساسيات الحاويات Docker
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 5
+            slug: 05-testing-and-reproducibility
+            title_en: Testing and reproducibility
+            title_ar: الاختبارات وقابلية التكرار
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+        project:
+          slug: project-dockerized-model-api
+          title_en: Dockerized model API
+          title_ar: واجهة برمجة لنموذج داخل حاوية Docker
+          status: planned
+        certification:
+          name: GitHub Foundations GH-900
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-2-intermediate
+        number: 2
+        title_ar: المستوى المتوسط
+        title_en: Intermediate
+        stations:
+          - number: 6
+            slug: 06-experiment-tracking
+            title_en: Experiment tracking
+            title_ar: تتبع التجارب البرمجية
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 7
+            slug: 07-data-and-model-versioning
+            title_en: Data and model versioning
+            title_ar: إدارة إصدارات البيانات والنماذج
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 8
+            slug: 08-cicd-for-ml
+            title_en: CI/CD for ML
+            title_ar: التكامل والتسليم المستمر لتعلّم الآلة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 9
+            slug: 09-model-registry-and-pipelines
+            title_en: Model registry and pipelines
+            title_ar: سجل النماذج وخطوط التشغيل (Pipelines)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 10
+            slug: 10-cloud-deployment-basics
+            title_en: Cloud deployment basics
+            title_ar: أساسيات النشر السحابي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+        project:
+          slug: project-cicd-model-deployment
+          title_en: CI/CD model deployment
+          title_ar: نشر آلي للنموذج عبر CI/CD
+          status: planned
+        certification:
+          name: Cloud fundamentals credential
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-3-advanced
+        number: 3
+        title_ar: المستوى المتقدم
+        title_en: Advanced
+        stations:
+          - number: 11
+            slug: 11-orchestration-and-scheduled-retraining
+            title_en: Orchestration and scheduled retraining
+            title_ar: التنسيق وإعادة التدريب المجدول
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 12
+            slug: 12-monitoring-and-drift-detection
+            title_en: Monitoring and drift detection
+            title_ar: المراقبة وكشف انحراف البيانات والنماذج (Drift)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 13
+            slug: 13-feature-stores-overview
+            title_en: Feature stores overview
+            title_ar: مدخل إلى مخازن الخصائص (Feature Stores)
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 14
+            slug: 14-security-and-secrets-management
+            title_en: Security and secrets management
+            title_ar: الأمن وإدارة الأسرار والمفاتيح
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 15
+            slug: 15-llmops-and-inference-observability
+            title_en: LLMOps and inference observability
+            title_ar: عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+        project:
+          slug: project-monitoring-and-drift-alerts
+          title_en: Monitoring and drift alerts
+          title_ar: نظام مراقبة وتنبيهات انحراف النماذج
+          status: planned
+        certification:
+          name: AI-300 / Databricks ML Associate
+          status: pending_verification
+          note_ar: قيد التحقق
+      - slug: level-4-professional
+        number: 4
+        title_ar: المستوى المحترف
+        title_en: Professional
+        stations:
+          - number: 16
+            slug: 16-scalable-serving-and-autoscaling
+            title_en: Scalable serving and autoscaling
+            title_ar: التقديم القابل للتوسع والتوسع التلقائي
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 17
+            slug: 17-reliability-and-disaster-recovery
+            title_en: Reliability and disaster recovery
+            title_ar: الاعتمادية والتعافي من الكوارث
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 18
+            slug: 18-cost-and-performance-optimization
+            title_en: Cost and performance optimization
+            title_ar: تحسين التكلفة والأداء
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 19
+            slug: 19-governance-and-release-gates
+            title_en: Governance and release gates
+            title_ar: الحوكمة وبوابات الإطلاق الإنتاجي
+            format: case_study_worksheet
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+          - number: 20
+            slug: 20-production-ml-platform-project
+            title_en: Production ML platform project
+            title_ar: مشروع منصة تعلّم آلي إنتاجية متكاملة
+            format: colab_notebook
+            status: planned
+            resources:
+              - title: Machine Learning in Production (41 videos)
+                url: https://www.deeplearning.ai/courses/machine-learning-in-production
+              - title: Full Stack Deep Learning
+                url: https://fullstackdeeplearning.com/course/2022/
+        project:
+          slug: project-scalable-model-serving-platform
+          title_en: Scalable model serving platform
+          title_ar: منصة قابلة للتوسع لتقديم النماذج
+          status: planned
+        certification:
+          name: Google Professional ML Engineer
+          status: pending_verification
+          note_ar: قيد التحقق
