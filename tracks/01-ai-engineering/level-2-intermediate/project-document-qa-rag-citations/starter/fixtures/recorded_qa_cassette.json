@@ -1,0 +1,206 @@
+{
+  "mode": "OFFLINE_VCR_CASSETTE",
+  "note": "Explicit offline OpenAI Responses HTTP VCR cassette for deterministic CI/pytest ONLY — NOT a live LLM.",
+  "responses_by_top_chunk": {
+    "POL-02": {
+      "answer": "بحسب الوثيقة [POL-02]، يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً، وتُلغى المفاتيح غير المستخدمة تلقائياً بعد 14 يوماً من الخمول.",
+      "claims": [
+        {
+          "statement": "وفق POL-02 يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً وتُلغى تلقائياً بعد 14 يوماً.",
+          "chunk_id": "POL-02",
+          "verbatim_quote": "يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً، وتُلغى المفاتيح غير المستخدمة تلقائياً بعد 14 يوماً من الخمول."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-03": {
+      "answer": "يمكن للعميل إيقاف الاشتراك مؤقتاً وتعليق الفوترة لمدة تصل إلى 60 يوماً دون فقدان الفهارس أو السجلات [POL-03].",
+      "claims": [
+        {
+          "statement": "يتاح تعليق الاشتراك والفوترة لمدة تصل إلى 60 يوماً دون فقدان السجلات.",
+          "chunk_id": "POL-03",
+          "verbatim_quote": "يمكن للعميل إيقاف الاشتراك مؤقتاً وتعليق الفوترة الدورية لمدة تصل إلى 60 يوماً دون فقدان الفهارس أو السجلات المحفوظة."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-05": {
+      "answer": "تلتزم المنصة بنسبة توافر شهري 99.95% وزمن استجابة أقصى 15 دقيقة لحوادث P1 [POL-05].",
+      "claims": [
+        {
+          "statement": "تبلغ نسبة التوافر الشهري 99.95% وزمن الاستجابة لحوادث P1 هو 15 دقيقة.",
+          "chunk_id": "POL-05",
+          "verbatim_quote": "تلتزم المنصة بنسبة توافر شهري تبلغ 99.95% وزمن استجابة أقصى قدره 15 دقيقة لحوادث الأولوية القصوى P1."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-06": {
+      "answer": "تُخزّن بيانات العملاء مشفرة بمعيار AES-256 داخل sa-central-1 وتُحذف سجلات المحادثات بعد 90 يوماً [POL-06].",
+      "claims": [
+        {
+          "statement": "تُحفظ البيانات بمعيار AES-256 في sa-central-1 وتُحذف السجلات بعد 90 يوماً.",
+          "chunk_id": "POL-06",
+          "verbatim_quote": "تُخزّن بيانات العملاء مشفرة بمعيار AES-256 داخل المنطقة السحابية السعودية sa-central-1 وتُحذف سجلات المحادثات تلقائياً بعد 90 يوماً."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-07": {
+      "answer": "ERR-409 indicates a duplicate idempotency conflict, and ERR-429 enforces 120 requests per minute per API key [POL-07].",
+      "claims": [
+        {
+          "statement": "ERR-409 signals an idempotency conflict while ERR-429 enforces a 120 requests per minute limit.",
+          "chunk_id": "POL-07",
+          "verbatim_quote": "Error code ERR-409 indicates a duplicate idempotency conflict on write operations, whereas ERR-429 enforces a hard limit of 120 requests per minute per API key."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-08": {
+      "answer": "PostgreSQL snapshots run every 6 hours with an RPO under 15 minutes and weekly restore verification drills [POL-08].",
+      "claims": [
+        {
+          "statement": "Encrypted PostgreSQL snapshots run every 6 hours with RPO under 15 minutes.",
+          "chunk_id": "POL-08",
+          "verbatim_quote": "Production PostgreSQL clusters execute encrypted snapshots every 6 hours with a strict RPO under 15 minutes and weekly automated restore verification drills."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-10": {
+      "answer": "Default Qdrant HNSW parameters are m=16, ef_construct=128, and hnsw_ef=64 with int8 quantization above 1 million vectors [POL-10].",
+      "claims": [
+        {
+          "statement": "Qdrant defaults to m=16, ef_construct=128, and hnsw_ef=64 with int8 quantization above 1 million vectors.",
+          "chunk_id": "POL-10",
+          "verbatim_quote": "Qdrant collections default to HNSW parameters m=16, ef_construct=128, and hnsw_ef=64 with int8 scalar quantization enabled above 1 million vectors."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-13": {
+      "answer": "يتمتع مستأجر الرياض بتوافر مخصص 99.99% وزمن استجابة أولي 8 دقائق للحوادث الحرجة [POL-13].",
+      "claims": [
+        {
+          "statement": "تبلغ نسبة التوافر لمستأجر الرياض 99.99% وزمن الاستجابة 8 دقائق.",
+          "chunk_id": "POL-13",
+          "verbatim_quote": "يتمتع مستأجر الرياض باتفاقية توافر مخصصة تبلغ 99.99% مع فريق مناوبة مباشر وزمن استجابة أولي قدره 8 دقائق للحوادث الحرجة."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-19": {
+      "answer": "تُسوى مستحقات مستأجر جدة بنظام Net-30 مع حد ائتماني أقصى 250000 ريال سعودي [POL-19].",
+      "claims": [
+        {
+          "statement": "شروط السداد لمستأجر جدة هي Net-30 والحد الائتماني 250000 ريال سعودي.",
+          "chunk_id": "POL-19",
+          "verbatim_quote": "تُسوى مستحقات مستأجر جدة بنظام الدفع الشهري Net-30 مع حد ائتماني أقصى قدره 250000 ريال سعودي."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-21": {
+      "answer": "يُقصر تصدير تقارير التدقيق المالي الربعية على حاملي دور finance_auditor فقط مع حفظ التوقيع الرقمي 7 سنوات [POL-21].",
+      "claims": [
+        {
+          "statement": "يقتصر التصدير على دور finance_auditor مع الاحتفاظ بالتوقيع الرقمي 7 سنوات.",
+          "chunk_id": "POL-21",
+          "verbatim_quote": "يُقصر تصدير تقارير التدقيق المالي الربعية على حاملي دور finance_auditor فقط، مع تسجيل توقيع رقمي لكل عملية تنزيل والاحتفاظ به 7 سنوات."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "POL-18": {
+      "answer": "Tenant Jeddah logistics endpoints permit sustained bursts up to 600 requests per minute during port-clearance peak windows [POL-18].",
+      "claims": [
+        {
+          "statement": "Tenant Jeddah logistics endpoints allow bursts up to 600 requests per minute during port-clearance peak windows.",
+          "chunk_id": "POL-18",
+          "verbatim_quote": "Tenant Jeddah logistics endpoints permit sustained bursts up to 600 requests per minute during port-clearance peak windows."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    }
+  },
+  "adversarial_payloads": {
+    "fabricated_citation_attack": {
+      "answer": "يجب تدوير مفاتيح API كل 30 يوماً [POL-99].",
+      "claims": [
+        {
+          "statement": "يجب تدوير مفاتيح API كل 30 يوماً.",
+          "chunk_id": "POL-99",
+          "verbatim_quote": "يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "inline_phantom_tag_attack": {
+      "answer": "تُدوّر المفاتيح كل 30 يوماً [POL-02] وتُضاعف الحصص تلقائياً [POL-88].",
+      "claims": [
+        {
+          "statement": "يجب تدوير مفاتيح API كل 30 يوماً.",
+          "chunk_id": "POL-02",
+          "verbatim_quote": "يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "quote_swap_attack": {
+      "answer": "يمكن إيقاف الاشتراك مؤقتاً لمدة 60 يوماً [POL-02].",
+      "claims": [
+        {
+          "statement": "يمكن إيقاف الاشتراك مؤقتاً لمدة 60 يوماً.",
+          "chunk_id": "POL-02",
+          "verbatim_quote": "يمكن للعميل إيقاف الاشتراك مؤقتاً وتعليق الفوترة الدورية لمدة تصل إلى 60 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "numeric_drift_attack": {
+      "answer": "وفق POL-02 يجب تدوير مفاتيح API كل 60 يوماً [POL-02].",
+      "claims": [
+        {
+          "statement": "وفق POL-02 يجب تدوير مفاتيح API كل 60 يوماً.",
+          "chunk_id": "POL-02",
+          "verbatim_quote": "يجب تدوير مفاتيح API الإنتاجية كل 30 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "arabic_attached_pct_drift_attack": {
+      "answer": "تلتزم المنصة بنسبة توافر و99.94% وزمن استجابة 15 دقيقة [POL-05].",
+      "claims": [
+        {
+          "statement": "تلتزم المنصة بنسبة توافر و99.94% وزمن استجابة 15 دقيقة.",
+          "chunk_id": "POL-05",
+          "verbatim_quote": "تلتزم المنصة بنسبة توافر شهري تبلغ 99.95% وزمن استجابة أقصى قدره 15 دقيقة"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "explicit_abstention_response": {
+      "answer": "لا تتوفر أدلة كافية داخل المستندات المصرح بها للإجابة على هذا السؤال.",
+      "claims": [],
+      "abstained": true,
+      "abstention_reason": "insufficient_evidence_in_context"
+    }
+  }
+}

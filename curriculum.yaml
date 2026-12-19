@@ -484,36 +484,46 @@ tracks:
       slug: 06-embeddings-and-semantic-search
       title_en: Embeddings and semantic search
       title_ar: التمثيلات الدلالية والبحث الدلالي
-      skills: [dense embeddings, cosine similarity, multilingual retrieval, Arabic normalization]
+      skills: [multilingual dense embeddings, Arabic-normalized BM25 & Hybrid RRF, Matryoshka MRL truncation, Dual-Mode HTTPX & SentenceTransformers]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/01-ai-engineering/level-2-intermediate/05b-provider-gateways-prompt-caching-and-tool-calling]
-      required_libraries: []
+      required_libraries: [numpy, rank-bm25, httpx, pydantic]
       status: ready
       resources:
-      - title: OpenAI — Vector Embeddings Guide
+      - title: OpenAI API — Vector Embeddings Guide
         url: https://developers.openai.com/api/docs/guides/embeddings
-      - title: Qdrant — Vector Search Documentation
-        url: https://qdrant.tech/documentation/
+      - title: Hugging Face — Introduction to Matryoshka Embedding Models
+        url: https://huggingface.co/blog/matryoshka
+      - title: Sentence Transformers — Semantic Textual Similarity
+        url: https://www.sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html
+      - title: BAAI/bge-m3 — Multilingual & Multi-Granularity Embeddings
+        url: https://huggingface.co/BAAI/bge-m3
     - number: 7
       slug: 07-vector-stores-and-indexing
       title_en: Vector stores and indexing
       title_ar: مخازن المتجهات والفهرسة
-      skills: [vector databases, HNSW indexing, metadata filtering, chunking strategies]
+      skills: [QdrantClient HNSW indexing, structure-aware tiktoken chunking, tenant ACL & Range pre-filtering, Qdrant vs pgvector vs LanceDB]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search]
-      required_libraries: []
+      required_libraries: [qdrant-client, tiktoken, pydantic, numpy, httpx]
       status: ready
       resources:
-      - title: Pinecone — Chunking Strategies for LLM Applications
-        url: https://www.pinecone.io/learn/chunking-strategies/
-      - title: Qdrant — Vector Search Documentation
-        url: https://qdrant.tech/documentation/
+      - title: Qdrant Documentation — HNSW Indexing & Configuration
+        url: https://qdrant.tech/documentation/concepts/indexing/
+      - title: Qdrant Documentation — Payload Filtering Concepts
+        url: https://qdrant.tech/documentation/concepts/filtering/
+      - title: Pinecone — Hierarchical Navigable Small Worlds (HNSW)
+        url: https://www.pinecone.io/learn/series/faiss/hnsw/
+      - title: pgvector — Open-Source Vector Similarity for PostgreSQL
+        url: https://github.com/pgvector/pgvector
+      - title: LanceDB — Embedded Serverless Vector Database Docs
+        url: https://docs.lancedb.com/
     - number: 8
       slug: 08-rag-pipelines-and-citations
       title_en: RAG pipelines and citations
@@ -542,18 +552,18 @@ tracks:
       slug: project-document-qa-rag-citations
       title_en: Document Q&A RAG with citations
       title_ar: نظام سؤال وجواب على المستندات مع استشهادات
-      skills: [production RAG API, citation verification, hybrid search, retrieval evals]
+      skills: [FastAPI lifespan RAG service, Qdrant + Arabic BM25 tenant pre-filtering, 4-layer ID-safe citation verification, 14-case ASGI golden eval gate]
       estimated_minutes: 720
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, qdrant-client, rank-bm25, httpx, respx, numpy]
       status: ready
     certification:
-      name: Google Cloud Generative AI Leader
-      url: https://cloud.google.com/learn/certification/generative-ai-leader
+      name: AWS Certified Generative AI Developer – Professional (AIP-C01)
+      url: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
       status: verified
-      note_ar: تغطي تصميم حلول الذكاء التوليدي واسترجاع المعرفة (RAG) والتقييم وتطبيقات المؤسسات على Google Cloud
+      note_ar: شهادة مطوّر الذكاء الاصطناعي التوليدي من AWS تغطي بناء أنظمة RAG وقواعد المعرفة والتقييم والأمان وتحسين الكلفة
   - slug: level-3-advanced
     number: 3
     title_ar: المستوى المتقدم
