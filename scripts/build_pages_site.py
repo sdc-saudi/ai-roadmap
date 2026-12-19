@@ -541,10 +541,11 @@ def _render_vertical_road_shell(
             )
             global_idx += 1
 
+    unit_word = "وحدة" if total_units >= 11 else "وحدات"
     prereq_chip = (
         f'<span class="sdc-chip" dir="ltr">Prerequisites: {html.escape(prerequisites)}</span>'
         if prerequisites
-        else f'<span class="sdc-chip">{total_units} وحدات تأسيسية مشتركة</span>'
+        else f'<span class="sdc-chip">{total_units} {unit_word} تأسيسية مشتركة</span>'
     )
 
     shell_html = "\n".join(
@@ -719,8 +720,9 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
 
     road_catalog: dict[str, Any] = {}
     sz_units = [u for u in ordered_units if u["kind"] == "sz"]
+    sz_word = "وحدة" if sz_total >= 11 else "وحدات"
     road_catalog["sz"] = {
-        "title": f"00 · محطة صفر — المهارات المشتركة ({sz_total} وحدات)",
+        "title": f"00 · محطة صفر — المهارات المشتركة ({sz_total} {sz_word})",
         "url": "00-station-zero/",
         "items": [
             {

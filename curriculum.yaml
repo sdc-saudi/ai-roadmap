@@ -26,7 +26,6 @@ station_zero:
       format: hands_on_lab
       estimated_minutes: 90
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: []
       required_libraries: []
@@ -46,7 +45,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 150
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/01-development-environments]
       required_libraries: []
@@ -68,7 +66,6 @@ station_zero:
       format: hands_on_lab
       estimated_minutes: 105
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/01-development-environments]
       required_libraries: []
@@ -90,7 +87,6 @@ station_zero:
       format: hands_on_lab
       estimated_minutes: 75
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/03-git-and-github]
       required_libraries: []
@@ -112,7 +108,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 90
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: []
@@ -134,7 +129,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 90
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/05-ai-fundamentals]
       required_libraries: []
@@ -160,7 +154,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 105
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/06-responsible-ai-and-security]
       required_libraries: [httpx, pydantic]
@@ -186,7 +179,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 135
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: [numpy, pandas]
@@ -208,7 +200,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 135
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: []
@@ -230,7 +221,6 @@ station_zero:
       format: colab_notebook
       estimated_minutes: 105
       quality_tier: 1
-      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/08-numpy-and-pandas]
       required_libraries: [numpy, matplotlib]
@@ -244,6 +234,73 @@ station_zero:
         url: https://matplotlib.org/stable/users/explain/colors/colormaps.html
       - title: From Data to Viz — Chart Decision Tree
         url: https://www.data-to-viz.com/
+  - id: math_foundations
+    title_ar: الأساس الرياضي للذكاء الاصطناعي
+    title_en: Mathematical Foundations for AI
+    modules:
+    - number: 11
+      slug: 11-linear-algebra-for-ai
+      title_en: Linear algebra for AI
+      title_ar: الجبر الخطي للذكاء الاصطناعي
+      skills: [vectors-l1-l2-norms, cosine-similarity-embeddings, matrix-shapes-broadcasting, orthogonal-projections, svd-pca-low-rank]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [00-station-zero/08-numpy-and-pandas, 00-station-zero/10-data-visualization]
+      required_libraries: [numpy, matplotlib]
+      status: ready
+      resources:
+      - title: Mathematics for Machine Learning (Open-Access Book)
+        url: https://mml-book.github.io/
+      - title: NumPy Linear Algebra Reference (numpy.linalg)
+        url: https://numpy.org/doc/stable/reference/routines.linalg.html
+      - title: NumPy Broadcasting Official Guide
+        url: https://numpy.org/doc/stable/user/basics.broadcasting.html
+      - title: Dive into Deep Learning — Linear Algebra
+        url: https://d2l.ai/chapter_preliminaries/linear-algebra.html
+    - number: 12
+      slug: 12-calculus-and-optimization
+      title_en: Calculus, gradients & optimization
+      title_ar: التفاضل والتدرجات والتحسين
+      skills: [partial-derivatives-gradients, jacobians-chain-rule-backprop, finite-difference-gradcheck, saddle-points-conditioning, sgd-momentum-adamw]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [00-station-zero/08-numpy-and-pandas, 00-station-zero/10-data-visualization, 00-station-zero/11-linear-algebra-for-ai]
+      required_libraries: [numpy, matplotlib]
+      status: ready
+      resources:
+      - title: Dive into Deep Learning — Calculus & Gradients
+        url: https://d2l.ai/chapter_preliminaries/calculus.html
+      - title: Dive into Deep Learning — Optimization Algorithms
+        url: https://d2l.ai/chapter_optimization/index.html
+      - title: The Matrix Calculus You Need For Deep Learning
+        url: https://explained.ai/matrix-calculus/
+      - title: Stanford CS231n — Optimization & Gradient Checks
+        url: https://cs231n.github.io/optimization-1/
+    - number: 13
+      slug: 13-probability-statistics-and-info-theory
+      title_en: Probability, statistics & information theory
+      title_ar: الاحتمالات والإحصاء ونظرية المعلومات
+      skills: [bernoulli-normal-gamma-tails, bayes-mle-map, student-t-bootstrap-ci, entropy-cross-entropy-kl, llm-perplexity-regularization]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [00-station-zero/08-numpy-and-pandas, 00-station-zero/10-data-visualization, 00-station-zero/11-linear-algebra-for-ai]
+      required_libraries: [numpy, scipy, matplotlib]
+      status: ready
+      resources:
+      - title: Seeing Theory — Visual Probability & Statistics (Brown)
+        url: https://seeing-theory.brown.edu/
+      - title: SciPy Statistical Functions (scipy.stats)
+        url: https://docs.scipy.org/doc/scipy/reference/stats.html
+      - title: Dive into Deep Learning — Information Theory
+        url: https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html
+      - title: Visual Information Theory (Christopher Olah)
+        url: https://colah.github.io/posts/2015-09-Visual-Information/
 tracks:
 - number: 1
   slug: 01-ai-engineering
@@ -378,7 +435,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services]
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services]
       required_libraries: []
       status: ready
       resources:
@@ -436,7 +493,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations]
       required_libraries: []
       status: ready
       resources:
@@ -614,7 +671,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-4-professional/16-cicd-and-containers]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-4-professional/16-cicd-and-containers]
       required_libraries: []
       status: ready
       resources:
@@ -676,9 +733,9 @@ tracks:
   slug: 02-machine-learning
   title_ar: تعلّم الآلة
   title_en: Machine Learning
-  prerequisites_label: Python + NumPy & Pandas
+  prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
-  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas]
+  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
   station_count: 20
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
@@ -699,7 +756,7 @@ tracks:
       estimated_minutes: 80
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas]
+      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
       required_libraries: []
       status: ready
       resources:
@@ -750,7 +807,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering]
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering]
       required_libraries: []
       status: ready
       resources:
@@ -839,7 +896,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv]
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv]
       required_libraries: []
       status: ready
       resources:
@@ -962,7 +1019,7 @@ tracks:
       estimated_minutes: 165
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-3-advanced/13-anomaly-detection]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/02-machine-learning/level-3-advanced/13-anomaly-detection]
       required_libraries: []
       status: ready
       resources:
@@ -1113,9 +1170,9 @@ tracks:
   slug: 03-deep-learning
   title_ar: التعلّم العميق
   title_en: Deep Learning
-  prerequisites_label: Python + Machine Learning (Track 02)
+  prerequisites_label: Python + Math Spine (11–13) + Machine Learning (Track 02)
   prerequisite_tracks: [02-machine-learning]
-  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 02-machine-learning]
+  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 02-machine-learning]
   station_count: 20
   status: ready
   summary_ar: فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers)
@@ -1136,7 +1193,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 02-machine-learning]
+      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 02-machine-learning]
       required_libraries: []
       status: ready
       resources:
@@ -1170,7 +1227,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals]
+      prerequisites: [00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals]
       required_libraries: []
       status: ready
       resources:
@@ -1187,7 +1244,7 @@ tracks:
       estimated_minutes: 165
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers]
+      prerequisites: [00-station-zero/12-calculus-and-optimization, tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers]
       required_libraries: []
       status: ready
       resources:
@@ -1550,9 +1607,9 @@ tracks:
   slug: 04-nlp-generative-ai
   title_ar: اللغة والذكاء التوليدي
   title_en: NLP & Generative AI
-  prerequisites_label: Python + Deep Learning (Track 03)
+  prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
-  prerequisites: [00-station-zero/02-python, 03-deep-learning]
+  prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
   station_count: 20
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
@@ -1573,7 +1630,7 @@ tracks:
       estimated_minutes: 105
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python, 03-deep-learning]
+      prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
       required_libraries: []
       status: ready
       resources:
@@ -1590,7 +1647,7 @@ tracks:
       estimated_minutes: 105
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization]
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization]
       required_libraries: []
       status: ready
       resources:
@@ -1624,7 +1681,7 @@ tracks:
       estimated_minutes: 105
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics]
       required_libraries: []
       status: ready
       resources:
@@ -2191,7 +2248,7 @@ tracks:
       estimated_minutes: 120
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals]
       required_libraries: []
       status: ready
       resources:
@@ -2431,9 +2488,9 @@ tracks:
   slug: 06-computer-vision
   title_ar: الرؤية الحاسوبية
   title_en: Computer Vision
-  prerequisites_label: Python + PyTorch & Deep Learning (Track 03)
+  prerequisites_label: Python + Linear Algebra & Calculus (11–12) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
-  prerequisites: [00-station-zero/02-python, 03-deep-learning]
+  prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 03-deep-learning]
   station_count: 20
   status: ready
   summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية واللغة حتى النشر الفوري على الطرفية
@@ -2454,7 +2511,7 @@ tracks:
       estimated_minutes: 90
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python, 03-deep-learning]
+      prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 03-deep-learning]
       required_libraries: []
       status: ready
       resources:
@@ -2868,9 +2925,9 @@ tracks:
   slug: 07-data-science-analytics
   title_ar: علم البيانات والتحليل
   title_en: Data Science & Analytics
-  prerequisites_label: Python + SQL + NumPy & Pandas
+  prerequisites_label: Python + SQL + NumPy/Viz + Probability & Stats (13)
   prerequisite_tracks: []
-  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/09-sql-and-databases]
+  prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/09-sql-and-databases, 00-station-zero/10-data-visualization, 00-station-zero/13-probability-statistics-and-info-theory]
   station_count: 20
   status: ready
   summary_ar: تحويل البيانات الخام إلى قرارات أعمال واضحة عبر SQL وبايثون وتصميم التجارب (A/B Testing) والسرد القصصي بالبيانات
@@ -2891,7 +2948,7 @@ tracks:
       estimated_minutes: 60
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/09-sql-and-databases]
+      prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/09-sql-and-databases, 00-station-zero/10-data-visualization, 00-station-zero/13-probability-statistics-and-info-theory]
       required_libraries: []
       status: ready
       resources:
@@ -2959,7 +3016,7 @@ tracks:
       estimated_minutes: 90
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/07-data-science-analytics/level-1-beginner/04-eda-and-visualization]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/07-data-science-analytics/level-1-beginner/04-eda-and-visualization]
       required_libraries: []
       status: ready
       resources:
@@ -3014,7 +3071,7 @@ tracks:
       estimated_minutes: 150
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/07-data-science-analytics/level-2-intermediate/06-dashboard-design-and-bi]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/07-data-science-analytics/level-2-intermediate/06-dashboard-design-and-bi]
       required_libraries: []
       status: ready
       resources:
@@ -3031,7 +3088,7 @@ tracks:
       estimated_minutes: 150
       quality_tier: 2
       colab_runtime: cpu
-      prerequisites: [tracks/07-data-science-analytics/level-2-intermediate/07-experiment-design-and-ab-testing]
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/07-data-science-analytics/level-2-intermediate/07-experiment-design-and-ab-testing]
       required_libraries: []
       status: ready
       resources:

@@ -1,4 +1,4 @@
-[الوحدة السابقة: قواعد البيانات ولغة SQL](../09-sql-and-databases/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [اختر مسارك التخصصي](../../README.md#جدول-المسارات-الثمانية)
+[الوحدة السابقة: قواعد البيانات ولغة SQL](../09-sql-and-databases/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [الوحدة التالية: الجبر الخطي للذكاء الاصطناعي](../11-linear-algebra-for-ai/README.md)
 
 # تصوير البيانات والتشخيص البصري (`Matplotlib OO API` والسرد البصري الدقيق)
 
@@ -111,4 +111,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_viz_checkpoint.py
 - [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN — رسم المخططات التحليلية باستخدام Matplotlib وSeaborn)*.
 - [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN — التحليل الاستكشافي واختبارات A/B وبناء التقارير البصرية بلغة Python)*.
 
-[الوحدة السابقة: قواعد البيانات ولغة SQL](../09-sql-and-databases/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [اختر مسارك التخصصي](../../README.md#جدول-المسارات-الثمانية)
+[الوحدة السابقة: قواعد البيانات ولغة SQL](../09-sql-and-databases/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [الوحدة التالية: الجبر الخطي للذكاء الاصطناعي](../11-linear-algebra-for-ai/README.md)

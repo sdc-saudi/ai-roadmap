@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `10` وحدات في محطة صفر · `8` مسارات · `159` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `159` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -31,6 +31,11 @@
 - [ ] [08. التعامل مع البيانات باستخدام NumPy وPandas — NumPy & Pandas](00-station-zero/08-numpy-and-pandas/README.md)
 - [ ] [09. قواعد البيانات و SQL — SQL & databases](00-station-zero/09-sql-and-databases/README.md)
 - [ ] [10. تصوير البيانات — Data visualization](00-station-zero/10-data-visualization/README.md)
+
+### الأساس الرياضي للذكاء الاصطناعي (Mathematical Foundations for AI)
+- [ ] [11. الجبر الخطي للذكاء الاصطناعي — Linear algebra for AI](00-station-zero/11-linear-algebra-for-ai/README.md)
+- [ ] [12. التفاضل والتدرجات والتحسين — Calculus, gradients & optimization](00-station-zero/12-calculus-and-optimization/README.md)
+- [ ] [13. الاحتمالات والإحصاء ونظرية المعلومات — Probability, statistics & information theory](00-station-zero/13-probability-statistics-and-info-theory/README.md)
 
 ---
 
