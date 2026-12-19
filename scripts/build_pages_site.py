@@ -72,6 +72,7 @@ FORMAT_LABELS = {
 
 KNOWN_EXTRA_DOC_LABELS = {
     "examples/sample_design_note.md": "نموذج Design Note",
+    "examples/sample_model_card.md": "نموذج بطاقة النموذج (Model Card)",
     "starter/index.md": "دليل البداية (Starter)",
     "starter/runbook_template.md": "قالب Runbook",
     "starter/MODEL_CARD.md": "بطاقة النموذج (MODEL_CARD)",

@@ -1,57 +1,62 @@
-# الواجب الخفيف — `Development environments` | بيئات التطوير
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | بيئات التطوير المعزولة (`uv` و`.env`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** إلزامي (محطة صفر)  
-> **الهدف:** إنشاء بيئة بايثون معزولة عملياً، والتفريق بين تشغيل السكربت داخل البيئة وخارجها دون المساس ببايثون النظام.
+> **المدة المقترحة:** 20 دقيقة · **المجموعة:** إلزامية (محطة صفر) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** بناء بيئة معزولة حتمية باستخدام `uv` والتحقق برمجياً من سلامة ملف `.env` ومطابقته للقالب مع اجتياز حزمة `pytest` آلياً.
 
 ---
 
-## المطلوب تنفيذه (Task)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-1. **الخطوة 1 (فحص البيئة الحالية):** شغّل سكربت الفحص قبل تفعيل أي بيئة افتراضية ولاحظ قيمة السطر `Isolated Env`:
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع الشروط التالية آلياً في [`tests/test_env_checkpoint.py`](tests/test_env_checkpoint.py):
+
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **صحة سكربت التهيئة `setup_project.sh`** | `exit 0` (`bash -n`) | سلامة قواعد Bash، وحماية `set -euo pipefail`، واعتماد مسار `uv` مع `pyproject.toml` و`uv.lock` |
+| **مطابقة `.env` للقالب `sample.env.example`** | `ok == True` | قبول ملف `.env` سليم يغطي جميع المفاتيح المعلنة دون أخطاء صياغة |
+| **رصد المفاتيح الناقصة والأسطر المشوهة** | `100% detected` | رفض السطور بلا `=`، وأسماء المتغيرات غير الصالحة، والاقتباس غير المغلق، والمسافات غير المقتبسة |
+| **رصد القيم النائبة وتسريب الأسرار** | `100% blocked` | رفض `YOUR_API_KEY` و`<your-...>`، ورفض المفاتيح الحية (`sk-...` و`ghp_...` و`hf_...`) في فحص القوالب/CI |
+| **سلامة تشغيل CLI (`check_env.py`)** | `exit 0` (`--json`) | إخراج تقرير JSON سليم يعرض إصدار بايثون وعزل البيئة وحالة `uv` وفحص `sample.env.example` |
+
+---
+
+## المهام التطبيقية المطلوبة (20 دقيقة)
+
+### المهمة 1 — تهيئة بيئة معزولة في مجلد مؤقت باستخدام `uv` (8 دقائق)
+نفّذ السكربت [`examples/setup_project.sh`](examples/setup_project.sh) داخل مجلد تجريبي معزول في `/tmp` حتى لا تلوّث مجلد المستودع:
+
+```bash
+bash examples/setup_project.sh /tmp/sdc-env-lab 3.12
+ls -la /tmp/sdc-env-lab
+```
+
+تحقق من إنشاء ملف `pyproject.toml` ومجلد `.venv/` وملف القفل `uv.lock` (عند وجود `uv`)، ثم شغّل `examples/check_env.py` عبر بايثون البيئة المعزولة:
+
+```bash
+/tmp/sdc-env-lab/.venv/bin/python examples/check_env.py --strict-venv
+```
+
+### المهمة 2 — اختبار كشف أخطاء وتسريبات `.env` عملياً (7 دقائق)
+1. انسخ القالب [`examples/sample.env.example`](examples/sample.env.example) إلى `/tmp/sdc-env-lab/.env` وعدّل `LOG_LEVEL=DEBUG` ثم افحصه:
    ```bash
-   python3 examples/check_env.py
+   cp examples/sample.env.example /tmp/sdc-env-lab/.env
+   python3 examples/check_env.py --env /tmp/sdc-env-lab/.env --example examples/sample.env.example
    ```
-2. **الخطوة 2 (إنشاء بيئة تجريبية مؤقتة في `/tmp`):** نفّذ الأوامر التالية لإنشاء مجلد تجريبي وبيئة افتراضية نظيفة دون تعديل مجلد المستودع:
-   ```bash
-   mkdir -p /tmp/sdc-env-lab && cd /tmp/sdc-env-lab
-   python3 -m venv .venv
-   source .venv/bin/activate
-   which python3
-   ```
-3. **الخطوة 3 (التحقق بعد التفعيل):** ارجع إلى مجلد هذه الوحدة (مع إبقاء البيئة مفعّلة) وأعد تشغيل `check_env.py` ثم أنشئ ملف `requirements.txt` داخل `/tmp/sdc-env-lab` يثبت أن البيئة معزولة:
-   ```bash
-   pip freeze > /tmp/sdc-env-lab/requirements.txt
-   cat /tmp/sdc-env-lab/requirements.txt
-   deactivate
-   ```
-4. **الخطوة 4 (إنشاء ملف `.env` محلي محمي):** انسخ `examples/sample.env.example` إلى `/tmp/sdc-env-lab/.env` وعدّل `LOG_LEVEL=DEBUG`.
+2. أنشئ ملفاً معيباً `/tmp/sdc-env-lab/.env.broken` يتضمن سطراً بمسافة غير مقتبسة (`APP_NAME=My AI App`) وقيمة نائبة (`OPENAI_API_KEY=YOUR_API_KEY`) ومفتاحاً وهمياً بصيغة `sk-proj-1234567890abcdefghij123456`، ثم شغّل `check_env.py --env /tmp/sdc-env-lab/.env.broken` وتأكد من خروجه برمز خطأ (`exit 1`) مع سرد كل مشكلة بوضوح.
+
+### المهمة 3 — تشغيل بوابة `pytest` الآلية (5 دقائق)
+شغّل حزمة الاختبارات وتأكد من نجاح جميع الحالات الست:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_env_checkpoint.py
+```
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## قائمة التحقق الذاتي قبل الانتقال للوحدة `02`
 
-- [ ] ظهر `Isolated Env : NO` عند التشغيل خارج `.venv` و`YES (virtualenv active)` عند التشغيل داخل `.venv`.
-- [ ] أشار الأمر `which python3` داخل البيئة إلى مسار ينتهي بالمسار `/tmp/sdc-env-lab/.venv/bin/python3`.
-- [ ] استُخدم `deactivate` لإغلاق البيئة والعودة للطرفية العادية.
-- [ ] ملف `.env` التجريبي يحتوي على قيم محلية فقط ولا توجد فيه أسرار مرفوعة على Git.
+- [ ] تشغيل `bash -n examples/setup_project.sh` بنجاح دون أخطاء.
+- [ ] التحقق من ظهور `Isolated Env : YES (isolated virtualenv active)` عند تشغيل `check_env.py` ببايثون البيئة المعزولة.
+- [ ] التحقق من رصد الأسطر المشوهة والقيم النائبة وصيغ المفاتيح المسربة عبر `validate_env_file()`.
+- [ ] اجتياز جميع اختبارات [`tests/test_env_checkpoint.py`](tests/test_env_checkpoint.py) بنسبة `100%`.
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> إذا كانت أداة `uv` مثبتة على جهازك (أو ثبتّها اختيارياً): جرّب إنشاء بيئة باستخدام `uv venv /tmp/sdc-uv-lab` وقارن سرعة الإنشاء مع `python3 -m venv`.
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. على نظام Windows (PowerShell)، تُفعّل البيئة الافتراضية (`venv`) عبر `.venv\Scripts\Activate.ps1` بدلاً من `source .venv/bin/activate`.
-2. إذا ظهر خطأ `ensurepip is not available` على Ubuntu/Linux Mint، فهذا يعني أن حزمة `python3-venv` غير مثبتة في النظام (`sudo apt install python3-venv`).
-3. لا تقم أبداً بعمل `pip install` على مستوى النظام إذا كنت تعمل على مشروع محدد؛ فعّل `.venv` أولاً.
-
-</details>
-
----
-
-[⬅️ العودة إلى صفحة الوحدة](README.md)
+[العودة إلى صفحة الوحدة](README.md)

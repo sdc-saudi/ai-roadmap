@@ -1,8 +1,10 @@
-# Recommended .gitignore for AI & Data Science Projects
+# Recommended .gitignore for AI, ML, and Data Science Projects (2026)
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
 
 # Secrets & credentials (never commit)
 .env
@@ -14,7 +16,7 @@ venv/
 # Notebooks & scratch checkpoints
 .ipynb_checkpoints/
 
-# Large datasets & model checkpoints (use Hugging Face / DVC / object storage instead)
+# Large datasets & model weights (use Hugging Face Hub / DVC / object storage instead)
 data/raw/
 data/processed/
 *.csv
@@ -24,6 +26,7 @@ data/processed/
 *.pth
 *.bin
 *.safetensors
+*.gguf
 *.onnx
 *.ckpt
 

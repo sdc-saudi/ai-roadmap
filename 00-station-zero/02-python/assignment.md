@@ -1,41 +1,53 @@
-# الواجب الخفيف — `Python` | أساسيات لغة بايثون الحديثة
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | بايثون الهندسية وهيكلة الحزم
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** إلزامي (محطة صفر)  
-> **الهدف:** كتابة دوال نظيفة لمعالجة البيانات باستخدام **Type Hints** و**`@dataclass`** دون أخطاء القيم الافتراضية القابلة للتعديل.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** افتح وشغّل [`examples/typed_pipeline.py`](examples/typed_pipeline.py) أو افتح [`notebook.ipynb`](notebook.ipynb) على Google Colab.
-2. **الخطوة 2:** أنشئ في ملف تجريبي أو في خلية التمرين داخل الدفتر دالة جديدة باسم `filter_records_by_min_words(records, min_words=3)`:
-   - تقبل `list[TicketRecord]` ومعاملاً اختيارياً `min_words: int = 3`.
-   - تُرجع فقط السجلات التي عدد كلماتها أكبر من أو يساوي `min_words`.
-3. **الخطوة 3:** أضف دالة `append_audit_tag(record_tags=None, new_tag="reviewed")` تُرجع `list[str]` جديدة دون تعديل القائمة الأصلية ودون استخدام `record_tags=[]` في تعريف الدالة.
-4. **الخطوة 4:** اختبر الدالتين على 3 حالات: قائمة طبيعية، قائمة فارغة `[]`، واستدعاء متكرر للدالة `append_audit_tag` للتأكد من عدم تسرب العناصر بين الاستدعاءات.
+> **المدة المقترحة:** 35 دقيقة · **المجموعة:** إلزامية (محطة صفر) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** بناء دوال بايثون نقية مكتوبة الأنواع، وعزل السجلات المعيبة صراحةً دون ابتلاع الأخطاء، والتحقق من ملف `pyproject.toml` مع اجتياز حزمة `pytest` آلياً.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] جميع الدوال تحتوي على Type Hints واضحة للمدخلات والمخرجات.
-- [ ] دالة `append_audit_tag` لا تستخدم قائمة افتراضية قابلة للتعديل (`[]`).
-- [ ] استدعاء `append_audit_tag()` مرتين متتاليتين يُرجع `["reviewed"]` في المرتين وليس `["reviewed", "reviewed"]`.
-- [ ] جميع فحوصات `assert` تعمل بنجاح عند تشغيل [`examples/typed_pipeline.py`](examples/typed_pipeline.py):
-  ```bash
-  python3 examples/typed_pipeline.py
-  ```
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع العتبات التالية آلياً في [`tests/test_python_checkpoint.py`](tests/test_python_checkpoint.py):
 
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. استخدم `tags = list(record_tags) if record_tags is not None else []` داخل الدالة حتى لا تعدّل القائمة التي مرّرها المستدعي.
-2. يمكنك تصفية السجلات بسطر واحد واضح: `[r for r in records if r.word_count >= min_words]`.
-
-</details>
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **أمان المعاملات الافتراضية وعدم الطفرة** | `100% isolated` | استدعاء `append_audit_tag()` مرتين يعيد قائمتين مستقلتين ولا يعدّل قائمة المستدعي الأصلية |
+| **ثبات السجل وحماية فخ `bool`** | `FrozenInstanceError` + `ValueError` | منع تعديل `TicketRecord` بعد الإنشاء ورفض `priority=True` أو خارج `1..5` |
+| **التدفق الكسول والوضع الصارم** | `isinstance(..., Iterator)` | التحقق من أن `parse_raw_records()` مولد فعلي وأن `strict=True` يرفع `PipelineValidationError` بالسطر والحقل |
+| **عزل الصفوف المعيبة (`Quarantine`)** | `acceptance_rate == 0.5` | فصل الصفوف الصالحة عن الصفوف المرفوضة (`category` و`tags`) مع تصفية `filter_records_by_min_words()` |
+| **التحقق من `pyproject.toml`** | `100% validated` | قبول [`examples/sample_pyproject.toml`](examples/sample_pyproject.toml) ورفض الملف الناقص أو ذي الصياغة المكسورة |
 
 ---
 
-[⬅️ العودة إلى صفحة الوحدة](README.md)
+## المهام التطبيقية المطلوبة (35 دقيقة)
+
+### المهمة 1 — مراجعة النماذج المهيكلة وعزل الأخطاء (10 دقائق)
+افحص [`examples/typed_pipeline.py`](examples/typed_pipeline.py) و[`examples/sample_pyproject.toml`](examples/sample_pyproject.toml)، وتحقق من:
+1. كيف يمنع `@dataclass(frozen=True, slots=True)` التعديل العشوائي ويقلل استهلاك الذاكرة.
+2. كيف يلتقط `ingest_records_with_quarantine()` أخطاء النطاق (`PipelineValidationError`) في قائمة `rejected` بدلاً من تجاهلها صمتاً.
+3. كيف يتحقق `validate_pyproject_manifest()` من حقول PEP 621 الإلزامية باستخدام `tomllib`.
+
+### المهمة 2 — إكمال تحدي المتعلّم (`# TODO`) داخل الدفتر (15 دقيقة)
+افتح [`notebook.ipynb`](notebook.ipynb) وانتقل إلى **القسم 4 (تحدي المتعلّم غير المحلول)** وأكمل الدالة `filter_and_tag_urgent_tickets()`:
+1. تصفية السجلات التي يحقق فيها السجل شرط `rec.word_count >= min_words` و`rec.priority <= max_priority`.
+2. إنشاء نسخة محدثة من الوسوم عبر `append_audit_tag(rec.tags, audit_tag)` دون تعديل أي بنية أصلية.
+3. إرجاع قاموس يجمع معرفات التذاكر المقبولة حسب الفئة (`dict[str, list[str]]`) والتحقق منه على بيانات عربية وإنجليزية مختلطة.
+
+### المهمة 3 — تشغيل خط المعالجة وبوابة `pytest` الآلية (10 دقائق)
+نفّذ الأمرين التاليين من داخل مجلد الوحدة وتأكد من النجاح الكامل دون أخطاء:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 examples/typed_pipeline.py
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_python_checkpoint.py
+```
+
+---
+
+## قائمة التحقق الذاتي قبل الانتقال للوحدة `03`
+
+- [ ] تشغيل [`examples/typed_pipeline.py`](examples/typed_pipeline.py) بنجاح ومراجعة تقرير السجلات الصالحة والمعزولة.
+- [ ] إكمال خلية التحدي `# TODO` في [`notebook.ipynb`](notebook.ipynb) والتحقق من اختفاء رسالة `[Learner TODO Pending]`.
+- [ ] التحقق من أن `append_audit_tag()` لا يُسرب عناصر بين الاستدعاءات ولا يعدّل قائمة المستدعي.
+- [ ] اجتياز جميع اختبارات [`tests/test_python_checkpoint.py`](tests/test_python_checkpoint.py) بنسبة `100%`.
+
+[العودة إلى صفحة الوحدة](README.md)

@@ -22,10 +22,11 @@ station_zero:
       slug: 01-development-environments
       title_en: Development environments
       title_ar: بيئات التطوير
-      skills: [venv, notebooks, IDE, Linux basics]
+      skills: [uv, pyproject.toml, virtualenv, dotenv-validation, linux-cli]
       format: hands_on_lab
-      estimated_minutes: 80
+      estimated_minutes: 90
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: []
       required_libraries: []
@@ -33,16 +34,19 @@ station_zero:
       resources:
       - title: uv — Modern Python Environment & Package Manager
         url: https://docs.astral.sh/uv/
+      - title: uv Guides — Working on Projects
+        url: https://docs.astral.sh/uv/guides/projects/
       - title: Python Official Tutorial — Virtual Environments
         url: https://docs.python.org/3/tutorial/venv.html
     - number: 2
       slug: 02-python
       title_en: Python
       title_ar: أساسيات لغة بايثون
-      skills: [Functions, packages, environments, typing]
+      skills: [typing, dataclasses, generators, pyproject-packaging, pytest]
       format: colab_notebook
       estimated_minutes: 150
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/01-development-environments]
       required_libraries: []
@@ -52,14 +56,19 @@ station_zero:
         url: https://docs.python.org/3/tutorial/
       - title: Python Typing Official Docs
         url: https://docs.python.org/3/library/typing.html
+      - title: Python Packaging Guide — Writing pyproject.toml
+        url: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
+      - title: pytest Official Documentation
+        url: https://docs.pytest.org/en/stable/getting-started.html
     - number: 3
       slug: 03-git-and-github
       title_en: Git & GitHub
       title_ar: التحكم بالإصدارات Git و GitHub
-      skills: [Repository, branches, commits, pull requests]
+      skills: [branching, merge-conflicts, gh-cli-pull-requests, secret-scanning]
       format: hands_on_lab
       estimated_minutes: 105
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/01-development-environments]
       required_libraries: []
@@ -67,16 +76,21 @@ station_zero:
       resources:
       - title: Pro Git Book (v2)
         url: https://git-scm.com/book/en/v2
+      - title: GitHub CLI (gh) Manual
+        url: https://cli.github.com/manual/
       - title: GitHub Docs — Pull Requests & Collaboration
         url: https://docs.github.com/en/pull-requests
+      - title: GitHub Docs — About Push Protection
+        url: https://docs.github.com/en/code-security/concepts/secret-security/push-protection
     - number: 4
       slug: 04-documentation-and-technical-writing
       title_en: Documentation & technical writing
       title_ar: التوثيق والكتابة التقنية
-      skills: [README, reproducibility, design notes]
+      skills: [reproducible-readme, diataxis, adr-design-notes, ai-model-cards]
       format: hands_on_lab
-      estimated_minutes: 70
-      quality_tier: 2
+      estimated_minutes: 75
+      quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/03-git-and-github]
       required_libraries: []
@@ -86,6 +100,10 @@ station_zero:
         url: https://developers.google.com/tech-writing
       - title: Diátaxis — Technical Documentation Framework
         url: https://diataxis.fr/
+      - title: Architecture Decision Records (ADRs)
+        url: https://adr.github.io/
+      - title: Hugging Face — Model Cards Guide
+        url: https://huggingface.co/docs/hub/en/model-cards
     - number: 5
       slug: 05-ai-fundamentals
       title_en: AI fundamentals
