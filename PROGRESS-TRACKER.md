@@ -47,7 +47,7 @@
 - [ ] [05. خدمات FastAPI والبرمجة غير المتزامنة — FastAPI & async services](tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/README.md)
 - [ ] [06. التمثيلات الدلالية والبحث الدلالي — Embeddings and semantic search](tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/README.md)
 - [ ] [07. مخازن المتجهات والفهرسة — Vector stores and indexing](tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/README.md)
-- [ ] [08. خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
+- [ ] [08. خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
 - [ ] [09. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression](tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression/README.md)
 - [ ] [🏁 **مشروع المستوى:** نظام سؤال وجواب على المستندات مع استشهادات — Document Q&A RAG with citations](tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations/README.md)
 

@@ -358,20 +358,27 @@ tracks:
     - number: 8
       slug: 08-rag-pipelines-and-citations
       title_en: RAG pipelines and citations
-      title_ar: خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات
-      skills: [hybrid RAG, BM25 + RRF, grounded citations, faithfulness verification]
+      title_ar: خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق
+      skills: [hybrid-retrieval-bm25-dense-rrf, structured-citation-schema-pydantic-v2, programmatic-verbatim-quote-verification, calibrated-abstention-policy]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing]
-      required_libraries: []
+      prerequisites:
+      - tracks/01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output
+      - tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search
+      - tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing
+      required_libraries: [pydantic, rank-bm25, qdrant-client]
       status: ready
       resources:
-      - title: Anthropic — Contextual Retrieval & Grounding
+      - title: Anthropic — Contextual Retrieval in AI Systems
         url: https://www.anthropic.com/research/contextual-retrieval
-      - title: Ragas — RAG Evaluation Framework Docs
-        url: https://docs.ragas.io/en/stable/
+      - title: Qdrant Documentation — Hybrid Search & Payload Filtering
+        url: https://qdrant.tech/documentation/search/filtering/
+      - title: Pydantic v2 — Validation & Structured Schemas
+        url: https://pydantic.dev/docs/validation/latest/get-started/
+      - title: OpenAI API — Structured Model Outputs
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
     - number: 9
       slug: 09-evaluation-datasets-and-regression
       title_en: Evaluation datasets and regression
