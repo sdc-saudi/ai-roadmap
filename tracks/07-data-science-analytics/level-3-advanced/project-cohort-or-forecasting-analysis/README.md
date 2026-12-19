@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Cohort or forecasting analysis` | تحليل المجموعات أو التنبؤ بالسلاسل الزمنية
 
 > **المسار:** علم البيانات والتحليل (`Data Science & Analytics`) · **المستوى:** المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** [Microsoft Certified: Power BI Data Analyst Associate (PL-300)](https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Microsoft Certified: Power BI Data Analyst Associate (PL-300)](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

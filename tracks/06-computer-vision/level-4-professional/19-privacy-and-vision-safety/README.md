@@ -63,18 +63,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — مناقشة مسؤوليات نشر نماذج الرؤية الحاسوبية في البيئات الواقعية.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — حدود أنظمة الرؤية وسلامة البيانات المستخدمة.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — فصل منطق الاستدلال عن تخزين المخرجات وحمايتها.
+- [NIST — Face Recognition Vendor Test (FRVT) & Privacy Guidance](https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt) — المرجع التقني لمعايير سلامة وخصوصية أنظمة الرؤية والقياسات الحيوية.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — ضوابط الخصوصية وإخفاء الوجوه والبيانات البصرية الحساسة وفق PDPL.
 
 ### ب) مصادر إضافية مختارة
-- [SDAIA — Saudi Personal Data Protection Law (PDPL)](https://sdaia.gov.sa/) — الإطار النظامي السعودي لحماية البيانات الشخصية والحيوية وضوابط معالجتها.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية (سدايا)](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — المرجع الوطني الرسمي للذكاء الاصطناعي والحوكمة في المملكة العربية السعودية.
 - [NIST — Face Recognition Vendor Test (FRVT) & Privacy Guidance](https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt) — المرجع التقني لمعايير سلامة وخصوصية أنظمة الرؤية والقياسات الحيوية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *معايير الخصوصية وإخفاء الهويات البصرية قبل التخزين.*
-- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *التقنيات البرمجية لطمس الوجوه واللوحات وحماية البيانات.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
+- [Stanford Online — CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مقرر ستانفورد المتكامل في الرؤية الحاسوبية وكشف الكائنات ومحولات الرؤية.*
 
 ---
 

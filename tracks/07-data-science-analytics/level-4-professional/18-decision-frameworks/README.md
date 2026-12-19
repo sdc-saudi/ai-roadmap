@@ -66,12 +66,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Intercom — RICE: Simple Prioritization for Product Managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/) — المقال المرجعي الأصلي لشرح معادلة RICE وتقدير درجات الثقة والأثر.
+- [The Effect — Open-Access Research Design Guide](https://theeffectbook.net/) — تحويل التحليلات والتقديرات الإحصائية إلى أطر قرار قابلة للتنفيذ.
 
 ### ب) مصادر إضافية مختارة
-- [Intercom — RICE: Simple Prioritization for Product Managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/) — المقال المرجعي الأصلي لشرح معادلة RICE وتقدير درجات الثقة والأثر.
 - [Atlassian — Prioritization Frameworks Guide](https://www.atlassian.com/agile/product-management/prioritization-framework) — دليل عملي للمفاضلة بين المبادرات بناءً على القيمة والجهد والمخاطر.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

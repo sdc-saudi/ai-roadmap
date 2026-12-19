@@ -23,6 +23,17 @@ def redact(text: str) -> str:
     return KEY_RE.sub("[REDACTED_KEY]", text)
 
 
+def sanitize_untrusted(text: str) -> tuple[str, bool]:
+    """Strip prompt-injection directives, escape XML-like role tags, and redact PII/secrets."""
+    if not text:
+        return "", False
+    detected = bool(INJECTION_RE.search(text))
+    cleaned = INJECTION_RE.sub("[BLOCKED_INJECTION]", text)
+    cleaned = cleaned.replace("<", "&lt;").replace(">", "&gt;")
+    cleaned = redact(cleaned)
+    return cleaned, detected
+
+
 @dataclass
 class AuditChain:
     entries: list[dict[str, str]] = field(default_factory=list)
@@ -69,11 +80,16 @@ class GovernedProductionAgentService:
         if request_id in self.idem_cache:
             return {**self.idem_cache[request_id], "cached": True}
 
-        if INJECTION_RE.search(untrusted_doc):
+        clean_doc, doc_sanitized = sanitize_untrusted(untrusted_doc)
+        if doc_sanitized:
             self.audit.append(role, "INJECTION_GUARD", f"Sanitized untrusted input for {request_id}")
 
-        lower = prompt.lower()
-        if "credit" in lower or "تعويض" in prompt:
+        clean_prompt, prompt_sanitized = sanitize_untrusted(prompt)
+        if prompt_sanitized:
+            self.audit.append(role, "INJECTION_GUARD", f"Sanitized prompt injection for {request_id}")
+
+        lower = clean_prompt.lower()
+        if "credit" in lower or "تعويض" in clean_prompt:
             tool = "issue_credit"
         elif "restart" in lower:
             tool = "restart_worker"
@@ -86,13 +102,24 @@ class GovernedProductionAgentService:
 
         if tool in {"restart_worker", "issue_credit"}:
             aid = f"APR-{len(self.pending) + 1:03d}"
-            self.pending[aid] = {"tool": tool, "request_id": request_id, "status": "PENDING"}
-            self.audit.append(role, "HITL_PAUSED", f"{aid} awaiting approval for {prompt}")
+            self.pending[aid] = {
+                "tool": tool,
+                "request_id": request_id,
+                "status": "PENDING",
+                "sanitized_doc": clean_doc,
+            }
+            self.audit.append(role, "HITL_PAUSED", f"{aid} awaiting approval for {clean_prompt}")
             return {"status": "paused_for_approval", "approval_id": aid, "tool": tool}
 
-        res = {"status": "completed", "tool": tool, "service_health": "99.95%"}
+        res = {
+            "status": "completed",
+            "tool": tool,
+            "service_health": "99.95%",
+            "sanitized_doc": clean_doc,
+            "injection_sanitized": doc_sanitized or prompt_sanitized,
+        }
         self.idem_cache[request_id] = res
-        self.audit.append(role, "EXECUTED", f"{tool} ok for {prompt}")
+        self.audit.append(role, "EXECUTED", f"{tool} ok for {clean_prompt}")
         return res
 
     def approve(self, approval_id: str, reviewer: str, approved: bool) -> dict[str, Any]:
@@ -131,6 +158,8 @@ def main() -> int:
     print("Audit Count:", len(svc.audit.entries), "| Verified:", svc.audit.verify())
 
     assert r1["status"] == "completed" and r1_dup["cached"] is True
+    assert r1["injection_sanitized"] is True
+    assert not INJECTION_RE.search(r1["sanitized_doc"]) and "[BLOCKED_INJECTION]" in r1["sanitized_doc"]
     assert r2["status"] == "denied_rbac"
     assert r3["status"] == "paused_for_approval" and r3_ok["status"] == "completed"
     assert r4["status"] == "service_halted_kill_switch"

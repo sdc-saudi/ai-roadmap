@@ -65,17 +65,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Mitchell et al. — Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) — الورقة المعيارية لتصميم بطاقات النماذج وتوثيق العدالة والحدود التشغيلية.
+- [Interpretable Machine Learning — Christoph Molnar](https://christophm.github.io/interpretable-ml-book/) — تقييم الأمان وتوثيق حدود النموذج والشفافية في بطاقات النماذج.
 
 ### ب) مصادر إضافية مختارة
-- [Mitchell et al. — Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) — الورقة المعيارية لتصميم بطاقات النماذج وتوثيق العدالة والحدود التشغيلية.
 - [Hugging Face — Model Cards Guide](https://huggingface.co/docs/hub/model-cards) — الدليل التطبيقي المعتمد لكتابة بطاقات النماذج المفتوحة والمؤسسية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مبادئ التوثيق والسلامة ومراقبة انحراف النماذج العميقة.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية.*
 - [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *تقييم حدود الموثوقية والمخاطر قبل نشر النماذج.*
 
 ---

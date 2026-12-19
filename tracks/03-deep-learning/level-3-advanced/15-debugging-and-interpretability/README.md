@@ -64,13 +64,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Andrej Karpathy — A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/) — المرجع الكلاسيكي لمنهجية الفحص التدريجي وتشخيص أمراض التدريب خطوة بخطوة.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — تصحيح أخطاء التدريب وتفسير سلوك الشبكات العميقة وتدرجاتها.
 
 ### ب) مصادر إضافية مختارة
-- [Andrej Karpathy — A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/) — المرجع الكلاسيكي لمنهجية الفحص التدريجي وتشخيص أمراض التدريب خطوة بخطوة.
 - [Captum — Model Interpretability for PyTorch](https://captum.ai/docs/introduction) — مكتبة وتوثيق أدوات التفسير وخرائط الأهمية والتدرجات المتكاملة في `PyTorch`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

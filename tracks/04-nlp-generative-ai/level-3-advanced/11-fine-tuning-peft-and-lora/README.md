@@ -70,17 +70,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التعمق في ضبط النماذج اللغوية الكبيرة وتقييم السلامة والالتزام بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيقات الذكاء التوليدي المتقدمة: الضبط الدقيق، الوسائط المتعددة، والسلامة.
+- [Hu et al. — LoRA: Low-Rank Adaptation of LLMs](https://arxiv.org/abs/2106.09685) — الورقة البحثية الأصلية لتقنية الضبط منخفض الرتبة.
+- [Hugging Face PEFT — LoRA Conceptual Guide](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) — المرجع الرسمي للضبط الدقيق الفعّال للمعاملات باستخدام LoRA وQLoRA.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face — PEFT Conceptual Guide: LoRA](https://huggingface.co/docs/peft/conceptual_guides/lora) — الشرح الرسمي لمحوّلات LoRA وQLoRA ومعاملات `r` و`alpha`.
+- [Hugging Face PEFT — LoRA Conceptual Guide](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) — المرجع الرسمي لشرح التكيّف منخفض الرتبة (LoRA) وضبط النماذج بكفاءة المعاملات.
 - [Hu et al. — LoRA: Low-Rank Adaptation of LLMs](https://arxiv.org/abs/2106.09685) — الورقة البحثية الأصلية لتقنية الضبط منخفض الرتبة.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Coursesteach — LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) *(EN)* — *شرح مفصل لتقنية LoRA وتقليل كلفة الضبط الدقيق.*
-- [Standarity — What is LoRA (Low-Rank Adaptation)?](https://www.youtube.com/watch?v=ppeT2V7n6r0) *(EN)* — *مفهوم التكييف منخفض الرتبة وتطبيقاته على النماذج اللغوية.*
 
 ---
 

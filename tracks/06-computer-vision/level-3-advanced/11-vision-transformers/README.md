@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — مقارنة عمالقة الرؤية الحديثة (`ConvNeXt` مقابل `ViT`) عملياً.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — آليات الانتباه الذاتي وتحويل الموترات والانتباه متعدد الرؤوس.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — بناء طبقات `Transformer` والتعامل مع أبعاد الدفعات والرموز.
+- [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — الورقة المرجعية التي أطلقت معمارية محولات الرؤية.
+- [Hugging Face timm — PyTorch Image Models Docs](https://huggingface.co/docs/timm/index) — تطبيق محولات الرؤية (ViT) والنماذج الهجينة عملياً في PyTorch.
 
 ### ب) مصادر إضافية مختارة
-- [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — الورقة المرجعية التي أطلقت معمارية محولات الرؤية.
 - [Hugging Face — Vision Transformer (ViT) Docs](https://huggingface.co/docs/transformers/model_doc/vit) — التوثيق التطبيقي لتفاصيل الرقع وتضمين المواضع في `ViT`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

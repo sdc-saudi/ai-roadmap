@@ -71,13 +71,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Amplitude — North Star Playbook](https://amplitude.com/books/north-star) — مرجع عملي متعمق لتصميم مقياس نجم الشمال وشجرة المؤشرات المغذية له.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — الأساس التحليلي لصياغة أسئلة البيانات وتعريف مؤشرات الأداء.
 
 ### ب) مصادر إضافية مختارة
-- [Amplitude — North Star Playbook](https://amplitude.com/books/north-star) — مرجع عملي متعمق لتصميم مقياس نجم الشمال وشجرة المؤشرات المغذية له.
 - [Microsoft Learn — Power BI & KPI Modeling](https://learn.microsoft.com/en-us/training/powerplatform/power-bi) — أساسيات ربط أهداف الأعمال بمقاييس قابلة للقياس في التقارير ولوحات المؤشرات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

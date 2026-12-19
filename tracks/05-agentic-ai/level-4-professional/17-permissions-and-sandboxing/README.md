@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — تطبيق مبدأ أقل صلاحية وعزل بيئة تنفيذ الوكلاء.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — حماية البنية الخلفية من هجمات الأدوات وتجاوز الصلاحيات.
+- [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) — أفضل ممارسات تقليص صلاحيات الأدوات وتفويضها.
+- [MCP Official Python SDK (GitHub)](https://github.com/modelcontextprotocol/python-sdk) — تطبيق الصلاحيات الدنيا وعزل التنفيذ وحماية خوادم الأدوات.
 
 ### ب) مصادر إضافية مختارة
-- [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) — أفضل ممارسات تقليص صلاحيات الأدوات وتفويضها.
 - [Python Docs — ipaddress & pathlib](https://docs.python.org/3/library/ipaddress.html) — التحقق القياسي من الشبكات الخاصة والمسارات القانونية في Python.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

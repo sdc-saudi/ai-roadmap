@@ -8,8 +8,8 @@ import random
 import statistics
 
 
-def generate_weekly_orders(n_weeks: int = 104, seed: int = 42) -> list[float]:
-    """Generate 2 years of weekly orders with upward trend, 52-week seasonality, and 1 promotional spike."""
+def generate_weekly_orders(n_weeks: int = 208, seed: int = 42) -> list[float]:
+    """Generate 4 years of weekly orders with upward trend, 52-week seasonality, and 1 promotional spike."""
     rng = random.Random(seed)
     series: list[float] = []
     for t in range(n_weeks):
@@ -21,18 +21,27 @@ def generate_weekly_orders(n_weeks: int = 104, seed: int = 42) -> list[float]:
     return series
 
 
-def centered_moving_average(values: list[float], window: int = 5) -> list[float | None]:
-    """Compute odd-window centered moving average for trend extraction."""
+def centered_moving_average(values: list[float], window: int = 52) -> list[float | None]:
+    """Compute centered moving average for trend extraction (uses 2xM CMA for even periods)."""
+    if window < 1:
+        raise ValueError("window must be >= 1")
+    n = len(values)
     half = window // 2
-    out: list[float | None] = [None] * len(values)
-    for i in range(half, len(values) - half):
-        out[i] = round(sum(values[i - half : i + half + 1]) / window, 2)
+    out: list[float | None] = [None] * n
+    if window % 2 == 1:
+        for i in range(half, n - half):
+            out[i] = round(sum(values[i - half : i + half + 1]) / window, 2)
+    else:
+        for i in range(half, n - half):
+            ma_left = sum(values[i - half : i + half]) / window
+            ma_right = sum(values[i - half + 1 : i + half + 1]) / window
+            out[i] = round(0.5 * (ma_left + ma_right), 2)
     return out
 
 
 def additive_decompose(values: list[float], period: int = 52) -> dict[str, list[float | None]]:
-    """Decompose series into Trend, Seasonal (zero-centered), and Residual components."""
-    trend = centered_moving_average(values, window=5)
+    """Decompose series into Trend (period-matched CMA), Seasonal (zero-centered), and Residual components."""
+    trend = centered_moving_average(values, window=period)
     detrended = [
         (val - tr) if tr is not None else None for val, tr in zip(values, trend)
     ]
@@ -41,7 +50,7 @@ def additive_decompose(values: list[float], period: int = 52) -> dict[str, list[
         if d is not None:
             seasonal_buckets[idx % period].append(d)
     raw_seasonal = [
-        statistics.mean(seasonal_buckets[p]) if seasonal_buckets[p] else 0.0
+        statistics.median(seasonal_buckets[p]) if seasonal_buckets[p] else 0.0
         for p in range(period)
     ]
     mean_s = statistics.mean(raw_seasonal)
@@ -101,18 +110,22 @@ def rolling_origin_backtest(values: list[float], test_horizon: int = 12, season:
 
 
 def main() -> int:
-    series = generate_weekly_orders(n_weeks=104, seed=42)
+    series = generate_weekly_orders(n_weeks=208, seed=42)
     decomp = additive_decompose(series, period=52)
     anomalies = detect_residual_anomalies(decomp["residual"], z_thresh=2.5)
     yoy_last_week_pct = round(((series[-1] - series[-53]) / series[-53]) * 100.0, 2)
     backtest = rolling_origin_backtest(series, test_horizon=12, season=52)
+    seasonal_vals = [s for s in decomp["seasonal"] if s is not None]
+    seasonal_span = round(max(seasonal_vals) - min(seasonal_vals), 2)
 
     print(f"Series length     : {len(series)} weeks")
+    print(f"Seasonal Span     : {seasonal_span}")
     print(f"Latest YoY Growth : {yoy_last_week_pct}%")
     print(f"Detected Anomalies: {anomalies}")
     print("Rolling-Origin Backtest (last 12 weeks):", backtest)
 
-    assert len(series) == 104
+    assert len(series) == 208
+    assert 130.0 <= seasonal_span <= 190.0  # Full 52-week seasonal amplitude (~156) preserved by 2x52 CMA
     assert any(idx == 78 for idx, _ in anomalies)
     assert backtest["double_exp_smoothing"]["mape_pct"] < backtest["seasonal_naive"]["mape_pct"]
     print("\nAll time-series decomposition & backtest checks passed!")

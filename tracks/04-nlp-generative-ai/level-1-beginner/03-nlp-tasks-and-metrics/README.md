@@ -72,8 +72,8 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التأسيس الشامل لمعالجة اللغات الطبيعية من المتجهات والاحتمالات إلى المحولات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
+- [Hugging Face — Evaluate Library Documentation](https://huggingface.co/docs/evaluate/index) — مرجع تطبيقي شامل لمقاييس `BLEU` و`ROUGE` و`F1` و`Perplexity`.
+- [Speech and Language Processing (SLP3) — Jurafsky & Martin](https://web.stanford.edu/~jurafsky/slp3/) — المرجع الجامعي المفتوح لمهام معالجة اللغة ومقاييس التقييم اللغوية.
 
 ### ب) مصادر إضافية مختارة
 - [Hugging Face — Evaluate Library Documentation](https://huggingface.co/docs/evaluate/index) — مرجع تطبيقي شامل لمقاييس `BLEU` و`ROUGE` و`F1` و`Perplexity`.

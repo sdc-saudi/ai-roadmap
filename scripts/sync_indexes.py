@@ -5,7 +5,7 @@ Generated files:
 - PROGRESS-TRACKER.md
 - CERTIFICATIONS.md
 - 00-station-zero/README.md
-- tracks/<track-slug>/README.md (all 8 tracks)
+- tracks/<track-slug>/README.md (all tracks)
 
 Run with `--check` in CI to verify generated files are up to date.
 """
@@ -13,6 +13,7 @@ Run with `--check` in CI to verify generated files are up to date.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,13 @@ STATUS_LABELS = {
     "ready": "✅ متاح",
     "in_progress": "🟡 قيد التحديث",
     "planned": "⏳ قريباً",
+}
+
+TIER_STATUS_LABELS = {
+    1: "✅ Verified Lab (T1)",
+    2: "🔧 قيد الترقية (T2)",
+    3: "🔧 قيد الترقية (T3)",
+    4: "⚠️ قيد الإصلاح (T4)",
 }
 
 CERT_STATUS_LABELS = {
@@ -66,6 +74,35 @@ def format_resources_inline(resources: list[dict[str, str]]) -> str:
     return " · ".join(links)
 
 
+def prereq_display(track: dict[str, Any]) -> str:
+    """Return human-readable prerequisite summary for a track."""
+    label = track.get("prerequisites_label")
+    if isinstance(label, str) and label.strip():
+        return label.strip()
+    raw = track.get("prerequisites")
+    if isinstance(raw, list):
+        return " + ".join(str(item) for item in raw) if raw else "Station Zero"
+    return str(raw or "Station Zero")
+
+
+def format_duration_minutes(minutes: int) -> str:
+    """Format duration cleanly in Arabic minutes or hours."""
+    if minutes >= 240 and minutes % 60 == 0:
+        return f"{minutes // 60}س"
+    if minutes >= 240:
+        return f"{minutes / 60:.1f}س"
+    return f"{minutes}د"
+
+
+def unit_status_badge(unit: dict[str, Any]) -> str:
+    """Return honest status + quality_tier badge for a module, station, or project."""
+    status = unit.get("status", "planned")
+    if status != "ready":
+        return STATUS_LABELS[status]
+    tier = int(unit.get("quality_tier", 2))
+    return TIER_STATUS_LABELS.get(tier, STATUS_LABELS["ready"])
+
+
 def render_station_zero_readme(data: dict[str, Any]) -> str:
     """Generate 00-station-zero/README.md."""
     repo = data["repo"]
@@ -89,7 +126,7 @@ def render_station_zero_readme(data: dict[str, Any]) -> str:
         "",
         "| المعيار | الوحدة المناسبة في محطة صفر |",
         "| :--- | :--- |",
-        "| إعداد البيئات الافتراضية (`venv`) وأساسيات Linux وColab | `01` بيئات التطوير |",
+        "| إعداد البيئات الافتراضية (`venv` / `uv`) وأساسيات Linux وColab | `01` بيئات التطوير |",
         "| كتابة دوال Python مع `Type Hints` وإدارة الحزم | `02` لغة بايثون |",
         "| إنشاء الفروع وحفظ التعديلات وفتح Pull Requests عبر GitHub | `03` Git & GitHub |",
         "| كتابة ملف `README` واضح وتوثيق متطلبات إعادة التشغيل | `04` التوثيق والكتابة التقنية |",
@@ -118,6 +155,7 @@ def render_station_zero_readme(data: dict[str, Any]) -> str:
             fmt = FORMAT_LABELS[mod["format"]]
             skills = ", ".join(f"`{s}`" for s in mod["skills"])
             res_str = format_resources_inline(mod["resources"])
+            dur_str = format_duration_minutes(int(mod["estimated_minutes"]))
             if status == "ready":
                 title_cell = f"[{mod['title_ar']} — **{mod['title_en']}**]({slug}/README.md)"
                 colab_cell = (
@@ -129,7 +167,7 @@ def render_station_zero_readme(data: dict[str, Any]) -> str:
                 title_cell = f"{mod['title_ar']} — **{mod['title_en']}**"
                 colab_cell = "—"
             lines.append(
-                f"| {num} | {title_cell} | {skills} | {fmt} | {mod['estimated_minutes']}د | {res_str} | {colab_cell} | {STATUS_LABELS[status]} |"
+                f"| {num} | {title_cell} | {skills} | {fmt} | {dur_str} | {res_str} | {colab_cell} | {unit_status_badge(mod)} |"
             )
         lines.append("")
 
@@ -152,12 +190,20 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
     colab_base = repo["colab_base"]
     track_slug = track["slug"]
     num_str = f"{track['number']:02d}"
+    prereq_text = prereq_display(track)
+    levels = track["levels"]
+    level_count = len(levels)
+    project_count = sum(1 for lvl in levels if lvl.get("project"))
 
-    next_links = []
+    next_links: list[str] = []
     for next_slug in track.get("next_tracks", []):
         nt = track_map[next_slug]
         next_links.append(
             f"- [**المسار {nt['number']:02d} — {nt['title_ar']} ({nt['title_en']})**](../{next_slug}/README.md) — {nt['summary_ar']}"
+        )
+    if not next_links:
+        next_links.append(
+            "- يمثّل هذا المسار المرحلة الإنتاجية الختامية لنشر وتشغيل أنظمة الذكاء الاصطناعي ومراقبتها في بيئة الإنتاج."
         )
 
     track_status_text = (
@@ -165,6 +211,18 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
         if track["status"] == "ready"
         else "⏳ قريباً (خريطة المحطات والمصادر التعليمية متاحة الآن)"
     )
+
+    mermaid_lines: list[str] = ["```mermaid", "flowchart LR"]
+    prev_node = f'PRE["قبل البدء: {prereq_text}"]'
+    for idx, lvl in enumerate(levels, start=1):
+        st_n = len(lvl["stations"])
+        has_proj = " + مشروع" if lvl.get("project") else ""
+        curr_id = f"L{idx}"
+        curr_node = f'{curr_id}["المستوى {lvl["number"]}: {lvl["title_ar"]} ({st_n} محطات{has_proj})"]'
+        mermaid_lines.append(f"    {prev_node} --> {curr_node}")
+        prev_node = curr_id
+    mermaid_lines.append(f'    {prev_node} --> NEXT["المسارات التالية"]')
+    mermaid_lines.append("```")
 
     lines: list[str] = [
         AUTO_HEADER.rstrip("\n"),
@@ -178,37 +236,30 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
         "",
         "| البند | التفاصيل |",
         "| :--- | :--- |",
-        f"| **المتطلب المسبق (قبل البدء)** | `{track['prerequisites']}` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |",
-        f"| **إجمالي المحطات** | `{track['station_count']}` محطة عبر `4` مستويات |",
-        "| **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |",
+        f"| **المتطلب المسبق (قبل البدء)** | `{prereq_text}` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |",
+        f"| **إجمالي المحطات** | `{track['station_count']}` محطة عبر `{level_count}` مستويات |",
+        f"| **مشاريع المستويات** | `{project_count}` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |",
         f"| **حالة المسار** | {track_status_text} |",
         f"| **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../{repo['pdf_path']}) |",
         "",
         "---",
         "",
-        "## خريطة التدرج عبر المستويات الأربعة",
+        "## خريطة التدرج عبر المستويات",
         "",
-        "```mermaid",
-        "flowchart LR",
-        f'    PRE["قبل البدء: {track["prerequisites"]}"] --> L1["المستوى 1: المبتدئ ({len(track["levels"][0]["stations"])} محطات + مشروع)"]',
-        f'    L1 --> L2["المستوى 2: المتوسط ({len(track["levels"][1]["stations"])} محطات + مشروع)"]',
-        f'    L2 --> L3["المستوى 3: المتقدم ({len(track["levels"][2]["stations"])} محطات + مشروع)"]',
-        f'    L3 --> L4["المستوى 4: المحترف ({len(track["levels"][3]["stations"])} محطات + مشروع)"]',
-        '    L4 --> NEXT["المسارات التالية"]',
-        "```",
+        *mermaid_lines,
         "",
         "---",
         "",
     ]
 
-    for level in track["levels"]:
+    for level in levels:
         level_slug = level["slug"]
         lines.extend(
             [
                 f"## {level['number']}. {level['title_ar']} — *{level['title_en']}*",
                 "",
-                "| # | المحطة | الصيغة | المصادر التعليمية | Colab | الحالة |",
-                "| :-: | :--- | :--- | :--- | :-: | :---: |",
+                "| # | المحطة | الصيغة | المدة | المصادر التعليمية | Colab | الحالة |",
+                "| :-: | :--- | :--- | :-: | :--- | :-: | :---: |",
             ]
         )
         for st in level["stations"]:
@@ -216,6 +267,7 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
             st_slug = st["slug"]
             st_status = st["status"]
             fmt = FORMAT_LABELS[st["format"]]
+            dur_str = format_duration_minutes(int(st["estimated_minutes"]))
             res_str = format_resources_inline(st["resources"])
             if st_status == "ready":
                 title_cell = f"[{st['title_ar']} — **{st['title_en']}**]({level_slug}/{st_slug}/README.md)"
@@ -228,22 +280,30 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
                 title_cell = f"{st['title_ar']} — **{st['title_en']}**"
                 colab_cell = "—"
             lines.append(
-                f"| {st_num} | {title_cell} | {fmt} | {res_str} | {colab_cell} | {STATUS_LABELS[st_status]} |"
+                f"| {st_num} | {title_cell} | {fmt} | {dur_str} | {res_str} | {colab_cell} | {unit_status_badge(st)} |"
             )
 
-        proj = level["project"]
-        cert = level["certification"]
-        proj_title = f"{proj['title_ar']} — **{proj['title_en']}**"
-        if proj["status"] == "ready":
-            proj_display = f"[{proj_title}]({level_slug}/{proj['slug']}/README.md)"
+        proj = level.get("project")
+        cert = level.get("certification")
+        if proj:
+            proj_title = f"{proj['title_ar']} — **{proj['title_en']}**"
+            proj_dur = format_duration_minutes(int(proj["estimated_minutes"]))
+            proj_tier = unit_status_badge(proj)
+            if proj["status"] == "ready":
+                proj_display = f"[{proj_title}]({level_slug}/{proj['slug']}/README.md) (`{proj_dur}` · {proj_tier})"
+            else:
+                proj_display = f"{proj_title} ({STATUS_LABELS[proj['status']]})"
         else:
-            proj_display = f"{proj_title} ({STATUS_LABELS[proj['status']]})"
+            proj_display = "—"
 
-        cert_badge = CERT_STATUS_LABELS[cert["status"]]
-        if cert.get("url"):
-            cert_display = f"[{cert['name']}]({cert['url']}) ({cert_badge})"
+        if cert:
+            cert_badge = CERT_STATUS_LABELS[cert["status"]]
+            if cert.get("url"):
+                cert_display = f"[{cert['name']}]({cert['url']}) ({cert_badge})"
+            else:
+                cert_display = f"`{cert['name']}` ({cert_badge})"
         else:
-            cert_display = f"`{cert['name']}` ({cert_badge})"
+            cert_display = "—"
 
         lines.extend(
             [
@@ -273,7 +333,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
     tracks = data["tracks"]
     total_sz = sum(len(g["modules"]) for g in sz["groups"])
     total_stations = sum(len(lvl["stations"]) for t in tracks for lvl in t["levels"])
-    total_projects = sum(1 for t in tracks for lvl in t["levels"])
+    total_projects = sum(1 for t in tracks for lvl in t["levels"] if lvl.get("project"))
 
     lines: list[str] = [
         AUTO_HEADER.rstrip("\n"),
@@ -287,7 +347,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
         "",
         "### طريقة استخدام متتبع التقدم",
         "1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).",
-        "2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق دفتر Colab وإتمام الواجب الخفيف.",
+        "2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق دفتر Colab وإتمام الواجب العملي.",
         "3. أضف رابط حلك أو مشروعك بجانب اسم المشروع لتوثيق تقدمك وبناء معرض أعمالك (Portfolio).",
         "",
         "---",
@@ -322,12 +382,13 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
                     lines.append(f"- [ ] [{st_label}](tracks/{t_slug}/{level['slug']}/{st['slug']}/README.md)")
                 else:
                     lines.append(f"- [ ] {st_label}")
-            proj = level["project"]
-            proj_label = f"🏁 **مشروع المستوى:** {proj['title_ar']} — {proj['title_en']}"
-            if proj["status"] == "ready":
-                lines.append(f"- [ ] [{proj_label}](tracks/{t_slug}/{level['slug']}/{proj['slug']}/README.md)")
-            else:
-                lines.append(f"- [ ] {proj_label}")
+            proj = level.get("project")
+            if proj:
+                proj_label = f"🏁 **مشروع المستوى:** {proj['title_ar']} — {proj['title_en']}"
+                if proj["status"] == "ready":
+                    lines.append(f"- [ ] [{proj_label}](tracks/{t_slug}/{level['slug']}/{proj['slug']}/README.md)")
+                else:
+                    lines.append(f"- [ ] {proj_label}")
             lines.append("")
 
     return "\n".join(lines)
@@ -336,6 +397,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
 def render_certifications(data: dict[str, Any]) -> str:
     """Generate CERTIFICATIONS.md."""
     tracks = data["tracks"]
+    total_certs = sum(1 for t in tracks for lvl in t["levels"] if lvl.get("certification"))
     lines: list[str] = [
         AUTO_HEADER.rstrip("\n"),
         "[🏠 الرئيسية](README.md) · [🚀 ابدأ هنا](START-HERE.md) · [🧭 محطة صفر](00-station-zero/README.md) · [✅ متتبع التقدم](PROGRESS-TRACKER.md)",
@@ -344,7 +406,7 @@ def render_certifications(data: dict[str, Any]) -> str:
         "",
         "# دليل الشهادات المقترحة — SDC AI Roadmap Certifications",
         "",
-        "تضم خريطة الطريق `32` شهادة مهنية مقترحة (شهادة بعد كل مستوى في كل مسار) لدعم توثيق المهارات العملية بعد إتمام مشاريع المستويات.",
+        f"تضم خريطة الطريق `{total_certs}` شهادة مهنية مقترحة (شهادة بعد كل مستوى في كل مسار) لدعم توثيق المهارات العملية بعد إتمام مشاريع المستويات.",
         "",
         "> **ملاحظة:** جميع الروابط أدناه تقود مباشرةً إلى الصفحات الرسمية للجهات المانحة. يُنصح دائماً بمراجعة الصفحة الرسمية لكل شهادة للتحقق من أحدث رموز الاختبارات والرسوم وتحديثات المنهج قبل التسجيل.",
         "",
@@ -365,16 +427,17 @@ def render_certifications(data: dict[str, Any]) -> str:
             ]
         )
         for level in track["levels"]:
-            proj = level["project"]
-            cert = level["certification"]
-            if proj["status"] == "ready":
+            proj = level.get("project")
+            cert = level.get("certification")
+            if not cert:
+                continue
+            if proj and proj["status"] == "ready":
                 proj_cell = f"[{proj['title_en']}](tracks/{t_slug}/{level['slug']}/{proj['slug']}/README.md)"
-            else:
+            elif proj:
                 proj_cell = proj["title_en"]
-            if cert.get("url"):
-                cert_cell = f"[{cert['name']}]({cert['url']})"
             else:
-                cert_cell = f"`{cert['name']}`"
+                proj_cell = "—"
+            cert_cell = f"[{cert['name']}]({cert['url']})" if cert.get("url") else f"`{cert['name']}`"
             note_cell = cert.get("note_ar", "—")
             lines.append(
                 f"| {level['title_ar']} ({level['title_en']}) | {proj_cell} | {cert_cell} | {CERT_STATUS_LABELS[cert['status']]} | {note_cell} |"
@@ -382,6 +445,33 @@ def render_certifications(data: dict[str, Any]) -> str:
         lines.append("")
 
     return "\n".join(lines)
+
+
+def check_root_readme_parity(data: dict[str, Any], root: Path) -> list[str]:
+    """Verify track station counts in root README.md stay synced with curriculum.yaml."""
+    readme_path = root / "README.md"
+    if not readme_path.is_file():
+        return []
+    text = readme_path.read_text(encoding="utf-8")
+    issues: list[str] = []
+    for tr in data["tracks"]:
+        slug = tr["slug"]
+        expected_stations = int(tr["station_count"])
+        expected_projects = sum(1 for lvl in tr["levels"] if lvl.get("project"))
+        pattern = re.compile(
+            rf"tracks/{re.escape(slug)}/README\.md\)\s*\|\s*[^|]+\|\s*[^|]+\|\s*(\d+)\s*\|\s*(\d+)\s*\|"
+        )
+        m = pattern.search(text)
+        if not m:
+            issues.append(f"README.md missing table row for track {slug}")
+            continue
+        actual_st, actual_pr = int(m.group(1)), int(m.group(2))
+        if actual_st != expected_stations or actual_pr != expected_projects:
+            issues.append(
+                f"README.md track {slug} counts ({actual_st} stations, {actual_pr} projects) "
+                f"drift from curriculum.yaml ({expected_stations} stations, {expected_projects} projects)"
+            )
+    return issues
 
 
 def build_outputs(data: dict[str, Any], root: Path) -> dict[Path, str]:
@@ -424,16 +514,30 @@ def main() -> int:
                 path.write_text(expected, encoding="utf-8")
                 written += 1
 
+    parity_issues = check_root_readme_parity(data, root)
+
     if args.check:
+        failed = False
         if out_of_sync:
+            failed = True
             print("Generated index files are out of sync with curriculum.yaml:")
             for p in out_of_sync:
                 print(f"  - {p.relative_to(root)}")
             print("Run: python3 scripts/sync_indexes.py")
+        if parity_issues:
+            failed = True
+            print("Root README.md parity drift detected:")
+            for issue in parity_issues:
+                print(f"  - {issue}")
+        if failed:
             return 1
-        print(f"OK: All {len(outputs)} generated index files match curriculum.yaml.")
+        print(f"OK: All {len(outputs)} generated index files match curriculum.yaml (and README.md parity verified).")
         return 0
 
+    if parity_issues:
+        print("WARNING: Root README.md parity drift detected:")
+        for issue in parity_issues:
+            print(f"  - {issue}")
     print(f"Synced {len(outputs)} index files ({written} updated).")
     return 0
 

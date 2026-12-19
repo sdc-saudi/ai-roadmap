@@ -1,110 +1,135 @@
-[⬅️ المحطة السابقة](../07-vector-stores-and-indexing/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-evaluation-datasets-and-regression/README.md)
+[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التقييم الآلي](../09-evaluation-datasets-and-regression/README.md)
 
----
-
-# المحطة 08 — `RAG pipelines and citations` | خطوط التوليد المعزز بالاسترجاع والاستشهادات
+# خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | هندسة الذكاء الاصطناعي (`AI Engineering`) |
-| **المستوى** | المستوى المتوسط (`Intermediate`) |
-| **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 07 — مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/grounded_rag_pipeline.py`](examples/grounded_rag_pipeline.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | هندسة الذكاء الاصطناعي (`01-ai-engineering`) — المستوى المتوسط (`Intermediate`) |
+| **الوقت الواقعي** | **165 دقيقة** (`30 د` قراءة وقرارات معمارية + `65 د` بناء وتجربة Colab + `35 د` كسر وتشخيص + `35 د` اختبار `pytest`) |
+| **المتطلبات السابقة** | المخرجات المهيكلة (`03`)، والتمثيلات الدلالية (`06`)، ومخازن المتجهات (`07`) |
+| **الحزم الفعلية** | `pydantic>=2.9`، `rank-bm25`، `qdrant-client`، `sentence-transformers` (أو واجهة `openai` / `anthropic` / `Ollama`)، `pytest` |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/rag_pipeline.py`](examples/rag_pipeline.py) · [`examples/providers.py`](examples/providers.py) · [`assignment.md`](assignment.md) · [`tests/test_rag_checkpoint.py`](tests/test_rag_checkpoint.py) |
+
+## المشكلة الهندسية والقرار المعماري
+
+استرجاع المقاطع ذات الصلة وإرسالها داخل موجه نصي لا يكفي لبناء نظام **RAG** صالح للإنتاج. في البيئات الواقعية (السياسات الداخلية، والوثائق النظامية، ودعم العملاء)، يفشل النظام بطريقتين خطيرتين لا يكتشفهما الفحص السطحي:
+
+1. **الادعاء المختلق تحت غطاء استشهاد صحيح:** يذكر النموذج رقماً أو حكماً من ذاكرته التدريبية أو يعكس نفي الفقرة، ثم يضع بجانبه `[KB-02]` الذي ينتمي فعلاً للمقاطع المسترجعة. أي مدقق يكتفي بفحص تعبير نمطي مثل `\[(\d+)\]` سيمرر هذه الهلوسة بصمت.
+2. **فشل الاسترجاع ثنائي اللغة (عربي/إنجليزي):** الاعتماد على البحث الدلالي وحده يفقد الرموز الدقيقة وأكواد الأخطاء (`ERR_409` أو `KB-02`)، بينما الاعتماد على البحث اللفظي وحده ينهار أمام المرادفات العربية (`تجميد الحساب` مقابل `إيقاف الاشتراك`) وتصريف الكلمات (`فاتورة` مقابل `الفواتير`).
+
+بنهاية هذه المحطة ستبني وتختبر خطاً كاملاً يقوم بما يلي:
+- يدمج البحث اللفظي (`BM25` مع تطبيع عربي) مع البحث الدلالي داخل `Qdrant` عبر دمج الرتب التبادلي (`RRF`) مع دعم ترشيح الصلاحيات (`tenant_acl`) وطبقة إعادة ترتيب (`Reranking`) اختيارية.
+- يُلزم النموذج اللغوي بمخطط `Pydantic v2` صارم يربط **كل ادعاء** بمعرف المقطع (`chunk_id`) و**اقتباس حرفي (`verbatim_quote`)** مأخوذ مباشرة من المقطع المسترجع.
+- يشغّل مدققاً برمجياً متعدد الطبقات يرفض الاستشهادات المختلقة، والاقتباسات المحرفة أو المبدّلة بين المقاطع، وتبديل الأرقام (بما في ذلك النسب المئوية والأرقام الملتصقة بالعربية مثل `و99.94%` دون التباس مع معرفات المقاطع مثل `KB-02`)، ويفرض الامتناع الصريح (`abstained=True`) عند غياب الدليل.
+
+### التوصية الإنتاجية الافتراضية (أواخر 2026) والمفاضلات
+
+إذا كنت تبدأ خدمة بحث معرفي مؤسسية اليوم، فابدأ بهذا التكوين الافتراضي بدلاً من تجميع أدوات عشوائية:
+
+| طبقة النظام | التوصية الافتراضية (2026) | بديل عملي ومتى تختاره | ما يجب تجنبه في الإنتاج |
+| :--- | :--- | :--- | :--- |
+| **التقطيع والسياق** | تقطيع يراعي العناوين + ترويسة سياقية لكل مقطع (`Contextual Retrieval`: عنوان الوثيقة + القسم + ملخص قصير) | تقطيع هرمي (`Parent-Child`) عند الحاجة لسياق أوسع وقت التوليد | تقطيع ثابت بعدد أحرف أعمى يفصل الشرط عن استثنائه |
+| **الاسترجاع الهجين** | `BM25` (مع تطبيع الهمزات والتشكيل) + تضمين متعدد اللغات (`BAAI/bge-m3` أو `text-embedding-3-small`) + دمج `RRF` | استرجاع كثيف فقط إذا كانت الاستعلامات كلها مفاهيمية بلا رموز أو أسماء منتجات | التمثيل اللفظي البسيط (`char n-grams`) بدلاً من التضمين العصبي |
+| **مخزن المتجهات** | **`Qdrant`** (دعم أصلي للبحث الهجين والترشيح الصارم بالبيانات الوصفية، ويعمل `:memory:` محلياً وفي Colab) | **`pgvector`** إذا كان فريقك يدير `PostgreSQL` ويحتاج ربطاً معاملاتياً (`ACID`)، أو **`LanceDB`** للعمل المدمج دون خادم | التعامل مع `FAISS` كقاعدة بيانات كاملة (هو مكتبة فهرسة ANN فقط بلا صلاحيات ولا تحديثات معاملاتية) |
+| **إعادة الترتيب (Rerank)** | تمرير أفضل `20` نتيجة من `RRF` إلى Cross-Encoder (`BAAI/bge-reranker-v2-m3` أو `Cohere Rerank`) واختيار أفضل `4–5` | تجاوز Rerank مؤقتاً إذا كانت ميزانية الكمون أقل من `150ms` والمجموعة صغيرة ومضبوطة | حشو `20` مقطعاً مباشرة في السياق مما يضاعف الكلفة ويزيد التشتت (`Lost in the Middle`) |
+| **التوليد المهيكَل** | مخطط `Pydantic v2` صارم عبر `Structured Outputs` (`OpenAI Responses API` أو `Anthropic Messages API` أو `Ollama`) | نموذج محلي عبر `vLLM` / `Ollama` عند وجود قيود إقامة بيانات (نظام حماية البيانات الشخصية PDPL) | طلب JSON داخل نص حر ثم تنظيفه بتعبيرات نمطية مع محاولات إعادة عشوائية |
+
+> **متى لا تستخدم RAG أصلاً؟**
+> لا تبنِ بنية تقطيع وفهرسة ومخزن متجهات إذا كانت قاعدة معرفتك **ثابتة نسبياً وأصغر من 100 ألف رمز (`~75,000` كلمة إنجليزية أو `~35,000` كلمة عربية)** مثل دليل سياسات واحد أو عقد قانوني أو وحدة برمجية محددة. في هذه الحالة، تمرير الوثيقة كاملة داخل نافذة سياق طويلة (`128K–1M`) مع **التخزين المؤقت للموجه لدى المزود (`Provider Prompt Caching`)** يخفض تكلفة الإدخال بنسبة `75%–90%`، ويلغي أعطال التقطيع والاسترجاع بالكامل. اختر **RAG** فقط عندما تتجاوز الوثائق نافذة السياق، أو تتغير لحظياً، أو تتطلب ترشيح صلاحيات (`RBAC`) على مستوى المقطع، أو تفرض كلفة وكموناً ثابتين لكل استعلام.
 
 ---
 
-## 1. نبذة وأهمية الموضوع
-
-استرجاع المقاطع وحدها لا يكفي؛ القيمة الهندسية لنظام **RAG (Retrieval-Augmented Generation)** تظهر عندما **يلتزم النموذج بالمصادر المسترجعة فقط (`Grounding`)**، ويضع **استشهادات موثقة (`[1]`، و`[2]`)** أمام كل معلومة، والأهم: **يمتنع عن التأليف (`Abstention`)** عندما لا تحمل المصادر إجابة السؤال!  
-هذه الآلية هي الخط الفاصل بين مساعد معرفي موثوق وبين نظام يهلوس معلومات قانونية أو تقنية خطيرة.
-
----
-
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. بناء خط **RAG** كامل: استعلام ← استرجاع `Top-K` ← تنسيق السياق المرقّم ← توليد مقيّد ← توثيق الاستشهادات.
-2. تطبيق بوابة الامتناع (`Abstention Gate`) بالاعتماد على عتبة التشابه (`min_similarity`) قبل توليد الإجابة.
-3. التحقق البرمجي من صحة الاستشهادات (`Citation Verification`): التأكد من أن كل رقم `[i]` في الإجابة يشير فعلاً إلى مصدر مسترجع صالح.
-4. تصميم استجابة مهذبة وواضحة للمستخدم عند غياب الدليل في قاعدة المعرفة.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### خط التوليد المعزز بالاسترجاع مع بوابة الامتناع والتحقق
+## الآلية الأساسية والرياضيات الداعمة
 
 ```mermaid
 flowchart LR
-    Q["User Question"] --> RET["Retrieve Top-K Chunks"]
-    RET --> GATE{"أعلى تشابه ≥ Threshold?"}
-    GATE -- "No" --> ABSTAIN["امتنع بأدب: المعلومة غير متوفرة في المصادر"]
-    GATE -- "Yes" --> GEN["توليد الإجابة مقيدة بالسياق [1] [2]"]
-    GEN --> VER["التحقق من أرقام الاستشهادات"]
-    VER --> OUT["Grounded Answer + Source List"]
+    Q["User Query (AR / EN)"] --> BM25["BM25 Lexical Rank (Arabic Norm)"]
+    Q --> DENSE["Dense Embeddings + Qdrant"]
+    BM25 --> RRF["Reciprocal Rank Fusion (k=60)"]
+    DENSE --> RRF
+    RRF --> RERANK["Top-K Filter / Cross-Encoder"]
+    RERANK --> GATE{"Evidence Score >= Threshold?"}
+    GATE -- "No" --> ABSTAIN["Abstain: abstained=True, claims=[]"]
+    GATE -- "Yes" --> GEN["Constrained LLM (Pydantic GroundedRAGResponse)"]
+    GEN --> VER["Multi-Layer Verifier (ID + Verbatim Quote + Numbers)"]
+    VER -- "Fail" --> SAFE["Reject / Safe Abstain + Audit Log"]
+    VER -- "Pass" --> OUT["Verified Answer + Grounded Citations"]
 ```
 
-### مكونات الإجابة الموثّقة (Grounded Response Contract)
-- **`answer`:** نص الإجابة متضمناً إشارات مرجعية مثل `[1]` أو `[2]`.
-- **`citations`:** قائمة المعرّفات والمصادر الفعلية المقابلة للأرقام.
-- **`abstained`:** قيمة منطقية (`True/False`) توضح هل امتنع النظام لعدم كفاية الأدلة.
+### 1. دمج الرتب التبادلي (`Reciprocal Rank Fusion — RRF`)
 
-### أبرز الأخطاء الشائعة في الواقع
+بما أن درجات `BM25` غير محدودة المدى بينما تشابه جيب التمام (`Cosine Similarity`) يقع بين $[-1, 1]$، فإن جمع الدرجات الخام مباشرة يخلق تحيزاً غير مستقر. يعالج `RRF` ذلك بالاعتماد على **الرتبة** فقط:
 
-| الخطأ الشائع | أثره الفعلي | الحل الهندسي الصحيح |
-| :--- | :--- | :--- |
-| إجبار النموذج على الإجابة حتى عندما تعود نتائج ضعيفة التشابه | يهلوس النموذج مستخدماً ذاكرته التدريبية لا المستندات! | فرض عتبة تشابه دنيا + تعليمات صريحة بالامتناع عند نقص الدليل |
-| قبول أرقام استشهادات مثل `[5]` بينما المسترجع `3` مقاطع فقط | روابط استشهاد وهمية تفقد ثقة المستخدم فوراً | التحقق برمجياً (`verify_citations`) من وجود كل `[i]` ضمن نطاق المصادر المسترجعة |
+$$\text{RRF}(d) = \sum_{r \in \{\text{BM25},\, \text{Dense}\}} \frac{1}{k + \text{rank}_r(d)}, \qquad k = 60$$
 
----
+حيث $\text{rank}_r(d) \in \{1, 2, \dots\}$ هي ترتيب الوثيقة $d$ في المسترجع $r$، والثابت $k = 60$ يوازن تأثير النتائج الأولى دون أن يطغى مسترجع واحد على الآخر.
 
-## 4. المصادر التعليمية المنتقاة
+### 2. مقاييس جودة التوثيق والامتناع (مقابل الفحص الصوري)
 
-### أ) المصادر الأساسية
-- [Retrieval Augmented Generation — DeepLearning.AI](https://www.deeplearning.ai/courses/retrieval-augmented-generation) — هندسة أنظمة RAG وتقليل الهلوسة والاستشهاد بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — فصل Building RAG Applications.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — فصل التحقق من الإجابات قبل عرضها للمستخدم.
+لا نكتفي بنسبة نجاح الاسترجاع ($\text{Hit@}K$)؛ بل نقيس **دقة الاستشهاد على مستوى الادعاء** و**دقة قرار الامتناع**:
 
-### ب) مصادر إضافية مختارة
-- [Anthropic — Contextual Retrieval & Grounding](https://www.anthropic.com/news/contextual-retrieval) — تقنيات عملية لتحسين دقة الاسترجاع والالتزام بالسياق.
-- [Pinecone — Retrieval Augmented Generation Overview](https://www.pinecone.io/learn/retrieval-augmented-generation/) — مراجعة شاملة لمكونات نظام `RAG`.
+$$\text{Citation Precision} = \frac{|\text{Supported Claims with Verified Quote \& Valid ID}|}{|\text{Total Emitted Claims}|}$$
 
+$$\text{Abstention Accuracy} = \frac{\text{TP}_{\text{abstain}} + \text{TN}_{\text{answer}}}{N_{\text{eval}}}$$
 
-### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تصميم خطوط الاسترجاع والتوليد مع توثيق المصادر.*
-- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *دور التوثيق المرجعي في تقليص الهلوسة النصية.*
+في أنظمة السياسات والامتثال، الهدف الإلزامي هو $\text{Citation Precision} = 1.00$ لأي إجابة تصل إلى المستخدم النهائي (أي ادعاء يفشل في التحقق يُرفض قبل العرض).
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## أعطال الإنتاج الشائعة ودليل التشخيص السريع
 
-ينفّذ المثال خط `GroundedRAGPipeline` كامل: يسترجع المقاطع، يفعّل بوابة الامتناع على الأسئلة خارج النطاق، يولّد إجابة مرجعية موثقة بالأرقام `[1]` و`[2]`، ويتحقق برمجياً من أن جميع الاستشهادات صالحة.
-
-1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
-2. التشغيل المحلي:
-   ```bash
-   python3 examples/grounded_rag_pipeline.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — اختبار رفض الاستشهاد الوهمي وتعديل عتبة الامتناع (`assignment.md`)](assignment.md)**
+| العطل الإنتاجي | البصمة الظاهرة في السجلات | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. استشهاد صحيح لادعاء مختلق** | `chunk_id` موجود في نتائج الاسترجاع، لكن المستخدم يبلغ عن رقم خاطئ أو حكم معكوس | الاكتفاء بالتحقق من وجود الرقم `[1]` دون مطابقة النص الداعم | إلزام النموذج بحقل `verbatim_quote` داخل `CitedClaim` والتحقق برمجياً من وجود الاقتباس نصياً داخل المقطع المسترجع + مطابقة الأرقام المذكورة |
+| **2. عمى التصريف والمرادفات العربية** | استعلام `"كيف أجمد حسابي؟"` يعيد `abstained=True` رغم وجود وثيقة `"إيقاف الاشتراك مؤقتاً"` | استخدام تطابق كلمات خام بلا تطبيع عربي وبلا تضمين عصبي متعدد اللغات | الجمع بين تطبيع عربي (`أ/إ/آ ← ا`، حذف التشكيل، `ة ← ه`) داخل `BM25` وبين تضمين كثيف متعدد اللغات (`bge-m3`) عبر `RRF` |
+| **3. حساسية عتبة التشابه بين النماذج** | تبديل نموذج التضمين يرفع نسبة الامتناع الكاذب فجأة من `5%` إلى `60%` | توزيع قيم `Cosine Similarity` يختلف جذرياً بين النماذج (`e5` يتركز فوق `0.75` بينما `text-embedding-3` حول `0.35`) | معايرة العتبة على مجموعة تحقق ذهبية بعد `RRF`/Cross-Encoder، لا عبر رقم ثابت منسوخ من مثال تعليمي |
+| **4. فقدان سياق المقطع المبتور** | المقطع المسترجع يقول `"تُلغى تلقائياً بعد 30 يوماً"` دون ذكر ما الذي يُلغى | تقطيع المستند دون حفظ عنوان الوثيقة أو القسم الأب | حقن ترويسة سياقية ثابتة في بداية كل مقطع قبل الفهرسة (`[Document: سياسة الأمان \| Section: تدوير المفاتيح]`) |
+| **5. تضخم الكمون وهبوط الدقة مع `top_k` كبير** | تمرير `15` مقطعاً يرفع زمن الاستجابة ويجعل النموذج يتجاهل المقطع في المنتصف | ظاهرة `Lost in the Middle` وارتفاع الضوضاء في السياق | استرجاع `15–20` مرشحاً في `RRF` ثم تقليصها عبر Reranker إلى أفضل `3–5` مقاطع عالية الكثافة |
+| **6. حقن أوامر غير مباشر داخل مستند مسترجع** | وثيقة مسترجعة تحوي جملة خبيثة تغير نبرة الإجابة أو تحقن رابطاً خارجياً | دمج نص الوثائق مباشرة مع تعليمات النظام دون عزل بيانات | تغليف المقاطع داخل وسوم بيانات صريحة (`<chunk>`)، ومنع النموذج من تنفيذ أي تعليمات داخل المقاطع، وقصر المخرجات على مخطط `GroundedRAGResponse` |
 
 ---
 
-## 7. مراجعة سريعة قبل الانتقال
+## التطبيق العملي الثنائي الوضع (`Colab` + محلياً)
 
-- [ ] فهم آلية الامتناع (`Abstention`) وأهميتها في منع الهلوسة.
-- [ ] التحقق البرمجي من مطابقة أرقام الاستشهاد `[1]` مع قائمة المصادر المسترجعة.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/grounded_rag_pipeline.py`](examples/grounded_rag_pipeline.py) وإتمام [`assignment.md`](assignment.md).
+يعمل الكود المرفق بنمطين واضحين دون أي تضليل:
+- **الوضع الحي (`Live API / Local Model`):** يقرأ `OPENAI_API_KEY` (عبر `google.colab.userdata` في Colab أو متغيرات البيئة محلياً) مع فهرسة فعلية عبر `QdrantClient(":memory:")` و`rank-bm25` وطبقة تضمين متعددة اللغات (`SentenceTransformerEmbedder`).
+- **الوضع الحتمي للاختبارات (`Recorded Cassette Test Fixture`):** مُسمّى صراحةً كملف تسجيل استجابات ([`examples/fixtures/recorded_llm_cassette.json`](examples/fixtures/recorded_llm_cassette.json)) ومخصص حصراً لاختبارات `pytest` في التكامل المستمر (`CI`) وللتجربة دون كلفة مالية — ولا يُقدَّم أبداً بوصفه نموذجاً لغوياً حقيقياً.
+
+```bash
+# تشغيل المثال المحلي ثنائي اللغة مع Qdrant وBM25 وRRF
+PYTHONDONTWRITEBYTECODE=1 python3 examples/rag_pipeline.py
+
+# تشغيل بوابة اختبارات إثبات البناء (Proof-of-Build Checkpoint)
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_rag_checkpoint.py
+```
+
+### توزيع الوقت المقترح (165 دقيقة)
+
+1. **القراءة والقرارات المعمارية (30 دقيقة):** استيعاب المفاضلة بين السياق الطويل مع Prompt Caching وبين RAG الهجين، ومعادلة `RRF`، وأنماط الأعطال الستة.
+2. **البناء والتشغيل في Colab (65 دقيقة):** تنفيذ خلايا [`notebook.ipynb`](notebook.ipynb) لمقارنة `BM25` منفرداً مقابل `Dense` مقابل `RRF` على نصوص عربية وإنجليزية، وتجربة التوليد المهيكَل باستخدام `Pydantic v2`.
+3. **الكسر والتشخيص (35 دقيقة):** حقن استشهاد وهمي (`doc_99`)، واقتباس مبدّل بين مقطعين، ورقم مبدّل (`60` بدلاً من `30`، و`و99.94%` بدلاً من `99.95%`) مع التحقق من عدم إثارة إنذار كاذب عند ذكر `KB-02` داخل نص الادعاء.
+4. **بوابة إثبات البناء (35 دقيقة):** إكمال التحديات في [`assignment.md`](assignment.md) واجتياز حزمة `pytest -v tests/test_rag_checkpoint.py` كاملة.
 
 ---
 
-[⬅️ المحطة السابقة](../07-vector-stores-and-indexing/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-evaluation-datasets-and-regression/README.md)
+## المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية أساسية (مجانية ومفتوحة بالكامل)
+- [Anthropic — Contextual Retrieval in AI Systems](https://www.anthropic.com/research/contextual-retrieval) — مرجع عملي يثبت بالأرقام أثر الترويسات السياقية مع `BM25` + `Embeddings` + `Reranking`.
+- [Qdrant Documentation — Filtering & Hybrid Search](https://qdrant.tech/documentation/search/filtering/) — التوثيق الرسمي لمخزن المتجهات والترشيح الصارم بالبيانات الوصفية.
+- [Elasticsearch Reference — Reciprocal Rank Fusion (RRF)](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion) — الصياغة المرجعية الدقيقة لدمج الرتب التبادلي.
+- [Pydantic v2 — Validation Getting Started](https://pydantic.dev/docs/validation/latest/get-started/) — بناء نماذج التحقق الصارمة للمخرجات المهيكَلة.
+- [OpenAI API — Structured Model Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — فرض مخطط JSON Schema صارم وقت التوليد (`Constrained Decoding`).
+- [Claude Platform Docs — Reduce Hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) — أنماط الاقتباس الحرفي المسبق والامتناع الصريح عند غياب الدليل.
+
+### التقييم وضمان الجودة
+- [Ragas — RAG Evaluation Documentation](https://docs.ragas.io/en/stable/) — قياس الأمانة للسياق (`Faithfulness`) ودقة الاسترجاع.
+- [Promptfoo — Automated LLM Evaluation & Regression](https://www.promptfoo.dev/docs/intro/) — تشغيل اختبارات انحدار تلقائية لخطوط RAG داخل CI.
+- [Evidently AI — Complete Guide to RAG Evaluation](https://www.evidentlyai.com/llm-guide/rag-evaluation) — دليل منظم لقياس الاسترجاع والتوليد معاً.
+
+### مرجع مرئي اختياري (تعمق إضافي خارج وقت المحطة)
+- [freeCodeCamp.org — Production RAG with LangChain & Vector Databases](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN — مدة كاملة `7.6` ساعات؛ راجع فقط فصول الاسترجاع الهجين والتقييم عند الحاجة، وليس مطلوباً مشاهدته كاملاً داخل وقت هذه المحطة)*.
+
+[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التقييم الآلي](../09-evaluation-datasets-and-regression/README.md)

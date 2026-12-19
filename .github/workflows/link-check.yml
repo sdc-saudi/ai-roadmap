@@ -1,0 +1,56 @@
+name: Weekly External Link & YouTube Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      enforce_dup_ratio:
+        description: "Fail if curriculum.yaml URL reuse ratio >= 3.0x"
+        required: false
+        default: "false"
+        type: string
+      enforce_yt_parity:
+        description: "Fail if unit YouTube links are missing from YOUTUBE-PLAYLISTS.md"
+        required: false
+        default: "false"
+        type: string
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install link-checker dependencies
+        run: |
+          uv python install 3.12
+          uv venv .venv --python 3.12
+          uv pip install --python .venv/bin/python pyyaml
+
+      - name: Run external URL, YouTube oEmbed, and duplication checker
+        run: |
+          ARGS="--max-dup-ratio 3.0 --json-out link-audit-report.json"
+          if [ "${{ inputs.enforce_dup_ratio }}" = "true" ]; then
+            ARGS="$ARGS --enforce-dup-ratio"
+          fi
+          if [ "${{ inputs.enforce_yt_parity }}" = "true" ]; then
+            ARGS="$ARGS --enforce-yt-parity"
+          fi
+          .venv/bin/python scripts/check_links.py $ARGS
+
+      - name: Upload link audit JSON report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-audit-report
+          path: link-audit-report.json
+          if-no-files-found: ignore

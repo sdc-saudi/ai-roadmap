@@ -34,3 +34,6 @@ Thumbs.db
 _pages_docs/
 _pages_site/
 _pages_mkdocs.yml
+
+# Local forensic audit workspace (never committed)
+_forensic_audit/

@@ -67,16 +67,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، تتبع التجارب، الاختبارات، وأتمتة نشر النماذج.
+- [DVC Official Docs — Versioning Data and Models](https://doc.dvc.org/example-scenarios/versioning-data-and-models) — التوثيق الرسمي لإدارة إصدارات البيانات والنماذج وربطها بتاريخ Git.
+- [DVC Official Docs — Get Started](https://doc.dvc.org/start) — التوثيق الرسمي لإدارة إصدارات مجموعات البيانات والنماذج الكبيرة.
 
 ### ب) مصادر إضافية مختارة
-- [DVC Documentation — Versioning Data and Models](https://dvc.org/doc/use-cases/versioning-data-and-models) — الدليل العملي لإدارة إصدارات مجموعات البيانات والنماذج مع Git.
 - [Python Docs — `hashlib` Secure Hashes](https://docs.python.org/3/library/hashlib.html) — التوثيق الرسمي لحساب بصمات التشفير `SHA-256` في بايثون.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Elzero Web School — شرح Git وGitHub للمبتدئين](https://www.youtube.com/watch?v=ACOiGZoqC8w) *(عربي)* — *منهجية تتبع التعديلات وإدارة الإصدارات في المشاريع.*
+- [Elzero Web School — Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) *(عربي)* — *إدارة الإصدارات والفروع والتعاون عبر Git وGitHub بالعربية.*
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *إدارة إصدارات مجموعات البيانات وملفات الأوزان الكبيرة.*
 
 ---

@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Tutorials — PyTorch Profiler Recipe](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الطريقة القياسية لتتبع زمن وذاكرة كل عامل داخل `PyTorch`.
+- [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/) — المقارنة المعمارية وقياس الكمون والذاكرة وبناء اختبارات الأداء.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — PyTorch Profiler Recipe](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الطريقة القياسية لتتبع زمن وذاكرة كل عامل داخل `PyTorch`.
 - [Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)](https://arxiv.org/abs/2010.11929) — تحليل المفاضلة بين التحيز الاستقرائي في الشبكات الالتفافية (`CNN`) ومرونة معمارية `Transformer` عبر حجم البيانات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

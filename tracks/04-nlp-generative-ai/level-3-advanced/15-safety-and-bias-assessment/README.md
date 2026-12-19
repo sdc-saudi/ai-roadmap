@@ -68,17 +68,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التعمق في ضبط النماذج اللغوية الكبيرة وتقييم السلامة والالتزام بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيقات الذكاء التوليدي المتقدمة: الضبط الدقيق، الوسائط المتعددة، والسلامة.
+- [NIST — AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار القياسي لقياس التحيز والسلامة ومخاطر أنظمة الذكاء الاصطناعي.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — تقييم الأمان والتحيز ومخاطر المحتوى في النماذج التوليدية.
 
 ### ب) مصادر إضافية مختارة
-- [NIST — AI Risk Management Framework (AI RMF 1.0)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار القياسي لقياس التحيز والسلامة ومخاطر أنظمة الذكاء الاصطناعي.
 - [Perspective API — Safety & Fairness Evaluation Concepts](https://developers.perspectiveapi.com/s/about-the-api) — مبادئ قياس السمية والتحيز في تقييم النماذج اللغوية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *رصد التحيز ومراجعة سلامة المخرجات اللغوية.*
-- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *اختبار مرونة الأنظمة أمام الاستخدام غير المقصود.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية.*
 
 ---
 

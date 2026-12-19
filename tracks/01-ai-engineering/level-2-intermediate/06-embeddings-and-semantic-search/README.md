@@ -64,12 +64,12 @@ $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \math
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — فصل Building Search Applications & Embeddings.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — مفاهيم تقييم الاسترجاع وربط البحث بالاستجابات.
+- [OpenAI — Vector Embeddings Guide](https://developers.openai.com/api/docs/guides/embeddings) — مرجع عملي لاختيار النماذج والأبعاد وتقليل الأبعاد.
+- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — توثيق مفتوح للتمثيلات الدلالية والبحث المتجهي وفهارس HNSW.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Vector Embeddings Guide](https://platform.openai.com/docs/guides/embeddings) — مرجع عملي لاختيار النماذج والأبعاد وتقليل الأبعاد.
 - [MTEB Leaderboard (Hugging Face)](https://huggingface.co/spaces/mteb/leaderboard) — لوحة المقارنة المعيارية العالمية لنماذج التضمين (تشمل معايير العربية).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

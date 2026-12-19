@@ -68,16 +68,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — قياس سلوك الوكلاء في الإنتاج وبناء خطط الاستجابة للحوادث.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تشغيل ومراقبة تطبيقات الذكاء الاصطناعي ومؤشرات الاعتمادية.
+- [Google SRE Book — Managing Incidents](https://sre.google/sre-book/managing-incidents/) — منهجية إدارة الحوادث وتحديد أولويات SEV1/SEV2.
+- [Langfuse — Open-Source Agent Observability Docs](https://langfuse.com/docs) — المراقبة الإنتاجية وتحليل آثار التنفيذ والاستجابة للحوادث.
 
 ### ب) مصادر إضافية مختارة
-- [Google SRE Book — Managing Incidents](https://sre.google/sre-book/managing-incidents/) — منهجية إدارة الحوادث وتحديد أولويات SEV1/SEV2.
-- [Evidently AI — Monitoring LLM Systems](https://www.evidentlyai.com/llm-guide/llm-monitoring) — أهم مؤشرات تتبع جودة واستقرار أنظمة الذكاء التوليدي.
+- [Evidently AI — LLM Evaluation & Monitoring Docs](https://docs.evidentlyai.com/introduction) — التوثيق المفتوح لمراقبة جودة النماذج اللغوية ورصد الانحراف والحوادث الإنتاجية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة السلوك في الإنتاج والاستجابة السريعة للحوادث.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
 - [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *أدوات تشخيص إخفاق الوكلاء وإيقاف المسار عند الطوارئ.*
 
 ---

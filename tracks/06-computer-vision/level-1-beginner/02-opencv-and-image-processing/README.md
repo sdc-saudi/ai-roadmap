@@ -63,13 +63,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — فهم الالتفاف والترشيح البصري عملياً قبل الانتقال للشبكات العصبية.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — أساسيات الالتفاف المكاني وكشف الحواف ومرشحات `Sobel`.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — تمثيل المرشحات والالتفاف كعمليات موترية منظمة.
+- [Stanford CS231n — Convolutional Filters & Edge Intuition](https://cs231n.github.io/convolutional-networks/) — الربط بين مرشحات معالجة الصور الكلاسيكية وطبقات الالتفاف العميقة.
+- [Hugging Face Computer Vision Course](https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome) — دليل عملي مفتوح لمعالجة الصور والمرشحات والتحويلات الهندسية.
 
 ### ب) مصادر إضافية مختارة
 - [OpenCV Docs — Image Processing in OpenCV](https://docs.opencv.org/4.x/d2/d96/tutorial_py_table_of_contents_imgproc.html) — الدليل الرسمي للتنعيم وكشف الحواف والعتبات والعمليات المورفولوجية.
-- [Stanford CS231n — Convolutional Filters & Edge Intuition](https://cs231n.github.io/convolutional-networks/) — الربط بين مرشحات معالجة الصور الكلاسيكية وطبقات الالتفاف العميقة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

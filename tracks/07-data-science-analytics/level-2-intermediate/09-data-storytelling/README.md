@@ -67,18 +67,17 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Data Visualization Society — Nightingale](https://www.datavisualizationsociety.org/) — ممارسات مجتمع تصوير البيانات في الوضوح البصري والسرد القائم على الأدلة.
+- [Financial Times — Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — بناء سرد تحليلي بصري متماسك يربط البيانات بقرارات الأعمال.
 
 ### ب) مصادر إضافية مختارة
-- [Storytelling with Data — Official Blog & Guides](https://www.storytellingwithdata.com/blog) — مقالات وأمثلة عملية في تحويل الرسوم البيانية المزدحمة إلى قصص تنفيذية واضحة.
+- [Financial Times — Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — دليل عملي مفتوح لربط الرسوم البيانية برسالة تنفيذية مقنعة.
 - [Data Visualization Society — Nightingale](https://www.datavisualizationsociety.org/) — ممارسات مجتمع تصوير البيانات في الوضوح البصري والسرد القائم على الأدلة.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *تحويل مخرجات التحليل إلى سرد واضح ومقنع لأصحاب القرار.*
-- [freeCodeCamp.org — Microsoft Power Platform & BI Fundamentals](https://www.youtube.com/watch?v=ZTPcRWK0ytE) *(EN)* — *عرض الرؤى البيانية والتقارير التفاعلية بوضوح تنفيذي.*
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *التحليل الاستكشافي واختبارات A/B وبناء التقارير بلغة Python.*
 
 ---
 

@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التأسيس الشامل لمعالجة اللغات الطبيعية من المتجهات والاحتمالات إلى المحولات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
+- [Hugging Face — How to Generate Text (Greedy, Top-k, Top-p)](https://huggingface.co/blog/how-to-generate) — شرح مرئي ورياضي لاستراتيجيات التوليد وفك التشفير.
+- [LLMs from Scratch — Sebastian Raschka (GitHub)](https://github.com/rasbt/LLMs-from-scratch) — تنفيذ عملي مفتوح المصدر لنماذج اللغة والتوليد التلقائي خطوة بخطوة.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face — How to Generate Text (Greedy, Top-k, Top-p)](https://huggingface.co/blog/how-to-generate) — شرح مرئي ورياضي لاستراتيجيات التوليد وفك التشفير.
 - [Andrej Karpathy — makemore (Bigram to Transformer LM)](https://github.com/karpathy/makemore) — تطبيق تدريجي لبناء النماذج اللغوية من `Bigram` إلى `Transformer`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

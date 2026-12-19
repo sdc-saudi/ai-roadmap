@@ -67,16 +67,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — النظرة الشاملة لربط جمع البيانات والتدريب والنشر والمراقبة في نظام موحد.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — المعمارية الكاملة لمنصات التعلم الآلي في بيئة الإنتاج الواقعية.
+- [Google Cloud — MLOps: Continuous Delivery and Automation Pipelines](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — المرجع القياسي لمستويات نضج MLOps وأتمتة إعادة التدريب والنشر.
+- [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) — تكامل المراقبة والتتبع وبناء منصة تشغيل نماذج متكاملة للإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [Google Cloud — MLOps: Continuous Delivery and Automation Pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — المرجع القياسي لمستويات نضج MLOps وأتمتة إعادة التدريب والنشر.
 - [Prometheus Documentation — Overview & Metrics](https://prometheus.io/docs/introduction/overview/) — مبادئ جمع مؤشرات الأداء والكمون والتنبيه المستمر.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *تصميم منصة MLOps متكاملة من الاستقبال حتى التشغيل والمراقبة.*
+- [freeCodeCamp.org — Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) *(EN)* — *التوسع والاعتمادية وإدارة عناقيد Kubernetes في الإنتاج.*
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *ربط كافة مكونات النشر الآلي والمراقبة وإعادة التدريب.*
 
 ---

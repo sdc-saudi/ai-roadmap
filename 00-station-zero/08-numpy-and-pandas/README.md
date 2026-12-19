@@ -67,18 +67,20 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Kaggle Learn — Pandas & Data Micro-Courses](https://www.kaggle.com/learn) — دروس قصيرة وتفاعلية ممتازة لمكتبة Pandas وتنظيف البيانات.
+### أ) المصادر الأساسية
+- [NumPy — Absolute Basics for Beginners](https://numpy.org/doc/stable/user/absolute_beginners.html) — الدليل الرسمي المفتوح للعمل مع المصفوفات والحوسبة المتجهة في NumPy.
+- [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — المرجع الرسمي المفتوح لتنظيف الجداول والتحليل الجدولي في Pandas.
 
 ### ب) مصادر إضافية مختارة
 - [NumPy Official Quickstart](https://numpy.org/doc/stable/user/quickstart.html) — المرجع السريع لفهم المصفوفات والمحاور (`axis`) وآلية التعميم (`Broadcasting`).
-- [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — جولة عملية رسمية على أهم أوامر اختيار وتجميع البيانات.
 - [Pandas Indexing & Selecting Data (`loc` vs `iloc`)](https://pandas.pydata.org/docs/user_guide/indexing.html) — لفهم الفهرسة السليمة وتفادي `SettingWithCopyWarning`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *دورة عملية في معالجة الجداول والمصفوفات عبر NumPy وPandas.*
 - [Alex The Analyst — Free Data Analyst Bootcamp (24h+)](https://www.youtube.com/watch?v=cnjhHZNJEDk) *(EN)* — *تطبيقات تنظيف البيانات وتحليلها باستخدام Python.*
+- [3Blue1Brown — Essence of Linear Algebra (قائمة تشغيل، 16 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) *(EN)* — *حدس المتجهات والمصفوفات والتحويلات الخطية للذكاء الاصطناعي.*
 
 ---
 

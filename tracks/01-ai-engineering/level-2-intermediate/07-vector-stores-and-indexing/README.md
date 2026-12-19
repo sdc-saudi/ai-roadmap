@@ -68,13 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Retrieval Augmented Generation — DeepLearning.AI](https://www.deeplearning.ai/courses/retrieval-augmented-generation) — وحدات Chunking, Vector Databases, and Indexing.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — شرح بناء مخازن البحث في تطبيقات التوليد.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — تنظيم سياق الإدخال وتمرير أجزاء المستندات.
+- [Pinecone — Chunking Strategies for LLM Applications](https://www.pinecone.io/learn/chunking-strategies/) — مقارنة عملية لأحجام المقاطع وتأثيرها على الاسترجاع.
+- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — التوثيق الرسمي لتصميم قواعد المتجهات والتصفية بالبيانات الوصفية.
 
 ### ب) مصادر إضافية مختارة
-- [Pinecone — Chunking Strategies for LLM Applications](https://www.pinecone.io/learn/chunking-strategies/) — مقارنة عملية لأحجام المقاطع وتأثيرها على الاسترجاع.
-- [Qdrant — Vector Search & Filtering Guide](https://qdrant.tech/documentation/concepts/filtering/) — شرح ممتاز لتفادي فخ التصفية اللاحقة (`Post-filtering`).
+- [Qdrant — Vector Search & Filtering Guide](https://qdrant.tech/documentation/search/filtering/) — شرح ممتاز لتفادي فخ التصفية اللاحقة (`Post-filtering`).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

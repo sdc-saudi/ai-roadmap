@@ -66,13 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Ioffe & Szegedy — Batch Normalization Paper](https://arxiv.org/abs/1502.03167) — الورقة المؤسسة لتطبيع الدفعات وأثره في تسريع تدريب الشبكات العميقة.
+- [Dive into Deep Learning (D2L.ai)](https://d2l.ai/) — تقنيات التنظيم والتطبيع (BatchNorm/LayerNorm/RMSNorm) واستقرار التدريب.
 
 ### ب) مصادر إضافية مختارة
-- [Ioffe & Szegedy — Batch Normalization Paper](https://arxiv.org/abs/1502.03167) — الورقة المؤسسة لتطبيع الدفعات وأثره في تسريع تدريب الشبكات العميقة.
 - [Ba, Kiros & Hinton — Layer Normalization Paper](https://arxiv.org/abs/1607.06450) — عرض تطبيع الطبقة واستقلاليته التامة عن حجم الدفعة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

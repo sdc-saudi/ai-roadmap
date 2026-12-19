@@ -66,16 +66,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — دروس عملية في استهلاك واجهات النماذج اللغوية وإخراج JSON المهيكل.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المبادئ التطبيقية لخطوط المعالجة العصبية والاسترجاع والتقييم.
+- [Anthropic — Structured JSON & Tool Use Patterns](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) — استخدام تعريف الأدوات والمخطط (`Schema`) لضمان موثوقية الإخراج.
+- [OpenAI API — Structured Model Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — استدعاء واجهات النماذج اللغوية وفرض المخرجات المهيكلة الصارمة.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) — الدليل العملي لفرض المخططات الصارمة (`JSON Schema`) في استجابات النماذج.
-- [Anthropic — Structured JSON & Tool Use Patterns](https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview) — استخدام تعريف الأدوات والمخطط (`Schema`) لضمان موثوقية الإخراج.
+- [OpenAI — Structured Outputs Guide](https://developers.openai.com/api/docs/guides/structured-outputs) — الدليل العملي لفرض المخططات الصارمة (`JSON Schema`) في استجابات النماذج.
+- [Anthropic — Structured JSON & Tool Use Patterns](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) — استخدام تعريف الأدوات والمخطط (`Schema`) لضمان موثوقية الإخراج.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *توظيف واجهات النماذج اللغوية لضمان مخرجات JSON منظمة.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمات FastAPI الإنتاجية وتوثيق العقود.*
 - [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *تصميم الاتصالات البرمجية الآمنة وإدارة حدود الاستدعاء.*
 
 ---

@@ -72,12 +72,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — الجمع المعماري بين التصميم الوكيل والضوابط الإنتاجية في منتج متكامل.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيق دورة التطوير الكاملة للأنظمة الوكيلة الموثوقة.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — النظرة الشمولية لبناء أنظمة وكيلة بسيطة وموثوقة وقابلة للتوسع.
+- [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) — تكامل التتبع والحوكمة وبناء منتج وكيل جاهز للإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — النظرة الشمولية لبناء أنظمة وكيلة بسيطة وموثوقة وقابلة للتوسع.
 - [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — دمج واجهة الأدوات والموارد القياسية في المنتج النهائي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

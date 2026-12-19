@@ -70,13 +70,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [The Data Visualisation Catalogue](https://datavizcatalogue.com/) — فهرس مرجعي لاختيار الرسم البياني الأنسب لكل نوع بيانات وسؤال.
+- [Seaborn User Guide & Tutorial](https://seaborn.pydata.org/tutorial.html) — التحليل الاستكشافي البصري وفحص التوزيعات والعلاقات بدقة.
 
 ### ب) مصادر إضافية مختارة
-- [The Data Visualisation Catalogue](https://datavizcatalogue.com/) — فهرس مرجعي لاختيار الرسم البياني الأنسب لكل نوع بيانات وسؤال.
 - [Financial Times Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — تصنيف عملي للرسوم البيانية حسب العلاقة (توزيع، ترتيب، انحراف، ارتباط، تغير زمني).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

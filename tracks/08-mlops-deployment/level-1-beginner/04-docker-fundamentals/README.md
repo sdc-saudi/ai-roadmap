@@ -60,17 +60,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، الاختبارات، التغليف، وتشغيل النماذج في الإنتاج.
+- [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) — الدليل الرسمي لترتيب الطبقات، تقليل الحجم، وتأمين الحاويات.
+- [Docker Learn — Official Container Guides](https://docs.docker.com/learn/) — التوثيق الرسمي لبناء الحاويات متعددة المراحل وعزل خدمات النماذج.
 
 ### ب) مصادر إضافية مختارة
-- [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) — الدليل الرسمي لترتيب الطبقات، تقليل الحجم، وتأمين الحاويات.
 - [Docker Docs — Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/) — شرح تفصيلي لفصل مرحلة البناء عن صورة التشغيل النهائية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Fullstack Yazan — Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) *(عربي)* — *شرح عربي متسلسل لبناء صور Docker وتشغيل الحاويات.*
-- [Technopydia — دورة Docker الكاملة بالعربي](https://www.youtube.com/watch?v=Ja6FgRSLorU) *(عربي)* — *دورة عربية عملية في الحاويات وملفات Dockerfile.*
+- [Programming with Mosh — Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) *(EN)* — *شرح عملي متكامل لصور Docker والحاويات.*
 - [freeCodeCamp.org — Docker Tutorial for Beginners (DevOps Course)](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *أفضل ممارسات بناء الحاويات الخفيفة للتشغيل الإنتاجي.*
 
 ---

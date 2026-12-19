@@ -9,7 +9,7 @@
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
-2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق دفتر Colab وإتمام الواجب الخفيف.
+2. بدّل `[ ]` إلى `[x]` أمام كل محطة أو مشروع بعد قراءة الشرح وتطبيق دفتر Colab وإتمام الواجب العملي.
 3. أضف رابط حلك أو مشروعك بجانب اسم المشروع لتوثيق تقدمك وبناء معرض أعمالك (Portfolio).
 
 ---
@@ -47,7 +47,7 @@
 - [ ] [05. خدمات FastAPI والبرمجة غير المتزامنة — FastAPI & async services](tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/README.md)
 - [ ] [06. التمثيلات الدلالية والبحث الدلالي — Embeddings and semantic search](tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/README.md)
 - [ ] [07. مخازن المتجهات والفهرسة — Vector stores and indexing](tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/README.md)
-- [ ] [08. خطوط التوليد المعزز بالاسترجاع (RAG) والاستشهادات — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
+- [ ] [08. خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
 - [ ] [09. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression](tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression/README.md)
 - [ ] [🏁 **مشروع المستوى:** نظام سؤال وجواب على المستندات مع استشهادات — Document Q&A RAG with citations](tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations/README.md)
 
@@ -181,7 +181,7 @@
 
 ### المستوى المتوسط (Intermediate)
 - [ ] [06. التخطيط والتنسيق (Planning & Orchestration) — Planning and orchestration](tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/README.md)
-- [ ] [07. مفاهيم وخوادم بروتوكول MCP — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
+- [ ] [07. بروتوكول سياق النموذج (MCP): بناء الخوادم الآمنة عبر FastMCP والنقل القياسي — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
 - [ ] [08. الذاكرة والاسترجاع للوكلاء — Memory and retrieval](tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/README.md)
 - [ ] [09. الموافقات البشرية داخل الحلقة (HITL) — Human-in-the-loop approvals](tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/README.md)
 - [ ] [10. حالات اختبار الوكلاء — Agent test cases](tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases/README.md)

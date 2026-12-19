@@ -63,17 +63,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — النهج العملي لفك التجميد التدريجي ومعدلات التعلّم التفاضلية في الرؤية.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — المبادئ النظرية لنقل التعلّم ومتى نجمد أو نعيد الضبط.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — ضبط `requires_grad` ومجموعات معاملات المحسّن في `PyTorch`.
+- [PyTorch Tutorials — Transfer Learning for Computer Vision](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل الرسمي لتجميد وضبط النماذج البصرية المدرّبة مسبقاً.
+- [Hugging Face timm — PyTorch Image Models Docs](https://huggingface.co/docs/timm/index) — المكتبة المفتوحة الرائدة للتعلّم النقلي وضبط مئات نماذج الرؤية المدربة.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — Transfer Learning for Computer Vision](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل الرسمي لتجميد وضبط النماذج البصرية المدرّبة مسبقاً.
 - [Yosinski et al. — How Transferable Are Features in Deep Neural Networks?](https://arxiv.org/abs/1411.1792) — الدراسة الكلاسيكية لقابلية انتقال السمات عبر طبقات الشبكات البصرية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *إعادة توظيف الشبكات المدربة مسبقاً لمهام الرؤية الخاصة.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *استراتيجيات الضبط الدقيق للمستخلصات البصرية.*
 
 ---

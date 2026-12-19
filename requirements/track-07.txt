@@ -1,0 +1,13 @@
+# Track 07 — Data Science & Analytics (DuckDB, Polars, Experimentation & dbt, CPU-safe)
+duckdb>=1.1,<2
+polars>=1.14,<2
+pyarrow>=18.0,<20
+scipy>=1.14,<2
+statsmodels>=0.14,<1
+plotly>=5.24,<7
+seaborn>=0.13,<1
+pandera>=0.20,<1
+sqlglot>=25.24,<27
+dbt-duckdb>=1.9,<2
+streamlit>=1.40,<2
+pytest>=8.0,<9

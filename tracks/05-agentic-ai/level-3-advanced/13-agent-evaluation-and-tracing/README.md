@@ -68,12 +68,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — منهجية تقييم جودة قرارات الوكلاء وتتبع مسارات التنفيذ خطوة بخطوة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — استخدام البيانات الموثقة لتحليل الأعطال وتحسين الأوامر والأدوات.
+- [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لهيكلة `trace_id`، `span_id`، و`parent_span_id`.
+- [Arize Phoenix — Agent Tracing & Evaluation Docs](https://arize.com/docs/phoenix) — تتبع مسارات القرار وتقييم استدعاءات الأدوات بدقة.
 
 ### ب) مصادر إضافية مختارة
 - [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لهيكلة `trace_id`، `span_id`، و`parent_span_id`.
-- [OpenAI Platform — Evaluation Best Practices](https://platform.openai.com/docs/guides/evals) — بناء مقاييس تقييم آلية لتدفقات النماذج.
+- [Arize Phoenix — Open-Source Agent Tracing & Evaluation](https://arize.com/docs/phoenix) — منصة مفتوحة المصدر لتتبع مسارات الوكلاء وتقييم جودة الاستدلال واستدعاء الأدوات.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

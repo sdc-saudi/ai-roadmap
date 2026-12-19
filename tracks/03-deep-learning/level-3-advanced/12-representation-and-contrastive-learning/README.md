@@ -65,13 +65,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Chen et al. — SimCLR: Contrastive Learning of Visual Representations](https://arxiv.org/abs/2002.05709) — المرجع الأساس لتطبيق `NT-Xent / InfoNCE` ودور رأس الإسقاط غير الخطي.
+- [Dive into Deep Learning (D2L.ai)](https://d2l.ai/) — التعلّم ذاتي الإشراف والتمثيلات المتباينة متعددة الوسائط.
 
 ### ب) مصادر إضافية مختارة
-- [Chen et al. — SimCLR: Contrastive Learning of Visual Representations](https://arxiv.org/abs/2002.05709) — المرجع الأساس لتطبيق `NT-Xent / InfoNCE` ودور رأس الإسقاط غير الخطي.
 - [Radford et al. — CLIP: Learning Transferable Visual Models](https://arxiv.org/abs/2103.00020) — تطبيق التعلّم التبايني لمحاذاة النصوص والصور والتصنيف الصفري (`Zero-Shot`).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

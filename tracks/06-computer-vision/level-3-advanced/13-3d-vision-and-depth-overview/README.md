@@ -63,18 +63,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — فهم الانتقال من الصور المسطحة إلى تمثيلات الفضاء والعمق.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — أساسيات التمثيل المكاني والإسقاط في الرؤية الحاسوبية.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التعامل مع الشبكات التي تتوقع خرائط العمق المستمرة.
+- [Middlebury Stereo Vision Evaluation](https://vision.middlebury.edu/stereo/) — المعيار البحثي المرجعي لمقارنة خوارزميات تقدير التفاوت والعمق.
+- [Stanford CS231n — Deep Learning for Computer Vision](https://cs231n.stanford.edu/) — أساسيات الرؤية ثلاثية الأبعاد وتقدير العمق والهندسة الإسقاطية.
 
 ### ب) مصادر إضافية مختارة
 - [OpenCV Docs — Depth Map from Stereo Images](https://docs.opencv.org/4.x/dd/d53/tutorial_py_depthmap.html) — الشرح التطبيقي لحساب التفاوت والعمق من زوج الصور المجسمة.
-- [Middlebury Stereo Vision Evaluation](https://vision.middlebury.edu/stereo/) — المعيار البحثي المرجعي لمقارنة خوارزميات تقدير التفاوت والعمق.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مبادئ الهندسة ثلاثية الأبعاد وتقدير العمق من الصور.*
-- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *معايرة الكاميرا وحساب التباين والبعد المكاني.*
+- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *بناء نموذج بصري لغوي متعدد الوسائط (VLM) من الصفر بـ PyTorch.*
 
 ---
 

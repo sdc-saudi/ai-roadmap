@@ -67,12 +67,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، الاختبارات، التغليف، وتشغيل النماذج في الإنتاج.
+- [Python Packaging User Guide — Packaging Python Projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — الدليل الرسمي لكتابة `pyproject.toml` وبناء حزم بايثون القياسية.
+- [uv — Modern Python Environment & Packaging Docs](https://docs.astral.sh/uv/) — إدارة البيئات الافتراضية وتغليف حزم Python بحتمية عالية للإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [Python Packaging User Guide — Packaging Python Projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/) — الدليل الرسمي لكتابة `pyproject.toml` وبناء حزم بايثون القياسية.
 - [Python Docs — `venv` & `tomllib` Standard Library](https://docs.python.org/3/library/venv.html) — مرجع إنشاء البيئات الافتراضية المعزولة وقراءة ملفات TOML في بايثون 3.12.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

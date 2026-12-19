@@ -74,12 +74,13 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التعمق في ضبط النماذج اللغوية الكبيرة وتقييم السلامة والالتزام بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيقات الذكاء التوليدي المتقدمة: الضبط الدقيق، الوسائط المتعددة، والسلامة.
+- [Anthropic — Reduce Hallucinations & Grounding Guardrails](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) — دليل عملي لفرض الاقتباس الصريح والامتناع وتقليل الهلوسة.
+- [Ragas — RAG Evaluation Framework Docs](https://docs.ragas.io/en/stable/) — اختبار الهلوسة والتحقق من الإسناد الدقيق للمصادر المسترجعة.
 
 ### ب) مصادر إضافية مختارة
-- [DeepLearning.AI — Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) — منهجيات رصد الهلوسة وبناء حزم التقييم المستمر.
-- [Anthropic — Reduce Hallucinations & Grounding Guardrails](https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) — دليل عملي لفرض الاقتباس الصريح والامتناع وتقليل الهلوسة.
+- [Promptfoo — Open-Source LLM Evaluation & Groundedness Checks](https://www.promptfoo.dev/docs/intro/) — بناء اختبارات آلية لكشف الهلوسة والتحقق من الإسناد قبل النشر.
+- [Arize Phoenix — Open-Source LLM Tracing & Evaluation](https://arize.com/docs/phoenix) — تتبع الإجابات وتحليل نسب الالتزام بالمصادر عملياً.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

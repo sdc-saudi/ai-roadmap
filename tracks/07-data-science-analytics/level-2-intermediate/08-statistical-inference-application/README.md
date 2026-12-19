@@ -72,13 +72,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Seeing Theory — Frequentist Inference](https://seeing-theory.brown.edu/frequentist-inference/index.html) — تصور تفاعلي رائع لفترات الثقة واختبارات الفرضيات من جامعة براون.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — تطبيق اختبارات الفرضيات وفترات الثقة وإعادة المعاينة (Bootstrap).
 
 ### ب) مصادر إضافية مختارة
-- [Seeing Theory — Frequentist Inference](https://seeing-theory.brown.edu/frequentist-inference/index.html) — تصور تفاعلي رائع لفترات الثقة واختبارات الفرضيات من جامعة براون.
 - [NIST Engineering Statistics Handbook — Hypothesis Testing](https://www.itl.nist.gov/div898/handbook/prc/section3/prc3.htm) — دليل مرجعي دقيق لاختبارات المقارنة بين العينات وWelch t-test.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

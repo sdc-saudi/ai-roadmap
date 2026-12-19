@@ -64,12 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — تنظيم استدعاءات النماذج المتعددة ضمن خدمات متسلسلة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — بناء واجهات التطبيقات الخلفية للذكاء الاصطناعي.
+- [FastAPI Official Documentation — Concurrency and async / await](https://fastapi.tiangolo.com/async/) — المرجع الأدق لفهم `async def` مقابل `def` في FastAPI.
+- [FastAPI Official Tutorial](https://fastapi.tiangolo.com/tutorial/) — المرجع الرسمي لبناء خدمات ويب غير متزامنة عالية الأداء لـ APIs الذكاء الاصطناعي.
 
 ### ب) مصادر إضافية مختارة
-- [FastAPI Official Documentation — Concurrency and async / await](https://fastapi.tiangolo.com/async/) — المرجع الأدق لفهم `async def` مقابل `def` في FastAPI.
 - [Python `asyncio` Official Documentation](https://docs.python.org/3/library/asyncio-task.html) — مرجع `gather` و`Semaphore` و`wait_for`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

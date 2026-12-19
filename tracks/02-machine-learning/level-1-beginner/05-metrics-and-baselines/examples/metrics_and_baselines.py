@@ -44,18 +44,29 @@ def roc_auc_score(y_true: list[int], y_scores: list[float]) -> float:
 
 
 def pr_auc_score(y_true: list[int], y_scores: list[float]) -> float:
-    """Compute Average Precision (PR-AUC) across ranked scores."""
+    """Compute Average Precision (PR-AUC) with exact tie grouping over unique score thresholds."""
     pos_total = sum(y_true)
     if pos_total == 0:
         return 0.0
     pairs = sorted(zip(y_scores, y_true), key=lambda x: x[0], reverse=True)
     tp = 0
+    fp = 0
+    prev_recall = 0.0
     ap = 0.0
-    for idx, (_, yt) in enumerate(pairs, start=1):
-        if yt == 1:
-            tp += 1
-            ap += tp / idx
-    return round(ap / pos_total, 4)
+    i = 0
+    while i < len(pairs):
+        score = pairs[i][0]
+        while i < len(pairs) and pairs[i][0] == score:
+            if pairs[i][1] == 1:
+                tp += 1
+            else:
+                fp += 1
+            i += 1
+        precision = tp / (tp + fp)
+        recall = tp / pos_total
+        ap += (recall - prev_recall) * precision
+        prev_recall = recall
+    return round(ap, 4)
 
 
 def classification_report(y_true: list[int], y_scores: list[float], threshold: float = 0.5) -> dict[str, float]:
@@ -91,37 +102,76 @@ def regression_report(y_true: list[float], y_pred: list[float]) -> dict[str, flo
     return {"mae": round(mae, 4), "rmse": round(rmse, 4), "mape": round(mape, 4), "r2": round(r2, 4)}
 
 
+def _sigmoid(z: float) -> float:
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+def _fit_logistic(X: list[tuple[float, float]], y: list[int], steps: int = 400, lr: float = 0.25) -> tuple[float, float, float]:
+    w0 = w1 = b = 0.0
+    n = len(X)
+    for _ in range(steps):
+        g0 = g1 = gb = 0.0
+        for (x0, x1), yt in zip(X, y):
+            err = _sigmoid(w0 * x0 + w1 * x1 + b) - yt
+            g0 += err * x0
+            g1 += err * x1
+            gb += err
+        w0 -= lr * (g0 / n)
+        w1 -= lr * (g1 / n)
+        b -= lr * (gb / n)
+    return w0, w1, b
+
+
+def _fit_linear_1d(xs: list[float], ys: list[float]) -> tuple[float, float]:
+    mx, my = statistics.mean(xs), statistics.mean(ys)
+    var_x = sum((x - mx) ** 2 for x in xs) or 1.0
+    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / var_x
+    intercept = my - slope * mx
+    return slope, intercept
+
+
 def main() -> int:
     rng = random.Random(42)
-    # Skewed 10% positive classification scenario
-    y_true = [1 if rng.random() < 0.10 else 0 for _ in range(400)]
-    model_scores = [
-        min(0.99, max(0.01, rng.gauss(0.76, 0.15) if yt == 1 else rng.gauss(0.22, 0.15)))
-        for yt in y_true
+    # Skewed ~12% positive classification scenario with clean train/test split (no y_true peeking)
+    X_all = [(rng.gauss(0.0, 1.0), rng.gauss(0.0, 1.0)) for _ in range(800)]
+    y_all = [
+        1 if rng.random() < _sigmoid(-3.1 + 2.4 * x0 - 2.0 * x1) else 0
+        for x0, x1 in X_all
     ]
-    majority_prob = sum(y_true) / len(y_true)
-    dummy_scores = [majority_prob] * len(y_true)
+    X_train, y_train = X_all[:400], y_all[:400]
+    X_test, y_test = X_all[400:], y_all[400:]
 
-    dummy_m = classification_report(y_true, dummy_scores, threshold=0.5)
-    model_m = classification_report(y_true, model_scores, threshold=0.5)
+    w0, w1, b = _fit_logistic(X_train, y_train)
+    model_scores = [_sigmoid(w0 * x0 + w1 * x1 + b) for x0, x1 in X_test]
+    majority_prob = sum(y_train) / len(y_train)
+    dummy_scores = [majority_prob] * len(y_test)
+    test_pos_rate = round(sum(y_test) / len(y_test), 4)
 
-    # Regression baseline vs model
-    y_reg = [100.0 + 20.0 * rng.gauss(0, 1) for _ in range(150)]
-    dummy_reg = [statistics.mean(y_reg)] * len(y_reg)
-    model_reg = [yt + rng.gauss(0, 4.0) for yt in y_reg]
-    reg_dummy_m = regression_report(y_reg, dummy_reg)
-    reg_model_m = regression_report(y_reg, model_reg)
+    dummy_m = classification_report(y_test, dummy_scores, threshold=0.5)
+    model_m = classification_report(y_test, model_scores, threshold=0.5)
 
-    print("Imbalanced Classification (10% positive):")
+    # Regression baseline vs linear model fitted strictly on train split
+    x_reg = [rng.gauss(0.0, 1.0) for _ in range(300)]
+    y_reg_all = [100.0 + 19.5 * x + rng.gauss(0.0, 4.0) for x in x_reg]
+    x_reg_tr, y_reg_tr = x_reg[:150], y_reg_all[:150]
+    x_reg_te, y_reg_te = x_reg[150:], y_reg_all[150:]
+    slope, intercept = _fit_linear_1d(x_reg_tr, y_reg_tr)
+    dummy_reg = [statistics.mean(y_reg_tr)] * len(y_reg_te)
+    model_reg = [slope * x + intercept for x in x_reg_te]
+    reg_dummy_m = regression_report(y_reg_te, dummy_reg)
+    reg_model_m = regression_report(y_reg_te, model_reg)
+
+    print(f"Imbalanced Classification ({test_pos_rate:.1%} positive on test split):")
     print("  Dummy Majority Baseline :", dummy_m)
     print("  Trained Classifier      :", model_m)
     print("\nRegression Evaluation:")
     print("  Mean Baseline :", reg_dummy_m)
     print("  Trained Model :", reg_model_m)
 
-    assert dummy_m["accuracy"] >= 0.85 and dummy_m["f1"] == 0.0
-    assert model_m["f1"] > 0.70 and model_m["roc_auc"] > 0.90
-    assert reg_dummy_m["r2"] == 0.0 and reg_model_m["r2"] > 0.90
+    assert dummy_m["accuracy"] >= 0.80 and dummy_m["f1"] == 0.0
+    assert dummy_m["pr_auc"] == test_pos_rate
+    assert model_m["f1"] > 0.65 and model_m["roc_auc"] > 0.90 and model_m["pr_auc"] > test_pos_rate * 4
+    assert reg_dummy_m["r2"] <= 0.05 and reg_model_m["r2"] > 0.90
     print("\nAll metrics and baseline comparison checks passed!")
     return 0
 

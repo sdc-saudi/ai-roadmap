@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — وحدات Language Models, Tokens, and Classification.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — شرح الرموز (`Tokens`) وتصميم الرسائل وتأثيرها على السلوك والتكلفة.
+- [OpenAI Tokenizer & Token Counting Guide](https://platform.openai.com/tokenizer) — أداة بصرية تفاعلية لمقارنة تقطيع النصوص العربية والإنجليزية.
+- [Claude Docs — Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — المرجع الرسمي لتصميم الأوامر وإدارة السياق والرموز بدقة.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI Tokenizer & Token Counting Guide](https://platform.openai.com/tokenizer) — أداة بصرية تفاعلية لمقارنة تقطيع النصوص العربية والإنجليزية.
-- [Anthropic — Context Windows & Token Counting](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) — شرح معماري واضح لإدارة السياق والمحادثات الممتدة.
+- [Anthropic — Context Windows & Token Counting](https://platform.claude.com/docs/en/build-with-claude/context-windows) — شرح معماري واضح لإدارة السياق والمحادثات الممتدة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -71,12 +71,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — بناء مهام وكيلة ممتدة زمنياً مع نقاط استئناف مقاومة للأعطال.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تحسين اعتمادية الأنظمة الموزعة وحفظ الحالة الوسيطة.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إدارة حالة المهام الطويلة واستئناف العمل عند الإخفاق.
+- [MCP Official Python SDK (GitHub)](https://github.com/modelcontextprotocol/python-sdk) — بناء أدوات وخوادم MCP وإدارة نقاط الحفظ والتعافي من الأعطال.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إدارة حالة المهام الطويلة واستئناف العمل عند الإخفاق.
 - [Python Docs — sqlite3 Module](https://docs.python.org/3/library/sqlite3.html) — الاستخدام الموثوق لقواعد SQLite المدمجة والمعاملات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

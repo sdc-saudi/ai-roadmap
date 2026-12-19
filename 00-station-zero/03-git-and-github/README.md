@@ -72,17 +72,18 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Pro Git Book (v2)](https://git-scm.com/book/en/v2) — راجع الفصول `1` و`2` و`3` (الأساسيات، الفروع، وحل التعارضات).
+### أ) المصادر الأساسية
+- [Pro Git Book (v2)](https://git-scm.com/book/en/v2) — الكتاب المرجعي المفتوح لإتقان Git وإدارة الفروع والدمج وتاريخ التعديلات.
+- [GitHub Docs — Pull Requests & Collaboration](https://docs.github.com/en/pull-requests) — التوثيق الرسمي لتنظيم المراجعات البرمجية والعمل الجماعي عبر Pull Requests.
 
 ### ب) مصادر إضافية مختارة
-- [GitHub Docs — Collaborating with Pull Requests](https://docs.github.com/en/pull-requests) — الدليل الرسمي لفتح ومراجعة طلبات السحب (Pull Requests).
 - [Learn Git Branching (Interactive)](https://learngitbranching.js.org/) — محاكاة بصرية تفاعلية ممتازة لفهم الفروع والدمج (`merge` و`rebase`).
 - [Conventional Commits Specification](https://www.conventionalcommits.org/) — المعيار المبسط لكتابة رسائل Commit احترافية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Elzero Web School — شرح Git وGitHub للمبتدئين](https://www.youtube.com/watch?v=ACOiGZoqC8w) *(عربي)* — *شرح عربي متسلسل لمفاهيم Git والتعاون عبر GitHub.*
+- [Elzero Web School — Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) *(عربي)* — *إدارة الإصدارات والفروع والتعاون عبر Git وGitHub بالعربية.*
 - [freeCodeCamp.org — Git and GitHub for Beginners (Crash Course)](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN)* — *تطبيق عملي سريع على الفروع والدمج وطلبات السحب.*
 - [freeCodeCamp.org — Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) *(EN)* — *دليل عملي محدّث لإدارة المستودعات وحل التعارضات.*
 

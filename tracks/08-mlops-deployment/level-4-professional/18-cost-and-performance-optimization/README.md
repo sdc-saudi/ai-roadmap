@@ -67,17 +67,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — تحسين الأداء وزمن الاستدلال وتكلفة البنية التحتية في الإنتاج.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تقنيات التكميم وضبط العتاد وتخفيض تكلفة تشغيل النماذج.
+- [Google Cloud Architecture Center — AI & ML Architecture Guides](https://docs.cloud.google.com/architecture/ai-ml) — أدلة معمارية مفتوحة لتحسين الكفاءة والأداء والتكلفة في أنظمة الذكاء الاصطناعي الإنتاجية.
+- [Google Cloud Architecture — MLOps Pipelines & Optimization](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — تحسين الكلفة والأداء واستغلال الموارد في أنظمة الإنتاج.
 
 ### ب) مصادر إضافية مختارة
 - [FinOps Foundation — Cloud & AI Cost Optimization](https://www.finops.org/) — منهجية ربط الأداء الهندسي بتكلفة الوحدة التشغيلية.
-- [Google Cloud Architecture — Best Practices for Implementing ML](https://cloud.google.com/architecture/best-practices-for-implementing-machine-learning-on-google-cloud) — إرشادات موازنة الكمون والتكلفة وحجم الدفعات في التقديم.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *خفض كلفة الاستدلال وحجم الذاكرة مع الحفاظ على سرعة الخدمة.*
-- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تحسين الأداء الإنتاجي باستخدام تكميم النماذج.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

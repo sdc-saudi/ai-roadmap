@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التأسيس الشامل لمعالجة اللغات الطبيعية من المتجهات والاحتمالات إلى المحولات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
+- [Jurafsky & Martin — Vector Semantics and Embeddings (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — الفصل الكامل حول فضاء المتجهات وTF-IDF وWord2Vec وتشابه جيب التمام.
+- [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/) — تمثيل النصوص بالمتجهات الدلالية وبناء التمثيلات اللغوية.
 
 ### ب) مصادر إضافية مختارة
-- [Jurafsky & Martin — Vector Semantics and Embeddings (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — الفصل الكامل حول فضاء المتجهات وTF-IDF وWord2Vec وتشابه جيب التمام.
 - [Hugging Face — Getting Started with Embeddings](https://huggingface.co/blog/getting-started-with-embeddings) — دليل عملي لاستخدام التضمينات النصية وبناء البحث الدلالي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

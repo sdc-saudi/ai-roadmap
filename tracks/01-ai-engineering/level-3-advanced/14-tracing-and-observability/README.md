@@ -62,18 +62,17 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) — تتبع الخطوات وتشخيص أخطاء سلاسل التوليد.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — مراقبة التطبيقات وضبط جودتها.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — تسجيل المخرجات ومراجعة الأعطال.
+- [OpenTelemetry — Traces & Spans Concepts](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لتتبع الأنظمة الموزعة.
+- [Langfuse — Open-Source LLM Observability Docs](https://langfuse.com/docs) — توثيق مفتوح لتتبع الطلبات والمقاطع وتحليل التكلفة والكمون في الإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [OpenTelemetry — Traces & Spans Concepts](https://opentelemetry.io/docs/concepts/signals/traces/) — المعيار المفتوح لتتبع الأنظمة الموزعة.
 - [OpenLLMetry (Traceloop)](https://github.com/traceloop/openllmetry) — تطبيق OpenTelemetry القياسي لأنظمة الذكاء الاصطناعي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تتبع سلسلة الاستدعاءات ومراقبة الأداء والكمون.*
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة جودة المخرجات ورصد الأعطال في الأنظمة الحية.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

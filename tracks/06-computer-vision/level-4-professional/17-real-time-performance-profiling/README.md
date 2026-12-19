@@ -65,17 +65,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — موازنة حجم الدخل والمعمارية مع زمن الاستجابة المستهدف.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — تحليل تكاليف العمليات في الشبكات العصبية البصرية.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — استخدام مؤقّتات القياس الدقيقة وفحص مراحل التشغيل.
+- [PyTorch Profiler Recipe](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الدليل الرسمي لتنميط مراحل المعالج المركزي (`CPU`) والمعالج الرسومي (`GPU`) واكتشاف الاختناقات.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — تحليل اختناقات الأداء وقياس زمن الاستجابة ومعدل الإطارات في الزمن الحقيقي.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Profiler Recipe](https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) — الدليل الرسمي لتنميط مراحل المعالج المركزي (`CPU`) والمعالج الرسومي (`GPU`) واكتشاف الاختناقات.
 - [NVIDIA TensorRT Developer Guide](https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html) — ممارسات قياس الأداء وضبط الكمون في الوقت الحقيقي.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *قياس معدلات الإطارات وتحديد عنق الزجاجة في المعالجة الفورية.*
+- [Stanford Online — CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مقرر ستانفورد المتكامل في الرؤية الحاسوبية وكشف الكائنات ومحولات الرؤية.*
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *تسريع المراحل الثقيلة لتحقيق استدلال زمني مستقر.*
 
 ---

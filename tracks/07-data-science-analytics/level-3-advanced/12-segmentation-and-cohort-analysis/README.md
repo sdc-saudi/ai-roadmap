@@ -67,12 +67,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Amplitude — Mastering Cohort Analysis](https://amplitude.com/blog/cohort-analysis) — دليل تطبيقي متعمق لبناء مصفوفات الاحتفاظ وقراءة منحنيات استقرار المستخدمين.
+- [PostHog — Cohort & Retention Documentation](https://posthog.com/docs/data/cohorts) — توثيق مفتوح لتقسيم العملاء وتحليل الأفواج والاحتفاظ.
 
 ### ب) مصادر إضافية مختارة
 - [Amplitude — Mastering Cohort Analysis](https://amplitude.com/blog/cohort-analysis) — دليل تطبيقي متعمق لبناء مصفوفات الاحتفاظ وقراءة منحنيات استقرار المستخدمين.
-- [Google Analytics — Cohort Analysis Concepts](https://support.google.com/analytics/answer/9079297) — مرجع عملي لتعريف المجموعات الزمنية (`Acquisition Date`) وحساب نسب الاحتفاظ.
+- [PostHog — Cohort & Retention Documentation](https://posthog.com/docs/data/cohorts) — توثيق مفتوح لتصميم الشرائح السلوكية (Cohorts) وقياس الاحتفاظ عبر الزمن.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

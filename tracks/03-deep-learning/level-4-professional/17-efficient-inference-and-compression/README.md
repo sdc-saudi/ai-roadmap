@@ -64,18 +64,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Tutorials — Pruning Tutorial](https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html) — دليل عملي لتقليم الأوزان ومقارنة التشتت المحلّي والعالمي.
+- [PyTorch torchao — Quantization & Compression Docs](https://docs.pytorch.org/ao/stable/index.html) — المرجع الرسمي للتكميم الحديث وضغط النماذج وتسريع الاستدلال.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — Quantization](https://pytorch.org/docs/stable/quantization.html) — المرجع الرسمي لأساليب `PTQ` الديناميكي والثابت و`QAT` في `PyTorch`.
-- [PyTorch Tutorials — Pruning Tutorial](https://pytorch.org/tutorials/intermediate/pruning_tutorial.html) — دليل عملي لتقليم الأوزان ومقارنة التشتت المحلّي والعالمي.
+- [PyTorch torchao — Modern Quantization & Compression Docs](https://docs.pytorch.org/ao/stable/index.html) — المكتبة الرسمية الحديثة من PyTorch للتكميم (INT8/INT4/FP8) وضغط النماذج للإنتاج.
+- [PyTorch Tutorials — Pruning Tutorial](https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html) — دليل عملي لتقليم الأوزان ومقارنة التشتت المحلّي والعالمي.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *كيف يقلص التكميم حجم الشبكة ويسرّع الاستدلال.*
-- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *التكميم بعد التدريب PTQ وقياس أثره على الدقة.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

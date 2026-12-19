@@ -69,13 +69,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Tutorials — Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) — المرجع الرسمي لكتابة حلقة التدريب والاختبار القياسية في `PyTorch`.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — بناء حلقات التدريب وإدارة الدفعات والتحقق في PyTorch.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — Optimizing Model Parameters](https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) — المرجع الرسمي لكتابة حلقة التدريب والاختبار القياسية في `PyTorch`.
-- [PyTorch Tutorials — Datasets & DataLoaders](https://pytorch.org/tutorials/beginner/basics/data_tutorial.html) — آلية تجهيز الدفعات والخلط والتحميل الموازي للبيانات.
+- [PyTorch Tutorials — Datasets & DataLoaders](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html) — آلية تجهيز الدفعات والخلط والتحميل الموازي للبيانات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Vaswani et al. — Attention Is All You Need](https://arxiv.org/abs/1706.03762) — الورقة المؤسسة لمعمارية المحول والانتباه المقيس متعدد الرؤوس.
+- [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/) — مقرر ستانفورد المفتوح لمعمارية المحولات وآلية الانتباه والتنفيذ العملي.
 
 ### ب) مصادر إضافية مختارة
-- [Vaswani et al. — Attention Is All You Need](https://arxiv.org/abs/1706.03762) — الورقة المؤسسة لمعمارية المحول والانتباه المقيس متعدد الرؤوس.
 - [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — شرح مرئي مبسط لتدفق الاستعلام والمفتاح والقيمة داخل كتلة المحوّل.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -69,12 +69,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Google Machine Learning Crash Course — Problem Framing](https://developers.google.com/machine-learning/crash-course) — مبادئ صياغة مسائل تعلّم الآلة واختيار الخصائص وخطوط الأساس.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — الكتاب المرجعي المفتوح لتأطير مسائل تعلّم الآلة والمنهجية الإحصائية.
 
 ### ب) مصادر إضافية مختارة
-- [Google Machine Learning Crash Course — Problem Framing](https://developers.google.com/machine-learning/crash-course) — مبادئ صياغة مسائل تعلّم الآلة واختيار الخصائص وخطوط الأساس.
 - [scikit-learn User Guide — Supervised Learning](https://scikit-learn.org/stable/supervised_learning.html) — خريطة مفصلة لطرق التعلّم الخاضع للإشراف ومتى نستخدم كل فئة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

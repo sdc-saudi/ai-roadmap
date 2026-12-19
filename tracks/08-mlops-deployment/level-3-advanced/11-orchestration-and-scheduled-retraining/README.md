@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — تصميم دورة حياة النماذج وإدارة التحديث المستمر وإعادة التدريب في الإنتاج.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — بناء خطوط البيانات والتدريب المؤتمتة وإدارة التشغيل المستمر للنماذج.
+- [Apache Airflow Documentation — DAGs & TaskFlow](https://airflow.apache.org/docs/) — المرجع القياسي لبناء الرسوم البيانية الموجهة والجدولة وإعادة المحاولة.
+- [Made With ML — MLOps Course (GitHub)](https://github.com/GokuMohandas/mlops-course) — جدولة خطوط إعادة التدريب وتنسيق المهام الآلية في الإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [Apache Airflow Documentation — DAGs & TaskFlow](https://airflow.apache.org/docs/) — المرجع القياسي لبناء الرسوم البيانية الموجهة والجدولة وإعادة المحاولة.
-- [Prefect Documentation — Flows, Tasks & Retries](https://docs.prefect.io/) — تصميم خطوط تنسيق بايثون حديثة مع مراقبة الحالات والمهل الزمنية.
+- [Prefect Documentation — Flows, Tasks & Retries](https://www.prefect.io/docs/v3/get-started) — تصميم خطوط تنسيق بايثون حديثة مع مراقبة الحالات والمهل الزمنية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *جدولة خطوط إعادة التدريب وتنسيق المهام المترابطة.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *بناء خطوط تشغيل آلية تستجيب لتحديثات البيانات.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *نشر وإدارة الحاويات والخدمات السحابية على Kubernetes.*
 
 ---
 

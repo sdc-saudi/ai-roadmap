@@ -67,12 +67,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — استراتيجيات تزويد الوكيل بذاكرة طويلة المدى واسترجاعها انتقائياً.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — الربط بين الاسترجاع الدلالي وسياق الوكيل لتحسين دقة القرارات.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — أساليب تحسين دمج المعلومات المسترجعة في سياق النموذج.
+- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — تصميم الذاكرة طويلة المدى والاسترجاع السياقي للوكلاء.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — أساليب تحسين دمج المعلومات المسترجعة في سياق النموذج.
-- [Qdrant — Payload Filtering & Multi-Tenancy](https://qdrant.tech/documentation/concepts/filtering/) — مبادئ عزل البيانات وتصفيتها حسب المستخدم قبل الترتيب.
+- [Qdrant — Payload Filtering & Multi-Tenancy](https://qdrant.tech/documentation/search/filtering/) — مبادئ عزل البيانات وتصفيتها حسب المستخدم قبل الترتيب.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

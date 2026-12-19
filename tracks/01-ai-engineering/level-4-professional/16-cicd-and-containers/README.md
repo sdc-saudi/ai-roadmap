@@ -59,12 +59,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — نشر خدمات الذكاء الاصطناعي وتكاملها.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — أتمتة اختبارات التحقق في السلاسل البرمجية.
+- [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) — المرجع الرسمي لترتيب الطبقات، Non-root، وتقليل حجم الصور.
+- [Docker Learn — Official Container Guides](https://docs.docker.com/learn/) — التوثيق الرسمي لتغليف الخدمات بالحاويات وتكاملها مع خطوط CI/CD.
 
 ### ب) مصادر إضافية مختارة
-- [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/) — المرجع الرسمي لترتيب الطبقات، Non-root، وتقليل حجم الصور.
-- [GitHub Actions — Building & Testing Python](https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python) — أتمتة اختبارات بايثون عند كل Pull Request.
+- [GitHub Actions — Building & Testing Python](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) — أتمتة اختبارات بايثون عند كل Pull Request.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

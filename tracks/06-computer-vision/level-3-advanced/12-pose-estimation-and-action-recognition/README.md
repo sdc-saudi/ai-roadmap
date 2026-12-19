@@ -62,17 +62,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — فهم التنبؤ بالإحداثيات المكانية (`Keypoint Regression`) في الرؤية.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — استخراج النقاط المفصلية وتحليل التسلسلات الزمنية للأفعال.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — بناء مصنفات التسلسل الزمني وحساب الخسائر المكانية.
+- [Cao et al. — OpenPose: Realtime Multi-Person 2D Pose Estimation](https://arxiv.org/abs/1812.08008) — الورقة المرجعية لربط النقاط المفصلية في الوقت الحقيقي.
+- [Ultralytics — Pose Estimation Docs](https://docs.ultralytics.com/) — تقدير وضعية الجسم وتحليل النقاط المفصلية والحركة.
 
 ### ب) مصادر إضافية مختارة
-- [Cao et al. — OpenPose: Realtime Multi-Person 2D Pose Estimation](https://arxiv.org/abs/1812.08008) — الورقة المرجعية لربط النقاط المفصلية في الوقت الحقيقي.
 - [Google MediaPipe — Pose Landmarker Guide](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) — الدليل التطبيقي لبنية مفاصل الجسم الثلاثة والثلاثين (`33`) على الأجهزة الطرفية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *حساب نقاط المفاصل والزوايا الهندسية لتقدير الوضعية.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *التعرف على الأفعال البشرية عبر تسلسلات الإطارات.*
 
 ---

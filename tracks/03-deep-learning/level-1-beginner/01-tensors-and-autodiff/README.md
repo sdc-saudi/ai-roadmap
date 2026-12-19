@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Documentation — Autograd Mechanics](https://docs.pytorch.org/docs/stable/autograd.html) — المرجع الرسمي لآلية حفظ الرسم البياني والحسابات الخلفية في `PyTorch`.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — التوثيق التطبيقي الرسمي للموترات والاشتقاق التلقائي في PyTorch 2.x.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — Autograd Mechanics](https://pytorch.org/docs/stable/autograd.html) — المرجع الرسمي لآلية حفظ الرسم البياني والحسابات الخلفية في `PyTorch`.
 - [Andrej Karpathy — micrograd](https://github.com/karpathy/micrograd) — أبسط تطبيق عملي لبناء محرك تفاضل تلقائي ديناميكي من الصفر.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

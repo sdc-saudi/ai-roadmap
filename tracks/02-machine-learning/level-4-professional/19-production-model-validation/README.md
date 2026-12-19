@@ -72,17 +72,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — سلسلة متخصصة في التحقق الإنتاجي ومراقبة الانحراف واستدامة النماذج بعد النشر.
-- [Machine Learning Specialization](https://www.deeplearning.ai/specializations/machine-learning) — التأسيس المتكامل لمفاهيم التعلّم الخاضع للإشراف والتقييم.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس تطبيقية في بناء خطوط تعلّم الآلة واختبارها.
+- [Evidently AI — Data Drift & ML Monitoring Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — دليل مفصل لمقاييس PSI وKS وكشف انحراف البيانات والتنبؤات.
+- [Evidently AI — Drift & Production Validation Docs](https://docs.evidentlyai.com/introduction) — توثيق مفتوح للتحقق الإنتاجي ومراقبة الانحراف وبوابات الإطلاق.
 
 ### ب) مصادر إضافية مختارة
-- [Evidently AI — Data Drift & ML Monitoring Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — دليل مفصل لمقاييس PSI وKS وكشف انحراف البيانات والتنبؤات.
-- [Google Cloud — MLOps: Continuous Delivery and Automation Pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — المرجع المعماري لبوابات التحقق المستمر ونماذج Champion/Challenger.
+- [Google Cloud — MLOps: Continuous Delivery and Automation Pipelines](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — المرجع المعماري لبوابات التحقق المستمر ونماذج Champion/Challenger.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *قياس انحراف البيانات والتنبؤات ومقارنة النموذج المرشح بالإنتاجي.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 - [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *اختبارات التحقق قبل الترقية إلى البيئة الحية.*
 
 ---

@@ -69,8 +69,8 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Google — Rules of Machine Learning (End-to-End Best Practices)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية الثلاث والأربعون لبناء أنظمة تعلّم آلة ناضجة من الفكرة إلى المراقبة.
+- [Made With ML — Production ML Systems Guide](https://madewithml.com/) — دليل هندسي مفتوح لربط النمذجة بالتحقق والتشغيل الإنتاجي المتكامل.
 
 ### ب) مصادر إضافية مختارة
 - [Google — Rules of Machine Learning (End-to-End Best Practices)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية الثلاث والأربعون لبناء أنظمة تعلّم آلة ناضجة من الفكرة إلى المراقبة.
@@ -79,7 +79,7 @@ flowchart LR
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *مشروع متكامل يربط تجهيز البيانات والتدريب والتقييم والنشر.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *هندسة نظام تعلّم آلي متكامل من الخام إلى الإنتاج.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 
 ---
 

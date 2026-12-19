@@ -56,7 +56,7 @@ flowchart LR
 | :--- | :--- | :--- |
 | **`RTO`** (Recovery Time Objective) | أقصى زمن مسموح لاستعادة الخدمة بعد العطل | `<= 30` ثانية في التحويل التلقائي |
 | **`RPO`** (Recovery Point Objective) | أقصى فاصل بيانات مفقود قبل آخر نسخ احتياطي | `<= 5` ثوانٍ للنسخ المتزامن |
-| **`Burn Rate > 14.4x`** | استهلاك ميزانية خطأ شهر كامل خلال أقل من ساعتين | إنذار فوري (`PAGE / SEV1`) وتجميد الإطلاقات |
+| **`Burn Rate >= 14.4x`** | استهلاك `2%` من ميزانية أخطاء `30` يوماً خلال ساعة واحدة (نفاد كامل الميزانية خلال `50` ساعة) | إنذار فوري (`PAGE / SEV1`) بشرط تحقق النافذتين (`1h` و`5m`) معاً وتجميد الإطلاقات |
 
 ### أبرز الأخطاء الشائعة في الواقع
 
@@ -70,17 +70,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — استراتيجيات التوافر العالي والتدرج الآمن في نشر وتحديث النماذج.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — اختبار الاعتمادية وبناء بوابات التراجع السريع في أنظمة التعلم الآلي.
+- [Google SRE Book — Embracing Risk & Error Budgets](https://sre.google/sre-book/embracing-risk/) — الأساس الهندسي لميزانية الأخطاء ومعدلات الاحتراق.
+- [Google Cloud Architecture — AI & ML Reliability](https://docs.cloud.google.com/architecture/ai-ml) — هندسة الاعتمادية والتعافي من الكوارث وميزانيات الأخطاء للأنظمة الحيوية.
 
 ### ب) مصادر إضافية مختارة
-- [Google SRE Book — Embracing Risk & Error Budgets](https://sre.google/sre-book/embracing-risk/) — الأساس الهندسي لميزانية الأخطاء ومعدلات الاحتراق.
-- [AWS Well-Architected — Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html) — تصميم التحويل متعدد المناطق وضبط أهداف RTO وRPO.
+- [AWS Well-Architected — Reliability Pillar](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html) — تصميم التحويل متعدد المناطق وضبط أهداف RTO وRPO.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *تطبيق استراتيجيات النشر الآمن والتعافي التلقائي عند الأعطال.*
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *حماية موثوقية الخدمة وتقليص أثر الأعطال عبر الرجوع الآلي.*
+- [freeCodeCamp.org — Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) *(EN)* — *التوسع والاعتمادية وإدارة عناقيد Kubernetes في الإنتاج.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *نشر وإدارة الحاويات والخدمات السحابية على Kubernetes.*
 
 ---
 

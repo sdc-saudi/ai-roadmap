@@ -70,16 +70,16 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — بناء دورة وكيل واحد كاملة مع أدوات محدودة وسقف خطوات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — مفاهيم التخطيط البسيط وتكرار الملاحظة حتى اكتمال المهمة.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — تصميم حلقة الوكيل البسيط ومعايير التوقف الآمن.
+- [OpenAI Agents SDK — Python Docs](https://openai.github.io/openai-agents-python/) — توثيق مفتوح لبناء حلقة وكيل فردي موثوقة ومحدودة الخطوات.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — تصميم حلقة الوكيل البسيط ومعايير التوقف الآمن.
-- [OpenAI Platform — Function Calling Guide](https://platform.openai.com/docs/guides/function-calling) — تحديث سجل الرسائل بملاحظات الأدوات بين الدورات.
+- [OpenAI Platform — Function Calling Guide](https://developers.openai.com/api/docs/guides/function-calling) — تحديث سجل الرسائل بملاحظات الأدوات بين الدورات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — LangChain Crash Course for Beginners](https://www.youtube.com/watch?v=lG7Uxts9SXs) *(EN)* — *بناء وكيل فردي ينفذ دورة التفكير والفعل والملاحظة.*
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *دمج الاسترجاع المعزز مع بروتوكول MCP في الأنظمة الوكيلة.*
 - [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تطبيق عملي لتدفق وكيل واحد بحلقة تحكم واضحة.*
 
 ---

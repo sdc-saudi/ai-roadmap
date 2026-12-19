@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Pipelines and Composite Estimators](https://scikit-learn.org/stable/modules/compose.html) — تصميم خطوط المعالجة المركبة لحماية التدريب والإنتاج.
+- [scikit-learn Official User Guide](https://scikit-learn.org/stable/user_guide.html) — تصميم خطوط تدريب فعّالة وقابلة لإعادة الاستخدام في الإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Pipelines and Composite Estimators](https://scikit-learn.org/stable/modules/compose.html) — تصميم خطوط المعالجة المركبة لحماية التدريب والإنتاج.
 - [Google — Rules of Machine Learning (Rules 32–37: Train-Serving Skew)](https://developers.google.com/machine-learning/guides/rules-of-ml) — القواعد العملية لتفادي اختلاف المعالجة بين التدريب والاستدلال.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

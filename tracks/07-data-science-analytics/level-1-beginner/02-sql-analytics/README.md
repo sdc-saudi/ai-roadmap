@@ -67,16 +67,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [SQLite Official Documentation — Query Language](https://www.sqlite.org/lang.html) — المرجع الرسمي لصياغة الاستعلامات وCTEs والتعبيرات الشرطية في SQLite.
+- [PostgreSQL Official Tutorial](https://www.postgresql.org/docs/current/tutorial.html) — المرجع الرسمي لكتابة استعلامات SQL التحليلية والانضمامات والتجميعات.
 
 ### ب) مصادر إضافية مختارة
-- [SQLite Official Documentation — Query Language](https://www.sqlite.org/lang.html) — المرجع الرسمي لصياغة الاستعلامات وCTEs والتعبيرات الشرطية في SQLite.
 - [SQLBolt — Interactive SQL Lessons](https://sqlbolt.com/) — تمارين عملية تفاعلية لبناء Joins والتجميع والفرز بخطوات متدرجة.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [د. محمد الدسوقي — مقدمة قواعد البيانات وSQL Server](https://www.youtube.com/watch?v=-_wLgK0IKfo) *(عربي)* — *مدخل عربي لتعلّم قواعد البيانات وبناء الاستعلامات.*
+- [د. محمد الدسوقي — Database 1 — سلسلة أساسيات قواعد البيانات الكاملة (40 محاضرة)](https://www.youtube.com/playlist?list=PL37D52B7714788190) *(عربي)* — *تصميم قواعد البيانات العلائقية والجداول والاستعلامات بالعربية.*
 - [د. محمد الدسوقي — عملي أساسيات قواعد البيانات وأوامر SQL](https://www.youtube.com/watch?v=A54KSeCfHjM) *(عربي)* — *تطبيق عملي على إنشاء الجداول واستعلامات SQL.*
 - [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *دورة SQL شاملة للربط والتجميع والتحليل العملي.*
 

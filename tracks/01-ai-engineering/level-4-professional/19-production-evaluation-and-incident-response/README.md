@@ -68,16 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — حلقة التقييم المستمر والتحسين من أخطاء الإنتاج.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تشغيل وصيانة تطبيقات الذكاء الاصطناعي التوليدي.
+- [Google SRE Book — Managing Incidents & Blameless Postmortems](https://sre.google/sre-book/managing-incidents/) — الدليل القياسي لهندسة الاستجابة للحوادث.
+- [Evidently AI — LLM Evaluation Guide](https://www.evidentlyai.com/llm-guide/llm-evaluation) — دليل مفتوح للتقييم الإنتاجي المستمر والاستجابة لحوادث النماذج.
 
 ### ب) مصادر إضافية مختارة
-- [Google SRE Book — Managing Incidents & Blameless Postmortems](https://sre.google/sre-book/managing-incidents/) — الدليل القياسي لهندسة الاستجابة للحوادث.
-- [Evidently AI — Monitoring LLM Systems in Production](https://www.evidentlyai.com/llm-guide/llm-monitoring) — مؤشرات رصد الانحراف وتراجع الجودة المستمر.
+- [Evidently AI — LLM Evaluation & Monitoring Docs](https://docs.evidentlyai.com/introduction) — التوثيق المفتوح لمراقبة جودة النماذج اللغوية ورصد الانحراف والحوادث الإنتاجية.
+- [Langfuse — Open-Source LLM Observability & Tracing Docs](https://langfuse.com/docs) — توثيق مفتوح لتتبع الطلبات وتقييم الأداء الإنتاجي وتحليل الحوادث.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *رصد الحوادث التشغيلية وانحراف الجودة بعد الإطلاق.*
+- [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *أسباب هلوسة النماذج اللغوية وطرق رصدها وتقليلها.*
 - [IBM Technology — Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) *(EN)* — *تشخيص حالات الإخفاق في الأنظمة الإنتاجية ومعالجتها.*
 
 ---

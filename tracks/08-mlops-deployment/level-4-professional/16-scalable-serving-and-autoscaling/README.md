@@ -70,12 +70,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — تحجيم البنية التحتية للتقديم وموازنة الكمون مع القدرة الاستيعابية (Throughput).
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تصميم خدمات الاستدلال عالية التوسع وتقنيات التجميع الدفعي الديناميكي.
+- [Kubernetes — Horizontal Pod Autoscaling (HPA)](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) — المرجع القياسي لمعادلة حساب النسخ ونوافذ الاستقرار.
+- [Kubernetes Official Docs — Learn Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/) — التوسع التلقائي وإدارة الأحمال وتوزيع الحركة لخدمات الاستدلال.
 
 ### ب) مصادر إضافية مختارة
-- [Kubernetes — Horizontal Pod Autoscaling (HPA)](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) — المرجع القياسي لمعادلة حساب النسخ ونوافذ الاستقرار.
 - [Google SRE Book — Handling Overload](https://sre.google/sre-book/handling-overload/) — حماية الخدمات من تراكم الطوابير وانهيار الكمون تحت الذروة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

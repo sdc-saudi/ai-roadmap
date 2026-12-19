@@ -64,17 +64,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — تحليل أخطاء النماذج وكشف تحيّز بيانات التدريب.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — تحليل الأخطاء (`Error Analysis`) وتحسين الأداء على الشرائح الصعبة.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — حقن تشويهات الاختبار وتقييم نماذج الرؤية تحت اضطرابات الإدخال.
+- [Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)](https://arxiv.org/abs/1903.12261) — المعيار المرجعي لاختبارات الضوضاء والإضاءة والتمويه.
+- [Stanford CS231n — Deep Learning for Computer Vision](https://cs231n.stanford.edu/) — تقييم متانة نماذج الرؤية ورصد تحيز مجموعات البيانات البصرية.
 
 ### ب) مصادر إضافية مختارة
-- [Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)](https://arxiv.org/abs/1903.12261) — المعيار المرجعي لاختبارات الضوضاء والإضاءة والتمويه.
 - [Buolamwini & Gebru — Gender Shades: Intersectional Accuracy Disparities](https://proceedings.mlr.press/v81/buolamwini18a.html) — الدراسة المؤسسة لتدقيق فجوات الدقة عبر الشرائح في أنظمة الرؤية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *كشف انحياز بيانات الصور واختبار المتانة أمام الضوضاء والإضاءة.*
+- [Andrej Karpathy — Neural Networks: Zero to Hero (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) *(EN)* — *بناء الشبكات العصبية ونماذج اللغة والتدريب العميق من الصفر برمجياً.*
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *تحليل إخفاقات نماذج الرؤية وتأثير جودة المجموعات.*
 
 ---

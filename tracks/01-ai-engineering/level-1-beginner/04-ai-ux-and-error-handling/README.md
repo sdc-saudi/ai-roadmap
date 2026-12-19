@@ -69,17 +69,16 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — دروس بناء تطبيقات AI موجهة للمستخدم ومعالجة حالات التعثر.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — وحدات التحقق المتسلسل وتصميم أنظمة مساعدة موثوقة.
+- [OpenAI — Streaming Responses & Error Codes](https://developers.openai.com/api/docs/guides/streaming-responses) — المرجع العملي للتعامل مع تدفق الأحداث وأكواد الأخطاء.
+- [Pydantic v2 — Validation & Structured Schemas](https://pydantic.dev/docs/validation/latest/get-started/) — التحقق الصارم من المخرجات ومعالجة الأخطاء في خدمات الذكاء الاصطناعي.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Streaming Responses & Error Codes](https://platform.openai.com/docs/api-reference/streaming) — المرجع العملي للتعامل مع تدفق الأحداث وأكواد الأخطاء.
 - [Martin Fowler — Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — الشرح الهندسي الكلاسيكي لنمط قاطع الدائرة.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *تطوير تطبيقات تفاعلية بالاعتماد على النماذج اللغوية ومعالجة أخطائها.*
-- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *تصميم استجابات واضحة ومعالجة حالات الفشل في الواجهات.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمات FastAPI الإنتاجية وتوثيق العقود.*
 
 ---
 

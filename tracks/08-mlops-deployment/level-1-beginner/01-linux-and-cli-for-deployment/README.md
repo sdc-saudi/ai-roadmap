@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، الاختبارات، التغليف، وتشغيل النماذج في الإنتاج.
+- [MIT — The Missing Semester: Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/) — شرح عملي لأدوات سطر الأوامر، المتغيرات، ورموز الخروج الآمنة.
+- [Made With ML — Production ML Systems](https://madewithml.com/) — الأساس العملي لتشغيل أنظمة تعلّم الآلة وإدارة بيئة Linux وسطر الأوامر.
 
 ### ب) مصادر إضافية مختارة
-- [MIT — The Missing Semester: Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/) — شرح عملي لأدوات سطر الأوامر، المتغيرات، ورموز الخروج الآمنة.
 - [GNU Bash Reference Manual — The Set Builtin](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html) — المرجع الرسمي لخيارات الحماية `-e` و`-u` و`pipefail` في سكربتات التشغيل.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) *(EN)* — *أساسيات نظام Linux وإدارة العمليات والملفات من الطرفية.*
-- [Programming with Mosh — Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) *(EN)* — *تهيئة بيئة الخوادم وأوامر التشغيل القياسية.*
+- [Elzero Web School — Mastering Python — سلسلة تعلّم بايثون الكاملة](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) *(عربي)* — *أساسيات لغة Python وهياكل البيانات وتهيئة بيئة التطوير.*
 
 ---
 

@@ -87,12 +87,12 @@ erDiagram
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [SQLite Official Documentation — Window Functions](https://www.sqlite.org/windowfunctions.html) — المرجع الرسمي لصياغة دوال النوافذ وإطارات الصفوف (`ROWS` مقابل `RANGE`) في SQLite.
+- [SQLite SQL Language Reference](https://www.sqlite.org/lang.html) — استعلامات SQL المتقدمة ودوال النوافذ ونمذجة البيانات التحليلية.
 
 ### ب) مصادر إضافية مختارة
-- [SQLite Official Documentation — Window Functions](https://www.sqlite.org/windowfunctions.html) — المرجع الرسمي لصياغة دوال النوافذ وإطارات الصفوف (`ROWS` مقابل `RANGE`) في SQLite.
 - [Kimball Group — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) — المبادئ القياسية لتصميم جداول الحقائق والأبعاد ونظام SCD Type 2.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

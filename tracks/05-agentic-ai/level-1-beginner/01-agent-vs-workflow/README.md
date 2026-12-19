@@ -68,17 +68,17 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — التمهيد التأسيسي للفرق بين الأنظمة الوكيلة وسير العمل الخطي.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم تطبيقات LLM المنظمة واختيار التعقيد المناسب للمشكلة.
+- [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — مبادئ التحكم في الاعتمادية والتكلفة في الأنظمة الإنتاجية.
+- [Anthropic — Building Effective AI Agents](https://www.anthropic.com/research/building-effective-agents) — المرجع المعماري المفتوح للتمييز بين سير العمل الحتمي والوكلاء المستقلين.
 
 ### ب) مصادر إضافية مختارة
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — المرجع الأهم للبدء بسير العمل البسيط قبل الوكلاء المعقدين.
-- [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — مبادئ التحكم في الاعتمادية والتكلفة في الأنظمة الإنتاجية.
+- [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — مبادئ التحكم في الاعتمادية والتكلفة في الأنظمة الإنتاجية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — What is Agentic RAG?](https://www.youtube.com/watch?v=0z9_MhcYvcY) *(EN)* — *مقارنة واضحة بين سير العمل الثابت والوكيل القادر على التكيف.*
-- [freeCodeCamp.org — LangChain Crash Course for Beginners](https://www.youtube.com/watch?v=lG7Uxts9SXs) *(EN)* — *تطبيق عملي لبناء تدفقات العمل والوكلاء.*
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *دمج الاسترجاع المعزز مع بروتوكول MCP في الأنظمة الوكيلة.*
+- [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *بناء رسوم تدفق الوكلاء وإدارة الحالة والتنسيق المتعدد بـ LangGraph.*
 
 ---
 

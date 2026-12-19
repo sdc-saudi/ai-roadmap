@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — الانتقال من النماذج التقليدية إلى معماريات المحولات (`Transformers`) والتوليد الموثق.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم واجهات النماذج اللغوية وتطبيقات `RAG` وتقييم المخرجات.
+- [Hugging Face NLP Course — How Transformers Work](https://huggingface.co/learn/llm-course/chapter1/3) — شرح عملي لمعمارية Encoder وDecoder وخطوط المعالجة.
+- [Hugging Face LLM Course — Chapter 1](https://huggingface.co/learn/llm-course/chapter1/1) — بناء خطوط المعالجة اللغوية الحديثة باستخدام المحولات.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face NLP Course — How Transformers Work](https://huggingface.co/learn/nlp-course/chapter1/3) — شرح عملي لمعمارية Encoder وDecoder وخطوط المعالجة.
 - [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — الشرح البصري المرجعي لعملية Self-Attention وQ/K/V.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

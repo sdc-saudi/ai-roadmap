@@ -63,13 +63,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)](https://arxiv.org/abs/2203.15556) — الورقة البحثية التي أسست التوازن الأمثل بين حجم النموذج وعدد رموز التدريب.
+- [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/) — قوانين التحجيم والتدريب الموزع على نطاق واسع وإدارة الموارد.
 
 ### ب) مصادر إضافية مختارة
-- [Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)](https://arxiv.org/abs/2203.15556) — الورقة البحثية التي أسست التوازن الأمثل بين حجم النموذج وعدد رموز التدريب.
 - [Rajbhandari et al. — ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) — شرح معمارية تقسيم حالات التدريب في مراحل `ZeRO 1/2/3`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

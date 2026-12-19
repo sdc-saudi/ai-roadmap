@@ -66,13 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Stanford CS231n — Backpropagation & Intuitions](https://cs231n.github.io/optimization-2/) — تحليل تدفق التدرجات عبر البوابات الحسابية وقواعد تبديل المصفوفات.
+- [Deep Learning Book — Goodfellow et al.](https://www.deeplearningbook.org/) — الاشتقاق الرياضي للانتشار العكسي وتدفق التدرجات عبر الطبقات.
 
 ### ب) مصادر إضافية مختارة
-- [Stanford CS231n — Backpropagation & Intuitions](https://cs231n.github.io/optimization-2/) — تحليل تدفق التدرجات عبر البوابات الحسابية وقواعد تبديل المصفوفات.
 - [Andrej Karpathy — Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) — سلسلة تطبيقية متعمقة لبناء الانتشار العكسي في الطبقات والنماذج من الصفر.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -70,16 +70,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — تحليل أنواع الانحراف (Data Drift vs Concept Drift) واستراتيجيات المراقبة المستمرة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — بناء منظومات مراقبة النماذج واختبارات التوزيعات في الإنتاج.
+- [Evidently AI — Data & Prediction Drift Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — شرح عملي لمؤشرات PSI وKS وعتبات الإنذار.
+- [Evidently AI — Data & Model Drift Documentation](https://docs.evidentlyai.com/introduction) — رصد انحراف البيانات والتنبؤات وتوليد تنبيهات المراقبة الإنتاجية.
 
 ### ب) مصادر إضافية مختارة
-- [Evidently AI — Data & Prediction Drift Guide](https://www.evidentlyai.com/ml-in-production/data-drift) — شرح عملي لمؤشرات PSI وKS وعتبات الإنذار.
 - [Google Research — The ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — قائمة فحوصات الجاهزية الإنتاجية ومراقبة البيانات والانحراف.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة انحراف البيانات والنماذج واكتشاف تدهور الجودة مبكراً.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *إعداد لوحات المراقبة والتنبيهات الآلية في الإنتاج.*
 
 ---

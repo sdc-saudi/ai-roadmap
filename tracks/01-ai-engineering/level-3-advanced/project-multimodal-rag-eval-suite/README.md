@@ -5,7 +5,7 @@
 # مشروع المستوى المتقدم — `Multimodal RAG service with eval suite` | خدمة RAG متعددة الوسائط مع حزمة تقييم
 
 > **المسار:** هندسة الذكاء الاصطناعي (`AI Engineering`) · **المستوى:** المتقدم (`Advanced`)  
-> **الشهادة المقترحة بعد الإنجاز:** [Azure AI Apps and Agents Developer (AI-103)](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Azure AI Apps and Agents Developer (AI-103)](https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

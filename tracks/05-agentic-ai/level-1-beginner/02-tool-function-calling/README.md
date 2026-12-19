@@ -70,17 +70,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — شرح نمط Tool Use وإعطاء النماذج قدرة التفاعل مع العالم الخارجي.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — أساسيات ربط النماذج بالدوال البرمجية واستهلاك مخرجاتها.
+- [OpenAI Platform — Function Calling Guide](https://developers.openai.com/api/docs/guides/function-calling) — الدليل الرسمي لتصميم تعريفات الأدوات وحلقة الاستدعاء.
+- [Claude Docs — Tool Use Overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) — التوثيق الرسمي لتصميم عقود استدعاء الأدوات والوظائف بأمان.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI Platform — Function Calling Guide](https://platform.openai.com/docs/guides/function-calling) — الدليل الرسمي لتصميم تعريفات الأدوات وحلقة الاستدعاء.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات تصميم واجهات الأدوات بوضوح وتقليل التباس النموذج.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — What is MCP? Integrate Agents with APIs](https://www.youtube.com/watch?v=eur8dUO9mvE) *(EN)* — *كيف يستدعي الوكيل الأدوات والواجهات الخارجية بدقة.*
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *ربط الدوال البرمجية بالنموذج اللغوي لتنفيذ مهام حقيقية.*
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *طلبات HTTP وتصميم REST APIs وJSON.*
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *بناء خوادم بروتوكول MCP وربط الأدوات بلغة Python.*
 
 ---
 

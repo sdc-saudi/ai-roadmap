@@ -5,7 +5,7 @@
 # مشروع المستوى المتوسط — `A/B testing and KPI analysis` | تحليل اختبارات A/B ومؤشرات الأداء
 
 > **المسار:** علم البيانات والتحليل (`Data Science & Analytics`) · **المستوى:** المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** [Google Data Analytics Professional Certificate](https://grow.google/certificates/data-analytics/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Data Analytics Professional Certificate](https://www.coursera.org/professional-certificates/google-data-analytics) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

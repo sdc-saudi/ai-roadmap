@@ -63,13 +63,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Evaluating and Debugging Generative AI](https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai) — الدورة العملية لتصميم مقاييس التقييم وتتبع تجارب النماذج التوليدية.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المبادئ التطبيقية لخطوط المعالجة العصبية والاسترجاع والتقييم.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم واجهات النماذج اللغوية وتطبيقات `RAG` وتقييم المخرجات.
+- [Ragas — Evaluation Framework for RAG & GenAI](https://docs.ragas.io/en/stable/) — التعريف المرجعي لمقاييس Faithfulness وAnswer Relevance.
+- [Promptfoo — Open-Source LLM Evaluation Docs](https://www.promptfoo.dev/docs/intro/) — تقييم جودة التوليد وبناء مقاييس آلية ومجموعات اختبار قياسية.
 
 ### ب) مصادر إضافية مختارة
-- [Ragas — Evaluation Framework for RAG & GenAI](https://docs.ragas.io/) — التعريف المرجعي لمقاييس Faithfulness وAnswer Relevance.
 - [EleutherAI — lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) — منصة القياس المعياري المفتوحة للنماذج اللغوية الكبيرة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

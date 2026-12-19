@@ -67,8 +67,8 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — تطبيق معارف معالجة اللغة في بناء أنظمة إنتاجية قابلة للتوسع وآمنة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تأمين تطبيقات الذكاء التوليدي وتشغيلها وحوكمتها في بيئة الإنتاج.
+- [Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)](https://huggingface.co/docs/transformers/quantization/overview) — دليل عملي لتقنيات التكميم الحديثة ومقارنة الأداء والذاكرة.
+- [vLLM Official Documentation](https://docs.vllm.ai/en/latest/) — تحسين كفاءة الاستدلال والتكميم وخفض تكلفة التوليد في الإنتاج.
 
 ### ب) مصادر إضافية مختارة
 - [Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)](https://huggingface.co/docs/transformers/quantization/overview) — دليل عملي لتقنيات التكميم الحديثة ومقارنة الأداء والذاكرة.
@@ -77,7 +77,7 @@ flowchart LR
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *ضغط النماذج اللغوية وتقليل استهلاك الذاكرة في الاستدلال.*
-- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تقنيات التكميم بعد التدريب وتوازن السرعة والدقة.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

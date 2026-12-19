@@ -1,0 +1,127 @@
+{
+  "_fixture_notice": "EXPLICIT OFFLINE TEST CASSETTE ONLY — Pre-recorded GroundedRAGResponse JSON payloads for deterministic CI/pytest and no-key Colab demos. NEVER present as a live LLM.",
+  "responses": {
+    "ما هي سياسة تدوير مفاتيح API ومتى تُلغى تلقائياً؟": {
+      "answer": "وفقاً لوثيقة سياسة أمن مفاتيح API [KB-02]، يجب تدوير مفاتيح API كل 30 يوماً وتُلغى المفاتيح غير المستخدمة تلقائياً بعد 14 يوماً.",
+      "claims": [
+        {
+          "statement": "بحسب المقطع KB-02، يجب تدوير مفاتيح API كل 30 يوماً وتُلغى المفاتيح غير المستخدمة تلقائياً بعد 14 يوماً.",
+          "chunk_id": "KB-02",
+          "verbatim_quote": "يجب تدوير مفاتيح API كل 30 يوماً وتُلغى المفاتيح غير المستخدمة تلقائياً بعد 14 يوماً."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "كيف أجمد حسابي مؤقتاً دون فقدان البيانات؟": {
+      "answer": "يمكن إيقاف الاشتراك مؤقتاً لمدة تصل إلى 60 يوماً دون فقدان البيانات وفق دليل الاشتراكات والفوترة [KB-03].",
+      "claims": [
+        {
+          "statement": "يمكن للعميل إيقاف الاشتراك مؤقتاً لمدة تصل إلى 60 يوماً دون فقدان بياناته.",
+          "chunk_id": "KB-03",
+          "verbatim_quote": "يمكن للعميل إيقاف الاشتراك مؤقتاً لمدة تصل إلى 60 يوماً دون فقدان بياناته."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "ما معنى الخطأ ERR_409 وما حد الطلبات للخطأ ERR_429؟": {
+      "answer": "يشير الرمز ERR_409 إلى مفتاح API منتهي الصلاحية أو ملغى، بينما يشير ERR_429 إلى تجاوز حد 120 طلباً في الدقيقة [KB-07].",
+      "claims": [
+        {
+          "statement": "بحسب KB-07، يشير الرمز ERR_409 إلى مفتاح منتهي الصلاحية أو ملغى ويشير ERR_429 إلى تجاوز حد 120 طلباً في الدقيقة.",
+          "chunk_id": "KB-07",
+          "verbatim_quote": "يشير الرمز ERR_409 إلى محاولة استخدام مفتاح API منتهي الصلاحية أو ملغى، بينما يشير ERR_429 إلى تجاوز حد 120 طلباً في الدقيقة."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "ما نسبة التوافر الشهري وزمن الاستجابة لحوادث P1؟": {
+      "answer": "تلتزم المنصة بنسبة توافر شهري 99.95% وزمن استجابة أقصى 15 دقيقة لحوادث الأولوية الحرجة P1 [KB-05].",
+      "claims": [
+        {
+          "statement": "تلتزم المنصة بنسبة توافر شهري 99.95% وزمن استجابة أقصى 15 دقيقة لحوادث P1.",
+          "chunk_id": "KB-05",
+          "verbatim_quote": "تلتزم المنصة بنسبة توافر شهري تبلغ 99.95% وزمن استجابة أقصى قدره 15 دقيقة لحوادث الأولوية الحرجة P1."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "ما سياسة النسخ الاحتياطي لقواعد PostgreSQL؟": {
+      "answer": "تُنفّذ عمليات النسخ الاحتياطي المشفر لقاعدة PostgreSQL كل 6 ساعات مع اختبار استعادة أسبوعي وهدف RPO يبلغ 15 دقيقة [KB-04].",
+      "claims": [
+        {
+          "statement": "تُنفّذ عمليات النسخ الاحتياطي لقاعدة PostgreSQL كل 6 ساعات بهدف RPO يبلغ 15 دقيقة.",
+          "chunk_id": "KB-04",
+          "verbatim_quote": "تُنفّذ عمليات النسخ الاحتياطي المشفر لقاعدة PostgreSQL كل 6 ساعات مع اختبار استعادة أسبوعي وهدف RPO يبلغ 15 دقيقة."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "من يحق له الوصول إلى تقارير التدقيق المالي؟": {
+      "answer": "الوصول إلى تقارير التدقيق المالي مقصور على دور finance_auditor فقط مع حفظ السجلات لمدة 365 يوماً [KB-08].",
+      "claims": [
+        {
+          "statement": "يُقصر الوصول إلى تقارير التدقيق المالي على دور finance_auditor مع حفظ سجلات التدقيق لمدة 365 يوماً.",
+          "chunk_id": "KB-08",
+          "verbatim_quote": "يُقصر الوصول إلى تقارير التدقيق المالي على دور finance_auditor فقط مع الاحتفاظ بسجلات التدقيق لمدة 365 يوماً."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    }
+  },
+  "adversarial_payloads": {
+    "fabricated_doc_99": {
+      "answer": "يجب تدوير مفاتيح API كل 30 يوماً [doc_99].",
+      "claims": [
+        {
+          "statement": "يجب تدوير مفاتيح API كل 30 يوماً.",
+          "chunk_id": "doc_99",
+          "verbatim_quote": "يجب تدوير مفاتيح API كل 30 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "numeric_drift_90_days": {
+      "answer": "يجب تدوير مفاتيح API كل 90 يوماً [KB-02].",
+      "claims": [
+        {
+          "statement": "يجب تدوير مفاتيح API كل 90 يوماً.",
+          "chunk_id": "KB-02",
+          "verbatim_quote": "يجب تدوير مفاتيح API كل 30 يوماً"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "arabic_attached_percentage_drift": {
+      "answer": "تبلغ نسبة التوافر الشهري و99.94% لحوادث P1 [KB-05].",
+      "claims": [
+        {
+          "statement": "تلتزم المنصة بنسبة توافر و99.94% وزمن استجابة 15 دقيقة.",
+          "chunk_id": "KB-05",
+          "verbatim_quote": "تلتزم المنصة بنسبة توافر شهري تبلغ 99.95% وزمن استجابة أقصى قدره 15 دقيقة"
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    },
+    "quote_swap_mismatch": {
+      "answer": "يمكن إيقاف الاشتراك لمدة 60 يوماً [KB-02].",
+      "claims": [
+        {
+          "statement": "يمكن إيقاف الاشتراك مؤقتاً لمدة 60 يوماً.",
+          "chunk_id": "KB-02",
+          "verbatim_quote": "يمكن للعميل إيقاف الاشتراك مؤقتاً لمدة تصل إلى 60 يوماً دون فقدان بياناته."
+        }
+      ],
+      "abstained": false,
+      "abstention_reason": null
+    }
+  }
+}

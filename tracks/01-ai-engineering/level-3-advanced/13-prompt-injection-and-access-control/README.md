@@ -60,13 +60,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) — مبادئ عزل التعليمات باستخدام الفواصل (`Delimiters`).
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — فصل أمان تطبيقات الذكاء التوليدي.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — فحص المدخلات والمخرجات في الأنظمة الإنتاجية.
+- [OWASP Top 10 for LLM Applications — LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف الرسمي لهجمات الحقن المباشر وغير المباشر وطرق الوقاية.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — المرجع العالمي لحماية تطبيقات النماذج اللغوية من حقن الأوامر والتسريب.
 
 ### ب) مصادر إضافية مختارة
-- [OWASP Top 10 for LLM Applications — LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف الرسمي لهجمات الحقن المباشر وغير المباشر وطرق الوقاية.
 - [Simon Willison — Prompt Injection & Dual LLM Pattern](https://simonwillison.net/series/prompt-injection/) — تحليلات عملية عميقة لمحدودية الحماية النصية وأهمية العزل المعماري.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

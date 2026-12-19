@@ -63,17 +63,16 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Tutorials — Transfer Learning for Computer Vision](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل العملي الرسمي للمقارنة بين تجميد الطبقات والضبط الدقيق.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — التعلّم النقلي وضبط النماذج المدربة مسبقاً بكفاءة.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — Transfer Learning for Computer Vision](https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html) — الدليل العملي الرسمي للمقارنة بين تجميد الطبقات والضبط الدقيق.
 - [Stanford CS231n — Transfer Learning Notes](https://cs231n.github.io/transfer-learning/) — جدول المواقف الأربعة لتحديد استراتيجية التجميد حسب الحجم والتشابه.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *تطبيق نقل التعلّم وتجميد الأوزان على بيانات محدودة.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *استراتيجيات التكييف وإعادة تدريب الطبقات العليا.*
 
 ---

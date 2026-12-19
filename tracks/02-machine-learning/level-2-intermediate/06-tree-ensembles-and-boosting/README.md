@@ -71,12 +71,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html) — التوثيق الرسمي لطرق Bagging وRandom Forest وGradient Boosting.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — شرح الأشجار والغابات العشوائية وتعزيز التدرج (GBDT) بعمق عملي.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Ensemble Methods](https://scikit-learn.org/stable/modules/ensemble.html) — التوثيق الرسمي لطرق Bagging وRandom Forest وGradient Boosting.
 - [XGBoost Documentation — Introduction to Boosted Trees](https://xgboost.readthedocs.io/en/stable/tutorials/model.html) — الشرح الرياضي الواضح لأشجار التعزيز التدرجي ودالة الهدف.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

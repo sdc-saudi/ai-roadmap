@@ -69,12 +69,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — تحسين تكلفة الوكلاء وتقليل زمن الاستجابة عبر اختيار النماذج والميزانيات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — إدارة القيود الإنتاجية للذكاء الاصطناعي التوليدي.
+- [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — إدارة زمن الاستجابة وحدود الرموز في الأنظمة الحية.
+- [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) — معيار قياس استهلاك الرموز والتكلفة والكمون في الأنظمة الوكيلة.
 
 ### ب) مصادر إضافية مختارة
 - [FinOps Foundation — AI Cost Management](https://www.finops.org/) — مبادئ ضبط الإنفاق السحابي وتشغيل النماذج بكفاءة.
-- [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — إدارة زمن الاستجابة وحدود الرموز في الأنظمة الحية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

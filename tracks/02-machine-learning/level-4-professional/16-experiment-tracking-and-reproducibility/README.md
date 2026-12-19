@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Controlling Randomness](https://scikit-learn.org/stable/common_pitfalls.html#randomness) — ممارسات تثبيت البذرة العشوائية وتجنب تباين التجارب.
+- [MLflow Official Docs — ML Experiment Tracking](https://mlflow.org/docs/latest/ml/tracking/) — التوثيق الرسمي لتتبع التجارب وحفظ المعاملات والمخرجات القابلة للتكرار.
 
 ### ب) مصادر إضافية مختارة
-- [MLflow Documentation — Tracking Concepts](https://mlflow.org/docs/latest/tracking.html) — المفاهيم القياسية لتتبع التجارب والنماذج والوسائط في الصناعة.
+- [MLflow Documentation — Tracking Concepts](https://mlflow.org/docs/latest/ml/tracking/) — المفاهيم القياسية لتتبع التجارب والنماذج والوسائط في الصناعة.
 - [scikit-learn — Controlling Randomness](https://scikit-learn.org/stable/common_pitfalls.html#randomness) — ممارسات تثبيت البذرة العشوائية وتجنب تباين التجارب.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تتبع التجارب والمعاملات والنتائج لضمان قابلية التكرار.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *ممارسات توثيق الإصدارات وتكرار التدريب في الإنتاج.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 
 ---
 

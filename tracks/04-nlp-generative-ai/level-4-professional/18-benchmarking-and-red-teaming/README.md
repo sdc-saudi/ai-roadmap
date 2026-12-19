@@ -69,12 +69,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — تطبيق معارف معالجة اللغة في بناء أنظمة إنتاجية قابلة للتوسع وآمنة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تأمين تطبيقات الذكاء التوليدي وتشغيلها وحوكمتها في بيئة الإنتاج.
+- [OWASP — Top 10 for Large Language Model Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — القائمة المرجعية العالمية لأخطر ثغرات تطبيقات النماذج اللغوية (`LLM`) وطرق التخفيف.
+- [Promptfoo — Open-Source LLM Red-Teaming & Evals](https://www.promptfoo.dev/docs/intro/) — اختبار الاختراق اللغوي (Red-Teaming) وبوابات الأمان المؤتمتة.
 
 ### ب) مصادر إضافية مختارة
-- [OWASP — Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — القائمة المرجعية العالمية لأخطر ثغرات تطبيقات النماذج اللغوية (`LLM`) وطرق التخفيف.
 - [NIST — Adversarial Machine Learning Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) — التصنيف القياسي لهجمات الذكاء الاصطناعي التوليدي واختبارات الاختراق.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

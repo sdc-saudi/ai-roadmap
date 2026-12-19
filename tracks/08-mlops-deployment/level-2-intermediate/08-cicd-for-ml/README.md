@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، تتبع التجارب، الاختبارات، وأتمتة نشر النماذج.
+- [GitHub Actions Docs — Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) — المرجع الرسمي لتصميم سير العمل والمهام وبوابات البيئة في GitHub.
+- [Made With ML — MLOps Course (GitHub)](https://github.com/GokuMohandas/mlops-course) — أتمتة خطوط الاختبار والتكامل والنشر المستمر (CI/CD) لنماذج ML.
 
 ### ب) مصادر إضافية مختارة
-- [GitHub Actions Docs — Understanding GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions) — المرجع الرسمي لتصميم سير العمل والمهام وبوابات البيئة في GitHub.
 - [CML — Continuous Machine Learning Documentation](https://cml.dev/doc) — منهجية أتمتة تقييم النماذج وتقارير المقاييس داخل طلبات الدمج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -69,17 +69,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — دروس نماذج الرؤية والوسائط المتعددة.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — تغذية السياق المنظم عبر واجهات النماذج.
+- [OpenAI — Vision & Multimodal Images Guide](https://developers.openai.com/api/docs/guides/images-vision) — شرح أنماط `detail` وتكلفة الصور وحمولات Base64.
+- [OpenAI API — Structured Model Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — دمج المدخلات متعددة الوسائط مع مخرجات مهيكلة موثوقة.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Vision & Multimodal Images Guide](https://platform.openai.com/docs/guides/images) — شرح أنماط `detail` وتكلفة الصور وحمولات Base64.
 - [MDN — MIME Types & Magic Numbers Reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types) — مرجع أنواع الملفات والتحقق منها.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *معمارية النماذج متعددة الوسائط ودمج النص مع الصورة.*
-- [Andrej Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) *(EN)* — *قدرات المعالجة متعددة الوسائط في الأنظمة الحديثة.*
 
 ---
 
