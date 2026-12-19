@@ -67,18 +67,18 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Documentation — torch.optim](https://docs.pytorch.org/docs/stable/optim.html) — الدليل الرسمي لمعاملات `SGD` و`Momentum` و`AdamW` وجدولات التعلّم.
+- [Deep Learning Book — Goodfellow et al.](https://www.deeplearningbook.org/) — المرجع الأكاديمي المفتوح لدوال الخسارة وخوارزميات التحسين.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — torch.optim](https://pytorch.org/docs/stable/optim.html) — الدليل الرسمي لمعاملات `SGD` و`Momentum` و`AdamW` وجدولات التعلّم.
 - [Loshchilov & Hutter — Decoupled Weight Decay Regularization (AdamW)](https://arxiv.org/abs/1711.05101) — الورقة البحثية التي أوضحت تفوق `AdamW` على `Adam + L2`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [3Blue1Brown — Gradient Descent (Ch. 2)](https://www.youtube.com/watch?v=IHZwWFHWa-w) *(EN)* — *كيف تهبط الخوارزمية على سطح دالة الخسارة نحو الحل الأمثل.*
 - [StatQuest — Entropy for Data Science](https://www.youtube.com/watch?v=YtebGVx-Fxw) *(EN)* — *فهم دالة الإنتروبيا والخسارة المتقاطعة Cross-Entropy.*
+- [3Blue1Brown — Essence of Calculus (قائمة تشغيل، 12 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) *(EN)* — *حدس الاشتقاق والتدرجات والتحسين الرياضي في التعلّم العميق.*
 
 ---
 

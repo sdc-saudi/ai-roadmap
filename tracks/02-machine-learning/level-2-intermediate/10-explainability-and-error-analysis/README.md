@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Christoph Molnar — Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) — الكتاب المرجعي المفتوح لتفسير النماذج وأهمية التبديل وSHAP.
+- [Stanford CS229 — Machine Learning Course Notes](https://cs229.stanford.edu/) — تحليل الأخطاء وتشخيص الأداء وبناء مقارنة منهجية بين النماذج.
 
 ### ب) مصادر إضافية مختارة
-- [Christoph Molnar — Interpretable Machine Learning](https://christophm.github.io/interpretable-ml-book/) — الكتاب المرجعي المفتوح لتفسير النماذج وأهمية التبديل وSHAP.
 - [scikit-learn — Permutation Feature Importance](https://scikit-learn.org/stable/modules/permutation_importance.html) — التفاصيل المنهجية لأهمية التبديل وتحذيرات الخصائص المرتبطة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

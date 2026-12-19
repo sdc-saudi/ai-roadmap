@@ -73,8 +73,8 @@ sequenceDiagram
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — أساسيات ربط الوكلاء بمصادر البيانات والأدوات عبر بروتوكولات موحدة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم خدمات الذكاء الاصطناعي القابلة للتوسع وفصل الأدوات عن النموذج.
+- [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specification) — المرجع الرسمي لهيكل رسائل JSON-RPC وأكواد الأخطاء.
+- [Model Context Protocol (MCP) — Official Specification](https://modelcontextprotocol.io/specification) — المواصفة القياسية الرسمية لبروتوكول MCP وربط الخوادم والأدوات.
 
 ### ب) مصادر إضافية مختارة
 - [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — المواصفة الرسمية لبروتوكول MCP وأدوار Tools وResources.
@@ -82,9 +82,9 @@ sequenceDiagram
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — What is MCP? Integrate Agents with APIs](https://www.youtube.com/watch?v=eur8dUO9mvE) *(EN)* — *مقدمة مرئية لبروتوكول Model Context Protocol وربطه بالأنظمة.*
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *دمج الاسترجاع المعزز مع بروتوكول MCP في الأنظمة الوكيلة.*
 - [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *دورة تطبيقية لبناء خوادم وعملاء MCP بلغة Python.*
-- [Elastic — How Model Context Protocol Works with RAG](https://www.youtube.com/watch?v=twlL3szE38s) *(EN)* — *تكامل بروتوكول MCP مع استرجاع البيانات والمستندات.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
 
 ---
 

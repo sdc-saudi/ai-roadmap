@@ -65,18 +65,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — تغليف نماذج الرؤية ونشرها ضمن تطبيقات قابلة للاستخدام.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — هيكلة أنظمة الرؤية الإنتاجية ومراقبة جودتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — تحسين مسار الاستدلال الكامل واختبار المكونات.
+- [Google — Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) — الدليل الهندسي لبناء ومراقبة أنظمة الذكاء الاصطناعي الإنتاجية.
+- [Hugging Face timm — PyTorch Image Models Docs](https://huggingface.co/docs/timm/index) — تكامل خط الرؤية الإنتاجي من التحميل والتدريب حتى النشر والمراقبة.
 
 ### ب) مصادر إضافية مختارة
-- [Google — Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml) — الدليل الهندسي لبناء ومراقبة أنظمة الذكاء الاصطناعي الإنتاجية.
 - [ONNX Runtime — Python Deployment Guide](https://onnxruntime.ai/docs/get-started/with-python.html) — تشغيل نماذج الرؤية بكفاءة عالية عبر المنصات الإنتاجية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *تصميم منظومة رؤية متكاملة تجمع الدقة والسرعة والسلامة.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *ربط خط الرؤية الحاسوبية بمؤشرات المراقبة والتشغيل الإنتاجي.*
+- [freeCodeCamp.org — Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *بناء الحاويات وتشغيل الخدمات المعزولة بـ Docker.*
 
 ---
 

@@ -65,18 +65,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — اختيار النماذج السريعة الخفيفة (`ConvNeXt-Tiny / MobileNet`) للبيئات المحدودة.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — فهم معماريات `MobileNet` و`Depthwise Separable Convolutions`.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — تكميم النماذج وتصديرها للاستدلال الطرفي السريع.
+- [Howard et al. — MobileNets: Efficient CNNs for Mobile Vision](https://arxiv.org/abs/1704.04861) — الورقة المؤسسة للالتفاف العمقي القابل للفصل وتقليص `MACs`.
+- [PyTorch torchao — Quantization & Edge Optimization](https://docs.pytorch.org/ao/stable/index.html) — التوثيق الرسمي لتكميم وضغط نماذج الرؤية للنشر على الأجهزة الطرفية.
 
 ### ب) مصادر إضافية مختارة
 - [Howard et al. — MobileNets: Efficient CNNs for Mobile Vision](https://arxiv.org/abs/1704.04861) — الورقة المؤسسة للالتفاف العمقي القابل للفصل وتقليص `MACs`.
-- [PyTorch Documentation — Quantization](https://pytorch.org/docs/stable/quantization.html) — المرجع الرسمي لأنماط التكميم (`Dynamic`، `Static PTQ`، `QAT`) في `PyTorch`.
+- [PyTorch torchao — Modern Quantization & Compression Docs](https://docs.pytorch.org/ao/stable/index.html) — المكتبة الرسمية الحديثة من PyTorch للتكميم (INT8/INT4/FP8) وضغط النماذج للإنتاج.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *ضغط الشبكات البصرية وتكميمها للعمل على الأجهزة الطرفية.*
-- [Standarity — What is Post-Training Quantization?](https://www.youtube.com/watch?v=vBJlhIxMO3Y) *(EN)* — *تقليل زمن الاستدلال وحجم النموذج عبر INT8.*
 
 ---
 

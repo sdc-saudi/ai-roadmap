@@ -63,13 +63,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Tutorials — Build the Neural Network](https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html) — شرح عملي لبناء الوحدات والطبقات الخطية ودوال التفعيل في `PyTorch`.
+- [Dive into Deep Learning (D2L.ai)](https://d2l.ai/) — كتاب تفاعلي مفتوح المصدر لأساسيات الشبكات العصبية وتهيئة الأوزان.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — Build the Neural Network](https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html) — شرح عملي لبناء الوحدات والطبقات الخطية ودوال التفعيل في `PyTorch`.
 - [Stanford CS231n — Neural Networks Part 1](https://cs231n.github.io/neural-networks-1/) — تحليل رياضي وهندسي لدوال التفعيل وتهيئة الأوزان ومشكلة تشبع التدرج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

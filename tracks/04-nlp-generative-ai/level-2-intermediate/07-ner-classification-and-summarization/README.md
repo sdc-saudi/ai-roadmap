@@ -70,11 +70,11 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — الانتقال من النماذج التقليدية إلى معماريات المحولات (`Transformers`) والتوليد الموثق.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم واجهات النماذج اللغوية وتطبيقات `RAG` وتقييم المخرجات.
+- [Hugging Face NLP Course — Token Classification (NER)](https://huggingface.co/learn/llm-course/chapter7/2) — تطبيق ترميز `BIO` ومعالجة تجزئة الكلمات الفرعية في `NER`.
+- [Speech and Language Processing (SLP3) — Jurafsky & Martin](https://web.stanford.edu/~jurafsky/slp3/) — استخلاص الكيانات وتصنيف النصوص والتلخيص الآلي.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face NLP Course — Token Classification (NER)](https://huggingface.co/learn/nlp-course/chapter7/2) — تطبيق ترميز `BIO` ومعالجة تجزئة الكلمات الفرعية في `NER`.
+- [Hugging Face NLP Course — Token Classification (NER)](https://huggingface.co/learn/llm-course/chapter7/2) — تطبيق ترميز `BIO` ومعالجة تجزئة الكلمات الفرعية في `NER`.
 - [Jurafsky & Martin — Sequence Labeling for NER (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — الأساس النظري لوسم التسلسلات واستخراج الكيانات المسماة.
 
 

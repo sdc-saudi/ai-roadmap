@@ -63,18 +63,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — بناء أول مصنّف صور عملي وتفسير مصفوفات التنبؤ والاحتمالات.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — أساسيات `Softmax` وخسارة `Cross-Entropy` والتنظيم.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — هيكلة دفعات التدريب وكتابة حلقة تدريب المصنف.
+- [Stanford CS231n — Image Classification Pipeline](https://cs231n.github.io/classification/) — الشرح الكلاسيكي لتصنيف الصور والمصنفات الخطية ودالة `Softmax`.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — بناء وتدريب مصنفات الصور الحديثة باستخدام PyTorch وTorchVision.
 
 ### ب) مصادر إضافية مختارة
-- [Stanford CS231n — Image Classification Pipeline](https://cs231n.github.io/classification/) — الشرح الكلاسيكي لتصنيف الصور والمصنفات الخطية ودالة `Softmax`.
-- [PyTorch Tutorials — Training a Classifier](https://pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html) — التطبيق الرسمي لتدريب مصنف صور متعدد الفئات واختباره.
+- [PyTorch Tutorials — Training a Classifier](https://docs.pytorch.org/tutorials/beginner/blitz/cifar10_tutorial.html) — التطبيق الرسمي لتدريب مصنف صور متعدد الفئات واختباره.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [StatQuest — Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) *(EN)* — *فهم خطوات تصنيف الصور عبر الشبكات الالتفافية.*
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *بناء وتدريب مصنّف صور عملي خطوة بخطوة.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 
 ---
 

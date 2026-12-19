@@ -68,12 +68,12 @@ flowchart TB
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — إدارة الذاكرة القصيرة وحالة التنفيذ عبر دورات عمل الوكيل.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — التحكم في نافذة السياق وحدود الرموز في المحادثات متعددة الخطوات.
+- [Anthropic Docs — Context Windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) — توضيح عملي لكيفية عمل نافذة السياق وإدارة امتلائها.
+- [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) — إدارة حالة الوكيل ونافذة السياق عبر الجولات المتعددة.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic Docs — Context Windows](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) — توضيح عملي لكيفية عمل نافذة السياق وإدارة امتلائها.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات الحفاظ على سياق نظيف ومضغوط بين خطوات الوكيل.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

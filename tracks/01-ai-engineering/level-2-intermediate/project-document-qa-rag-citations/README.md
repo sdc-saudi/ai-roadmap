@@ -5,7 +5,7 @@
 # مشروع المستوى المتوسط — `Document Q&A RAG with citations` | نظام سؤال وجواب على المستندات مع استشهادات
 
 > **المسار:** هندسة الذكاء الاصطناعي (`AI Engineering`) · **المستوى:** المتوسط (`Intermediate`)  
-> **الشهادة المقترحة بعد الإنجاز:** [GitHub Copilot (GH-300)](https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Cloud Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

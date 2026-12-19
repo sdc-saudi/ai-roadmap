@@ -69,17 +69,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Cross-validation & Splitting](https://scikit-learn.org/stable/modules/cross_validation.html) — دليل اختيار استراتيجيات التقسيم الطبقية والزمنية والمجمّعة.
+- [scikit-learn Official User Guide](https://scikit-learn.org/stable/user_guide.html) — المرجع الرسمي المفتوح لتقسيم البيانات ومنع التسرب والتحقق المتقاطع.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Cross-validation & Splitting](https://scikit-learn.org/stable/modules/cross_validation.html) — دليل اختيار استراتيجيات التقسيم الطبقية والزمنية والمجمّعة.
 - [scikit-learn — Common Pitfalls: Data Leakage](https://scikit-learn.org/stable/common_pitfalls.html) — أمثلة موثقة لأشهر حالات تسرب البيانات وكيفية إغلاقها.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *أساسيات تقسيم البيانات وتجنب تلوث التقييم ببيانات التدريب.*
-- [Udacity — K-Fold Cross Validation](https://www.youtube.com/watch?v=TIgfjmp-4BA) *(EN)* — *تطبيق تقسيم K-Fold لفحص ثبات التعميم ومنع التسرب.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 
 ---
 

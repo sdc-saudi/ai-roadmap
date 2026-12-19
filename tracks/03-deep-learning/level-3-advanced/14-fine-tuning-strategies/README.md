@@ -65,17 +65,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) — الورقة البحثية الأصلية التي قدّمت محوّلات `LoRA` وإمكانية دمجها وقت الاستدلال.
+- [Hugging Face PEFT — LoRA Conceptual Guide](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora) — التكيّف منخفض الرتبة واستراتيجيات الضبط الدقيق الفعّال للمعاملات.
 
 ### ب) مصادر إضافية مختارة
-- [Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) — الورقة البحثية الأصلية التي قدّمت محوّلات `LoRA` وإمكانية دمجها وقت الاستدلال.
 - [Hugging Face — PEFT Documentation](https://huggingface.co/docs/peft/index) — الدليل العملي لتطبيق `LoRA` و`QLoRA` وضبط معاملات `r` و`alpha` و`target_modules`.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Standarity — What is LoRA (Low-Rank Adaptation)?](https://www.youtube.com/watch?v=ppeT2V7n6r0) *(EN)* — *شرح واضح لتقنية LoRA والضبط الدقيق منخفض الرتبة.*
+- [Coursesteach — LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) *(EN)* — *شرح وتطبيق التكيّف منخفض الرتبة (LoRA) للنماذج اللغوية.*
 - [IBM Technology — RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) *(EN)* — *متى نختار الضبط الدقيق مقابل التلقين أو الاسترجاع.*
 
 ---

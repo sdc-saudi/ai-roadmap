@@ -71,17 +71,19 @@ flowchart TB
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [OWASP Top 10 for Large Language Model Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — المرجع العالمي الأهم لمخاطر تطبيقات النماذج اللغوية الكبيرة.
+### أ) المصادر الأساسية
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — المرجع العالمي المفتوح لأخطر ثغرات تطبيقات النماذج اللغوية الكبيرة وضوابطها.
+- [SDAIA — بوابة الذكاء الاصطناعي والأخلاقيات (سدايا)](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — الإطار الوطني الرسمي للهيئة السعودية للبيانات والذكاء الاصطناعي.
 
 ### ب) مصادر إضافية مختارة
-- [SDAIA — AI Ethics Principles (مبادئ وأخلاقيات الذكاء الاصطناعي — سدايا)](https://sdaia.gov.sa/en/SDAIA/about/Documents/AI%20Principles.pdf) — الإطار المرجعي الوطني للذكاء الاصطناعي المسؤول في المملكة.
+- [SDAIA — Artificial Intelligence & Ethics Portal (EN)](https://sdaia.gov.sa/en/SDAIA/about/Pages/AboutAI.aspx) — البوابة الرسمية للهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) حول مبادئ وأخلاقيات الذكاء الاصطناعي.
 - [NIST AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) — إطار عملي لإدارة مخاطر أنظمة الذكاء الاصطناعي.
 - [Microsoft — Responsible AI Standard](https://www.microsoft.com/en-us/ai/principles-and-approach) — معايير هندسية عملية للعدالة والشفافية والأمان.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مبادئ الذكاء الاصطناعي الموثوق ومنع الانحراف والمخرجات الضارة.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
 - [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *فهم مخاطر أمن تطبيقات الذكاء الاصطناعي وحماية المدخلات.*
 - [IBM Technology — Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) *(EN)* — *لماذا تقع النماذج في الهلوسة وكيف نتحقق من موثوقيتها.*
 

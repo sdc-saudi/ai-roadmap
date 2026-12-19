@@ -132,6 +132,15 @@ def main() -> int:
 
     assert res_ok.status == "approved" and res_ok.rounds_used == 2
     assert "ValueError" in res_ok.final_code
+    ns: dict[str, object] = {}
+    exec(res_ok.final_code, {}, ns)
+    parse_fn = ns["parse_amount"]
+    assert callable(parse_fn) and parse_fn(12.345) == 12.35
+    try:
+        parse_fn(-1)
+        raise AssertionError("Expected ValueError for negative input")
+    except ValueError:
+        pass
     assert res_esc.status == "escalated_max_rounds" and res_esc.rounds_used == 3
     print("\nStation 11 checks passed: Supervisor + Specialists handoffs & bounded revisions verified.")
     return 0

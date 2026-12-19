@@ -64,12 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التأسيس الشامل لمعالجة اللغات الطبيعية من المتجهات والاحتمالات إلى المحولات.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
+- [Hugging Face NLP Course — Tokenizers & BPE](https://huggingface.co/learn/llm-course/chapter2/4) — شرح تفصيلي لأنواع التقطيع الفرعي (`BPE`، `WordPiece`، `Unigram`).
+- [Hugging Face LLM Course — Chapter 1](https://huggingface.co/learn/llm-course/chapter1/1) — دليل مفتوح لتطبيع النصوص وتجزئة الرموز (Tokenization) وبناء المفردات.
 
 ### ب) مصادر إضافية مختارة
-- [Hugging Face NLP Course — Tokenizers & BPE](https://huggingface.co/learn/nlp-course/chapter2/4) — شرح تفصيلي لأنواع التقطيع الفرعي (`BPE`، `WordPiece`، `Unigram`).
 - [Jurafsky & Martin — Speech and Language Processing (SLP3)](https://web.stanford.edu/~jurafsky/slp3/) — المرجع الأكاديمي القياسي في تطبيع النصوص وخوارزمية BPE.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

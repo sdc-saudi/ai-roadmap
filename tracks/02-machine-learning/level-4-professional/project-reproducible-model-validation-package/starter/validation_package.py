@@ -117,7 +117,15 @@ class ReproducibleValidatorPackage:
         te_groups: list[str],
         seed: int = 42,
     ) -> ValidationReport:
-        ds_hash = sha256_short({"X_tr": X_tr[:5], "X_te": X_te[:5]})
+        ds_hash = sha256_short(
+            {
+                "X_tr": X_tr,
+                "y_tr": y_tr,
+                "X_te": X_te,
+                "y_te": y_te,
+                "te_groups": te_groups,
+            }
+        )
 
         # Gate 1: Reproducibility replay
         w1, b1, m1, s1 = self._train_model(X_tr, y_tr, seed=seed)
@@ -212,8 +220,18 @@ def main() -> int:
     print("Clean Validation Report :", json.dumps(asdict(clean_rep), indent=2))
     print("Leaky Validation Decision:", leaky_rep.decision, leaky_rep.failures)
 
+    # Verify dataset fingerprint covers rows beyond the first 5 samples
+    X_mut = [list(row) for row in X]
+    X_mut[200][0] += 0.5
+    mut_rep = pkg.validate(
+        "RiskModel-Mutated",
+        set(entities[:300]), set(entities[300:]),
+        X_mut[:300], y[:300], X_mut[300:], y[300:], groups[300:], seed=42,
+    )
+
     assert clean_rep.decision == "APPROVED" and clean_rep.reproducible and clean_rep.zero_leakage
     assert leaky_rep.decision == "BLOCKED" and not leaky_rep.zero_leakage
+    assert mut_rep.dataset_sha256 != clean_rep.dataset_sha256
     print("Level 4 Capstone reproducible validation package checks passed!")
     return 0
 

@@ -70,12 +70,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Clustering](https://scikit-learn.org/stable/modules/clustering.html) — مقارنة خوارزميات التجميع ومؤشرات تقييمها مثل Silhouette.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — التعلّم غير الخاضع للإشراف والتجميع وخفض الأبعاد.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Clustering](https://scikit-learn.org/stable/modules/clustering.html) — مقارنة خوارزميات التجميع ومؤشرات تقييمها مثل Silhouette.
 - [scikit-learn — Principal Component Analysis (PCA)](https://scikit-learn.org/stable/modules/decomposition.html#pca) — شرح استخراج المكونات الرئيسية ونسبة التباين المفسر.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

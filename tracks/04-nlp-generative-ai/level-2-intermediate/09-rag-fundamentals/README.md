@@ -66,13 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Retrieval Augmented Generation — DeepLearning.AI](https://www.deeplearning.ai/courses/retrieval-augmented-generation) — الدورة المتخصصة في معمارية `RAG` وتقطيع المستندات وتقليل الهلوسة.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المبادئ التطبيقية لخطوط المعالجة العصبية والاسترجاع والتقييم.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم واجهات النماذج اللغوية وتطبيقات `RAG` وتقييم المخرجات.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — منهجية تحسين تقطيع السياق ورفع دقة الاسترجاع في أنظمة RAG.
+- [Ragas — RAG Evaluation Framework Docs](https://docs.ragas.io/en/stable/) — أساسيات الاسترجاع المعزز بالتوليد وتقييم الالتزام بالمصادر.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — منهجية تحسين تقطيع السياق ورفع دقة الاسترجاع في أنظمة RAG.
 - [Pinecone — Retrieval Augmented Generation Guide](https://www.pinecone.io/learn/retrieval-augmented-generation/) — مرجع عملي لبناء خط الفهرسة والاسترجاع الدلالي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

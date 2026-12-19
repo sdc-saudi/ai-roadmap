@@ -63,17 +63,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — إستراتيجيات تكثير البيانات العملية للصور (`Presizing & Augmentation`).
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — تعلّم الميزات المتينة وبناء مجموعات تدريب وتحقق سليمة.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — بناء خطوط تحويلات الصور القابلة لإعادة الإنتاج.
+- [Torchvision Docs — Transforming and Augmenting Images](https://docs.pytorch.org/vision/stable/transforms.html) — الدليل الرسمي لأحدث تحويلات الصور وتكثيرها في `PyTorch`.
+- [scikit-image — HOG Feature Extraction Guide](https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_hog.html) — استخلاص الخصائص البصرية وتكبير البيانات لتعزيز تعميم نماذج الرؤية.
 
 ### ب) مصادر إضافية مختارة
-- [Dalal & Triggs — Histograms of Oriented Gradients (HOG)](https://ieeexplore.ieee.org/document/1467360) — الورقة المرجعية التي أسست لواصف `HOG` وتطبيع الكتل.
-- [Torchvision Docs — Transforming and Augmenting Images](https://pytorch.org/vision/stable/transforms.html) — الدليل الرسمي لأحدث تحويلات الصور وتكثيرها في `PyTorch`.
+- [scikit-image — Histogram of Oriented Gradients (HOG)](https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_hog.html) — شرح تطبيقي مفتوح المصدر لخوارزمية HOG لاستخلاص الخصائص البصرية مع شيفرة Python عملية.
+- [Torchvision Docs — Transforming and Augmenting Images](https://docs.pytorch.org/vision/stable/transforms.html) — الدليل الرسمي لأحدث تحويلات الصور وتكثيرها في `PyTorch`.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *استخراج الميزات البصرية وتكثير البيانات لزيادة تعميم النموذج.*
+- [Stanford Online — CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مقرر ستانفورد المتكامل في الرؤية الحاسوبية وكشف الكائنات ومحولات الرؤية.*
 - [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *تطبيق التحويلات الهندسية واللونية على الصور.*
 
 ---

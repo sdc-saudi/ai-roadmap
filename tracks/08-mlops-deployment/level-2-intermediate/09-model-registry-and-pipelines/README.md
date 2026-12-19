@@ -69,17 +69,17 @@ stateDiagram-v2
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، تتبع التجارب، الاختبارات، وأتمتة نشر النماذج.
+- [Google Cloud Architecture — MLOps Continuous Delivery Pipelines](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — مرجع معماري لأنماط التشغيل، التسجيل، والترقية المؤتمتة.
+- [MLflow Official Docs — ML Model Registry](https://mlflow.org/docs/latest/ml/model-registry/) — إدارة سجل النماذج والأسماء المستعارة (Aliases) وبوابات الترقية.
 
 ### ب) مصادر إضافية مختارة
-- [MLflow Documentation — Model Registry & Aliases](https://mlflow.org/docs/latest/model-registry.html) — المرجع الرسمي لإدارة دورة حياة النماذج والوسوم والمؤشرات.
-- [Google Cloud Architecture — MLOps Continuous Delivery Pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — مرجع معماري لأنماط التشغيل، التسجيل، والترقية المؤتمتة.
+- [MLflow Documentation — Model Registry & Aliases](https://mlflow.org/docs/latest/ml/model-registry/) — المرجع الرسمي لإدارة دورة حياة النماذج والوسوم والمؤشرات.
+- [Google Cloud Architecture — MLOps Continuous Delivery Pipelines](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) — مرجع معماري لأنماط التشغيل، التسجيل، والترقية المؤتمتة.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *إدارة دورة حياة سجل النماذج والترقية الآمنة للإنتاج.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *ربط خط التدريب بسجل النماذج المعتمد للترقية والرجوع.*
+- [freeCodeCamp.org — Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) *(EN)* — *تحديثات GitHub وسير عمل التكامل المستمر.*
 
 ---
 

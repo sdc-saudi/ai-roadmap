@@ -31,8 +31,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: Python Official Tutorial — Environments & Setup
-        url: https://docs.python.org/3/tutorial/
+      - title: uv — Modern Python Environment & Package Manager
+        url: https://docs.astral.sh/uv/
+      - title: Python Official Tutorial — Virtual Environments
+        url: https://docs.python.org/3/tutorial/venv.html
     - number: 2
       slug: 02-python
       title_en: Python
@@ -48,6 +50,8 @@ station_zero:
       resources:
       - title: Python Official Tutorial
         url: https://docs.python.org/3/tutorial/
+      - title: Python Typing Official Docs
+        url: https://docs.python.org/3/library/typing.html
     - number: 3
       slug: 03-git-and-github
       title_en: Git & GitHub
@@ -63,6 +67,8 @@ station_zero:
       resources:
       - title: Pro Git Book (v2)
         url: https://git-scm.com/book/en/v2
+      - title: GitHub Docs — Pull Requests & Collaboration
+        url: https://docs.github.com/en/pull-requests
     - number: 4
       slug: 04-documentation-and-technical-writing
       title_en: Documentation & technical writing
@@ -76,8 +82,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: Pro Git Book (v2) — Project Documentation Workflows
-        url: https://git-scm.com/book/en/v2
+      - title: Google Technical Writing Courses
+        url: https://developers.google.com/tech-writing
+      - title: Diátaxis — Technical Documentation Framework
+        url: https://diataxis.fr/
     - number: 5
       slug: 05-ai-fundamentals
       title_en: AI fundamentals
@@ -91,8 +99,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft Learn (Arabic)
-        url: https://learn.microsoft.com/ar-sa/training/
+      - title: Microsoft Learn — Get Started with AI Apps & Agents
+        url: https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/
+      - title: Google Machine Learning Crash Course
+        url: https://developers.google.com/machine-learning/crash-course
     - number: 6
       slug: 06-responsible-ai-and-security
       title_en: Responsible AI & security
@@ -106,8 +116,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: OWASP Top 10 for Large Language Model Applications
-        url: https://owasp.org/www-project-top-10-for-large-language-model-applications/
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: SDAIA — بوابة الذكاء الاصطناعي والأخلاقيات (سدايا)
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
   - id: applied_mandatory
     title_ar: إلزامية لمسارات التطبيق
     title_en: Mandatory for Applied Tracks
@@ -125,8 +137,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: FastAPI Official Documentation
-        url: https://fastapi.tiangolo.com/
+      - title: FastAPI Official Tutorial
+        url: https://fastapi.tiangolo.com/tutorial/
+      - title: Pydantic v2 — Validation & JSON Schemas
+        url: https://pydantic.dev/docs/validation/latest/get-started/
   - id: as_needed
     title_ar: حسب الحاجة
     title_en: As Needed
@@ -144,8 +158,10 @@ station_zero:
       required_libraries: [numpy, pandas]
       status: ready
       resources:
-      - title: Kaggle Learn
-        url: https://www.kaggle.com/learn
+      - title: NumPy — Absolute Basics for Beginners
+        url: https://numpy.org/doc/stable/user/absolute_beginners.html
+      - title: Pandas — 10 Minutes to Pandas
+        url: https://pandas.pydata.org/docs/user_guide/10min.html
     - number: 9
       slug: 09-sql-and-databases
       title_en: SQL & databases
@@ -159,8 +175,10 @@ station_zero:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft Learn — Power BI & Data Modeling
-        url: https://learn.microsoft.com/ar-sa/training/powerplatform/power-bi
+      - title: PostgreSQL Official Tutorial
+        url: https://www.postgresql.org/docs/current/tutorial.html
+      - title: SQLite SQL Language Reference
+        url: https://www.sqlite.org/lang.html
     - number: 10
       slug: 10-data-visualization
       title_en: Data visualization
@@ -174,8 +192,10 @@ station_zero:
       required_libraries: [numpy, matplotlib]
       status: ready
       resources:
-      - title: Kaggle Learn — Data Visualization
-        url: https://www.kaggle.com/learn
+      - title: Matplotlib Official Tutorials
+        url: https://matplotlib.org/stable/tutorials/index.html
+      - title: Seaborn User Guide & Tutorial
+        url: https://seaborn.pydata.org/tutorial.html
 tracks:
 - number: 1
   slug: 01-ai-engineering
@@ -208,10 +228,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Anthropic — Building Effective Agents & AI Workflows
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI API — Production Best Practices
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
     - number: 2
       slug: 02-model-apis-tokens-and-context
       title_en: Model APIs, tokens & context
@@ -225,10 +245,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI Tokenizer & Token Counting Guide
+        url: https://platform.openai.com/tokenizer
+      - title: Claude Docs — Prompt Engineering Overview
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
     - number: 3
       slug: 03-prompt-design-and-structured-output
       title_en: Prompt design & structured output
@@ -242,12 +262,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Getting Structured LLM Output
-        url: https://www.deeplearning.ai/courses/getting-structured-llm-output
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Prompting Guide — Few-Shot & Delimiters
+        url: https://www.promptingguide.ai/
+      - title: OpenAI API — Structured Model Outputs
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
     - number: 4
       slug: 04-ai-ux-and-error-handling
       title_en: AI UX and error handling
@@ -261,10 +279,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OpenAI — Streaming Responses & Error Codes
+        url: https://developers.openai.com/api/docs/guides/streaming-responses
+      - title: Pydantic v2 — Validation & Structured Schemas
+        url: https://pydantic.dev/docs/validation/latest/get-started/
     project:
       slug: project-ai-assistant-structured-output
       title_en: AI assistant with structured output
@@ -299,10 +317,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: FastAPI Official Documentation — Concurrency and async / await
+        url: https://fastapi.tiangolo.com/async/
+      - title: FastAPI Official Tutorial
+        url: https://fastapi.tiangolo.com/tutorial/
     - number: 6
       slug: 06-embeddings-and-semantic-search
       title_en: Embeddings and semantic search
@@ -316,10 +334,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OpenAI — Vector Embeddings Guide
+        url: https://developers.openai.com/api/docs/guides/embeddings
+      - title: Qdrant — Vector Search Documentation
+        url: https://qdrant.tech/documentation/
     - number: 7
       slug: 07-vector-stores-and-indexing
       title_en: Vector stores and indexing
@@ -333,12 +351,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Retrieval Augmented Generation — DeepLearning.AI
-        url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Pinecone — Chunking Strategies for LLM Applications
+        url: https://www.pinecone.io/learn/chunking-strategies/
+      - title: Qdrant — Vector Search Documentation
+        url: https://qdrant.tech/documentation/
     - number: 8
       slug: 08-rag-pipelines-and-citations
       title_en: RAG pipelines and citations
@@ -352,12 +368,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Retrieval Augmented Generation — DeepLearning.AI
-        url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Anthropic — Contextual Retrieval & Grounding
+        url: https://www.anthropic.com/research/contextual-retrieval
+      - title: Ragas — RAG Evaluation Framework Docs
+        url: https://docs.ragas.io/en/stable/
     - number: 9
       slug: 09-evaluation-datasets-and-regression
       title_en: Evaluation datasets and regression
@@ -371,10 +385,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Evidently AI — How to Evaluate RAG Systems
+        url: https://www.evidentlyai.com/llm-guide/rag-evaluation
+      - title: Promptfoo — Open-Source LLM Evaluation Docs
+        url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-document-qa-rag-citations
       title_en: Document Q&A RAG with citations
@@ -387,10 +401,10 @@ tracks:
       required_libraries: []
       status: ready
     certification:
-      name: GitHub Copilot (GH-300)
-      url: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
+      name: Google Cloud Generative AI Leader
+      url: https://cloud.google.com/learn/certification/generative-ai-leader
       status: verified
-      note_ar: تغطي التطوير المعزز بالذكاء الاصطناعي وهندسة الأوامر والأمان عبر Microsoft Learn
+      note_ar: تغطي تصميم حلول الذكاء التوليدي واسترجاع المعرفة (RAG) والتقييم وتطبيقات المؤسسات على Google Cloud
   - slug: level-3-advanced
     number: 3
     title_ar: المستوى المتقدم
@@ -409,12 +423,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Retrieval Augmented Generation — DeepLearning.AI
-        url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Cormacks et al. — Reciprocal Rank Fusion Paper Summary & Elasticsearch RRF Docs
+        url: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion
+      - title: Ragas — RAG Evaluation Framework Docs
+        url: https://docs.ragas.io/en/stable/
     - number: 11
       slug: 11-multimodal-integrations
       title_en: Multimodal integrations
@@ -428,10 +440,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OpenAI — Vision & Multimodal Images Guide
+        url: https://developers.openai.com/api/docs/guides/images-vision
+      - title: OpenAI API — Structured Model Outputs
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
     - number: 12
       slug: 12-model-routing-and-caching
       title_en: Model routing and caching
@@ -445,10 +457,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OpenAI — Prompt Caching & Latency Optimization
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: Redis Docs — Semantic Caching Guide
+        url: https://redis.io/docs/latest/develop/use-cases/semantic-cache/
     - number: 13
       slug: 13-prompt-injection-and-access-control
       title_en: Prompt injection and access control
@@ -462,12 +474,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: ChatGPT Prompt Engineering for Developers
-        url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OWASP Top 10 for LLM Applications — LLM01 Prompt Injection
+        url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     - number: 14
       slug: 14-tracing-and-observability
       title_en: Tracing and observability
@@ -481,12 +491,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Evaluating and Debugging Generative AI
-        url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: OpenTelemetry — Traces & Spans Concepts
+        url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: Langfuse — Open-Source LLM Observability Docs
+        url: https://langfuse.com/docs
     project:
       slug: project-multimodal-rag-eval-suite
       title_en: Multimodal RAG service with eval suite
@@ -500,7 +508,7 @@ tracks:
       status: ready
     certification:
       name: Azure AI Apps and Agents Developer (AI-103)
-      url: https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-103/
+      url: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/
       status: verified
       note_ar: تطوير تطبيقات الذكاء التوليدي والوكلاء على Microsoft Azure
   - slug: level-4-professional
@@ -521,10 +529,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: AWS Architecture Blog — Load Shedding & Graceful Degradation
+        url: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+      - title: OpenAI API — Production Best Practices
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
     - number: 16
       slug: 16-cicd-and-containers
       title_en: CI/CD and containers
@@ -538,10 +546,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Docker Docs — Best Practices for Writing Dockerfiles
+        url: https://docs.docker.com/build/building/best-practices/
+      - title: Docker Learn — Official Container Guides
+        url: https://docs.docker.com/learn/
     - number: 17
       slug: 17-reliability-and-load-testing
       title_en: Reliability and load testing
@@ -555,10 +563,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: Google SRE Book — Service Level Objectives
+        url: https://sre.google/sre-book/service-level-objectives/
+      - title: Langfuse — Open-Source LLM Observability Docs
+        url: https://langfuse.com/docs
     - number: 18
       slug: 18-governance-and-cost-optimization
       title_en: Governance and cost optimization
@@ -572,10 +580,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: Pydantic v2 — Validation Docs
+        url: https://pydantic.dev/docs/validation/latest/get-started/
     - number: 19
       slug: 19-production-evaluation-and-incident-response
       title_en: Production evaluation and incident response
@@ -589,10 +597,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Building Systems with the ChatGPT API
-        url: https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Google SRE Book — Managing Incidents & Blameless Postmortems
+        url: https://sre.google/sre-book/managing-incidents/
+      - title: Evidently AI — LLM Evaluation Guide
+        url: https://www.evidentlyai.com/llm-guide/llm-evaluation
     project:
       slug: project-production-ai-service-monitoring
       title_en: Production-ready AI service with monitoring
@@ -606,7 +614,7 @@ tracks:
       status: ready
     certification:
       name: Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional
-      url: https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/
+      url: https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/
       status: verified
       note_ar: تشغيل أنظمة الذكاء التوليدي وMLOps في الإنتاج (بديل DP-100 المحدّث)
 - number: 2
@@ -640,10 +648,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Google Machine Learning Crash Course — Problem Framing
+        url: https://developers.google.com/machine-learning/crash-course
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 2
       slug: 02-dataset-splits-and-leakage
       title_en: Dataset splits and leakage
@@ -657,10 +665,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Cross-validation & Splitting
+        url: https://scikit-learn.org/stable/modules/cross_validation.html
+      - title: scikit-learn Official User Guide
+        url: https://scikit-learn.org/stable/user_guide.html
     - number: 3
       slug: 03-preprocessing-and-feature-engineering
       title_en: Preprocessing & feature engineering
@@ -674,10 +682,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Preprocessing Data
+        url: https://scikit-learn.org/stable/modules/preprocessing.html
+      - title: scikit-learn Official User Guide
+        url: https://scikit-learn.org/stable/user_guide.html
     - number: 4
       slug: 04-regression-and-classification
       title_en: Regression and classification
@@ -691,10 +699,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Google ML Crash Course — Linear & Logistic Regression
+        url: https://developers.google.com/machine-learning/crash-course/linear-regression
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 5
       slug: 05-metrics-and-baselines
       title_en: Metrics and baselines
@@ -708,10 +716,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Metrics and Scoring
+        url: https://scikit-learn.org/stable/modules/model_evaluation.html
+      - title: scikit-learn Official User Guide
+        url: https://scikit-learn.org/stable/user_guide.html
     project:
       slug: project-predictive-model-leakage-safe-split
       title_en: Predictive model with leakage-safe split
@@ -746,10 +754,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Ensemble Methods
+        url: https://scikit-learn.org/stable/modules/ensemble.html
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 7
       slug: 07-hyperparameter-tuning-and-cv
       title_en: Hyperparameter tuning and CV
@@ -763,10 +771,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Tuning the Hyper-parameters of an Estimator
+        url: https://scikit-learn.org/stable/modules/grid_search.html
+      - title: Stanford CS229 — Machine Learning Course Notes
+        url: https://cs229.stanford.edu/
     - number: 8
       slug: 08-unsupervised-learning
       title_en: Unsupervised learning
@@ -780,10 +788,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Clustering
+        url: https://scikit-learn.org/stable/modules/clustering.html
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 9
       slug: 09-imbalanced-data-and-calibration
       title_en: Imbalanced data and calibration
@@ -797,10 +805,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Probability Calibration
+        url: https://scikit-learn.org/stable/modules/calibration.html
+      - title: scikit-learn Official User Guide
+        url: https://scikit-learn.org/stable/user_guide.html
     - number: 10
       slug: 10-explainability-and-error-analysis
       title_en: Explainability and error analysis
@@ -814,10 +822,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Christoph Molnar — Interpretable Machine Learning
+        url: https://christophm.github.io/interpretable-ml-book/
+      - title: Stanford CS229 — Machine Learning Course Notes
+        url: https://cs229.stanford.edu/
     project:
       slug: project-benchmark-3-models-tuning
       title_en: Benchmark 3 models with tuning
@@ -852,10 +860,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — TimeSeriesSplit
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 12
       slug: 12-recommender-systems
       title_en: Recommender systems
@@ -869,10 +877,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Google ML Crash Course — Recommendation Systems
+        url: https://developers.google.com/machine-learning/recommendation
+      - title: Dive into Deep Learning — Recommender Systems
+        url: https://d2l.ai/
     - number: 13
       slug: 13-anomaly-detection
       title_en: Anomaly detection
@@ -886,10 +894,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Novelty and Outlier Detection
+        url: https://scikit-learn.org/stable/modules/outlier_detection.html
+      - title: Stanford CS229 — Machine Learning Course Notes
+        url: https://cs229.stanford.edu/
     - number: 14
       slug: 14-causal-inference-overview
       title_en: Causal inference overview
@@ -903,10 +911,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Brady Neal — Introduction to Causal Inference
+        url: https://www.bradyneal.com/causal-inference-course
+      - title: Python Causality Handbook — Matheus Facure
+        url: https://matheusfacure.github.io/python-causality-handbook/landing-page.html
     - number: 15
       slug: 15-robustness-and-fairness
       title_en: Robustness and fairness
@@ -920,10 +928,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Fairlearn Documentation — Fairness Metrics & Mitigations
+        url: https://fairlearn.org/main/user_guide/index.html
+      - title: Interpretable Machine Learning — Christoph Molnar
+        url: https://christophm.github.io/interpretable-ml-book/
     project:
       slug: project-forecasting-or-recommendation-benchmark
       title_en: Forecasting or recommendation benchmark
@@ -958,10 +966,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Controlling Randomness
+        url: https://scikit-learn.org/stable/common_pitfalls.html#randomness
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 17
       slug: 17-efficient-training-and-pipelines
       title_en: Efficient training and pipelines
@@ -975,10 +983,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: scikit-learn — Pipelines and Composite Estimators
+        url: https://scikit-learn.org/stable/modules/compose.html
+      - title: scikit-learn Official User Guide
+        url: https://scikit-learn.org/stable/user_guide.html
     - number: 18
       slug: 18-model-governance-and-audit
       title_en: Model governance and audit
@@ -992,10 +1000,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
     - number: 19
       slug: 19-production-model-validation
       title_en: Production model validation
@@ -1009,12 +1017,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Machine Learning Specialization
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Evidently AI — Data Drift & ML Monitoring Guide
+        url: https://www.evidentlyai.com/ml-in-production/data-drift
+      - title: Evidently AI — Drift & Production Validation Docs
+        url: https://docs.evidentlyai.com/introduction
     - number: 20
       slug: 20-end-to-end-ml-case-study
       title_en: End-to-end ML case study
@@ -1028,10 +1034,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning Specialization — Andrew Ng (3 courses)
-        url: https://www.deeplearning.ai/specializations/machine-learning
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Google — Rules of Machine Learning (End-to-End Best Practices)
+        url: https://developers.google.com/machine-learning/guides/rules-of-ml
+      - title: Made With ML — Production ML Systems Guide
+        url: https://madewithml.com/
     project:
       slug: project-reproducible-model-validation-package
       title_en: Reproducible model validation package
@@ -1079,12 +1085,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Documentation — Autograd Mechanics
+        url: https://docs.pytorch.org/docs/stable/autograd.html
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     - number: 2
       slug: 02-neural-network-fundamentals
       title_en: Neural network fundamentals
@@ -1098,12 +1102,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Tutorials — Build the Neural Network
+        url: https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html
+      - title: Dive into Deep Learning (D2L.ai)
+        url: https://d2l.ai/
     - number: 3
       slug: 03-losses-and-optimizers
       title_en: Losses and optimizers
@@ -1117,12 +1119,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Documentation — torch.optim
+        url: https://docs.pytorch.org/docs/stable/optim.html
+      - title: Deep Learning Book — Goodfellow et al.
+        url: https://www.deeplearningbook.org/
     - number: 4
       slug: 04-backpropagation-implementation
       title_en: Backpropagation implementation
@@ -1136,12 +1136,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Stanford CS231n — Backpropagation & Intuitions
+        url: https://cs231n.github.io/optimization-2/
+      - title: Deep Learning Book — Goodfellow et al.
+        url: https://www.deeplearningbook.org/
     - number: 5
       slug: 05-training-loops
       title_en: Training loops
@@ -1155,12 +1153,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Tutorials — Optimizing Model Parameters
+        url: https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     project:
       slug: project-train-compare-basic-neural-nets
       title_en: Train and compare basic neural nets
@@ -1195,12 +1191,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Ioffe & Szegedy — Batch Normalization Paper
+        url: https://arxiv.org/abs/1502.03167
+      - title: Dive into Deep Learning (D2L.ai)
+        url: https://d2l.ai/
     - number: 7
       slug: 07-cnn-architectures
       title_en: CNN architectures
@@ -1214,12 +1208,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Stanford CS231n — Convolutional Neural Networks
+        url: https://cs231n.github.io/convolutional-networks/
+      - title: Stanford CS231n — CNNs & Visual Recognition
+        url: https://cs231n.stanford.edu/
     - number: 8
       slug: 08-sequence-models
       title_en: Sequence models
@@ -1233,12 +1225,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Christopher Olah — Understanding LSTM & GRU Networks
+        url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
+      - title: Dive into Deep Learning (D2L.ai)
+        url: https://d2l.ai/
     - number: 9
       slug: 09-attention-and-transformers
       title_en: Attention and Transformers
@@ -1252,12 +1242,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Vaswani et al. — Attention Is All You Need
+        url: https://arxiv.org/abs/1706.03762
+      - title: Stanford CS336 — Language Modeling from Scratch
+        url: https://cs336.stanford.edu/
     - number: 10
       slug: 10-transfer-learning
       title_en: Transfer learning
@@ -1271,12 +1259,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Tutorials — Transfer Learning for Computer Vision
+        url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     project:
       slug: project-transfer-learn-cnn-or-transformer
       title_en: Transfer-learn CNN or transformer
@@ -1311,12 +1297,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Kingma & Welling — Auto-Encoding Variational Bayes (VAE)
+        url: https://arxiv.org/abs/1312.6114
+      - title: Deep Learning Book — Goodfellow et al.
+        url: https://www.deeplearningbook.org/
     - number: 12
       slug: 12-representation-and-contrastive-learning
       title_en: Representation and contrastive learning
@@ -1330,12 +1314,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: 'Chen et al. — SimCLR: Contrastive Learning of Visual Representations'
+        url: https://arxiv.org/abs/2002.05709
+      - title: Dive into Deep Learning (D2L.ai)
+        url: https://d2l.ai/
     - number: 13
       slug: 13-distributed-and-mixed-precision-training
       title_en: Distributed and mixed precision training
@@ -1349,12 +1331,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Documentation — Automatic Mixed Precision (AMP)
+        url: https://docs.pytorch.org/docs/stable/amp.html
+      - title: Stanford CS336 — Language Modeling from Scratch
+        url: https://cs336.stanford.edu/
     - number: 14
       slug: 14-fine-tuning-strategies
       title_en: Fine-tuning strategies
@@ -1368,12 +1348,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: 'Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models'
+        url: https://arxiv.org/abs/2106.09685
+      - title: Hugging Face PEFT — LoRA Conceptual Guide
+        url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
     - number: 15
       slug: 15-debugging-and-interpretability
       title_en: Debugging and interpretability
@@ -1387,12 +1365,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Andrej Karpathy — A Recipe for Training Neural Networks
+        url: https://karpathy.github.io/2019/04/25/recipe/
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     project:
       slug: project-fine-tune-benchmark-advanced-model
       title_en: Fine-tune and benchmark advanced model
@@ -1427,12 +1403,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Tutorials — PyTorch Profiler Recipe
+        url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+      - title: Stanford CS336 — Language Modeling from Scratch
+        url: https://cs336.stanford.edu/
     - number: 17
       slug: 17-efficient-inference-and-compression
       title_en: Efficient inference and compression
@@ -1446,12 +1420,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Tutorials — Pruning Tutorial
+        url: https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html
+      - title: PyTorch torchao — Quantization & Compression Docs
+        url: https://docs.pytorch.org/ao/stable/index.html
     - number: 18
       slug: 18-training-at-scale
       title_en: Training at scale
@@ -1465,12 +1437,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)
+        url: https://arxiv.org/abs/2203.15556
+      - title: Stanford CS336 — Language Modeling from Scratch
+        url: https://cs336.stanford.edu/
     - number: 19
       slug: 19-safety-and-model-cards
       title_en: Safety and model cards
@@ -1484,12 +1454,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: Mitchell et al. — Model Cards for Model Reporting
+        url: https://arxiv.org/abs/1810.03993
+      - title: Interpretable Machine Learning — Christoph Molnar
+        url: https://christophm.github.io/interpretable-ml-book/
     - number: 20
       slug: 20-reproducible-research-project
       title_en: Reproducible research project
@@ -1503,12 +1471,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
+      - title: PyTorch Documentation — Reproducibility Notes
+        url: https://docs.pytorch.org/docs/stable/notes/randomness.html
+      - title: Pineau / NeurIPS — ML Reproducibility Checklist
+        url: https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf
     project:
       slug: project-optimize-document-scalable-dl-pipeline
       title_en: Optimize and document scalable DL pipeline
@@ -1556,10 +1522,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face NLP Course — Tokenizers & BPE
+        url: https://huggingface.co/learn/llm-course/chapter2/4
+      - title: Hugging Face LLM Course — Chapter 1
+        url: https://huggingface.co/learn/llm-course/chapter1/1
     - number: 2
       slug: 02-text-representations-and-embeddings
       title_en: Text representations and embeddings
@@ -1573,10 +1539,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Jurafsky & Martin — Vector Semantics and Embeddings (SLP3)
+        url: https://web.stanford.edu/~jurafsky/slp3/
+      - title: Stanford CS336 — Language Modeling from Scratch
+        url: https://cs336.stanford.edu/
     - number: 3
       slug: 03-nlp-tasks-and-metrics
       title_en: NLP tasks and metrics
@@ -1590,10 +1556,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face — Evaluate Library Documentation
+        url: https://huggingface.co/docs/evaluate/index
+      - title: Speech and Language Processing (SLP3) — Jurafsky & Martin
+        url: https://web.stanford.edu/~jurafsky/slp3/
     - number: 4
       slug: 04-language-models-basics
       title_en: Language models basics
@@ -1607,10 +1573,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face — How to Generate Text (Greedy, Top-k, Top-p)
+        url: https://huggingface.co/blog/how-to-generate
+      - title: LLMs from Scratch — Sebastian Raschka (GitHub)
+        url: https://github.com/rasbt/LLMs-from-scratch
     - number: 5
       slug: 05-prompting-and-model-usage
       title_en: Prompting and model usage
@@ -1624,12 +1590,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: ChatGPT Prompt Engineering for Developers
-        url: https://www.deeplearning.ai/courses/chatgpt-prompt-eng
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI — Prompt Engineering Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-engineering
+      - title: Claude Docs — Prompt Engineering Overview
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
     project:
       slug: project-text-classifier-or-summarizer
       title_en: Text classifier or summarizer
@@ -1664,10 +1628,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face NLP Course — How Transformers Work
+        url: https://huggingface.co/learn/llm-course/chapter1/3
+      - title: Hugging Face LLM Course — Chapter 1
+        url: https://huggingface.co/learn/llm-course/chapter1/1
     - number: 7
       slug: 07-ner-classification-and-summarization
       title_en: NER, classification and summarization
@@ -1681,10 +1645,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face NLP Course — Token Classification (NER)
+        url: https://huggingface.co/learn/llm-course/chapter7/2
+      - title: Speech and Language Processing (SLP3) — Jurafsky & Martin
+        url: https://web.stanford.edu/~jurafsky/slp3/
     - number: 8
       slug: 08-llm-apis-and-structured-output
       title_en: LLM APIs and structured output
@@ -1698,10 +1662,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
+      - title: Anthropic — Structured JSON & Tool Use Patterns
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+      - title: OpenAI API — Structured Model Outputs
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
     - number: 9
       slug: 09-rag-fundamentals
       title_en: RAG fundamentals
@@ -1715,12 +1679,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Retrieval Augmented Generation — DeepLearning.AI
-        url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Contextual Retrieval
+        url: https://www.anthropic.com/research/contextual-retrieval
+      - title: Ragas — RAG Evaluation Framework Docs
+        url: https://docs.ragas.io/en/stable/
     - number: 10
       slug: 10-generation-evaluation
       title_en: Generation evaluation
@@ -1734,12 +1696,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Evaluating and Debugging Generative AI
-        url: https://www.deeplearning.ai/courses/evaluating-debugging-generative-ai
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Ragas — Evaluation Framework for RAG & GenAI
+        url: https://docs.ragas.io/en/stable/
+      - title: Promptfoo — Open-Source LLM Evaluation Docs
+        url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-grounded-rag-assistant
       title_en: Grounded RAG assistant
@@ -1774,10 +1734,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: 'Hu et al. — LoRA: Low-Rank Adaptation of LLMs'
+        url: https://arxiv.org/abs/2106.09685
+      - title: Hugging Face PEFT — LoRA Conceptual Guide
+        url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
     - number: 12
       slug: 12-advanced-rag-and-reranking
       title_en: Advanced RAG and reranking
@@ -1791,12 +1751,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Retrieval Augmented Generation — DeepLearning.AI
-        url: https://www.deeplearning.ai/courses/retrieval-augmented-generation
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Microsoft Azure AI Search — Hybrid Search & RRF
+        url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking
+      - title: Qdrant — Vector Search Documentation
+        url: https://qdrant.tech/documentation/
     - number: 13
       slug: 13-hallucination-and-groundedness-tests
       title_en: Hallucination and groundedness tests
@@ -1810,10 +1768,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Reduce Hallucinations & Grounding Guardrails
+        url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+      - title: Ragas — RAG Evaluation Framework Docs
+        url: https://docs.ragas.io/en/stable/
     - number: 14
       slug: 14-multimodal-generation-overview
       title_en: Multimodal generation overview
@@ -1827,10 +1785,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI — Vision & Multimodal Prompting Guide
+        url: https://developers.openai.com/api/docs/guides/images-vision
+      - title: Hugging Face LLM Course — Chapter 1
+        url: https://huggingface.co/learn/llm-course/chapter1/1
     - number: 15
       slug: 15-safety-and-bias-assessment
       title_en: Safety and bias assessment
@@ -1844,10 +1802,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     project:
       slug: project-fine-tuned-llm-with-evaluation
       title_en: Fine-tuned LLM with evaluation
@@ -1882,10 +1840,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft — Generative AI for Beginners (18 videos)
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
-      - title: Natural Language Processing Specialization
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
+      - title: Anthropic — Building Effective Agents & LLM Workflows
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: vLLM Official Documentation
+        url: https://docs.vllm.ai/en/latest/
     - number: 17
       slug: 17-inference-efficiency-and-quantization
       title_en: Inference efficiency and quantization
@@ -1899,10 +1857,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)
+        url: https://huggingface.co/docs/transformers/quantization/overview
+      - title: vLLM Official Documentation
+        url: https://docs.vllm.ai/en/latest/
     - number: 18
       slug: 18-benchmarking-and-red-teaming
       title_en: Benchmarking and red teaming
@@ -1916,10 +1874,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OWASP — Top 10 for Large Language Model Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: Promptfoo — Open-Source LLM Red-Teaming & Evals
+        url: https://www.promptfoo.dev/docs/intro/
     - number: 19
       slug: 19-data-governance-and-privacy
       title_en: Data governance and privacy
@@ -1933,10 +1891,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OWASP — Sensitive Information Disclosure in LLMs
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
     - number: 20
       slug: 20-production-genai-application
       title_en: Production GenAI application
@@ -1950,10 +1908,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Natural Language Processing Specialization (4 courses)
-        url: https://www.deeplearning.ai/specializations/natural-language-processing
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI — Production Best Practices for LLM Apps
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: LLMs from Scratch — Sebastian Raschka (GitHub)
+        url: https://github.com/rasbt/LLMs-from-scratch
     project:
       slug: project-production-genai-service-safety-tests
       title_en: Production GenAI service with safety tests
@@ -2001,10 +1959,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI Platform — Production Best Practices
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: Anthropic — Building Effective AI Agents
+        url: https://www.anthropic.com/research/building-effective-agents
     - number: 2
       slug: 02-tool-function-calling
       title_en: Tool/function calling
@@ -2018,10 +1976,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI Platform — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: Claude Docs — Tool Use Overview
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
     - number: 3
       slug: 03-apis-and-json-schemas
       title_en: APIs and JSON schemas
@@ -2035,10 +1993,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Understanding JSON Schema
+        url: https://json-schema.org/understanding-json-schema/
+      - title: OpenAI API — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
     - number: 4
       slug: 04-state-and-context-management
       title_en: State and context management
@@ -2052,10 +2010,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic Docs — Context Windows
+        url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+      - title: Hugging Face AI Agents Course
+        url: https://huggingface.co/learn/agents-course/unit0/introduction
     - number: 5
       slug: 05-single-agent-mini-workflow
       title_en: Single-agent mini workflow
@@ -2069,10 +2027,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI Agents SDK — Python Docs
+        url: https://openai.github.io/openai-agents-python/
     project:
       slug: project-single-agent-safe-tool
       title_en: Single agent with one safe tool
@@ -2107,10 +2065,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI Platform — Reasoning & Planning Best Practices
+        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: Anthropic — Building Effective AI Agents
+        url: https://www.anthropic.com/research/building-effective-agents
     - number: 7
       slug: 07-mcp-concepts-and-servers
       title_en: MCP concepts and servers
@@ -2124,10 +2082,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: JSON-RPC 2.0 Specification
+        url: https://www.jsonrpc.org/specification
+      - title: Model Context Protocol (MCP) — Official Specification
+        url: https://modelcontextprotocol.io/specification
     - number: 8
       slug: 08-memory-and-retrieval
       title_en: Memory and retrieval
@@ -2141,10 +2099,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Contextual Retrieval
+        url: https://www.anthropic.com/research/contextual-retrieval
+      - title: Qdrant — Vector Search Documentation
+        url: https://qdrant.tech/documentation/
     - number: 9
       slug: 09-human-in-the-loop-approvals
       title_en: Human-in-the-loop approvals
@@ -2158,10 +2116,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: Hugging Face smolagents Documentation
+        url: https://huggingface.co/docs/smolagents/index
     - number: 10
       slug: 10-agent-test-cases
       title_en: Agent test cases
@@ -2175,10 +2133,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: Promptfoo — Open-Source Agent Evaluation Docs
+        url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-mcp-enabled-agent-approval
       title_en: MCP-enabled agent with approval step
@@ -2213,10 +2171,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI Agents SDK — Python Docs
+        url: https://openai.github.io/openai-agents-python/
     - number: 12
       slug: 12-long-running-agents-and-recovery
       title_en: Long-running agents and recovery
@@ -2230,10 +2188,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: MCP Official Python SDK (GitHub)
+        url: https://github.com/modelcontextprotocol/python-sdk
     - number: 13
       slug: 13-agent-evaluation-and-tracing
       title_en: Agent evaluation and tracing
@@ -2247,10 +2205,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenTelemetry — Traces Concept
+        url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: Arize Phoenix — Agent Tracing & Evaluation Docs
+        url: https://arize.com/docs/phoenix
     - number: 14
       slug: 14-prompt-injection-and-tool-security
       title_en: Prompt injection and tool security
@@ -2264,10 +2222,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OWASP LLM01 — Prompt Injection
+        url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     - number: 15
       slug: 15-cost-and-latency-budgets
       title_en: Cost and latency budgets
@@ -2281,10 +2239,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OpenAI Platform — Production Best Practices
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://github.com/open-telemetry/semantic-conventions-genai
     project:
       slug: project-multi-agent-workflow-tracing-tests
       title_en: Multi-agent workflow with tracing and tests
@@ -2319,10 +2277,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Martin Fowler — CircuitBreaker Pattern
+        url: https://martinfowler.com/bliki/CircuitBreaker.html
+      - title: Hugging Face AI Agents Course
+        url: https://huggingface.co/learn/agents-course/unit0/introduction
     - number: 17
       slug: 17-permissions-and-sandboxing
       title_en: Permissions and sandboxing
@@ -2336,10 +2294,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: OWASP LLM Top 10 — Excessive Agency
+        url: https://genai.owasp.org/llm-top-10/
+      - title: MCP Official Python SDK (GitHub)
+        url: https://github.com/modelcontextprotocol/python-sdk
     - number: 18
       slug: 18-observability-and-incident-handling
       title_en: Observability and incident handling
@@ -2353,10 +2311,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Google SRE Book — Managing Incidents
+        url: https://sre.google/sre-book/managing-incidents/
+      - title: Langfuse — Open-Source Agent Observability Docs
+        url: https://langfuse.com/docs
     - number: 19
       slug: 19-governance-and-audit-trails
       title_en: Governance and audit trails
@@ -2370,10 +2328,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: NIST AI Resource Center (AIRC) — AI RMF
+        url: https://airc.nist.gov/
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
     - number: 20
       slug: 20-end-to-end-agent-product
       title_en: End-to-end agent product
@@ -2387,10 +2345,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Agentic AI — Andrew Ng (31 videos)
-        url: https://www.deeplearning.ai/courses/agentic-ai
-      - title: Microsoft Generative AI for Beginners
-        url: https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/
+      - title: Anthropic — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://github.com/open-telemetry/semantic-conventions-genai
     project:
       slug: project-governed-production-agent-audit-logs
       title_en: Governed production agent with audit logs
@@ -2438,12 +2396,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Stanford CS231n — Deep Learning for Computer Vision
+        url: https://cs231n.stanford.edu/
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     - number: 2
       slug: 02-opencv-and-image-processing
       title_en: OpenCV and image processing
@@ -2457,12 +2413,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Stanford CS231n — Convolutional Filters & Edge Intuition
+        url: https://cs231n.github.io/convolutional-networks/
+      - title: Hugging Face Computer Vision Course
+        url: https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome
     - number: 3
       slug: 03-feature-extraction-and-augmentation
       title_en: Feature extraction and augmentation
@@ -2476,12 +2430,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Torchvision Docs — Transforming and Augmenting Images
+        url: https://docs.pytorch.org/vision/stable/transforms.html
+      - title: scikit-image — HOG Feature Extraction Guide
+        url: https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_hog.html
     - number: 4
       slug: 04-image-classification-basics
       title_en: Image classification basics
@@ -2495,12 +2447,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Stanford CS231n — Image Classification Pipeline
+        url: https://cs231n.github.io/classification/
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     - number: 5
       slug: 05-vision-evaluation-metrics
       title_en: Vision evaluation metrics
@@ -2514,12 +2464,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: COCO Detection Evaluation Metrics
+        url: https://cocodataset.org/#detection-eval
+      - title: Stanford CS231n — Deep Learning for Computer Vision
+        url: https://cs231n.stanford.edu/
     project:
       slug: project-image-classifier-and-evaluation
       title_en: Image classifier and evaluation
@@ -2554,12 +2502,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Redmon et al. — You Only Look Once (YOLO)
+        url: https://arxiv.org/abs/1506.02640
+      - title: Ultralytics YOLO Official Documentation
+        url: https://docs.ultralytics.com/
     - number: 7
       slug: 07-semantic-and-instance-segmentation
       title_en: Semantic and instance segmentation
@@ -2573,12 +2519,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Ronneberger et al. — U-Net Paper
+        url: https://arxiv.org/abs/1505.04597
+      - title: Ultralytics — Segmentation & Detection Docs
+        url: https://docs.ultralytics.com/
     - number: 8
       slug: 08-tracking-and-video-pipelines
       title_en: Tracking and video pipelines
@@ -2592,12 +2536,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Bewley et al. — SORT (Simple Online and Realtime Tracking)
+        url: https://arxiv.org/abs/1602.00763
+      - title: Hugging Face Computer Vision Course (GitHub)
+        url: https://github.com/huggingface/computer-vision-course
     - number: 9
       slug: 09-ocr-and-document-vision
       title_en: OCR and document vision
@@ -2611,12 +2553,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Tesseract OCR Documentation
+        url: https://tesseract-ocr.github.io/tessdoc/
+      - title: Hugging Face Computer Vision Course
+        url: https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome
     - number: 10
       slug: 10-transfer-learning-for-vision
       title_en: Transfer learning for vision
@@ -2630,12 +2570,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: PyTorch Tutorials — Transfer Learning for Computer Vision
+        url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
+      - title: Hugging Face timm — PyTorch Image Models Docs
+        url: https://huggingface.co/docs/timm/index
     project:
       slug: project-object-detection-tracking-prototype
       title_en: Object detection and tracking prototype
@@ -2670,12 +2608,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)
+        url: https://arxiv.org/abs/2010.11929
+      - title: Hugging Face timm — PyTorch Image Models Docs
+        url: https://huggingface.co/docs/timm/index
     - number: 12
       slug: 12-pose-estimation-and-action-recognition
       title_en: Pose estimation and action recognition
@@ -2689,12 +2625,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: 'Cao et al. — OpenPose: Realtime Multi-Person 2D Pose Estimation'
+        url: https://arxiv.org/abs/1812.08008
+      - title: Ultralytics — Pose Estimation Docs
+        url: https://docs.ultralytics.com/
     - number: 13
       slug: 13-3d-vision-and-depth-overview
       title_en: 3D vision and depth overview
@@ -2708,12 +2642,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Middlebury Stereo Vision Evaluation
+        url: https://vision.middlebury.edu/stereo/
+      - title: Stanford CS231n — Deep Learning for Computer Vision
+        url: https://cs231n.stanford.edu/
     - number: 14
       slug: 14-multimodal-vision-language-models
       title_en: Multimodal vision-language models
@@ -2727,12 +2659,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)
+        url: https://arxiv.org/abs/2103.00020
+      - title: Hugging Face Computer Vision Course (GitHub)
+        url: https://github.com/huggingface/computer-vision-course
     - number: 15
       slug: 15-robustness-and-dataset-bias
       title_en: Robustness and dataset bias
@@ -2746,12 +2676,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)
+        url: https://arxiv.org/abs/1903.12261
+      - title: Stanford CS231n — Deep Learning for Computer Vision
+        url: https://cs231n.stanford.edu/
     project:
       slug: project-vision-language-or-pose-analysis
       title_en: Vision-language or pose-analysis project
@@ -2786,12 +2714,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: 'Howard et al. — MobileNets: Efficient CNNs for Mobile Vision'
+        url: https://arxiv.org/abs/1704.04861
+      - title: PyTorch torchao — Quantization & Edge Optimization
+        url: https://docs.pytorch.org/ao/stable/index.html
     - number: 17
       slug: 17-real-time-performance-profiling
       title_en: Real-time performance profiling
@@ -2805,12 +2731,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: PyTorch Profiler Recipe
+        url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+      - title: PyTorch Official Tutorials
+        url: https://docs.pytorch.org/tutorials/
     - number: 18
       slug: 18-video-pipeline-deployment
       title_en: Video pipeline deployment
@@ -2824,12 +2748,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: NVIDIA DeepStream SDK — Pipeline Architecture
+        url: https://docs.nvidia.com/metropolis/deepstream/dev-guide/
+      - title: Docker Learn — Official Container Guides
+        url: https://docs.docker.com/learn/
     - number: 19
       slug: 19-privacy-and-vision-safety
       title_en: Privacy and vision safety
@@ -2843,12 +2765,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: NIST — Face Recognition Vendor Test (FRVT) & Privacy Guidance
+        url: https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
     - number: 20
       slug: 20-production-vision-system
       title_en: Production vision system
@@ -2862,12 +2782,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: fast.ai Practical Deep Learning for Coders
-        url: https://course.fast.ai/
-      - title: Deep Learning Specialization
-        url: https://www.deeplearning.ai/specializations/deep-learning
-      - title: PyTorch for Deep Learning
-        url: https://www.deeplearning.ai/courses/pytorch-for-deep-learning
+      - title: Google — Rules of Machine Learning
+        url: https://developers.google.com/machine-learning/guides/rules-of-ml
+      - title: Hugging Face timm — PyTorch Image Models Docs
+        url: https://huggingface.co/docs/timm/index
     project:
       slug: project-real-time-vision-application
       title_en: Real-time vision application
@@ -2915,12 +2833,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Amplitude — North Star Playbook
+        url: https://amplitude.com/books/north-star
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 2
       slug: 02-sql-analytics
       title_en: SQL analytics
@@ -2934,12 +2850,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: SQLite Official Documentation — Query Language
+        url: https://www.sqlite.org/lang.html
+      - title: PostgreSQL Official Tutorial
+        url: https://www.postgresql.org/docs/current/tutorial.html
     - number: 3
       slug: 03-data-cleaning-and-profiling
       title_en: Data cleaning and profiling
@@ -2953,12 +2867,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Python `csv` & `datetime` Official Documentation
+        url: https://docs.python.org/3/library/csv.html
+      - title: Pandas — 10 Minutes to Pandas
+        url: https://pandas.pydata.org/docs/user_guide/10min.html
     - number: 4
       slug: 04-eda-and-visualization
       title_en: EDA and visualization
@@ -2972,12 +2884,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: The Data Visualisation Catalogue
+        url: https://datavizcatalogue.com/
+      - title: Seaborn User Guide & Tutorial
+        url: https://seaborn.pydata.org/tutorial.html
     - number: 5
       slug: 05-descriptive-statistics-application
       title_en: Descriptive statistics application
@@ -2991,12 +2901,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: NIST Engineering Statistics Handbook — EDA Measures
+        url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     project:
       slug: project-eda-report-and-dashboard
       title_en: EDA report and dashboard
@@ -3031,12 +2939,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Microsoft Learn — Power BI Fundamentals
+        url: https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview
+      - title: From Data to Viz — Visual Design Guide
+        url: https://www.data-to-viz.com/
     - number: 7
       slug: 07-experiment-design-and-ab-testing
       title_en: Experiment design and A/B testing
@@ -3050,12 +2956,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Evan Miller — Sample Size Calculator for A/B Testing
+        url: https://www.evanmiller.org/ab-testing/sample-size.html
+      - title: The Effect — Open-Access Experimentation Guide
+        url: https://theeffectbook.net/
     - number: 8
       slug: 08-statistical-inference-application
       title_en: Statistical inference application
@@ -3069,12 +2973,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Seeing Theory — Frequentist Inference
+        url: https://seeing-theory.brown.edu/frequentist-inference/index.html
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 9
       slug: 09-data-storytelling
       title_en: Data storytelling
@@ -3088,12 +2990,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Data Visualization Society — Nightingale
+        url: https://www.datavisualizationsociety.org/
+      - title: Financial Times — Visual Vocabulary
+        url: https://ft-interactive.github.io/visual-vocabulary/
     - number: 10
       slug: 10-analytical-project-workflow
       title_en: Analytical project workflow
@@ -3107,12 +3007,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Cookiecutter Data Science — Project Structure
+        url: https://cookiecutter-data-science.drivendata.org/
+      - title: Pandas — 10 Minutes to Pandas
+        url: https://pandas.pydata.org/docs/user_guide/10min.html
     project:
       slug: project-ab-testing-and-kpi-analysis
       title_en: A/B testing and KPI analysis
@@ -3126,9 +3024,9 @@ tracks:
       status: ready
     certification:
       name: Google Data Analytics Professional Certificate
-      url: https://grow.google/certificates/data-analytics/
+      url: https://www.coursera.org/professional-certificates/google-data-analytics
       status: verified
-      note_ar: شهادة مهنية عملية في SQL والتحليل وتصوير البيانات عبر Grow with Google
+      note_ar: شهادة عملية معروفة عالمياً في تحليل البيانات وSQL وبناء اللوحات (رابط Coursera المباشر دون إعادة توجيه إقليمي)
   - slug: level-3-advanced
     number: 3
     title_ar: المستوى المتقدم
@@ -3147,12 +3045,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: NIST Engineering Statistics Handbook — Time Series
+        url: https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm
+      - title: ISLP — An Introduction to Statistical Learning (Python)
+        url: https://www.statlearning.com/
     - number: 12
       slug: 12-segmentation-and-cohort-analysis
       title_en: Segmentation and cohort analysis
@@ -3166,12 +3062,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Amplitude — Mastering Cohort Analysis
+        url: https://amplitude.com/blog/cohort-analysis
+      - title: PostHog — Cohort & Retention Documentation
+        url: https://posthog.com/docs/data/cohorts
     - number: 13
       slug: 13-causal-reasoning-for-analytics
       title_en: Causal reasoning for analytics
@@ -3185,12 +3079,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: The Effect — An Introduction to Research Design and Causality
+        url: https://theeffectbook.net/
+      - title: Python Causality Handbook — Matheus Facure
+        url: https://matheusfacure.github.io/python-causality-handbook/landing-page.html
     - number: 14
       slug: 14-advanced-sql-and-data-modeling
       title_en: Advanced SQL and data modeling
@@ -3204,12 +3096,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: SQLite Official Documentation — Window Functions
+        url: https://www.sqlite.org/windowfunctions.html
+      - title: SQLite SQL Language Reference
+        url: https://www.sqlite.org/lang.html
     - number: 15
       slug: 15-data-quality-and-lineage
       title_en: Data quality and lineage
@@ -3223,12 +3113,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Python for Data Analytics (95 videos)
-        url: https://www.deeplearning.ai/courses/python-for-data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: OpenLineage — Open Standard for Data Lineage
+        url: https://openlineage.io/docs/
+      - title: dbt Developer Hub — Best Practices
+        url: https://docs.getdbt.com/best-practices
     project:
       slug: project-cohort-or-forecasting-analysis
       title_en: Cohort or forecasting analysis
@@ -3242,7 +3130,7 @@ tracks:
       status: ready
     certification:
       name: 'Microsoft Certified: Power BI Data Analyst Associate (PL-300)'
-      url: https://learn.microsoft.com/en-us/credentials/certifications/exams/pl-300/
+      url: https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/
       status: verified
       note_ar: إعداد ونمذجة البيانات وبناء لوحات الأعمال الاحترافية باستخدام Power BI
   - slug: level-4-professional
@@ -3263,12 +3151,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: The Turing Way — Guide for Reproducible Research
+        url: https://book.the-turing-way.org/reproducible-research/reproducible-research
+      - title: dbt Developer Hub — Best Practices
+        url: https://docs.getdbt.com/best-practices
     - number: 17
       slug: 17-metrics-governance
       title_en: Metrics governance
@@ -3282,12 +3168,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: dbt Semantic Layer & MetricFlow Overview
+        url: https://docs.getdbt.com/docs/build/about-metricflow
+      - title: dbt Developer Hub — Best Practices
+        url: https://docs.getdbt.com/best-practices
     - number: 18
       slug: 18-decision-frameworks
       title_en: Decision frameworks
@@ -3301,12 +3185,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: 'Intercom — RICE: Simple Prioritization for Product Managers'
+        url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+      - title: The Effect — Open-Access Research Design Guide
+        url: https://theeffectbook.net/
     - number: 19
       slug: 19-stakeholder-communication
       title_en: Stakeholder communication
@@ -3320,12 +3202,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: Data-to-Viz — Caveats & Visual Integrity
+        url: https://www.data-to-viz.com/
+      - title: Financial Times — Visual Vocabulary
+        url: https://ft-interactive.github.io/visual-vocabulary/
     - number: 20
       slug: 20-end-to-end-analytics-product
       title_en: End-to-end analytics product
@@ -3339,12 +3219,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Data Analytics Specialization — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Data Analytics — DeepLearning.AI
-        url: https://www.deeplearning.ai/specializations/data-analytics
-      - title: Microsoft Machine Learning for Beginners
-        url: https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/
+      - title: dbt Labs — Production Analytics Engineering
+        url: https://docs.getdbt.com/best-practices
+      - title: PostgreSQL Official Tutorial
+        url: https://www.postgresql.org/docs/current/tutorial.html
     project:
       slug: project-executive-analytics-dashboard-lineage
       title_en: Executive analytics dashboard with lineage
@@ -3358,9 +3236,9 @@ tracks:
       status: ready
     certification:
       name: Google Advanced Data Analytics Certificate
-      url: https://grow.google/certificates/advanced-data-analytics/
+      url: https://www.coursera.org/professional-certificates/google-advanced-data-analytics
       status: verified
-      note_ar: شهادة متقدمة في الإحصاء الاستدلالي والنمذجة التنبؤية بلغة Python
+      note_ar: شهادة متقدمة في الإحصاء التطبيقي والتنبؤ والنمذجة التحليلية (رابط Coursera المباشر دون إعادة توجيه إقليمي)
 - number: 8
   slug: 08-mlops-deployment
   title_ar: النشر وعمليات التعلّم الآلي
@@ -3394,10 +3272,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: 'MIT — The Missing Semester: Shell Tools and Scripting'
+        url: https://missing.csail.mit.edu/2020/shell-tools/
+      - title: Made With ML — Production ML Systems
+        url: https://madewithml.com/
     - number: 2
       slug: 02-python-environments-and-packaging
       title_en: Python environments and packaging
@@ -3411,10 +3289,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Python Packaging User Guide — Packaging Python Projects
+        url: https://packaging.python.org/en/latest/tutorials/packaging-projects/
+      - title: uv — Modern Python Environment & Packaging Docs
+        url: https://docs.astral.sh/uv/
     - number: 3
       slug: 03-rest-serving-and-fastapi
       title_en: REST serving and FastAPI
@@ -3428,10 +3306,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: FastAPI Official Documentation — First Steps & Request Body
+        url: https://fastapi.tiangolo.com/tutorial/first-steps/
+      - title: FastAPI Official Tutorial
+        url: https://fastapi.tiangolo.com/tutorial/
     - number: 4
       slug: 04-docker-fundamentals
       title_en: Docker fundamentals
@@ -3445,10 +3323,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Docker Docs — Best Practices for Writing Dockerfiles
+        url: https://docs.docker.com/build/building/best-practices/
+      - title: Docker Learn — Official Container Guides
+        url: https://docs.docker.com/learn/
     - number: 5
       slug: 05-testing-and-reproducibility
       title_en: Testing and reproducibility
@@ -3462,10 +3340,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Google Research — The ML Test Score Rubric
+        url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+      - title: Made With ML — Testing & Reproducibility
+        url: https://madewithml.com/
     project:
       slug: project-dockerized-model-api
       title_en: Dockerized model API
@@ -3500,10 +3378,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Python Docs — `sqlite3` DB-API 2.0 Interface
+        url: https://docs.python.org/3/library/sqlite3.html
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 7
       slug: 07-data-and-model-versioning
       title_en: Data and model versioning
@@ -3517,10 +3395,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: DVC Official Docs — Versioning Data and Models
+        url: https://doc.dvc.org/example-scenarios/versioning-data-and-models
+      - title: DVC Official Docs — Get Started
+        url: https://doc.dvc.org/start
     - number: 8
       slug: 08-cicd-for-ml
       title_en: CI/CD for ML
@@ -3534,10 +3412,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: GitHub Actions Docs — Understanding GitHub Actions
+        url: https://docs.github.com/en/actions/get-started/understand-github-actions
+      - title: Made With ML — MLOps Course (GitHub)
+        url: https://github.com/GokuMohandas/mlops-course
     - number: 9
       slug: 09-model-registry-and-pipelines
       title_en: Model registry and pipelines
@@ -3551,10 +3429,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Google Cloud Architecture — MLOps Continuous Delivery Pipelines
+        url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+      - title: MLflow Official Docs — ML Model Registry
+        url: https://mlflow.org/docs/latest/ml/model-registry/
     - number: 10
       slug: 10-cloud-deployment-basics
       title_en: Cloud deployment basics
@@ -3568,10 +3446,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Kubernetes Docs — Deployments & Rolling Updates
+        url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+      - title: Kubernetes Official Docs — Learn Kubernetes Basics
+        url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
     project:
       slug: project-cicd-model-deployment
       title_en: CI/CD model deployment
@@ -3606,10 +3484,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Apache Airflow Documentation — DAGs & TaskFlow
+        url: https://airflow.apache.org/docs/
+      - title: Made With ML — MLOps Course (GitHub)
+        url: https://github.com/GokuMohandas/mlops-course
     - number: 12
       slug: 12-monitoring-and-drift-detection
       title_en: Monitoring and drift detection
@@ -3623,10 +3501,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Evidently AI — Data & Prediction Drift Guide
+        url: https://www.evidentlyai.com/ml-in-production/data-drift
+      - title: Evidently AI — Data & Model Drift Documentation
+        url: https://docs.evidentlyai.com/introduction
     - number: 13
       slug: 13-feature-stores-overview
       title_en: Feature stores overview
@@ -3640,10 +3518,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Tecton — What Is a Feature Store?
+        url: https://www.databricks.com/blog/what-is-a-feature-store
+      - title: Feast Official Docs — Open-Source Feature Store
+        url: https://docs.feast.dev/
     - number: 14
       slug: 14-security-and-secrets-management
       title_en: Security and secrets management
@@ -3657,10 +3535,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: OWASP — Secrets Management Cheat Sheet
+        url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     - number: 15
       slug: 15-llmops-and-inference-observability
       title_en: LLMOps and inference observability
@@ -3674,10 +3552,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: OpenTelemetry — Observability Primer (Traces & Metrics)
+        url: https://opentelemetry.io/docs/concepts/observability-primer/
+      - title: vLLM Official Documentation
+        url: https://docs.vllm.ai/en/latest/
     project:
       slug: project-monitoring-and-drift-alerts
       title_en: Monitoring and drift alerts
@@ -3712,10 +3590,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Kubernetes — Horizontal Pod Autoscaling (HPA)
+        url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+      - title: Kubernetes Official Docs — Learn Kubernetes Basics
+        url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
     - number: 17
       slug: 17-reliability-and-disaster-recovery
       title_en: Reliability and disaster recovery
@@ -3729,10 +3607,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Google SRE Book — Embracing Risk & Error Budgets
+        url: https://sre.google/sre-book/embracing-risk/
+      - title: Google Cloud Architecture — AI & ML Reliability
+        url: https://docs.cloud.google.com/architecture/ai-ml
     - number: 18
       slug: 18-cost-and-performance-optimization
       title_en: Cost and performance optimization
@@ -3746,10 +3624,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: Google Cloud Architecture Center — AI & ML Architecture Guides
+        url: https://docs.cloud.google.com/architecture/ai-ml
+      - title: Google Cloud Architecture — MLOps Pipelines & Optimization
+        url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
     - number: 19
       slug: 19-governance-and-release-gates
       title_en: Governance and release gates
@@ -3763,10 +3641,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: NIST — AI Risk Management Framework (AI RMF)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
     - number: 20
       slug: 20-production-ml-platform-project
       title_en: Production ML platform project
@@ -3780,10 +3658,10 @@ tracks:
       required_libraries: []
       status: ready
       resources:
-      - title: Machine Learning in Production (41 videos)
-        url: https://www.deeplearning.ai/courses/machine-learning-in-production
-      - title: Full Stack Deep Learning
-        url: https://fullstackdeeplearning.com/course/2022/
+      - title: 'Google Cloud — MLOps: Continuous Delivery and Automation Pipelines'
+        url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://github.com/open-telemetry/semantic-conventions-genai
     project:
       slug: project-scalable-model-serving-platform
       title_en: Scalable model serving platform

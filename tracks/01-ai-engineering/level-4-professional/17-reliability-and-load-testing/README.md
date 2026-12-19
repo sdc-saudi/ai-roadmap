@@ -67,17 +67,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — مراقبة الجودة والاعتمادية في تطبيقات الذكاء الاصطناعي.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — قياس زمن الاستجابة وتصحيح الاختناقات.
+- [Google SRE Book — Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) — المرجع الذهبي لتعريف `SLI / SLO / SLA` وميزانيات الأخطاء (`Error Budgets`).
+- [Langfuse — Open-Source LLM Observability Docs](https://langfuse.com/docs) — رصد الاعتمادية ومؤشرات SLO والكمون تحت أحمال التشغيل.
 
 ### ب) مصادر إضافية مختارة
-- [Google SRE Book — Service Level Objectives](https://sre.google/sre-book/service-level-objectives/) — المرجع الذهبي لتعريف `SLI / SLO / SLA` وميزانيات الأخطاء (`Error Budgets`).
-- [Locust Documentation (Python Load Testing)](https://docs.locust.io/) — أداة اختبار حمل قياسية بلغة بايثون للأنظمة الإنتاجية.
+- [Locust Documentation (Python Load Testing)](https://docs.locust.io/en/stable/) — أداة اختبار حمل قياسية بلغة بايثون للأنظمة الإنتاجية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *اختبارات الاعتمادية واستقرار الخدمات تحت ضغط الطلبات.*
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *إدارة الاعتمادية ومراقبة مؤشرات جودة الخدمة.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *نشر وإدارة الحاويات والخدمات السحابية على Kubernetes.*
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمات FastAPI الإنتاجية وتوثيق العقود.*
 
 ---
 

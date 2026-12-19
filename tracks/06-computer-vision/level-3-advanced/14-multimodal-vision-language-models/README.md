@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — فهم التمثيلات متعددة الوسائط والربط بين الصورة والنص.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التعلّم التبايني ودوال الخسارة متعددة الوسائط.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — حساب مصفوفات التشابه المطبّعة وتدريب الأبراج المزدوجة.
+- [Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)](https://arxiv.org/abs/2103.00020) — الورقة المؤسسة لنماذج `CLIP` والتصنيف الصفري.
+- [Hugging Face Computer Vision Course (GitHub)](https://github.com/huggingface/computer-vision-course) — النماذج البصرية اللغوية متعددة الوسائط (VLMs) والربط بين الصورة والنص.
 
 ### ب) مصادر إضافية مختارة
-- [Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)](https://arxiv.org/abs/2103.00020) — الورقة المؤسسة لنماذج `CLIP` والتصنيف الصفري.
 - [Hugging Face — CLIP Model Documentation](https://huggingface.co/docs/transformers/model_doc/clip) — المرجع العملي لاستخدام نماذج `CLIP` وتجميع القوالب النصية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -71,17 +71,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [OpenLineage — Open Standard for Data Lineage](https://openlineage.io/docs/) — المعيار المفتوح لتوثيق وتتبع مسارات الجداول والأعمدة عبر خطوط البيانات.
+- [dbt Developer Hub — Best Practices](https://docs.getdbt.com/best-practices) — ضمان جودة البيانات وعقود التحقق وتتبع مصدر الأعمدة (Lineage).
 
 ### ب) مصادر إضافية مختارة
-- [OpenLineage — Open Standard for Data Lineage](https://openlineage.io/docs/) — المعيار المفتوح لتوثيق وتتبع مسارات الجداول والأعمدة عبر خطوط البيانات.
 - [Great Expectations — Data Quality Concepts](https://docs.greatexpectations.io/docs/core/introduction/gx_overview) — منهجية كتابة اختبارات عقود البيانات والتنبيه الآلي عند خرق الجودة.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *مراقبة جودة البيانات ومنع أخطاء التدفق الصامتة.*
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *إتقان الاستعلامات وتصميم قواعد البيانات.*
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تتبع مصدر البيانات وسلالتها عبر مراحل المعالجة.*
 
 ---

@@ -69,12 +69,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، الاختبارات، التغليف، وتشغيل النماذج في الإنتاج.
+- [FastAPI Official Documentation — First Steps & Request Body](https://fastapi.tiangolo.com/tutorial/first-steps/) — المرجع الرسمي لتصميم المسارات والتوثيق التلقائي والتحقق من المدخلات.
+- [FastAPI Official Tutorial](https://fastapi.tiangolo.com/tutorial/) — بناء واجهات REST الإنتاجية لتقديم النماذج مع التحقق الآلي من العقود.
 
 ### ب) مصادر إضافية مختارة
-- [FastAPI Official Documentation — First Steps & Request Body](https://fastapi.tiangolo.com/tutorial/first-steps/) — المرجع الرسمي لتصميم المسارات والتوثيق التلقائي والتحقق من المدخلات.
 - [MDN Web Docs — HTTP Response Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — الدليل المعياري لرموز الاستجابة `200` و`422` و`503` وتطبيقاتها.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

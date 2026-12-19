@@ -65,12 +65,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Microsoft Learn — Power BI Fundamentals](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) — المفاهيم الأساسية لبناء لوحات ذكاء الأعمال والنماذج الدلالية.
+- [From Data to Viz — Visual Design Guide](https://www.data-to-viz.com/) — اختيار التمثيلات البصرية الصحيحة وتصميم لوحات مؤشرات واضحة.
 
 ### ب) مصادر إضافية مختارة
 - [Microsoft Learn — Power BI Fundamentals](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview) — المفاهيم الأساسية لبناء لوحات ذكاء الأعمال والنماذج الدلالية.
-- [Storytelling with Data — Dashboard Design Tips](https://www.storytellingwithdata.com/) — مبادئ تقليل الفوضى البصرية وتعزيز الوضوح في لوحات القرار.
+- [From Data to Viz — Open Visual Encoding Guide](https://www.data-to-viz.com/) — دليل بصري مفتوح لاختيار المخططات الأنسب وتجنب التشويش في لوحات الأعمال.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

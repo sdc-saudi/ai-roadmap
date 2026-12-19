@@ -60,17 +60,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تحسين الكفاءة والتكلفة في تطبيقات النماذج اللغوية (`LLM`).
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — اختيار النماذج المناسبة لمراحل السلسلة المختلفة.
+- [OpenAI — Prompt Caching & Latency Optimization](https://developers.openai.com/api/docs/guides/prompt-caching) — تقليل تكلفة وزمن معالجة البادئات المتكررة.
+- [Redis Docs — Semantic Caching Guide](https://redis.io/docs/latest/develop/use-cases/semantic-cache/) — التوثيق الرسمي للتخزين المؤقت الدلالي وتوجيه النماذج لخفض الكمون والتكلفة.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Prompt Caching & Latency Optimization](https://platform.openai.com/docs/guides/prompt-caching) — تقليل تكلفة وزمن معالجة البادئات المتكررة.
-- [Redis — Semantic Caching Architecture](https://redis.io/glossary/semantic-caching/) — مبادئ تصميم الذاكرة المؤقتة الدلالية وإدارة مدة الصلاحية (`TTL`).
+- [OpenAI — Prompt Caching & Latency Optimization](https://developers.openai.com/api/docs/guides/prompt-caching) — تقليل تكلفة وزمن معالجة البادئات المتكررة.
+- [Redis Docs — Semantic Caching Guide](https://redis.io/docs/latest/develop/use-cases/semantic-cache/) — التوثيق الرسمي لتصميم وتشغيل التخزين المؤقت الدلالي (Semantic Cache) لتقليل الكمون والتكلفة.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *المفاضلة بين قدرات النماذج وزمن الاستجابة وتكلفتها.*
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *تنظيم مسارات التنفيذ والذاكرة المؤقتة داخل تطبيقات الذكاء الاصطناعي.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

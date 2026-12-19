@@ -66,13 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Retrieval Augmented Generation — DeepLearning.AI](https://www.deeplearning.ai/courses/retrieval-augmented-generation) — هندسة أنظمة RAG وتقليل الهلوسة والاستشهاد بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — فصل Building RAG Applications.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — فصل التحقق من الإجابات قبل عرضها للمستخدم.
+- [Anthropic — Contextual Retrieval & Grounding](https://www.anthropic.com/research/contextual-retrieval) — تقنيات عملية لتحسين دقة الاسترجاع والالتزام بالسياق.
+- [Ragas — RAG Evaluation Framework Docs](https://docs.ragas.io/en/stable/) — توثيق مفتوح لبناء وتقييم أنظمة الاسترجاع المعزز (RAG) ودقة الاستشهادات.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Contextual Retrieval & Grounding](https://www.anthropic.com/news/contextual-retrieval) — تقنيات عملية لتحسين دقة الاسترجاع والالتزام بالسياق.
 - [Pinecone — Retrieval Augmented Generation Overview](https://www.pinecone.io/learn/retrieval-augmented-generation/) — مراجعة شاملة لمكونات نظام `RAG`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

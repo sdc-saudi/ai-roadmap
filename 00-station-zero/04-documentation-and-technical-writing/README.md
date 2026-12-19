@@ -63,18 +63,19 @@
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Pro Git Book (v2) — Project Documentation Workflows](https://git-scm.com/book/en/v2) — سياق إدارة المشاريع والتوثيق المصاحب لتاريخ التغييرات.
+### أ) المصادر الأساسية
+- [Google Technical Writing Courses](https://developers.google.com/tech-writing) — دورة Google المفتوحة لكتابة توثيق هندسي واضح وموجز وقابل للتنفيذ.
+- [Diátaxis — Technical Documentation Framework](https://diataxis.fr/) — إطار هندسي منهجي لتنظيم التوثيق إلى دروس وأدلة ومرجع وشرح.
 
 ### ب) مصادر إضافية مختارة
-- [Google Technical Writing Courses (One & Two)](https://developers.google.com/tech-writing) — دورة مجانية مكثفة ومباشرة في الكتابة التقنية الواضحة للمهندسين.
 - [Make a README](https://www.makeareadme.com/) — دليل عملي قصير لهيكلة ملفات `README.md` للمشاريع مفتوحة المصدر.
 - [Architecture Decision Records (ADRs)](https://adr.github.io/) — قوالب خفيفة لتوثيق القرارات التقنية والمعمارية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Git and GitHub for Beginners (Crash Course)](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN)* — *تنظيم ملفات المشروع وملف README بوضوح داخل المستودعات.*
-- [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *ممارسات توثيق المتطلبات وقابلية إعادة التشغيل في المشاريع.*
+- [Elzero Web School — Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) *(عربي)* — *إدارة الإصدارات والفروع والتعاون عبر Git وGitHub بالعربية.*
 
 ---
 

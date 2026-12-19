@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Cookiecutter Data Science — Project Structure](https://cookiecutter-data-science.drivendata.org/) — المعيار المفتوح لتنظيم مشاريع علم البيانات القابلة للصيانة والتكرار.
+- [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — تنظيم سير عمل المشروع التحليلي القابل للتكرار والتحقق.
 
 ### ب) مصادر إضافية مختارة
-- [Cookiecutter Data Science — Project Structure](https://cookiecutter-data-science.drivendata.org/) — المعيار المفتوح لتنظيم مشاريع علم البيانات القابلة للصيانة والتكرار.
 - [Python `dataclasses` & `hashlib` Documentation](https://docs.python.org/3/library/dataclasses.html) — المرجع القياسي لهيكلة الإعدادات الصارمة وتوليد بصمات التشفير.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

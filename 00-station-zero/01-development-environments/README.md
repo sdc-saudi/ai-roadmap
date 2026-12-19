@@ -76,13 +76,14 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Python Official Tutorial — Environments & Setup](https://docs.python.org/3/tutorial/) — راجع فصل **Virtual Environments and Packages** لفهم آلية عزل المشاريع.
+### أ) المصادر الأساسية
+- [uv — Modern Python Environment & Package Manager](https://docs.astral.sh/uv/) — التوثيق الرسمي لأداة uv لإدارة بيئات Python والاعتماديات بسرعة وحتمية.
+- [Python Official Tutorial — Virtual Environments](https://docs.python.org/3/tutorial/venv.html) — المرجع الرسمي لإنشاء وعزل البيئات الافتراضية في Python.
 
 ### ب) مصادر إضافية مختارة
 - [Python `venv` Official Documentation](https://docs.python.org/3/library/venv.html) — المرجع الرسمي لإنشاء وتفعيل البيئات الافتراضية على Linux وmacOS وWindows.
-- [Astral `uv` Documentation](https://docs.astral.sh/uv/) — دليل أداة `uv` الحديثة لإدارة بيئات وحزم بايثون بسرعة فائقة.
 - [MIT — The Missing Semester (Shell Tools & Scripting)](https://missing.csail.mit.edu/2020/shell-tools/) — شرح عملي ممتاز لأساسيات الطرفية وبيئات التطوير.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

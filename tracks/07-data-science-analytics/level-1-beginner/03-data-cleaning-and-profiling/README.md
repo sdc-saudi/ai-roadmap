@@ -69,13 +69,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Python `csv` & `datetime` Official Documentation](https://docs.python.org/3/library/csv.html) — المرجع القياسي لقراءة الملفات الجدولية وتحليل التواريخ في Python.
+- [Pandas — 10 Minutes to Pandas](https://pandas.pydata.org/docs/user_guide/10min.html) — تنظيف البيانات وفحص الجودة ومعالجة القيم المفقودة في Python.
 
 ### ب) مصادر إضافية مختارة
-- [Python `csv` & `datetime` Official Documentation](https://docs.python.org/3/library/csv.html) — المرجع القياسي لقراءة الملفات الجدولية وتحليل التواريخ في Python.
 - [Kaggle Learn — Data Cleaning](https://www.kaggle.com/learn/data-cleaning) — تطبيقات عملية في معالجة القيم المفقودة، وتوحيد التواريخ، واكتشاف التناقضات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

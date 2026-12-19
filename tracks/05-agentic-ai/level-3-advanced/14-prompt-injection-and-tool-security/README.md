@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — تحليل مخاطر أمن الوكلاء عند التفاعل مع بيانات خارجية غير موثوقة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — مبادئ تقييد الأدوات وعزل المدخلات في تطبيقات الذكاء الاصطناعي.
+- [OWASP LLM01 — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف القياسي لهجمات الحقن المباشر وغير المباشر وطرق التخفيف.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — حماية الوكلاء من حقن الأوامر غير المباشر وتسميم الأدوات.
 
 ### ب) مصادر إضافية مختارة
-- [OWASP LLM01 — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — التصنيف القياسي لهجمات الحقن المباشر وغير المباشر وطرق التخفيف.
 - [Simon Willison — Prompt Injection Series](https://simonwillison.net/series/prompt-injection/) — تحليلات عملية عميقة لمخاطر الحقن غير المباشر في الوكلاء.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -66,12 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — إدارة بيئات النشر والضبط الآمن للمتغيرات والوصول في الإنتاج.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — متطلبات الاعتمادية والأمان والتكامل المستمر لخدمات التعلّم الآلي.
+- [OWASP — Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) — المعايير الأمنية الشاملة لتخزين الأسرار وتدويرها وتنقيحها.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — أمن نماذج الذكاء الاصطناعي وإدارة الأسرار وحماية سلسلة الإمداد.
 
 ### ب) مصادر إضافية مختارة
-- [OWASP — Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) — المعايير الأمنية الشاملة لتخزين الأسرار وتدويرها وتنقيحها.
 - [HashiCorp Vault Documentation](https://developer.hashicorp.com/vault/docs) — مفاهيم الأسرار الديناميكية وسياسات الصلاحية والتدوير.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -64,13 +64,13 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — المدخل التطبيقي لفهم الصور كموترات رقمية ومعالجة البكسلات قبل النمذجة.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المفاهيمي لتمثيل الصور والقنوات اللونية في الشبكات البصرية.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التعامل العملي مع أبعاد الصور والموترات وتحويلاتها في بايثون.
+- [Stanford CS231n — Deep Learning for Computer Vision](https://cs231n.stanford.edu/) — المدخل الجامعي المفتوح لتمثيل الصور والعمليات البكسلية والرؤية الحاسوبية.
+- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — التوثيق التطبيقي الرسمي لتدريب نماذج الرؤية في PyTorch.
 
 ### ب) مصادر إضافية مختارة
 - [Netpbm Format Specification (PPM / PGM)](https://netpbm.sourceforge.net/doc/ppm.html) — المرجع القياسي لصيغ الصور الخام ثنائية البايت والنصية.
 - [OpenCV Docs — Changing Colorspaces](https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html) — الشرح الرسمي للتحويل بين `RGB/BGR` و`Grayscale` و`HSV`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

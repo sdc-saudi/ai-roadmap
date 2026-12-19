@@ -67,17 +67,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — هندسة أنظمة الذكاء التوليدي من البوابة الخلفية إلى المراقبة الإنتاجية.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المرجع التأسيسي لأنظمة النماذج اللغوية وتقييمها المتقدم.
+- [Anthropic — Building Effective Agents & LLM Workflows](https://www.anthropic.com/research/building-effective-agents) — دليل عملي لتصميم الأنظمة الموجهة بالموجّه (`Router`) والخطوط المعيارية حول النماذج.
+- [vLLM Official Documentation](https://docs.vllm.ai/en/latest/) — معمارية تقديم النماذج اللغوية عالية الإنتاجية وإدارة ذاكرة KV-Cache.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents & LLM Workflows](https://www.anthropic.com/research/building-effective-agents) — دليل عملي لتصميم الأنظمة الموجهة بالموجّه (`Router`) والخطوط المعيارية حول النماذج.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل معماري شامل لتحديات التكلفة والكمون والاعتمادية في الإنتاج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Andrej Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) *(EN)* — *رؤية معمارية عميقة لتصميم أنظمة المحادثة والوكلاء.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *بناء البنية الخلفية الموزعة لخدمات النماذج اللغوية.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

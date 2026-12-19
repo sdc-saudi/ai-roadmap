@@ -72,17 +72,17 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — تقسيم الأدوار والتعاون المنظم بين عدة وكلاء متخصصين.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — إدارة التسليمات وحلقات المراجعة في المهام المركبة.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — شرح أنماط Orchestrator-Workers وEvaluator-Optimizer.
+- [OpenAI Agents SDK — Python Docs](https://openai.github.io/openai-agents-python/) — تنسيق الوكلاء المتعددين والتسليمات المهيكلة (Handoffs) بين المتخصصين.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — شرح أنماط Orchestrator-Workers وEvaluator-Optimizer.
-- [OpenAI Platform — Function Calling & Multi-Step Flows](https://platform.openai.com/docs/guides/function-calling) — تمرير نتائج مهام متخصصة ضمن رسائل منظمة.
+- [OpenAI Platform — Function Calling & Multi-Step Flows](https://developers.openai.com/api/docs/guides/function-calling) — تمرير نتائج مهام متخصصة ضمن رسائل منظمة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تنسيق العمل بين عدة وكلاء متخصصين بقيادة مشرف.*
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *توزيع الأدوار وتسليم المهام في الأنظمة متعددة الوكلاء.*
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *بناء خوادم بروتوكول MCP وربط الأدوات بلغة Python.*
 
 ---
 

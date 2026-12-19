@@ -67,8 +67,8 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Brady Neal — Introduction to Causal Inference](https://www.bradyneal.com/causal-inference-course) — مساق منهجي شامل في الرسوم السببية والنتائج المحتملة.
+- [Python Causality Handbook — Matheus Facure](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب تطبيقي مفتوح المصدر للاستدلال السببي وتقدير الأثر العلاجي.
 
 ### ب) مصادر إضافية مختارة
 - [Matheus Facure — Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي ممتاز ببايثون حول درجات الميل وIPW وDiff-in-Diff.

@@ -69,13 +69,14 @@ flowchart LR
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Python Official Tutorial](https://docs.python.org/3/tutorial/) — راجع الفصول `4` و`5` و`6` (الدوال، هياكل البيانات، والوحدات والحزم).
+### أ) المصادر الأساسية
+- [Python Official Tutorial](https://docs.python.org/3/tutorial/) — المرجع الرسمي الشامل لبناء الدوال وهياكل البيانات والوحدات في Python.
+- [Python Typing Official Docs](https://docs.python.org/3/library/typing.html) — الدليل الرسمي لاستخدام Type Hints والتحقق الساكن لأنواع البيانات.
 
 ### ب) مصادر إضافية مختارة
-- [Python `typing` Official Documentation](https://docs.python.org/3/library/typing.html) — الدليل الرسمي لتلميحات الأنواع (Type Hints) والأنواع الحديثة.
 - [Python `dataclasses` Documentation](https://docs.python.org/3/library/dataclasses.html) — كيفية بناء هياكل بيانات واضحة وقابلة للصيانة.
 - [PEP 8 — Style Guide for Python Code](https://peps.python.org/pep-0008/) — قواعد تنسيق كود بايثون القياسية في المشاريع الاحترافية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

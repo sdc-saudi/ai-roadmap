@@ -68,16 +68,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Fairlearn Documentation — Fairness Metrics & Mitigations](https://fairlearn.org/main/user_guide/index.html) — المرجع العملي لمؤشرات العدالة وخوارزميات التخفيف ومفاضلاتها.
+- [Interpretable Machine Learning — Christoph Molnar](https://christophm.github.io/interpretable-ml-book/) — مرجع مفتوح لتفسير النماذج وفحص المتانة والعدالة بين المجموعات.
 
 ### ب) مصادر إضافية مختارة
-- [Fairlearn Documentation — Fairness Metrics & Mitigations](https://fairlearn.org/main/user_guide/index.html) — المرجع العملي لمؤشرات العدالة وخوارزميات التخفيف ومفاضلاتها.
 - [Google Responsible AI Practices — Fairness](https://ai.google/responsibility/responsible-ai-practices/) — الممارسات الميدانية لتقييم تحيز المجموعات وفحص الشرائح.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *فحص عدالة النماذج ومتانة التنبؤات عبر الشرائح المختلفة.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 - [StatQuest — Regularization: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30) *(EN)* — *تخفيف حساسية النماذج للضوضاء عبر التنظيم الرياضي.*
 
 ---

@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html) — مقارنة Isolation Forest وLocal Outlier Factor وOne-Class SVM.
+- [Stanford CS229 — Machine Learning Course Notes](https://cs229.stanford.edu/) — كشف الشذوذ وتحديد القيم المتطرفة في البيانات الجدولية.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html) — مقارنة Isolation Forest وLocal Outlier Factor وOne-Class SVM.
 - [NIST Engineering Statistics Handbook — Outlier Detection](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm) — المرجع الإحصائي لاختبار Modified Z-Score المعتمد على MAD.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

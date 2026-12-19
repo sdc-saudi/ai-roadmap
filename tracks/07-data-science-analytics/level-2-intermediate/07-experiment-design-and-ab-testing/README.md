@@ -60,12 +60,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Evan Miller — Sample Size Calculator for A/B Testing](https://www.evanmiller.org/ab-testing/sample-size.html) — المرجع التفاعلي القياسي لحساب حجم العينة وفهم علاقة MDE بالقوة الإحصائية.
+- [The Effect — Open-Access Experimentation Guide](https://theeffectbook.net/) — تصميم تجارب A/B وحساب حجم العينة وتجنب أخطاء الاستدلال.
 
 ### ب) مصادر إضافية مختارة
 - [Evan Miller — Sample Size Calculator for A/B Testing](https://www.evanmiller.org/ab-testing/sample-size.html) — المرجع التفاعلي القياسي لحساب حجم العينة وفهم علاقة MDE بالقوة الإحصائية.
-- [Trustworthy Online Controlled Experiments (Kohavi et al.)](https://experimentguide.com/) — مرجع عملي شامل لأدوات الثقة في التجارب الرقمية وفحص SRM والمؤشرات الوقائية.
+- [The Effect — Open-Access Research Design & Experimentation](https://theeffectbook.net/) — مرجع مفتوح المصدر في تصميم التجارب والسببية والتحليل الإحصائي الموثوق.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

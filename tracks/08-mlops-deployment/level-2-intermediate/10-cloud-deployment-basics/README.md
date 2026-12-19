@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، تتبع التجارب، الاختبارات، وأتمتة نشر النماذج.
+- [Kubernetes Docs — Deployments & Rolling Updates](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) — المرجع الرسمي لإدارة النسخ المتعددة والتحديثات المتدحرجة والتراجع.
+- [Kubernetes Official Docs — Learn Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/) — الدليل الرسمي لنشر الخدمات السحابية وإدارة الحاويات على Kubernetes.
 
 ### ب) مصادر إضافية مختارة
-- [Kubernetes Docs — Deployments & Rolling Updates](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) — المرجع الرسمي لإدارة النسخ المتعددة والتحديثات المتدحرجة والتراجع.
 - [Kubernetes Docs — Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) — الدليل القياسي لضبط مجسات الجاهزية والحياة في الخدمات السحابية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *أساسيات نشر الحاويات وإدارة الفحوصات الصحية على السحابة.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *خطوات نشر الخدمات الذكية على البنية السحابية من الصفر.*
+- [freeCodeCamp.org — Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) *(EN)* — *بناء الحاويات وتشغيل الخدمات المعزولة بـ Docker.*
 
 ---
 

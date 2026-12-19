@@ -5,7 +5,7 @@
 # مشروع المستوى المحترف — `Production-ready AI service with monitoring` | خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
 
 > **المسار:** هندسة الذكاء الاصطناعي (`AI Engineering`) · **المستوى:** المحترف (`Professional`)  
-> **الشهادة المقترحة بعد الإنجاز:** [Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional](https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional](https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

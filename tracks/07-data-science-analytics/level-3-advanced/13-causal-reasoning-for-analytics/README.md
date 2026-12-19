@@ -65,8 +65,8 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [The Effect — An Introduction to Research Design and Causality](https://theeffectbook.net/) — مرجع ممتاز لفهم المتغيرات المربكة والنماذج السببية والفرق في الفروق.
+- [Python Causality Handbook — Matheus Facure](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — مرجع مفتوح للتفكير السببي وتحليل الفرق في الفروق وتجنب الالتباس.
 
 ### ب) مصادر إضافية مختارة
 - [Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html) — كتاب عملي مفتوح يشرح الرسوم السببية (`DAGs`) والتحيز الإرباكي و`DiD` بأمثلة بايثون واضحة.

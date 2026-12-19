@@ -76,13 +76,14 @@ flowchart TB
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Microsoft Learn (Arabic) — مسارات التعلّم الرسمية بالعربية](https://learn.microsoft.com/ar-sa/training/) — مسار **أساسيات الذكاء الاصطناعي (AI Fundamentals)** للتطبيق المتدرج بالعربية.
+### أ) المصادر الأساسية
+- [Microsoft Learn — Get Started with AI Apps & Agents](https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/) — مسار مفتوح ومحدّث لأساسيات تطبيقات الذكاء الاصطناعي ودورة حياة الأنظمة.
+- [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) — مدخل تطبيقي مفتوح يوضح الفروق العملية بين البرمجة التقليدية وتعلّم الآلة.
 
 ### ب) مصادر إضافية مختارة
-- [Google Machine Learning Crash Course — Framing & Problem Setup](https://developers.google.com/machine-learning/crash-course) — مدخل عملي ممتع لصياغة مشاكل تعلّم الآلة.
 - [Elements of AI](https://www.elementsofai.com/) — مساق تأسيس مفاهيمي مجاني يشرح حدود الذكاء الاصطناعي ومفاهيمه بدقة.
 - [Rules of Machine Learning (Google)](https://developers.google.com/machine-learning/guides/rules-of-ml) — قواعد ذهبية لبناء أنظمة ML من خط الأساس الأول.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

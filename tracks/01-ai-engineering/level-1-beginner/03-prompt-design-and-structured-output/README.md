@@ -71,12 +71,11 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Getting Structured LLM Output](https://www.deeplearning.ai/courses/getting-structured-llm-output) — مساق متخصص في فرض العقود المهيكلة والتحقق من مخرجات النماذج.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — دروس هندسة الأوامر (`Prompt Engineering Fundamentals`).
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — فصل عزل المدخلات والتصنيف المهيكل.
+- [Prompting Guide — Few-Shot & Delimiters](https://www.promptingguide.ai/) — مرجع عملي لأنماط صياغة الأوامر وتقييمها.
+- [OpenAI API — Structured Model Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — الدليل الرسمي لفرض المخرجات المهيكلة ومخططات JSON Schema.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Structured Outputs Guide](https://platform.openai.com/docs/guides/structured-outputs) — شرح تفصيلي لفرض JSON Schema بنسبة التزام عالية.
+- [OpenAI — Structured Outputs Guide](https://developers.openai.com/api/docs/guides/structured-outputs) — شرح تفصيلي لفرض JSON Schema بنسبة التزام عالية.
 - [Prompting Guide — Few-Shot & Delimiters](https://www.promptingguide.ai/) — مرجع عملي لأنماط صياغة الأوامر وتقييمها.
 
 

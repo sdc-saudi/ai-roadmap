@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Documentation — Reproducibility Notes](https://docs.pytorch.org/docs/stable/notes/randomness.html) — المرجع الرسمي لضبط البذور والخوارزميات الحتمية في `PyTorch` و`CUDA`.
+- [Pineau / NeurIPS — ML Reproducibility Checklist](https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf) — المعيار البحثي المفتوح لضمان قابلية تكرار التجارب ودراسات الإزالة.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — Reproducibility Notes](https://pytorch.org/docs/stable/notes/randomness.html) — المرجع الرسمي لضبط البذور والخوارزميات الحتمية في `PyTorch` و`CUDA`.
-- [Papers With Code — ML Reproducibility Checklist](https://paperswithcode.com/rc2022) — قائمة المراجعة المعتمدة لتوثيق التجارب والنماذج ونتائج البذور المتعددة.
+- [PyTorch Documentation — Reproducibility Notes](https://docs.pytorch.org/docs/stable/notes/randomness.html) — المرجع الرسمي لضبط البذور والخوارزميات الحتمية في `PyTorch` و`CUDA`.
+- [Pineau / NeurIPS — ML Reproducibility Checklist (PDF)](https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf) — القائمة المرجعية المعتمدة في مؤتمر NeurIPS لضمان قابلية تكرار التجارب البحثية والهندسية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

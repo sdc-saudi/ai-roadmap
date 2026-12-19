@@ -67,8 +67,8 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [The Turing Way — Guide for Reproducible Research](https://book.the-turing-way.org/reproducible-research/reproducible-research) — مبادئ إعادة الإنتاج والاختبارات الحتمية والتحكم في الإصدارات للتحليلات.
+- [dbt Developer Hub — Best Practices](https://docs.getdbt.com/best-practices) — هندسة التحليلات وبناء طبقات تحويل حتمية قابلة للاختبار والتكرار.
 
 ### ب) مصادر إضافية مختارة
 - [dbt Labs — Analytics Engineering Best Practices](https://docs.getdbt.com/best-practices) — الدليل القياسي لتقسيم نماذج التحليلات إلى staging وintermediate وmarts.

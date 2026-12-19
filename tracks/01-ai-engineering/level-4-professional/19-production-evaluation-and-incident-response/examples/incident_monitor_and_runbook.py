@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 
 
@@ -24,6 +25,23 @@ class Alert:
     mitigation: str
 
 
+def percentile(values: list[float], p: float) -> float:
+    """Compute the p-th percentile (0.0 <= p <= 1.0) using linear interpolation."""
+    if not values:
+        raise ValueError("values must be non-empty")
+    if not 0.0 <= p <= 1.0:
+        raise ValueError("p must be in [0.0, 1.0]")
+    ordered = sorted(values)
+    if len(ordered) == 1:
+        return ordered[0]
+    idx = p * (len(ordered) - 1)
+    lo = math.floor(idx)
+    hi = math.ceil(idx)
+    if lo == hi:
+        return ordered[lo]
+    return ordered[lo] + (idx - lo) * (ordered[hi] - ordered[lo])
+
+
 def evaluate_window(events: list[ProdEvent]) -> list[Alert]:
     """Detect error-rate spikes, latency breaches, and spend anomalies over a rolling window."""
     if not events:
@@ -31,8 +49,7 @@ def evaluate_window(events: list[ProdEvent]) -> list[Alert]:
 
     n = len(events)
     err_rate = sum(1 for e in events if not e.status_ok) / n
-    sorted_lat = sorted(e.latency_ms for e in events)
-    p95 = sorted_lat[max(0, int(0.95 * n) - 1)]
+    p95 = percentile([e.latency_ms for e in events], 0.95)
     avg_cost = sum(e.cost_usd for e in events) / n
 
     alerts: list[Alert] = []
@@ -99,7 +116,9 @@ def main() -> int:
     print("Generated Regression Eval Case:", json.dumps(new_eval, ensure_ascii=False))
 
     severities = {a.severity for a in alerts}
+    codes = {a.code for a in alerts}
     assert "SEV1" in severities and "SEV2" in severities
+    assert "P95_LATENCY_BREACH" in codes
     assert new_eval["case_id"] == "REG-INC-2"
     print("All production monitoring & incident-to-eval checks passed!")
     return 0

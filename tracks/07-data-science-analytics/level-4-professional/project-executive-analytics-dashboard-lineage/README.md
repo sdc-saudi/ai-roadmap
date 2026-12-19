@@ -5,7 +5,7 @@
 # مشروع المستوى المحترف — `Executive analytics dashboard with lineage` | لوحة تحليلات تنفيذية مع تتبع مصدر البيانات
 
 > **المسار:** علم البيانات والتحليل (`Data Science & Analytics`) · **المستوى:** المحترف (`Professional`)  
-> **الشهادة المقترحة بعد الإنجاز:** [Google Advanced Data Analytics Certificate](https://grow.google/certificates/advanced-data-analytics/) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
+> **الشهادة المقترحة بعد الإنجاز:** [Google Advanced Data Analytics Certificate](https://www.coursera.org/professional-certificates/google-advanced-data-analytics) *(راجع [`CERTIFICATIONS.md`](../../../../CERTIFICATIONS.md))*
 
 ---
 

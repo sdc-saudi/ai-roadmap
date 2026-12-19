@@ -67,13 +67,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Python for Data Analytics (95 videos)](https://www.deeplearning.ai/courses/python-for-data-analytics) — تطبيقات بايثون العملية في تنظيف البيانات وتحليلها وبناء المؤشرات.
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [NIST Engineering Statistics Handbook — EDA Measures](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm) — المرجع الإحصائي التطبيقي لمقاييس التمركز والتشتت والالتواء.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — الأساس الإحصائي للتوزيعات والتباين وفترات الثقة والاختبارات.
 
 ### ب) مصادر إضافية مختارة
-- [NIST Engineering Statistics Handbook — EDA Measures](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm) — المرجع الإحصائي التطبيقي لمقاييس التمركز والتشتت والالتواء.
 - [Python `statistics` Module Documentation](https://docs.python.org/3/library/statistics.html) — توثيق دوال الإحصاء المدمجة في Python 3.12 (`mean`، `median`، `stdev`، `quantiles`).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

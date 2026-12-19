@@ -60,17 +60,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — مبادئ بناء الأنظمة القابلة للنمو.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — تصميم مسارات المعالجة المتوازية والمستقرة.
+- [AWS Architecture Blog — Load Shedding & Graceful Degradation](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) — مقال مرجعي شهير عن حماية الأنظمة أثناء ذروة الطلب.
+- [OpenAI API — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — أنماط التوسع وتحديد المعدلات وإدارة الأحمال في خدمات الذكاء الاصطناعي.
 
 ### ب) مصادر إضافية مختارة
-- [AWS Architecture Blog — Load Shedding & Graceful Degradation](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) — مقال مرجعي شهير عن حماية الأنظمة أثناء ذروة الطلب.
 - [Cloudflare — Token Bucket Rate Limiting Explained](https://www.cloudflare.com/learning/bots/what-is-rate-limiting/) — الشرح العملي لآليات تحديد المعدل.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *تصميم معمارية قابلة للتوسع من النموذج إلى السحابة.*
-- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *مفاهيم التوسع وتوزيع الأحمال لخدمات الإنتاج.*
+- [freeCodeCamp.org — Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) *(EN)* — *نشر وإدارة الحاويات والخدمات السحابية على Kubernetes.*
 
 ---
 

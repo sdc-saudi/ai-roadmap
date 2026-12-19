@@ -71,12 +71,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — ربط الوكلاء بواجهات البرمجة الخارجية وتوثيق العقود المهيكلة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم مخططات الإدخال والإخراج لضمان موثوقية استدعاء واجهات البرمجة (`APIs`).
+- [Understanding JSON Schema](https://json-schema.org/understanding-json-schema/) — المرجع الكامل لقواعد التحقق من البنية والأنواع والنطاقات.
+- [OpenAI API — Function Calling Guide](https://developers.openai.com/api/docs/guides/function-calling) — تصميم مخططات JSON الصارمة والتحقق من مدخلات ومخرجات الأدوات.
 
 ### ب) مصادر إضافية مختارة
-- [Understanding JSON Schema](https://json-schema.org/understanding-json-schema/) — المرجع الكامل لقواعد التحقق من البنية والأنواع والنطاقات.
-- [OpenAI Platform — Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) — كيفية فرض المخططات الصارمة على مخرجات النماذج.
+- [OpenAI Platform — Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) — كيفية فرض المخططات الصارمة على مخرجات النماذج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

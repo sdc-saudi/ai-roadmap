@@ -67,17 +67,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — طريقة التقسيم الزمني المدمجة دون تداخل مستقبلي.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — التنبؤ الزمني وتقييم النماذج عبر التحقق المتدحرج دون تسرب مستقبلي.
 
 ### ب) مصادر إضافية مختارة
 - [Hyndman & Athanasopoulos — Forecasting: Principles and Practice](https://otexts.com/fpp3/) — المرجع الأكاديمي والعملي الأشهر لتحليل السلاسل الزمنية وHolt-Winters وMASE.
-- [scikit-learn — TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — طريقة التقسيم الزمني المدمجة دون تداخل مستقبلي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) *(EN)* — *الأسس التطبيقية للتنبؤ بالسلاسل الزمنية والتقييم الزمني.*
-- [StatQuest — The Essence of Linear Regression](https://www.youtube.com/watch?v=aFDOzpTeg0s) *(EN)* — *نمذجة الاتجاهات والانحدار في البيانات المتسلسلة.*
 
 ---
 

@@ -70,17 +70,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — الدروس الافتتاحية حول بناء تطبيقات الذكاء الاصطناعي التوليدي ودورة حياتها.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — منهجية تحويل أوامر النماذج إلى أنظمة برمجية متسلسلة وقابلة للاختبار.
+- [Anthropic — Building Effective Agents & AI Workflows](https://www.anthropic.com/research/building-effective-agents) — مرجع عملي لاختيار المعمارية البسيطة أولاً حول النماذج.
+- [OpenAI API — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — دليل هندسي مفتوح لتصميم وبناء أنظمة الذكاء الاصطناعي الإنتاجية.
 
 ### ب) مصادر إضافية مختارة
 - [Anthropic — Building Effective Agents & AI Workflows](https://www.anthropic.com/research/building-effective-agents) — مرجع عملي لاختيار المعمارية البسيطة أولاً حول النماذج.
-- [OpenAI Platform — Production Best Practices](https://platform.openai.com/docs/guides/production-best-practices) — قائمة الممارسات القياسية لنقل تطبيقات النماذج اللغوية (`LLM`) إلى الإنتاج.
+- [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) — قائمة الممارسات القياسية لنقل تطبيقات النماذج اللغوية (`LLM`) إلى الإنتاج.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Andrej Karpathy — Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) *(EN)* — *نظرة شاملة على بنية أنظمة النماذج اللغوية ودورة حياتها.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *مفهوم دورة حياة النماذج وتحويل التجارب إلى أنظمة متكاملة.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

@@ -72,12 +72,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) — المرجع الشامل لجميع مقاييس التصنيف والانحدار والترتيب.
+- [scikit-learn Official User Guide](https://scikit-learn.org/stable/user_guide.html) — مقاييس التقييم للبيانات غير المتوازنة وبناء خطوط الأساس المرجعية.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) — المرجع الشامل لجميع مقاييس التصنيف والانحدار والترتيب.
 - [Google ML Crash Course — Classification Metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) — شرح بصري لمصفوفة الالتباس وعتبة التصنيف ومنحنى ROC.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

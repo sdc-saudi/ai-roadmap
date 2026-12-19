@@ -63,17 +63,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — تطبيق معارف معالجة اللغة في بناء أنظمة إنتاجية قابلة للتوسع وآمنة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تأمين تطبيقات الذكاء التوليدي وتشغيلها وحوكمتها في بيئة الإنتاج.
+- [OWASP — Sensitive Information Disclosure in LLMs](https://owasp.org/projects/top-10-for-large-language-model-applications) — تحليل مخاطر كشف البيانات الحساسة في تطبيقات النماذج اللغوية وضوابط الحماية.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — حوكمة البيانات وحماية الخصوصية والتوافق مع نظام PDPL.
 
 ### ب) مصادر إضافية مختارة
-- [SDAIA — Personal Data Protection Law (PDPL) & AI Ethics](https://sdaia.gov.sa/) — المرجع الوطني الرسمي لنظام حماية البيانات الشخصية ومبادئ أخلاقيات الذكاء الاصطناعي.
-- [OWASP — Sensitive Information Disclosure in LLMs](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — تحليل مخاطر كشف البيانات الحساسة في تطبيقات النماذج اللغوية وضوابط الحماية.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية (سدايا)](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — المرجع الوطني الرسمي للذكاء الاصطناعي والحوكمة في المملكة العربية السعودية.
+- [OWASP — Sensitive Information Disclosure in LLMs](https://owasp.org/projects/top-10-for-large-language-model-applications) — تحليل مخاطر كشف البيانات الحساسة في تطبيقات النماذج اللغوية وضوابط الحماية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *حوكمة البيانات وحماية الخصوصية في أنظمة الذكاء التوليدي.*
-- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *ضوابط الأمان وحماية الأسرار ومنع تسريب البيانات.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
 
 ---
 

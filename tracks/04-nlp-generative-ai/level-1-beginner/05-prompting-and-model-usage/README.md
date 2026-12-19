@@ -66,13 +66,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [ChatGPT Prompt Engineering for Developers](https://www.deeplearning.ai/courses/chatgpt-prompt-eng) — المصدر العملي الأساسي لأنماط كتابة الأوامر والفواصل والتفكير المتسلسل.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — السلسلة التأسيسية لبناء أنظمة معالجة اللغة الطبيعية والنماذج التوليدية.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — سلسلة عملية لبناء تطبيقات الذكاء التوليدي وهندسة الأوامر ونشر النماذج.
+- [OpenAI — Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — الاستراتيجيات الست الرسمية لرفع دقة النماذج اللغوية الكبيرة.
+- [Claude Docs — Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — منهجية هندسة الأوامر والتحكم في سلوك النماذج التوليدية.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Prompt Engineering Overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — أفضل الممارسات لاستخدام وسوم XML والأمثلة والتحكم في المخرجات.
-- [OpenAI — Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering) — الاستراتيجيات الست الرسمية لرفع دقة النماذج اللغوية الكبيرة.
+- [Anthropic — Prompt Engineering Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) — أفضل الممارسات لاستخدام وسوم XML والأمثلة والتحكم في المخرجات.
+- [OpenAI — Prompt Engineering Guide](https://developers.openai.com/api/docs/guides/prompt-engineering) — الاستراتيجيات الست الرسمية لرفع دقة النماذج اللغوية الكبيرة.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

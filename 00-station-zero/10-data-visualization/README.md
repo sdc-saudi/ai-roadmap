@@ -69,18 +69,19 @@ ax.spines[["top", "right"]].set_visible(False)
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn) — مساق تفاعلي قصير ومباشر في التصوير البياني وتفسيره.
+### أ) المصادر الأساسية
+- [Matplotlib Official Tutorials](https://matplotlib.org/stable/tutorials/index.html) — الدليل الرسمي لإنشاء الرسوم البيانية التحليلية وتخصيصها بلغة Python.
+- [Seaborn User Guide & Tutorial](https://seaborn.pydata.org/tutorial.html) — التوثيق الرسمي للرسوم الإحصائية وتحليل التوزيعات والعلاقات بوضوح.
 
 ### ب) مصادر إضافية مختارة
-- [Matplotlib Official Tutorials (Pyplot vs Object-Oriented API)](https://matplotlib.org/stable/tutorials/index.html) — المرجع الرسمي لفهم `Figure` و`Axes` والتخصيص الدقيق.
 - [From Data to Viz](https://www.data-to-viz.com/) — شجرة قرار تفاعلية تساعدك على اختيار الرسم المناسب وتفادي الأخطاء البصرية.
 - [Matplotlib Cheatsheets & Handouts](https://matplotlib.org/cheatsheets/) — أوراق مرجعية مختصرة قابلة للطباعة.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Data Analysis with Python (NumPy, Pandas, Matplotlib)](https://www.youtube.com/watch?v=r-uOLxNrNk8) *(EN)* — *رسم المخططات التحليلية باستخدام Matplotlib وSeaborn.*
-- [Data Science بالعربي — كورس تحليل البيانات وشرح Power BI](https://www.youtube.com/watch?v=VycnrG3iweY) *(عربي)* — *مبادئ اختيار الرسم البياني المناسب وتجنب تضليل المؤشرات.*
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *التحليل الاستكشافي واختبارات A/B وبناء التقارير بلغة Python.*
 
 ---
 

@@ -63,18 +63,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — التطبيق العملي للتجزئة الدلالية وبناء الأقنعة وحساب `mIoU`.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — معماريات التجزئة (`U-Net`، التلافيف المنقولة، وفقدان التجزئة).
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — العمل مع موترات الأقنعة متعددة الفئات وحساب الخسارة البكسلية.
+- [Ronneberger et al. — U-Net Paper](https://arxiv.org/abs/1505.04597) — المعمارية المرجعية للتجزئة الدلالية الدقيقة عبر الوصلات التخطية.
+- [Ultralytics — Segmentation & Detection Docs](https://docs.ultralytics.com/) — التجزئة الدلالية وتجزئة الكيانات وتقييم IoU وDice.
 
 ### ب) مصادر إضافية مختارة
-- [Ronneberger et al. — U-Net Paper](https://arxiv.org/abs/1505.04597) — المعمارية المرجعية للتجزئة الدلالية الدقيقة عبر الوصلات التخطية.
 - [He et al. — Mask R-CNN](https://arxiv.org/abs/1703.06870) — الورقة المرجعية لتجزئة الكائنات (`Instance Segmentation`).
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *التجزئة الدلالية وتجزئة الكائنات على مستوى كل بكسل.*
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *تمثيل الأقنعة البصرية وقياس مؤشر IoU.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 
 ---
 

@@ -70,17 +70,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — أهمية توحيد مسار الخصائص ومنع الانحراف بين التدريب والاستدلال.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — دور مخازن الخصائص في إدارة بيانات التدريب والتقديم الموحدة.
+- [Tecton — What Is a Feature Store?](https://www.databricks.com/blog/what-is-a-feature-store) — شرح معمّق لمشكلة `Point-in-Time Correctness` ومنع `Training-Serving Skew`.
+- [Feast Official Docs — Open-Source Feature Store](https://docs.feast.dev/) — التوثيق الرسمي لمخازن الخصائص وتوحيد الخصائص بين التدريب والاستدلال.
 
 ### ب) مصادر إضافية مختارة
 - [Feast Documentation — Feature Store Concepts](https://docs.feast.dev/) — البنية المرجعية لمخازن الخصائص المفتوحة المصدر وواجهات Offline/Online.
-- [Tecton — What Is a Feature Store?](https://www.tecton.ai/blog/what-is-a-feature-store/) — شرح معمّق لمشكلة `Point-in-Time Correctness` ومنع `Training-Serving Skew`.
+- [Tecton — What Is a Feature Store?](https://www.databricks.com/blog/what-is-a-feature-store) — شرح معمّق لمشكلة `Point-in-Time Correctness` ومنع `Training-Serving Skew`.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *توحيد مخزن الخصائص بين التدريب والاستدلال لمنع التفاوت.*
-- [Schovia — Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) *(EN)* — *مفاهيم التخزين السريع للتمثيلات والخصائص عند الاستدلال.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *إتقان الاستعلامات وتصميم قواعد البيانات.*
 
 ---
 

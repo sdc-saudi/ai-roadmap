@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Kingma & Welling — Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) — الورقة البحثية المؤسسة لنموذج `VAE` ومعادلة `ELBO` وحيلة إعادة التموضع.
+- [Deep Learning Book — Goodfellow et al.](https://www.deeplearningbook.org/) — الأسس الرياضية للنماذج التوليدية والترميز التغايري وتدفقات التوليد.
 
 ### ب) مصادر إضافية مختارة
-- [Kingma & Welling — Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) — الورقة البحثية المؤسسة لنموذج `VAE` ومعادلة `ELBO` وحيلة إعادة التموضع.
 - [Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239) — الصياغة العملية الحديثة لجدولة الضوضاء ومسار إزالة الضوضاء.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

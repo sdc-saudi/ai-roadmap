@@ -54,23 +54,24 @@ def compute_ks_2samp(sample_a: list[float], sample_b: list[float]) -> tuple[floa
     max_diff = 0.0
 
     while i < n and j < m:
-        if a[i] <= b[j]:
-            val = a[i]
-            while i < n and a[i] == val:
-                i += 1
-        else:
-            val = b[j]
-            while j < m and b[j] == val:
-                j += 1
+        val = a[i] if a[i] < b[j] else b[j]
+        while i < n and a[i] == val:
+            i += 1
+        while j < m and b[j] == val:
+            j += 1
         diff = abs(i / n - j / m)
         if diff > max_diff:
             max_diff = diff
 
     while i < n:
-        i += 1
+        val = a[i]
+        while i < n and a[i] == val:
+            i += 1
         max_diff = max(max_diff, abs(i / n - j / m))
     while j < m:
-        j += 1
+        val = b[j]
+        while j < m and b[j] == val:
+            j += 1
         max_diff = max(max_diff, abs(i / n - j / m))
 
     n_eff = (n * m) / (n + m)
@@ -162,6 +163,8 @@ def main() -> int:
     print("Stable Window:", healthy["severity"], "| order_amount PSI:", healthy["features"]["order_amount"]["psi"])  # type: ignore[index]
     print("Drifted Incident:", incident)
 
+    assert compute_ks_2samp([1.0] * 100, [1.0] * 100) == (0.0, 1.0)
+    assert compute_ks_2samp([0.0] * 50 + [1.0] * 50, [0.0] * 50 + [1.0] * 50) == (0.0, 1.0)
     assert healthy["severity"] == "HEALTHY"
     assert incident["severity"] == "CRITICAL"
     assert "order_amount" in incident["breached_features"]  # type: ignore[operator]

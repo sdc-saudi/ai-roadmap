@@ -70,12 +70,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — وحدات تقييم المخرجات وبناء اختبارات الجودة المتكررة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تقييم أداء تطبيقات التوليد والاسترجاع.
+- [Evidently AI — How to Evaluate RAG Systems](https://www.evidentlyai.com/llm-guide/rag-evaluation) — دليل واضح لمقاييس الاسترجاع والتوليد.
+- [Promptfoo — Open-Source LLM Evaluation Docs](https://www.promptfoo.dev/docs/intro/) — إطار مفتوح لبناء مجموعات التقييم واختبارات منع التراجع الآلية.
 
 ### ب) مصادر إضافية مختارة
 - [Evidently AI — How to Evaluate RAG Systems](https://www.evidentlyai.com/llm-guide/rag-evaluation) — دليل واضح لمقاييس الاسترجاع والتوليد.
-- [OpenAI — Evals Design Guide](https://platform.openai.com/docs/guides/evals) — منهجية بناء مجموعات الاختبار الذهبية ومنع التراجع.
+- [Promptfoo — Open-Source LLM Evaluation & Regression Suite](https://www.promptfoo.dev/docs/intro/) — إطار مفتوح المصدر لبناء مجموعات التقييم واختبارات منع التراجع للنماذج اللغوية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

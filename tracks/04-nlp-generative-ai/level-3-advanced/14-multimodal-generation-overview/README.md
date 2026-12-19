@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — التعمق في ضبط النماذج اللغوية الكبيرة وتقييم السلامة والالتزام بالمصادر.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيقات الذكاء التوليدي المتقدمة: الضبط الدقيق، الوسائط المتعددة، والسلامة.
+- [OpenAI — Vision & Multimodal Prompting Guide](https://developers.openai.com/api/docs/guides/images-vision) — شرح طريقة تقسيم الصور إلى بلاطات وحساب رموز الرؤية.
+- [Hugging Face LLM Course — Chapter 1](https://huggingface.co/learn/llm-course/chapter1/1) — نظرة هندسية على النماذج متعددة الوسائط ومعالجة النص والصورة والصوت.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Vision & Multimodal Prompting Guide](https://platform.openai.com/docs/guides/vision) — شرح طريقة تقسيم الصور إلى بلاطات وحساب رموز الرؤية.
 - [Hugging Face — Image-Text-to-Text Pipelines](https://huggingface.co/docs/transformers/tasks/image_text_to_text) — بناء خطوط التوليد متعددة الوسائط بالمحولات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

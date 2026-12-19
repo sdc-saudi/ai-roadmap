@@ -66,17 +66,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [PyTorch Documentation — Automatic Mixed Precision (AMP)](https://docs.pytorch.org/docs/stable/amp.html) — المرجع الرسمي لاستخدام `autocast` و`GradScaler` واختيار `FP16` مقابل `BF16`.
+- [Stanford CS336 — Language Modeling from Scratch](https://cs336.stanford.edu/) — التدريب الموزع (DDP/FSDP) والدقة المختلطة BF16 وإدارة الذاكرة.
 
 ### ب) مصادر إضافية مختارة
-- [PyTorch Documentation — Automatic Mixed Precision (AMP)](https://pytorch.org/docs/stable/amp.html) — المرجع الرسمي لاستخدام `autocast` و`GradScaler` واختيار `FP16` مقابل `BF16`.
-- [PyTorch Tutorials — Getting Started with Distributed Data Parallel](https://pytorch.org/tutorials/intermediate/ddp_tutorial.html) — دليل إعداد العمليات الموزعة وتفادي أخطاء المزامنة في `DDP`.
+- [PyTorch Tutorials — Getting Started with Distributed Data Parallel](https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html) — دليل إعداد العمليات الموزعة وتفادي أخطاء المزامنة في `DDP`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [Andrej Karpathy — Let's Build GPT from Scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) *(EN)* — *مضاعفة كفاءة التدريب عبر Mixed Precision وتجميع التدرجات.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 - [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *تشغيل التدريب الفعّال على معالجات GPU وإدارة الذاكرة.*
 
 ---

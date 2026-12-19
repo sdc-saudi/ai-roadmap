@@ -64,13 +64,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Stanford CS231n — Convolutional Neural Networks](https://cs231n.github.io/convolutional-networks/) — مرجع شامل لحساب أبعاد الالتفاف والحقل الاستقبالي والطبقات المجمّعة.
+- [Stanford CS231n — CNNs & Visual Recognition](https://cs231n.stanford.edu/) — محاضرات ومذكرات ستانفورد المفتوحة في الشبكات الالتفافية والاتصالات المتبقية.
 
 ### ب) مصادر إضافية مختارة
-- [Stanford CS231n — Convolutional Neural Networks](https://cs231n.github.io/convolutional-networks/) — مرجع شامل لحساب أبعاد الالتفاف والحقل الاستقبالي والطبقات المجمّعة.
 - [He et al. — Deep Residual Learning (ResNet)](https://arxiv.org/abs/1512.03385) — الورقة البحثية التي قدمت الوصلات المتبقية وحلت مشكلة تدهور الشبكات فائقة العمق.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

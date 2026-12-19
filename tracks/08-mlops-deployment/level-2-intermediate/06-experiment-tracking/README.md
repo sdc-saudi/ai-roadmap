@@ -67,17 +67,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، تتبع التجارب، الاختبارات، وأتمتة نشر النماذج.
+- [Python Docs — `sqlite3` DB-API 2.0 Interface](https://docs.python.org/3/library/sqlite3.html) — التوثيق الرسمي لإدارة قواعد البيانات المدمجة في بايثون 3.12.
+- [MLflow Official Docs — ML Experiment Tracking](https://mlflow.org/docs/latest/ml/tracking/) — التوثيق الرسمي لتتبع التجارب وحفظ النماذج والمعاملات في MLflow.
 
 ### ب) مصادر إضافية مختارة
-- [MLflow Documentation — MLflow Tracking](https://mlflow.org/docs/latest/tracking.html) — المرجع القياسي لتتبع التجارب، المعاملات، المقاييس، والمخرجات.
+- [MLflow Documentation — MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/) — المرجع القياسي لتتبع التجارب، المعاملات، المقاييس، والمخرجات.
 - [Python Docs — `sqlite3` DB-API 2.0 Interface](https://docs.python.org/3/library/sqlite3.html) — التوثيق الرسمي لإدارة قواعد البيانات المدمجة في بايثون 3.12.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *تسجيل المعاملات والنتائج ومقارنة التجارب البرمجية.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *تنظيم سجل التجارب لربط كل نموذج ببيانات تدريبه.*
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
 
 ---
 

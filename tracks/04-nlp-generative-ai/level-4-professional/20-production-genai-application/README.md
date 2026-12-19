@@ -71,17 +71,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Natural Language Processing Specialization (4 courses)](https://www.deeplearning.ai/specializations/natural-language-processing) — تطبيق معارف معالجة اللغة في بناء أنظمة إنتاجية قابلة للتوسع وآمنة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تأمين تطبيقات الذكاء التوليدي وتشغيلها وحوكمتها في بيئة الإنتاج.
+- [OpenAI — Production Best Practices for LLM Apps](https://developers.openai.com/api/docs/guides/production-best-practices) — دليل عملي للتخزين المؤقت، المراقبة، وتصميم الواجهات الإنتاجية.
+- [LLMs from Scratch — Sebastian Raschka (GitHub)](https://github.com/rasbt/LLMs-from-scratch) — دمج مكونات تطبيقات الذكاء التوليدي الإنتاجية من التقييم حتى النشر.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI — Production Best Practices for LLM Apps](https://platform.openai.com/docs/guides/production-best-practices) — دليل عملي للتخزين المؤقت، المراقبة، وتصميم الواجهات الإنتاجية.
 - [Google SRE Book — Service Level Objectives (SLOs)](https://sre.google/sre-book/service-level-objectives/) — المرجع الهندسي لضبط مؤشرات p95 وتوفر الخدمة في الإنتاج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تجميع خط الإنتاج النهائي للذكاء التوليدي مع المراقبة والأمان.*
-- [freeCodeCamp.org — Development with LLMs (OpenAI, Agents, Chroma)](https://www.youtube.com/watch?v=xZDB1naRUlk) *(EN)* — *نقل تطبيق الذكاء التوليدي إلى بيئة تشغيل كاملة.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

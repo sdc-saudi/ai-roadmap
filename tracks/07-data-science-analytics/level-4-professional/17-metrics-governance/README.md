@@ -66,17 +66,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [dbt Semantic Layer & MetricFlow Overview](https://docs.getdbt.com/docs/build/about-metricflow) — مرجع عملي لبناء طبقة مؤشرات مركزية موحدة تمنع تضارب الحسابات.
+- [dbt Developer Hub — Best Practices](https://docs.getdbt.com/best-practices) — حوكمة المؤشرات وبناء طبقة دلالية موحدة لتعريفات الأعمال.
 
 ### ب) مصادر إضافية مختارة
-- [dbt Semantic Layer & MetricFlow Overview](https://docs.getdbt.com/docs/build/about-metricflow) — مرجع عملي لبناء طبقة مؤشرات مركزية موحدة تمنع تضارب الحسابات.
 - [Data Governance Institute — Data Governance Basics](https://datagovernance.com/the-data-governance-basics/) — أساسيات الحوكمة والمسؤولية والسياسات المرجعية للبيانات والمؤشرات.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [أحمد الدسوقي — Power BI وPower Query والمشاريع العملية](https://www.youtube.com/watch?v=LuUU5SiB2XU) *(عربي)* — *توحيد تعريفات المؤشرات ومنع تضارب الحسابات في التقارير.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *مبادئ الحوكمة المؤسسية وتوحيد مصادر الحقيقة للبيانات.*
+- [freeCodeCamp.org — Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) *(EN)* — *التحليل الاستكشافي واختبارات A/B وبناء التقارير بلغة Python.*
+- [freeCodeCamp.org — SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) *(EN)* — *إتقان الاستعلامات وتصميم قواعد البيانات.*
 
 ---
 

@@ -63,13 +63,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — مبادئ تحويل النماذج من تشغيل دفعي لخدمات متصلة.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — تنظيم تدفق البيانات والتعامل مع التزامن في الاستدلال.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — فصل مراحل القراءة والمعالجة والاستدلال لرفع الكفاءة.
+- [NVIDIA DeepStream SDK — Pipeline Architecture](https://docs.nvidia.com/metropolis/deepstream/dev-guide/) — المرجع الصناعي لتصميم خطوط معالجة الفيديو متعددة التدفقات.
+- [Docker Learn — Official Container Guides](https://docs.docker.com/learn/) — تغليف ونشر خطوط معالجة الفيديو والرؤية الحاسوبية للإنتاج.
 
 ### ب) مصادر إضافية مختارة
-- [NVIDIA DeepStream SDK — Pipeline Architecture](https://docs.nvidia.com/metropolis/deepstream/dev-guide/) — المرجع الصناعي لتصميم خطوط معالجة الفيديو متعددة التدفقات.
 - [Python Standard Library — `queue` & Bounded Buffers](https://docs.python.org/3/library/queue.html) — التوثيق الرسمي لإدارة الأرتال والتزامن بين المنتِج والمستهلِك.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

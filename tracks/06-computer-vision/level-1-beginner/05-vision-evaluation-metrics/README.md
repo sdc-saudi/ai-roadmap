@@ -62,13 +62,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — تحليل مصفوفات الالتباس وتقييم نماذج التصنيف البصري.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — فهم `IoU` و`Precision/Recall` في كشف الأجسام.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التحقق المنهجي من مقاييس النماذج وتقييم التعميم.
+- [COCO Detection Evaluation Metrics](https://cocodataset.org/#detection-eval) — المرجع القياسي لحساب `AP@0.5` و`mAP@[0.50:0.95]`.
+- [Stanford CS231n — Deep Learning for Computer Vision](https://cs231n.stanford.edu/) — معماريات الشبكات الالتفافية وتقييم جودة التصنيف البصري.
 
 ### ب) مصادر إضافية مختارة
-- [COCO Detection Evaluation Metrics](https://cocodataset.org/#detection-eval) — المرجع القياسي لحساب `AP@0.5` و`mAP@[0.50:0.95]`.
 - [TorchMetrics — Classification & Detection Metrics](https://lightning.ai/docs/torchmetrics/stable/) — التوثيق المرجعي لمقاييس الرؤية الحديثة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

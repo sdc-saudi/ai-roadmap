@@ -64,17 +64,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — الانتقال من التصنيف إلى التموضع وكشف الأجسام.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — شروحات النوافذ المنزلقة، المراسي (`Anchor Boxes`)، و`NMS`.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — تصميم رؤوس الكشف وحساب خسائر التموضع والتصنيف.
+- [Redmon et al. — You Only Look Once (YOLO)](https://arxiv.org/abs/1506.02640) — الورقة المؤسسة لكشف الأجسام أحادي المرحلة في الوقت الحقيقي.
+- [Ultralytics YOLO Official Documentation](https://docs.ultralytics.com/) — التوثيق الرسمي المفتوح لكشف الكائنات في الزمن الحقيقي وتقييم mAP.
 
 ### ب) مصادر إضافية مختارة
-- [Redmon et al. — You Only Look Once (YOLO)](https://arxiv.org/abs/1506.02640) — الورقة المؤسسة لكشف الأجسام أحادي المرحلة في الوقت الحقيقي.
-- [PyTorch Tutorials — TorchVision Object Detection Finetuning](https://pytorch.org/tutorials/intermediate/torchvision_tutorial.html) — الدليل التطبيقي لبناء وتقييم كواشف الأجسام الحديثة.
+- [PyTorch Tutorials — TorchVision Object Detection Finetuning](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) — الدليل التطبيقي لبناء وتقييم كواشف الأجسام الحديثة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Deep Learning for Computer Vision Course](https://www.youtube.com/watch?v=IA3WxTTPXqQ) *(EN)* — *أسس كشف الأجسام ورسم الصناديق المحيطة وتطبيق NMS.*
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *دورة تطبيقية شاملة لبناء وتدريب النماذج في PyTorch.*
 - [Stanford Online — CS231n Deep Learning for Computer Vision](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *معماريات كشف الكائنات وتحديد مواقعها بدقة.*
 
 ---

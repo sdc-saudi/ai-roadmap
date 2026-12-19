@@ -68,11 +68,11 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — أساسيات بناء حالات اختبار ومنهجيات تقييم الأنظمة الوكيلة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تحويل الأخطاء المكتشفة إلى اختبارات تراجع دائمة قبل الإطلاق.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — التحقق من سلوك الأدوات والمخرجات في بيئات الاختبار.
+- [Promptfoo — Open-Source Agent Evaluation Docs](https://www.promptfoo.dev/docs/intro/) — تصميم حالات اختبار حتمية وسلوكية للتحقق من موثوقية الوكلاء.
 
 ### ب) مصادر إضافية مختارة
-- [OpenAI Platform — Evaluation Best Practices](https://platform.openai.com/docs/guides/evals) — بناء حالات تقييم مهيكلة للنماذج وتدفقات الأدوات.
+- [Promptfoo — Open-Source Agent & LLM Test Suites](https://www.promptfoo.dev/docs/intro/) — مرجع عملي لبناء حالات اختبار حتمية وسلوكية للوكلاء وقياس منع التراجع.
 - [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — التحقق من سلوك الأدوات والمخرجات في بيئات الاختبار.
 
 

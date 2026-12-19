@@ -66,18 +66,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Retrieval Augmented Generation — DeepLearning.AI](https://www.deeplearning.ai/courses/retrieval-augmented-generation) — الاسترجاع الهجين، توسعة الاستعلام، وإعادة الترتيب في أنظمة RAG.
-- [Natural Language Processing Specialization](https://www.deeplearning.ai/specializations/natural-language-processing) — المبادئ المتقدمة لتمثيل اللغة والاسترجاع وتقليص الهلوسة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تطبيقات الذكاء التوليدي المتقدمة: الضبط الدقيق، الوسائط المتعددة، والسلامة.
+- [Microsoft Azure AI Search — Hybrid Search & RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) — شرح تطبيقي لكيفية عمل RRF في محركات البحث المؤسسية.
+- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — الاسترجاع الهجين المتقدم وإعادة الترتيب وتحسين دقة السياق.
 
 ### ب) مصادر إضافية مختارة
-- [Microsoft Azure AI Search — Hybrid Search & RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) — شرح تطبيقي لكيفية عمل RRF في محركات البحث المؤسسية.
 - [Cohere — Reranking in Production RAG](https://cohere.com/rerank) — دليل استخدام نماذج Cross-Encoder Rerankers لتحسين دقة الاسترجاع.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *تقنيات RAG المتقدمة والبحث الهجين وإعادة الترتيب.*
-- [Elastic — How Model Context Protocol Works with RAG](https://www.youtube.com/watch?v=twlL3szE38s) *(EN)* — *تطوير محركات الاسترجاع السياقي للبيانات المعقدة.*
+- [freeCodeCamp.org — Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) *(EN)* — *البحث المتجهي والتمثيلات الدلالية في أنظمة RAG.*
 
 ---
 

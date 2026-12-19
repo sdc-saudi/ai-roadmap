@@ -71,17 +71,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — إدارة مخاطر النشر وتدقيق جودة البيانات والنماذج قبل الإنتاج.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تطبيق اختبارات القبول وبوابات التحقق المؤسسية في أنظمة التعلم الآلي.
+- [NIST — AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار المرجعي لحوكمة مخاطر الذكاء الاصطناعي وضوابط الإطلاق.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — بوابات الإطلاق والحوكمة المؤسسية والامتثال لنظام حماية البيانات PDPL.
 
 ### ب) مصادر إضافية مختارة
-- [NIST — AI Risk Management Framework (AI RMF)](https://www.nist.gov/itl/ai-risk-management-framework) — الإطار المرجعي لحوكمة مخاطر الذكاء الاصطناعي وضوابط الإطلاق.
 - [Google Research — The ML Test Score](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — معيار قياس جاهزية أنظمة التعلّم الآلي عبر اختبارات البيانات والنموذج والبنية التحتية.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Building Trustworthy AI: Avoid Model Drift](https://www.youtube.com/watch?v=4gC3oueK9Gc) *(EN)* — *بوابات الحوكمة وفحوصات الاعتماد قبل الإطلاق الرسمي.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *حوكمة دورة حياة النماذج وتوثيق قرارات الترقية والإيقاف.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية.*
 
 ---
 

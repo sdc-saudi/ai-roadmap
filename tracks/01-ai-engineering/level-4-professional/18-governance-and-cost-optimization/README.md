@@ -66,17 +66,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Microsoft — Generative AI for Beginners (18 videos)](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — إدارة النماذج والتكلفة والمسؤولية المؤسسية.
-- [Building Systems with the ChatGPT API](https://www.deeplearning.ai/short-courses/building-systems-with-the-chatgpt-api/) — المفاضلة بين الدقة والزمن والتكلفة في النماذج.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — الإطار الوطني للحوكمة والخصوصية مع ضبط تكاليف التشغيل.
+- [Pydantic v2 — Validation Docs](https://pydantic.dev/docs/validation/latest/get-started/) — التحقق الصارم من هياكل البيانات والعقود.
 
 ### ب) مصادر إضافية مختارة
 - [FinOps Foundation — AI Cost & Governance Framework](https://www.finops.org/) — الممارسات القياسية لضبط تكاليف البنية السحابية والذكاء الاصطناعي.
-- [SDAIA — AI Ethics & Governance Principles](https://sdaia.gov.sa/) — الإطار الوطني لحوكمة أنظمة الذكاء الاصطناعي والشفافية والمساءلة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [IBM Technology — What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) *(EN)* — *خفض تكلفة الاستدلال واستهلاك الذاكرة دون فقدان الجودة.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *أطر الحوكمة ومتابعة التكلفة التشغيلية لنماذج الذكاء الاصطناعي.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

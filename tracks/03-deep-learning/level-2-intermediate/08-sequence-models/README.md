@@ -67,13 +67,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — التأسيس المنهجي لمفاهيم الشبكات العصبية العميقة وتهيئتها وتحسينها ومعمارياتها.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — التطبيق العملي لبناء الموترات والنماذج وحلقات التدريب في `PyTorch`.
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — منهجية التنفيذ التطبيقي وبناء وتدريب نماذج الرؤية والنصوص والبيانات الجدولية.
+- [Christopher Olah — Understanding LSTM & GRU Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) — الشرح البصري الكلاسيكي لفهم البوابات وتدفق الحالة عبر الزمن.
+- [Dive into Deep Learning (D2L.ai)](https://d2l.ai/) — نمذجة المتتابعات والشبكات التكرارية والآليات الحديثة للسياق الطويل.
 
 ### ب) مصادر إضافية مختارة
-- [Christopher Olah — Understanding LSTM & GRU Networks](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) — الشرح البصري الكلاسيكي لفهم البوابات وتدفق الحالة عبر الزمن.
-- [PyTorch Documentation — Recurrent Layers](https://pytorch.org/docs/stable/nn.html#recurrent-layers) — التوثيق التفصيلي لمعادلات وأبعاد `nn.RNN` و`nn.GRU` و`nn.LSTM`.
+- [PyTorch Documentation — Recurrent Layers](https://docs.pytorch.org/docs/stable/nn.html#recurrent-layers) — التوثيق التفصيلي لمعادلات وأبعاد `nn.RNN` و`nn.GRU` و`nn.LSTM`.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

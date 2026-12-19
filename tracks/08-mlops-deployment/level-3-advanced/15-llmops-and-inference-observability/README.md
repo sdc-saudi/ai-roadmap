@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — قياس زمن الاستجابة ومراقبة الأداء التشغيلي في الأنظمة الإنتاجية.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تشغيل ومراقبة تطبيقات النماذج اللغوية في الإنتاج (LLMOps & Observability).
+- [OpenTelemetry — Observability Primer (Traces & Metrics)](https://opentelemetry.io/docs/concepts/observability-primer/) — الأساس القياسي لبناء مقاطع التتبع (`Spans`) والتوزيعات التكرارية (`Histograms`) ومؤشرات الأداء.
+- [vLLM Official Documentation](https://docs.vllm.ai/en/latest/) — تقديم النماذج اللغوية في الإنتاج ورصد زمن الاستجابة ومؤشرات LLMOps.
 
 ### ب) مصادر إضافية مختارة
-- [OpenTelemetry — Observability Primer (Traces & Metrics)](https://opentelemetry.io/docs/concepts/observability-primer/) — الأساس القياسي لبناء مقاطع التتبع (`Spans`) والتوزيعات التكرارية (`Histograms`) ومؤشرات الأداء.
 - [Chip Huyen — Building LLM Applications for Production](https://huyenchip.com/2023/04/11/llm-engineering.html) — تحليل تحديات الكمون والتكلفة وإدارة نسخ الأوامر في الإنتاج.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — Production RAG with LangChain & Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — *مراقبة زمن الاستجابة واستهلاك الرموز في تطبيقات LLMOps.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *نقل النماذج اللغوية الكبيرة من التطوير إلى عمليات التشغيل.*
+- [Stanford Online — CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) *(EN)* — *هندسة النماذج اللغوية والتدريب الموزع وكفاءة الاستدلال والأنظمة الإنتاجية.*
 
 ---
 

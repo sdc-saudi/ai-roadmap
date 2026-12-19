@@ -70,12 +70,12 @@ flowchart TD
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [scikit-learn — Tuning the Hyper-parameters of an Estimator](https://scikit-learn.org/stable/modules/grid_search.html) — دليل البحث الشبكي والعشوائي واستخدام مقاييس التقييم المتعددة.
+- [Stanford CS229 — Machine Learning Course Notes](https://cs229.stanford.edu/) — محاضرات ومذكرات ستانفورد المفتوحة في ضبط المعاملات الفائقة وتوازن التحيز والتباين.
 
 ### ب) مصادر إضافية مختارة
-- [scikit-learn — Tuning the Hyper-parameters of an Estimator](https://scikit-learn.org/stable/modules/grid_search.html) — دليل البحث الشبكي والعشوائي واستخدام مقاييس التقييم المتعددة.
 - [scikit-learn — Nested versus Non-Nested Cross-Validation](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) — إثبات عملي لفرق التفاؤل بين التحقق العادي والمتداخل.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -75,13 +75,15 @@ sequenceDiagram
 
 ## 4. المصادر التعليمية المنتقاة
 
-### أ) المرجع الأساسي
-- [FastAPI Official Documentation](https://fastapi.tiangolo.com/) — التوثيق المرجعي الأهم لفهم REST APIs، مخططات Pydantic، وأكواد HTTP في بايثون.
+### أ) المصادر الأساسية
+- [FastAPI Official Tutorial](https://fastapi.tiangolo.com/tutorial/) — الدليل الرسمي لبناء واجهات REST APIs حديثة وموثّقة تلقائياً بلغة Python.
+- [Pydantic v2 — Validation & JSON Schemas](https://pydantic.dev/docs/validation/latest/get-started/) — التوثيق الرسمي للتحقق الصارم من عقود JSON وهياكل البيانات في Python.
 
 ### ب) مصادر إضافية مختارة
 - [MDN Web Docs — An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview) — شرح واضح ودقيق لبروتوكول HTTP وترويساته وأكواد الحالة.
 - [JSON Schema — Getting Started](https://json-schema.org/learn/getting-started-step-by-step) — كيفية وصف قواعد الحقول والأنواع في ملفات JSON.
 - [Python `urllib.request` & `json` Docs](https://docs.python.org/3/library/json.html) — المرجع القياسي للتعامل مع JSON وطلبات الشبكة في بايثون.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

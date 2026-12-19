@@ -64,17 +64,16 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) — معالجة الصور النصية وتحويل مخرجات الرؤية إلى بيانات مهيكلة.
-- [Deep Learning Specialization](https://www.deeplearning.ai/specializations/deep-learning) — قراءة التسلسلات من الصور والربط بين الشبكات الالتفافية والتسلسلية.
-- [PyTorch for Deep Learning](https://www.deeplearning.ai/courses/pytorch-for-deep-learning) — تجهيز مدخلات الصور متغيرة العرض وبناء مصنفات الرموز.
+- [Tesseract OCR Documentation](https://tesseract-ocr.github.io/tessdoc/) — المرجع المفتوح الأشهر لمراحل التحليل التخطيطي والتعرف الضوئي على النصوص.
+- [Hugging Face Computer Vision Course](https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome) — التعرف الضوئي على النصوص وفهم المستندات البصرية والنماذج الحديثة.
 
 ### ب) مصادر إضافية مختارة
-- [Tesseract OCR Documentation](https://tesseract-ocr.github.io/tessdoc/) — المرجع المفتوح الأشهر لمراحل التحليل التخطيطي والتعرف الضوئي على النصوص.
 - [Mindee — DocTR Document Vision Guide](https://mindee.github.io/doctr/) — معماريات الرؤية الحديثة لكشف النصوص وقراءتها من المستندات.
 
 
+
 ### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) *(EN)* — *تجهيز صور المستندات وتقطيع السطور والمحارف قبل القراءة.*
+- [Stanford Online — CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) *(EN)* — *مقرر ستانفورد المتكامل في الرؤية الحاسوبية وكشف الكائنات ومحولات الرؤية.*
 - [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *رؤية المستندات الحديثة باستخدام نماذج الرؤية واللغة.*
 
 ---

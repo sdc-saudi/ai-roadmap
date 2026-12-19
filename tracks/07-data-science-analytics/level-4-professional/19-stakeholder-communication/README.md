@@ -65,11 +65,11 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [Data-to-Viz — Caveats & Visual Integrity](https://www.data-to-viz.com/) — دليل مرجعي لتجنب أخطاء التضليل البصري في المخططات التنفيذية.
+- [Financial Times — Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — تقديم المذكرات التنفيذية والتواصل الفعّال مع أصحاب المصلحة.
 
 ### ب) مصادر إضافية مختارة
-- [Storytelling with Data — Communicating with Executives](https://www.storytellingwithdata.com/) — أفضل الممارسات لعرض البيانات وكتابة الملخصات الواضحة للقيادات.
+- [Financial Times — Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) — مرجع مفتوح لتصميم السرد البصري والتقارير التنفيذية الواضحة لأصحاب المصلحة.
 - [Data-to-Viz — Caveats & Visual Integrity](https://www.data-to-viz.com/) — دليل مرجعي لتجنب أخطاء التضليل البصري في المخططات التنفيذية.
 
 

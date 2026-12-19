@@ -71,12 +71,12 @@ stateDiagram-v2
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — دمج نقاط التحكم البشرية داخل مسارات الوكلاء لتوازن الأتمتة والأمان.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — تصميم تجارب المراجعة البشرية ومعاينة قرارات النموذج قبل التنفيذ.
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات التوقف عند نقاط المراجعة البشرية في المهام عالية الأثر.
+- [Hugging Face smolagents Documentation](https://huggingface.co/docs/smolagents/index) — بناء وكلاء قادرين على التحقق والتصحيح الذاتي والتنفيذ البرمجي المنضبط.
 
 ### ب) مصادر إضافية مختارة
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — إرشادات التوقف عند نقاط المراجعة البشرية في المهام عالية الأثر.
 - [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) — لماذا تمثل الموافقات البشرية خط الدفاع الرئيسي ضد الصلاحية المفرطة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

@@ -68,12 +68,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [dbt Labs — Production Analytics Engineering](https://docs.getdbt.com/best-practices) — بناء منتجات البيانات الموثوقة القابلة للاختبار والمراقبة في الإنتاج.
+- [PostgreSQL Official Tutorial](https://www.postgresql.org/docs/current/tutorial.html) — بناء منتج تحليلي متكامل يجمع النمذجة وعقود الجودة والتحقق الإحصائي.
 
 ### ب) مصادر إضافية مختارة
-- [dbt Labs — Production Analytics Engineering](https://docs.getdbt.com/best-practices) — بناء منتجات البيانات الموثوقة القابلة للاختبار والمراقبة في الإنتاج.
 - [OpenLineage Specification](https://openlineage.io/) — توحيد بيانات تتبع المصدر ضمن خطوط البيانات والمنتجات التحليلية.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

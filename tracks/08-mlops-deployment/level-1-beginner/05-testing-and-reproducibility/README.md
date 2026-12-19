@@ -66,17 +66,17 @@ flowchart BT
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning in Production (41 videos)](https://www.deeplearning.ai/courses/machine-learning-in-production) — المنهج العملي الشامل لنقل نماذج تعلّم الآلة من مرحلة التجربة إلى أنظمة إنتاج موثوقة.
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) — تغطية متكاملة لهندسة النظم، الاختبارات، التغليف، وتشغيل النماذج في الإنتاج.
+- [Google Research — The ML Test Score Rubric](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — المعيار الهندسي لاختبار البيانات والنماذج والبنية التحتية في الإنتاج.
+- [Made With ML — Testing & Reproducibility](https://madewithml.com/) — اختبار شيفرة وبيانات ونماذج تعلّم الآلة لضمان قابلية التكرار.
 
 ### ب) مصادر إضافية مختارة
-- [Google Research — The ML Test Score Rubric](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) — المعيار الهندسي لاختبار البيانات والنماذج والبنية التحتية في الإنتاج.
 - [Made With ML — Testing ML Systems](https://madewithml.com/courses/mlops/testing/) — أمثلة عملية لاختبارات الثبات والاتجاه واختبارات الكود في مشاريع تعلّم الآلة.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) *(EN)* — *كتابة الاختبارات الآلية لنماذج تعلّم الآلة وضمان التكرار.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *دور الاختبارات الحتمية في منع أعطال النشر.*
+- [freeCodeCamp.org — Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) *(EN)* — *تحديثات GitHub وسير عمل التكامل المستمر.*
 
 ---
 

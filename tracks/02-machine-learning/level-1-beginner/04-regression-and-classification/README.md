@@ -69,12 +69,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Machine Learning Specialization — Andrew Ng (3 courses)](https://www.deeplearning.ai/specializations/machine-learning) — السلسلة التأسيسية لتعلّم الآلة الخاضع للإشراف وغير الخاضع للإشراف وضبط النماذج.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — دروس عملية تطبيقية حول مفاهيم تعلّم الآلة التقليدية وخطوط المعالجة.
+- [Google ML Crash Course — Linear & Logistic Regression](https://developers.google.com/machine-learning/crash-course/linear-regression) — شرح تفاعلي للانحدار الخطي واللوجستي والنزول التدريجي.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — الأساس الرياضي والتطبيقي للانحدار والتصنيف والانتظام.
 
 ### ب) مصادر إضافية مختارة
-- [Google ML Crash Course — Linear & Logistic Regression](https://developers.google.com/machine-learning/crash-course/linear-regression) — شرح تفاعلي للانحدار الخطي واللوجستي والنزول التدريجي.
 - [scikit-learn — Linear Models](https://scikit-learn.org/stable/modules/linear_model.html) — توثيق نماذج Ridge وLogisticRegression وخيارات التنظيم.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)

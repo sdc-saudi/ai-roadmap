@@ -68,17 +68,17 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — حوكمة الوكلاء المؤسسيين وضوابط الشفافية والمساءلة قبل الإنتاج.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — المسؤولية والخصوصية والأمان في أنظمة الذكاء الاصطناعي التوليدي.
+- [NIST AI Resource Center (AIRC) — AI RMF](https://airc.nist.gov/) — الإطار القياسي لإدارة مخاطر الذكاء الاصطناعي (Govern, Map, Measure, Manage).
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — حوكمة الوكلاء وسجلات التدقيق غير القابلة للتلاعب والامتثال.
 
 ### ب) مصادر إضافية مختارة
 - [NIST AI Resource Center (AIRC) — AI RMF](https://airc.nist.gov/) — الإطار القياسي لإدارة مخاطر الذكاء الاصطناعي (Govern, Map, Measure, Manage).
-- [SDAIA — AI Ethics & Governance Principles](https://sdaia.gov.sa/) — مبادئ أخلاقيات وحوكمة الذكاء الاصطناعي المعتمدة في المملكة.
+- [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية (سدايا)](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) — المرجع الوطني الرسمي للذكاء الاصطناعي والحوكمة في المملكة العربية السعودية.
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *توثيق سجلات التدقيق وحوكمة قرارات الوكلاء المؤسسية.*
-- [IBM Technology — What is MLOps?](https://www.youtube.com/watch?v=OejCJL2EC3k) *(EN)* — *ضبط الامتثال ومسار المراجعة الكامل للإجراءات المؤتمتة.*
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية.*
 
 ---
 

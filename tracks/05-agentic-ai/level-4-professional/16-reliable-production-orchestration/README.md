@@ -68,17 +68,17 @@ stateDiagram-v2
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Agentic AI — Andrew Ng (31 videos)](https://www.deeplearning.ai/courses/agentic-ai) — نقل أنظمة الوكلاء من النماذج الأولية إلى خدمات إنتاجية موثوقة.
-- [Microsoft Generative AI for Beginners](https://learn.microsoft.com/en-us/shows/generative-ai-for-beginners/) — أنماط التحمل وإدارة الأخطاء العابرة في الأنظمة التوليدية.
+- [Martin Fowler — CircuitBreaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — الشرح المرجعي الكلاسيكي لآلية قاطع الدائرة وحالاته الثلاث.
+- [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/unit0/introduction) — أنماط التنسيق الإنتاجي الموثوق وقواطع الدائرة ومفاتيح الإيقاف.
 
 ### ب) مصادر إضافية مختارة
-- [Martin Fowler — CircuitBreaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html) — الشرح المرجعي الكلاسيكي لآلية قاطع الدائرة وحالاته الثلاث.
 - [AWS Builders' Library — Timeouts, Retries and Backoff with Jitter](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/) — أفضل الممارسات لمنع عواصف إعادة المحاولة وحماية الخدمات.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
 - [Ansh Lamba — LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) *(EN)* — *تحويل تنسيق الوكلاء إلى بنية إنتاجية موثوقة.*
-- [Rahul Sahay — AI System Design & MLOps to AWS Kubernetes](https://www.youtube.com/watch?v=fThQvOqz1RI) *(EN)* — *إدارة التوازي وقواطع الدوائر في الأنظمة الموزعة.*
+- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين.*
 
 ---
 

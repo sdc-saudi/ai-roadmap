@@ -67,12 +67,12 @@ flowchart LR
 ## 4. المصادر التعليمية المنتقاة
 
 ### أ) المصادر الأساسية
-- [Data Analytics Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-analytics) — المنهج التأسيسي والمتقدم لتحليل البيانات وSQL وتصميم التجارب وسرد القصص بالبيانات.
-- [Microsoft Machine Learning for Beginners](https://learn.microsoft.com/en-us/shows/machine-learning-for-beginners/) — شروحات مرئية مبسطة للتعامل مع البيانات والإحصاء التطبيقي وبناء خط الأساس.
+- [NIST Engineering Statistics Handbook — Time Series](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) — شرح تطبيقي للمتوسطات المتحركة والتنعيم الأسي والتحقق من البواقي.
+- [ISLP — An Introduction to Statistical Learning (Python)](https://www.statlearning.com/) — تحليل السلاسل الزمنية وتفكيك الاتجاه والموسمية وتقييم التنبؤ.
 
 ### ب) مصادر إضافية مختارة
 - [Forecasting: Principles and Practice (Hyndman & Athanasopoulos)](https://otexts.com/fpp3/) — الكتاب المرجعي المجاني الأشهر في تحليل السلاسل الزمنية والتفكيك والتنبؤ.
-- [NIST Engineering Statistics Handbook — Time Series](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) — شرح تطبيقي للمتوسطات المتحركة والتنعيم الأسي والتحقق من البواقي.
+
 
 
 ### ج) شروحات فيديو مختارة (YouTube)
