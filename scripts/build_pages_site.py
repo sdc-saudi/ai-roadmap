@@ -10,6 +10,7 @@ import posixpath
 import re
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -27,6 +28,19 @@ PROTECTED_DIR_NAMES = {
     "site_assets",
     "requirements",
     ".github",
+    "_forensic_audit",
+}
+
+EXCLUDE_STAGE_PARTS = {
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "node_modules",
+    "_forensic_audit",
+    "_pages_docs",
+    "_pages_site",
+    "tests",
 }
 
 TOP_STAGE_FILES = [
@@ -35,6 +49,7 @@ TOP_STAGE_FILES = [
     "YOUTUBE-PLAYLISTS.md",
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",
+    "BOOKS.md",
 ]
 
 CATEGORY_MAP = {
@@ -53,6 +68,13 @@ FORMAT_LABELS = {
     "hands_on_lab": "مختبر عملي",
     "case_study_worksheet": "دراسة حالة",
     "project": "مشروع مستوى",
+}
+
+KNOWN_EXTRA_DOC_LABELS = {
+    "examples/sample_design_note.md": "نموذج Design Note",
+    "starter/index.md": "دليل البداية (Starter)",
+    "starter/runbook_template.md": "قالب Runbook",
+    "starter/MODEL_CARD.md": "بطاقة النموذج (MODEL_CARD)",
 }
 
 SVG_RING_TEMPLATE = (
@@ -93,6 +115,31 @@ NON_FENCE_TOKEN_RE = re.compile(
 )
 
 
+def _prereq_display(track: dict[str, Any]) -> str:
+    """Return human-readable prerequisite summary for a track."""
+    label = track.get("prerequisites_label")
+    if isinstance(label, str) and label.strip():
+        return label.strip()
+    raw = track.get("prerequisites")
+    if isinstance(raw, list):
+        return " + ".join(str(x) for x in raw) if raw else "Station Zero"
+    return str(raw or "Station Zero")
+
+
+def _tier_pill_html(quality_tier: int) -> str:
+    """Render an honest, subtle quality_tier badge distinguishing Tier 1 Verified Labs vs legacy units."""
+    if quality_tier == 1:
+        return (
+            '<span class="sdc-tier-pill is-tier1" data-sdc-tier="1" '
+            'title="مختبر هندسي موثّق بمكتبات واختبارات حقيقية">✓ Verified Engineering Lab</span>'
+        )
+    return (
+        f'<span class="sdc-tier-pill is-legacy" data-sdc-tier="{quality_tier}" '
+        f'title="قيد الترقية المختبرية إلى المعيار الهندسي الحديث (Tier {quality_tier})">'
+        "قيد الترقية المختبرية</span>"
+    )
+
+
 def _safe_rmtree(target: Path, repo_root: Path) -> None:
     """Clean staging directory safely without risking source directories."""
     resolved = target.resolve()
@@ -128,7 +175,7 @@ def _url_for_staged_md(stage_rel: str) -> str:
 
 
 def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
-    """Collect metadata for all 201 trackable units (10 SZ + 159 stations + 32 projects)."""
+    """Collect metadata for all trackable units (Station Zero + Track stations + Capstone projects)."""
     by_source_md: dict[str, dict[str, Any]] = {}
     ordered_units: list[dict[str, Any]] = []
     colab_base = data["repo"]["colab_base"].rstrip("/")
@@ -158,6 +205,8 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
                 "title_ar": mod["title_ar"],
                 "title_en": mod["title_en"],
                 "format": mod["format"],
+                "quality_tier": int(mod.get("quality_tier", 2)),
+                "estimated_minutes": int(mod.get("estimated_minutes", 0)),
                 "resources": mod.get("resources", []),
                 "colab_url": colab_url,
                 "url": url,
@@ -170,7 +219,7 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
 
     for tr in data["tracks"]:
         tr_slug = tr["slug"]
-        tr_items = sum(len(lvl["stations"]) + 1 for lvl in tr["levels"])
+        tr_items = sum(len(lvl["stations"]) + (1 if lvl.get("project") else 0) for lvl in tr["levels"])
         for lvl in tr["levels"]:
             lvl_num = int(lvl["number"])
             for st in lvl["stations"]:
@@ -196,6 +245,8 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
                     "title_ar": st["title_ar"],
                     "title_en": st["title_en"],
                     "format": st["format"],
+                    "quality_tier": int(st.get("quality_tier", 3)),
+                    "estimated_minutes": int(st.get("estimated_minutes", 0)),
                     "resources": st.get("resources", []),
                     "colab_url": colab_url,
                     "url": url,
@@ -206,33 +257,36 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
                 by_source_md[src_rel] = meta
                 ordered_units.append(meta)
 
-            pr = lvl["project"]
-            pr_slug = pr["slug"]
-            src_rel = f"tracks/{tr_slug}/{lvl['slug']}/{pr_slug}/README.md"
-            uid = f"{tr_slug}/{pr_slug}"
-            url = f"tracks/{tr_slug}/{lvl['slug']}/{pr_slug}/"
-            meta = {
-                "id": uid,
-                "kind": "project",
-                "group_slug": tr_slug,
-                "group_title": tr["title_ar"],
-                "group_total": tr_items,
-                "level_num": lvl_num,
-                "level_slug": lvl["slug"],
-                "level_title_ar": lvl["title_ar"],
-                "number": lvl_num,
-                "title_ar": pr["title_ar"],
-                "title_en": pr["title_en"],
-                "format": "project",
-                "certification": lvl.get("certification", {}),
-                "colab_url": "",
-                "url": url,
-                "track_index_url": f"tracks/{tr_slug}/",
-                "source_md": src_rel,
-                "stage_md": _stage_rel_for_md(src_rel),
-            }
-            by_source_md[src_rel] = meta
-            ordered_units.append(meta)
+            pr = lvl.get("project")
+            if pr:
+                pr_slug = pr["slug"]
+                src_rel = f"tracks/{tr_slug}/{lvl['slug']}/{pr_slug}/README.md"
+                uid = f"{tr_slug}/{pr_slug}"
+                url = f"tracks/{tr_slug}/{lvl['slug']}/{pr_slug}/"
+                meta = {
+                    "id": uid,
+                    "kind": "project",
+                    "group_slug": tr_slug,
+                    "group_title": tr["title_ar"],
+                    "group_total": tr_items,
+                    "level_num": lvl_num,
+                    "level_slug": lvl["slug"],
+                    "level_title_ar": lvl["title_ar"],
+                    "number": lvl_num,
+                    "title_ar": pr["title_ar"],
+                    "title_en": pr["title_en"],
+                    "format": "project",
+                    "quality_tier": int(pr.get("quality_tier", 3)),
+                    "estimated_minutes": int(pr.get("estimated_minutes", 0)),
+                    "certification": lvl.get("certification", {}),
+                    "colab_url": "",
+                    "url": url,
+                    "track_index_url": f"tracks/{tr_slug}/",
+                    "source_md": src_rel,
+                    "stage_md": _stage_rel_for_md(src_rel),
+                }
+                by_source_md[src_rel] = meta
+                ordered_units.append(meta)
 
     return by_source_md, ordered_units
 
@@ -245,6 +299,7 @@ def _resolve_target(
     staged_mds: set[str],
     github_url: str,
     branch: str,
+    pdf_path: str,
 ) -> str:
     """Rewrite a non-external Markdown/HTML target to either staged site path or GitHub blob/tree."""
     target = raw_target.strip()
@@ -270,7 +325,7 @@ def _resolve_target(
         kind = "tree" if (repo_root / norm_rel).is_dir() else "blob"
         return f"{github_url}/{kind}/{branch}/{norm_rel}{frag_suffix}"
 
-    if norm_rel == "docs/SDC_AI_Roadmaps_WideRoad_Final.pdf" or norm_rel.startswith("assets/"):
+    if norm_rel == pdf_path or norm_rel.startswith("assets/"):
         staged_dir = posixpath.dirname(src_stage_rel) or "."
         rel = posixpath.relpath(norm_rel, start=staged_dir)
         return f"{rel}{frag_suffix}"
@@ -300,6 +355,7 @@ def _rewrite_markdown_links(
     staged_mds: set[str],
     github_url: str,
     branch: str,
+    pdf_path: str,
 ) -> str:
     """Rewrite Markdown and HTML links while leaving fenced code blocks and inline code spans untouched."""
     parts = FENCE_CHUNK_RE.split(content)
@@ -313,7 +369,7 @@ def _rewrite_markdown_links(
         else:
             prefix, target, suffix = match.group(5), match.group(6), match.group(7)
         rewritten = _resolve_target(
-            target, src_repo_rel, src_stage_rel, repo_root, staged_mds, github_url, branch
+            target, src_repo_rel, src_stage_rel, repo_root, staged_mds, github_url, branch, pdf_path
         )
         return f"{prefix}{rewritten}{suffix}"
 
@@ -326,12 +382,13 @@ def _rewrite_markdown_links(
 
 
 def _inject_unit_bar(content: str, unit_meta: dict[str, Any]) -> str:
-    """Insert compact 0%->33%->67%->100% interactive bar with SVG ring below the H1 heading."""
+    """Insert compact 0%->33%->67%->100% interactive bar with SVG ring and quality_tier badge below H1."""
     staged_dir = posixpath.dirname(unit_meta["stage_md"]) or "."
     tracker_rel = posixpath.relpath("PROGRESS-TRACKER", start=staged_dir) + "/"
     road_rel = posixpath.relpath(unit_meta["track_index_url"].rstrip("/"), start=staged_dir) + "/"
     uid = html.escape(unit_meta["id"])
     step_labels = ("فكرة", "بناء", "تسليم") if unit_meta["kind"] == "project" else ("شرح", "تطبيق", "واجب")
+    tier_pill = _tier_pill_html(unit_meta["quality_tier"])
 
     bar_html = (
         f'<div class="sdc-unit-bar" data-sdc-unit="{uid}" '
@@ -347,6 +404,7 @@ def _inject_unit_bar(content: str, unit_meta: dict[str, Any]) -> str:
         f'<button type="button" class="sdc-unit-toggle" data-sdc-unit="{uid}" aria-pressed="false">☐ إكمال 100%</button>'
         "</div>"
         '<div class="sdc-unit-meta">'
+        f"{tier_pill}"
         f'<span class="sdc-unit-track-count">تقدّم المسار: 0 / {unit_meta["group_total"]} (0%)</span>'
         f'<a class="sdc-unit-nav-link" href="{road_rel}">🗺️ خريطة المسار</a>'
         f'<a class="sdc-unit-nav-link" href="{tracker_rel}">✅ المتتبع ↗</a>'
@@ -412,14 +470,13 @@ def _render_vertical_road_shell(
             pin_inner = SVG_FLAG_ICON if is_proj else f"{u['number']:02d}"
             card_cls = "sdc-road-card sdc-road-card--project" if is_proj else "sdc-road-card"
             fmt_label = FORMAT_LABELS.get(u["format"], u["format"])
+            tier_pill = _tier_pill_html(u["quality_tier"])
             step_labels = ("فكرة", "بناء", "تسليم") if is_proj else ("شرح", "تطبيق", "واجب")
 
-            # Compute links relative to this index page's directory
             if kind == "sz":
                 unit_href = f"{u['url'].split('/', 1)[1]}"
                 assign_href = f"{unit_href}assignment/"
             else:
-                # u['url'] looks like tracks/<track>/<lvl>/<unit>/
                 parts = u["url"].split("/")
                 unit_href = f"{parts[2]}/{parts[3]}/"
                 assign_href = f"{unit_href}assignment/"
@@ -456,7 +513,10 @@ def _render_vertical_road_shell(
                 "</div>"
                 f'<div class="{card_cls}" data-sdc-unit="{uid}" data-pct="0">'
                 '<div class="sdc-road-card-top">'
+                '<div class="sdc-road-card-badges">'
                 f'<span class="sdc-chip">{html.escape(fmt_label)}</span>'
+                f"{tier_pill}"
+                "</div>"
                 f'<span class="sdc-pct-pill" data-sdc-unit="{uid}" data-pct="0">0%</span>'
                 "</div>"
                 f'<a class="sdc-road-card-title" href="{html.escape(unit_href)}">{html.escape(u["title_ar"])}</a>'
@@ -483,7 +543,7 @@ def _render_vertical_road_shell(
     prereq_chip = (
         f'<span class="sdc-chip" dir="ltr">Prerequisites: {html.escape(prerequisites)}</span>'
         if prerequisites
-        else '<span class="sdc-chip">10 وحدات تأسيسية مشتركة</span>'
+        else f'<span class="sdc-chip">{total_units} وحدات تأسيسية مشتركة</span>'
     )
 
     shell_html = "\n".join(
@@ -493,7 +553,7 @@ def _render_vertical_road_shell(
             '<div class="sdc-road-hero-grid">',
             '<div class="sdc-road-hero-info">',
             f'<span class="sdc-chip">{html.escape(badge_text)}</span>',
-            f'<h1>{html.escape(title_ar)}</h1>',
+            f"<h1>{html.escape(title_ar)}</h1>",
             f'<span class="sdc-road-hero-en">{html.escape(title_en)}</span>',
             f'<p class="sdc-road-hero-desc">{html.escape(summary_ar)}</p>',
             '<div class="sdc-btn-row" style="justify-content:flex-start">',
@@ -533,7 +593,9 @@ def _render_vertical_road_shell(
     return shell_html
 
 
-def _wrap_station_zero_page(rewritten_md: str, data: dict[str, Any], ordered_units: list[dict[str, Any]]) -> str:
+def _wrap_station_zero_page(
+    rewritten_md: str, data: dict[str, Any], ordered_units: list[dict[str, Any]], pdf_path: str
+) -> str:
     """Wrap Station Zero index.md with interactive WideRoad shell and table toggle."""
     sz = data["station_zero"]
     sz_units = [u for u in ordered_units if u["kind"] == "sz"]
@@ -551,6 +613,7 @@ def _wrap_station_zero_page(rewritten_md: str, data: dict[str, Any], ordered_uni
             }
         )
 
+    pdf_rel = posixpath.relpath(pdf_path, start="00-station-zero")
     shell = _render_vertical_road_shell(
         kind="sz",
         title_ar=sz["title_ar"],
@@ -559,7 +622,7 @@ def _wrap_station_zero_page(rewritten_md: str, data: dict[str, Any], ordered_uni
         badge_text="00 · محطة البداية المشتركة",
         group_slug="sz",
         prerequisites="",
-        pdf_rel="../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf",
+        pdf_rel=pdf_rel,
         groups=groups,
     )
     return "\n".join(
@@ -577,7 +640,9 @@ def _wrap_station_zero_page(rewritten_md: str, data: dict[str, Any], ordered_uni
     )
 
 
-def _wrap_track_page(tr: dict[str, Any], rewritten_md: str, ordered_units: list[dict[str, Any]]) -> str:
+def _wrap_track_page(
+    tr: dict[str, Any], rewritten_md: str, ordered_units: list[dict[str, Any]], pdf_path: str
+) -> str:
     """Wrap a Track index.md with interactive WideRoad shell and table toggle."""
     t_num = int(tr["number"])
     t_slug = tr["slug"]
@@ -595,6 +660,7 @@ def _wrap_track_page(tr: dict[str, Any], rewritten_md: str, ordered_units: list[
             }
         )
 
+    pdf_rel = posixpath.relpath(pdf_path, start=f"tracks/{t_slug}")
     shell = _render_vertical_road_shell(
         kind="track",
         title_ar=tr["title_ar"],
@@ -602,8 +668,8 @@ def _wrap_track_page(tr: dict[str, Any], rewritten_md: str, ordered_units: list[
         summary_ar=tr["summary_ar"],
         badge_text=f"المسار {t_num:02d}",
         group_slug=t_slug,
-        prerequisites=tr["prerequisites"],
-        pdf_rel="../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf",
+        prerequisites=_prereq_display(tr),
+        pdf_rel=pdf_rel,
         groups=groups,
     )
     return "\n".join(
@@ -621,19 +687,24 @@ def _wrap_track_page(tr: dict[str, Any], rewritten_md: str, ordered_units: list[
     )
 
 
-def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any]]) -> str:
+def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any]], pdf_path: str) -> str:
     """Build cinematic aurora landing page with horizontal WideRoad playground and spotlight grid."""
     tracks = data["tracks"]
+    track_count = len(tracks)
     sz_groups = data["station_zero"]["groups"]
     sz_modules = [m for grp in sz_groups for m in grp["modules"]]
     sz_total = len(sz_modules)
     sz_colab = sum(1 for m in sz_modules if m["format"] == "colab_notebook")
     total_stations = sum(sum(len(lvl["stations"]) for lvl in t["levels"]) for t in tracks)
-    total_projects = sum(len(t["levels"]) for t in tracks)
+    total_projects = sum(1 for t in tracks for lvl in t["levels"] if lvl.get("project"))
     total_colab = sz_colab + sum(
         1 for t in tracks for lvl in t["levels"] for st in lvl["stations"] if st["format"] == "colab_notebook"
     )
     total_units = len(ordered_units)
+    cat_counts = Counter(CATEGORY_MAP.get(int(tr["number"]), "apps") for tr in tracks)
+
+    first_unit = ordered_units[0] if ordered_units else {"title_ar": "محطة صفر", "url": "00-station-zero/"}
+    default_track = tracks[0] if tracks else {"number": 1, "slug": "01-ai-engineering", "title_ar": "هندسة الذكاء الاصطناعي"}
 
     payload_json = json.dumps(
         {
@@ -645,11 +716,10 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
         ensure_ascii=False,
     )
 
-    # Build horizontal WideRoad playground catalog for all 9 tracks (sz + 01..08)
     road_catalog: dict[str, Any] = {}
     sz_units = [u for u in ordered_units if u["kind"] == "sz"]
     road_catalog["sz"] = {
-        "title": "00 · محطة صفر — المهارات المشتركة (10 وحدات)",
+        "title": f"00 · محطة صفر — المهارات المشتركة ({sz_total} وحدات)",
         "url": "00-station-zero/",
         "items": [
             {
@@ -657,6 +727,7 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
                 "num": u["number"],
                 "kind": u["kind"],
                 "level": u["level_num"],
+                "tier": u["quality_tier"],
                 "title_ar": u["title_ar"],
                 "url": u["url"],
                 "colab": u["colab_url"],
@@ -677,6 +748,7 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
                     "num": u["number"],
                     "kind": u["kind"],
                     "level": u["level_num"],
+                    "tier": u["quality_tier"],
                     "title_ar": u["title_ar"],
                     "url": u["url"],
                     "colab": u["colab_url"],
@@ -686,18 +758,17 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
         }
     catalog_json = json.dumps(road_catalog, ensure_ascii=False)
 
-    # Switcher tabs for horizontal playground
     hroad_tabs: list[str] = [
         '<button type="button" class="sdc-hroad-tab" data-hroad-track="sz">'
         f'<span class="sdc-ring sdc-ring--sm" data-sdc-tab-ring="sz" data-sdc-tab-total="{sz_total}" data-pct="0">{SVG_RING_TEMPLATE}</span>'
         "<span>00 · محطة صفر</span>"
         "</button>"
     ]
-    for tr in tracks:
+    for idx, tr in enumerate(tracks):
         t_num = int(tr["number"])
         t_slug = tr["slug"]
-        t_total = sum(len(lvl["stations"]) + 1 for lvl in tr["levels"])
-        active_cls = " is-active" if t_num == 1 else ""
+        t_total = sum(len(lvl["stations"]) + (1 if lvl.get("project") else 0) for lvl in tr["levels"])
+        active_cls = " is-active" if idx == 0 else ""
         hroad_tabs.append(
             f'<button type="button" class="sdc-hroad-tab{active_cls}" data-hroad-track="{html.escape(t_slug)}">'
             f'<span class="sdc-ring sdc-ring--sm" data-sdc-tab-ring="{html.escape(t_slug)}" data-sdc-tab-total="{t_total}" data-pct="0">{SVG_RING_TEMPLATE}</span>'
@@ -709,16 +780,22 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
     for tr in tracks:
         t_num = int(tr["number"])
         t_slug = tr["slug"]
-        cat = CATEGORY_MAP[t_num]
+        cat = CATEGORY_MAP.get(t_num, "apps")
         st_count = sum(len(lvl["stations"]) for lvl in tr["levels"])
-        pr_count = len(tr["levels"])
+        pr_count = sum(1 for lvl in tr["levels"] if lvl.get("project"))
         colab_count = sum(1 for lvl in tr["levels"] for st in lvl["stations"] if st["format"] == "colab_notebook")
         total_tr_units = st_count + pr_count
         level_ids = [
-            [f"{t_slug}/{st['slug']}" for st in lvl["stations"]] + [f"{t_slug}/{lvl['project']['slug']}"]
+            [f"{t_slug}/{st['slug']}" for st in lvl["stations"]]
+            + ([f"{t_slug}/{lvl['project']['slug']}"] if lvl.get("project") else [])
             for lvl in tr["levels"]
         ]
-        search_blob = f"{tr['title_ar']} {tr['title_en']} {tr['summary_ar']} {tr['prerequisites']}"
+        prereq_str = _prereq_display(tr)
+        search_blob = f"{tr['title_ar']} {tr['title_en']} {tr['summary_ar']} {prereq_str}"
+        level_segs_html = "".join(
+            f'<div class="sdc-level-seg sdc-level-seg--{min(4, idx)}"><div class="sdc-level-seg-fill"></div></div>'
+            for idx, _ in enumerate(tr["levels"], start=1)
+        )
         cards_html.append(
             f'<article class="sdc-track-card" data-sdc-track="{html.escape(t_slug)}" '
             f'data-sdc-total="{total_tr_units}" data-sdc-category="{cat}" '
@@ -741,14 +818,9 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             f'<span class="sdc-chip">{pr_count} مشاريع</span>'
             f'<span class="sdc-chip">مكتمل: <strong class="sdc-card-prog-text">0 / {total_tr_units}</strong></span>'
             "</div>"
-            '<div class="sdc-level-segs">'
-            '<div class="sdc-level-seg sdc-level-seg--1"><div class="sdc-level-seg-fill"></div></div>'
-            '<div class="sdc-level-seg sdc-level-seg--2"><div class="sdc-level-seg-fill"></div></div>'
-            '<div class="sdc-level-seg sdc-level-seg--3"><div class="sdc-level-seg-fill"></div></div>'
-            '<div class="sdc-level-seg sdc-level-seg--4"><div class="sdc-level-seg-fill"></div></div>'
-            "</div>"
+            f'<div class="sdc-level-segs">{level_segs_html}</div>'
             '<div class="sdc-track-foot">'
-            f'<span class="sdc-prereq">Pre: {html.escape(tr["prerequisites"])}</span>'
+            f'<span class="sdc-prereq">Pre: {html.escape(prereq_str)}</span>'
             f'<a class="sdc-btn sdc-btn-outline" href="tracks/{t_slug}/">افتح خريطة المسار ⬅</a>'
             "</div>"
             "</article>"
@@ -797,21 +869,21 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "<span>المجتمع السعودي للمطورين (SDC) — لجنة الذكاء الاصطناعي</span>",
             "</div>",
             "<h1>خريطة طريق الذكاء الاصطناعي التفاعلية</h1>",
-            '<p class="sdc-hero-sub">مسار هندسي عربي متدرّج من الأساسيات المشتركة حتى أنظمة الإنتاج والوكلاء: شرح عميق، دفاتر Google Colab، فيديوهات YouTube منتقاة، و32 مشروع تخرّج مع متتبع تقدّم فوري.</p>',
+            f'<p class="sdc-hero-sub">مسار هندسي عربي متدرّج من الأساسيات المشتركة حتى أنظمة الإنتاج والوكلاء: شرح عميق، دفاتر Google Colab، فيديوهات YouTube منتقاة، و{total_projects} مشروع تخرّج مع متتبع تقدّم فوري.</p>',
             '<div class="sdc-btn-row">',
             f'<a class="sdc-btn sdc-btn-primary" id="sdc-continue-btn" href="00-station-zero/">{play_svg}<span>ابدأ رحلتك الآن</span></a>',
-            f'<a class="sdc-btn sdc-btn-glass" href="#جدول-المسارات-الثمانية">{map_svg}<span>استكشف المسارات الـ 8</span></a>',
-            f'<a class="sdc-btn sdc-btn-glass" href="docs/SDC_AI_Roadmaps_WideRoad_Final.pdf">{pdf_svg}<span>الخريطة الكاملة PDF</span></a>',
+            f'<a class="sdc-btn sdc-btn-glass" href="#جدول-المسارات-الثمانية">{map_svg}<span>استكشف المسارات الـ {track_count}</span></a>',
+            f'<a class="sdc-btn sdc-btn-glass" href="{html.escape(pdf_path)}">{pdf_svg}<span>الخريطة الكاملة PDF</span></a>',
             "</div>",
             '<div class="sdc-hero-stage">',
             '<div class="sdc-hero-stage-grid">',
             '<div class="sdc-hud-chip">',
             f'<div class="sdc-ring" id="sdc-hero-ring" data-pct="0">{SVG_RING_TEMPLATE}<span class="sdc-ring-label">0%</span></div>',
-            '<div><span class="sdc-hud-chip-title">إنجازك الشخصي</span><span class="sdc-hud-chip-val" id="sdc-hero-ratio">0 / ' + f'{total_units} وحدة</span></div>',
+            f'<div><span class="sdc-hud-chip-title">إنجازك الشخصي</span><span class="sdc-hud-chip-val" id="sdc-hero-ratio">0 / {total_units} وحدة</span></div>',
             "</div>",
             f'<div class="sdc-hero-road-svg-wrap">{hero_svg}</div>',
             '<div class="sdc-hud-chip sdc-hud-chip--alt">',
-            '<div style="flex:1"><span class="sdc-hud-chip-title">المحطة التالية</span><span class="sdc-hud-chip-val" id="sdc-hero-next-title">بيئات التطوير</span><a class="sdc-hud-next-link" id="sdc-hero-next-link" href="00-station-zero/01-development-environments/">انتقال مباشر ⬅</a></div>',
+            f'<div style="flex:1"><span class="sdc-hud-chip-title">المحطة التالية</span><span class="sdc-hud-chip-val" id="sdc-hero-next-title">{html.escape(first_unit["title_ar"])}</span><a class="sdc-hud-next-link" id="sdc-hero-next-link" href="{html.escape(first_unit["url"])}">انتقال مباشر ⬅</a></div>',
             "</div>",
             "</div>",
             '<div class="sdc-hero-dock">',
@@ -826,7 +898,7 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "</section>",
             "",
             '<section class="sdc-stats">',
-            '<div class="sdc-stat-card"><span class="sdc-stat-val">8</span><span class="sdc-stat-lbl">مسارات هندسية متخصصة</span></div>',
+            f'<div class="sdc-stat-card"><span class="sdc-stat-val">{track_count}</span><span class="sdc-stat-lbl">مسارات هندسية متخصصة</span></div>',
             f'<div class="sdc-stat-card"><span class="sdc-stat-val">{sz_total + total_stations}</span><span class="sdc-stat-lbl">وحدة ومحطة تفاعلية</span></div>',
             f'<div class="sdc-stat-card"><span class="sdc-stat-val">{total_colab}</span><span class="sdc-stat-lbl">دفتر Google Colab جاهز</span></div>',
             f'<div class="sdc-stat-card"><span class="sdc-stat-val">{total_projects}</span><span class="sdc-stat-lbl">مشروع تخرّج وشهادة موثّقة</span></div>',
@@ -834,12 +906,12 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "",
             "## معاينة المسار التفاعلي (WideRoad) { #sdc-road-playground .sdc-section-heading }",
             "",
-            '<section class="sdc-hroad-shell" data-sdc-default-track="01-ai-engineering">',
+            f'<section class="sdc-hroad-shell" data-sdc-default-track="{html.escape(default_track["slug"])}">',
             f'<div class="sdc-hroad-tabs">{"".join(hroad_tabs)}</div>',
             '<div class="sdc-hroad-toolbar">',
             '<div class="sdc-hroad-meta">',
-            '<span class="sdc-hroad-title">01 · هندسة الذكاء الاصطناعي</span>',
-            '<a class="sdc-btn sdc-btn-outline sdc-hroad-open-full" href="tracks/01-ai-engineering/">افتح المسار الكامل (WideRoad) ⬅</a>',
+            f'<span class="sdc-hroad-title">{int(default_track["number"]):02d} · {html.escape(default_track["title_ar"])}</span>',
+            f'<a class="sdc-btn sdc-btn-outline sdc-hroad-open-full" href="tracks/{html.escape(default_track["slug"])}/">افتح المسار الكامل (WideRoad) ⬅</a>',
             "</div>",
             '<div class="sdc-hroad-scroll-btns">',
             '<span class="sdc-chip">اسحب المسار يميناً ويساراً أو استخدم الأسهم</span>',
@@ -854,11 +926,11 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "",
             '<div class="sdc-filter-bar">',
             '<div class="sdc-pill-group" role="group" aria-label="تصفية المسارات">',
-            '<button type="button" class="sdc-pill is-active" data-filter="all">جميع المسارات (8)</button>',
-            '<button type="button" class="sdc-pill" data-filter="apps">التطبيقات والوكلاء (3)</button>',
-            '<button type="button" class="sdc-pill" data-filter="ml-data">تعلّم الآلة والبيانات (2)</button>',
-            '<button type="button" class="sdc-pill" data-filter="dl-cv">التعلّم العميق والرؤية (2)</button>',
-            '<button type="button" class="sdc-pill" data-filter="mlops">الإنتاج وMLOps (1)</button>',
+            f'<button type="button" class="sdc-pill is-active" data-filter="all">جميع المسارات ({track_count})</button>',
+            f'<button type="button" class="sdc-pill" data-filter="apps">التطبيقات والوكلاء ({cat_counts["apps"]})</button>',
+            f'<button type="button" class="sdc-pill" data-filter="ml-data">تعلّم الآلة والبيانات ({cat_counts["ml-data"]})</button>',
+            f'<button type="button" class="sdc-pill" data-filter="dl-cv">التعلّم العميق والرؤية ({cat_counts["dl-cv"]})</button>',
+            f'<button type="button" class="sdc-pill" data-filter="mlops">الإنتاج وMLOps ({cat_counts["mlops"]})</button>',
             "</div>",
             '<input type="search" id="sdc-landing-search" class="sdc-search-input" placeholder="ابحث عن مسار أو مهارة (مثلاً: RAG، PyTorch، MLOps)..." aria-label="بحث في المسارات" />',
             "</div>",
@@ -880,10 +952,10 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "",
             '<section class="sdc-quick-grid">',
             '<a class="sdc-quick-card" href="START-HERE/"><span class="sdc-quick-title">🚀 دليل البداية السريع</span><span class="sdc-quick-desc">كيف تختار مسارك الأول وكيف تشغّل دفاتر Colab أو تعمل محلياً.</span></a>',
-            '<a class="sdc-quick-card" href="PROGRESS-TRACKER/"><span class="sdc-quick-title">✅ متتبع التقدّم التفاعلي</span><span class="sdc-quick-desc">تابع إنجازك في 201 وحدة ومشروع مع إمكانية التصدير والاستيراد بصيغة JSON.</span></a>',
-            '<a class="sdc-quick-card" href="CERTIFICATIONS/"><span class="sdc-quick-title">🎓 دليل الشهادات الاحترافية</span><span class="sdc-quick-desc">32 شهادة معتمدة موزعة على كل مستوى من AWS وAzure وGoogle وGitHub.</span></a>',
-            '<a class="sdc-quick-card" href="YOUTUBE-PLAYLISTS/"><span class="sdc-quick-title">🎥 مكتبة فيديوهات YouTube</span><span class="sdc-quick-desc">أكثر من 107 مراجع عربية وإنجليزية مرتبطة بكل وحدة ومحطة.</span></a>',
-            '<a class="sdc-quick-card" href="docs/SDC_AI_Roadmaps_WideRoad_Final.pdf"><span class="sdc-quick-title">📄 الخريطة البصرية (PDF)</span><span class="sdc-quick-desc">النسخة الرسمية الكاملة لخريطة لجنة الذكاء الاصطناعي في SDC.</span></a>',
+            f'<a class="sdc-quick-card" href="PROGRESS-TRACKER/"><span class="sdc-quick-title">✅ متتبع التقدّم التفاعلي</span><span class="sdc-quick-desc">تابع إنجازك في {total_units} وحدة ومشروع مع إمكانية التصدير والاستيراد بصيغة JSON.</span></a>',
+            f'<a class="sdc-quick-card" href="CERTIFICATIONS/"><span class="sdc-quick-title">🎓 دليل الشهادات الاحترافية</span><span class="sdc-quick-desc">{total_projects} شهادة معتمدة موزعة على كل مستوى من AWS وAzure وGoogle وGitHub.</span></a>',
+            '<a class="sdc-quick-card" href="YOUTUBE-PLAYLISTS/"><span class="sdc-quick-title">🎥 مكتبة فيديوهات YouTube</span><span class="sdc-quick-desc">مراجع مرئية عربية وإنجليزية منتقاة ومرتبطة بكل وحدة ومحطة.</span></a>',
+            f'<a class="sdc-quick-card" href="{html.escape(pdf_path)}"><span class="sdc-quick-title">📄 الخريطة البصرية (PDF)</span><span class="sdc-quick-desc">النسخة الرسمية الكاملة لخريطة لجنة الذكاء الاصطناعي في SDC.</span></a>',
             '<a class="sdc-quick-card" href="CONTRIBUTING/"><span class="sdc-quick-title">🤝 المساهمة في المنهج</span><span class="sdc-quick-desc">دليل المساهمين والمراجعين لتطوير الشروح والأمثلة والروابط.</span></a>',
             "</section>",
             "",
@@ -897,24 +969,28 @@ def _render_landing_page(data: dict[str, Any], ordered_units: list[dict[str, Any
 def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any]]) -> str:
     """Build interactive localStorage-backed PROGRESS-TRACKER.md rendered at /PROGRESS-TRACKER/."""
     sz_units = [u for u in ordered_units if u["kind"] == "sz"]
+    total_all = len(ordered_units)
+    total_sz = len(sz_units)
+    total_st = sum(1 for u in ordered_units if u["kind"] == "station")
+    total_pr = sum(1 for u in ordered_units if u["kind"] == "project")
     tracks = data["tracks"]
     valid_ids = [u["id"] for u in ordered_units]
 
     mini_cards: list[str] = [
         '<button type="button" class="sdc-tracker-mini" data-track-jump="sz">'
-        '<div class="sdc-tracker-mini-top"><span>🧭 محطة صفر</span><span class="sdc-mini-val">0 / 10</span></div>'
+        f'<div class="sdc-tracker-mini-top"><span>🧭 محطة صفر</span><span class="sdc-mini-val">0 / {total_sz}</span></div>'
         '<div class="sdc-progress-track"><div class="sdc-progress-fill"></div></div>'
         "</button>"
     ]
     select_options: list[str] = [
         '<option value="all">كل الأقسام والمسارات</option>',
-        '<option value="sz">00 — محطة صفر (10)</option>',
+        f'<option value="sz">00 — محطة صفر ({total_sz})</option>',
     ]
 
     for tr in tracks:
         t_num = int(tr["number"])
         t_slug = tr["slug"]
-        t_total = sum(len(lvl["stations"]) + 1 for lvl in tr["levels"])
+        t_total = sum(len(lvl["stations"]) + (1 if lvl.get("project") else 0) for lvl in tr["levels"])
         mini_cards.append(
             f'<button type="button" class="sdc-tracker-mini" data-track-jump="{html.escape(t_slug)}">'
             f'<div class="sdc-tracker-mini-top"><span>{t_num:02d} · {html.escape(tr["title_ar"])}</span><span class="sdc-mini-val">0 / {t_total}</span></div>'
@@ -931,6 +1007,7 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
         fmt = unit["format"]
         fmt_label = FORMAT_LABELS.get(fmt, fmt)
         pill_cls = "sdc-fmt-pill is-project" if kind == "project" else "sdc-fmt-pill"
+        tier_pill = _tier_pill_html(unit["quality_tier"])
         colab_html = (
             f'<a class="sdc-colab-pill" href="{html.escape(unit["colab_url"])}" target="_blank" rel="noopener">Open in Colab</a>'
             if unit["colab_url"]
@@ -944,6 +1021,7 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             f'<a class="sdc-unit-link" href="../{html.escape(unit["url"])}">{html.escape(badge_prefix)} · {html.escape(unit["title_ar"])} — <span dir="ltr">{html.escape(unit["title_en"])}</span></a>'
             "</label>"
             '<div class="sdc-unit-right">'
+            f"{tier_pill}"
             f'<span class="sdc-pct-pill" data-sdc-unit="{html.escape(uid)}" data-pct="0">0%</span>'
             f'<span class="{pill_cls}">{html.escape(fmt_label)}</span>'
             f"{colab_html}"
@@ -956,12 +1034,12 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
     sz_rows = "\n".join(_unit_row_html(u, f"وحدة {u['number']:02d}") for u in sz_units)
     accordions.append(
         '<details class="sdc-acc" data-sdc-group="sz" open>'
-        '<summary><span>🧭 محطة صفر — المهارات الأساسية المشتركة (Station Zero)</span><span class="sdc-acc-count">0 / 10 (0%)</span></summary>'
+        f'<summary><span>🧭 محطة صفر — المهارات الأساسية المشتركة (Station Zero)</span><span class="sdc-acc-count">0 / {total_sz} (0%)</span></summary>'
         '<div class="sdc-acc-body">'
         '<div class="sdc-level-box">'
         '<div class="sdc-level-head">'
         '<span class="sdc-level-title">جميع وحدات محطة صفر</span>'
-        '<div class="sdc-level-actions"><span class="sdc-level-count">0 / 10</span><button type="button" class="sdc-level-toggle">تحديد المستوى</button></div>'
+        f'<div class="sdc-level-actions"><span class="sdc-level-count">0 / {total_sz}</span><button type="button" class="sdc-level-toggle">تحديد المستوى</button></div>'
         "</div>"
         f'<div class="sdc-unit-list">{sz_rows}</div>'
         "</div></div></details>"
@@ -970,7 +1048,7 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
     for tr in tracks:
         t_num = int(tr["number"])
         t_slug = tr["slug"]
-        tr_total = sum(len(lvl["stations"]) + 1 for lvl in tr["levels"])
+        tr_total = sum(len(lvl["stations"]) + (1 if lvl.get("project") else 0) for lvl in tr["levels"])
         level_blocks: list[str] = []
         for lvl in tr["levels"]:
             lvl_units = [
@@ -1006,14 +1084,14 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             "",
             "# متتبع التقدّم الشخصي التفاعلي — SDC AI Roadmap",
             "",
-            "يُحفَظ تقدّمك محلياً في متصفحك تلقائياً (`localStorage`) عبر جميع الوحدات الـ **201** مع دعم التقدّم الجزئي لكل محطة (`0% → 33% → 67% → 100%`) وإمكانية **تصدير** سجلّك أو **استيراده** بصيغة `JSON`.",
+            f"يُحفَظ تقدّمك محلياً في متصفحك تلقائياً (`localStorage`) عبر جميع الوحدات الـ **{total_all}** مع دعم التقدّم الجزئي لكل محطة (`0% → 33% → 67% → 100%`) وإمكانية **تصدير** سجلّك أو **استيراده** بصيغة `JSON`.",
             "",
             '<section class="sdc-tracker">',
             '<div class="sdc-kpi-grid">',
-            '<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">الإنجاز الكلي</span><div class="sdc-kpi-val" id="sdc-kpi-all-val">0 / 201</div></div><div class="sdc-ring" id="sdc-kpi-all-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-all-fill"></div></div></div>',
-            '<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">محطة صفر</span><div class="sdc-kpi-val" id="sdc-kpi-sz-val">0 / 10</div></div><div class="sdc-ring" id="sdc-kpi-sz-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-sz-fill"></div></div></div>',
-            '<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">المحطات التخصصية</span><div class="sdc-kpi-val" id="sdc-kpi-st-val">0 / 159</div></div><div class="sdc-ring" id="sdc-kpi-st-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-st-fill"></div></div></div>',
-            '<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">مشاريع المستويات</span><div class="sdc-kpi-val" id="sdc-kpi-pr-val">0 / 32</div></div><div class="sdc-ring" id="sdc-kpi-pr-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-pr-fill"></div></div></div>',
+            f'<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">الإنجاز الكلي</span><div class="sdc-kpi-val" id="sdc-kpi-all-val">0 / {total_all}</div></div><div class="sdc-ring" id="sdc-kpi-all-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-all-fill"></div></div></div>',
+            f'<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">محطة صفر</span><div class="sdc-kpi-val" id="sdc-kpi-sz-val">0 / {total_sz}</div></div><div class="sdc-ring" id="sdc-kpi-sz-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-sz-fill"></div></div></div>',
+            f'<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">المحطات التخصصية</span><div class="sdc-kpi-val" id="sdc-kpi-st-val">0 / {total_st}</div></div><div class="sdc-ring" id="sdc-kpi-st-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-st-fill"></div></div></div>',
+            f'<div class="sdc-kpi-card"><div class="sdc-kpi-head"><div><span class="sdc-kpi-title">مشاريع المستويات</span><div class="sdc-kpi-val" id="sdc-kpi-pr-val">0 / {total_pr}</div></div><div class="sdc-ring" id="sdc-kpi-pr-ring" data-pct="0">' + SVG_RING_TEMPLATE + '<span class="sdc-ring-label">0%</span></div></div><div class="sdc-progress-track"><div class="sdc-progress-fill" id="sdc-kpi-pr-fill"></div></div></div>',
             "</div>",
             f'<div class="sdc-tracker-tracks">{"".join(mini_cards)}</div>',
             '<div class="sdc-tracker-toolbar">',
@@ -1040,20 +1118,39 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
     )
 
 
+def _append_extra_unit_docs(
+    unit_dir_prefix: str, children: list[Any], extra_md_files: set[str], registered: set[str]
+) -> None:
+    """Dynamically register any extra staged .md files inside a unit (e.g. examples/*.md, starter/*.md)."""
+    prefix = unit_dir_prefix.rstrip("/") + "/"
+    extras = sorted(
+        f for f in extra_md_files if f.startswith(prefix) and f not in registered
+    )
+    for staged_rel in extras:
+        sub_rel = staged_rel[len(prefix) :]
+        label = KNOWN_EXTRA_DOC_LABELS.get(sub_rel)
+        if not label:
+            stem = Path(sub_rel).stem
+            if stem == "index":
+                stem = Path(sub_rel).parent.name
+            label = f"ملحق: {stem.replace('_', ' ').replace('-', ' ')}"
+        children.append({label: staged_rel})
+        registered.add(staged_rel)
+
+
 def _build_nav_tree(data: dict[str, Any], extra_md_files: set[str]) -> list[Any]:
-    """Build complete MkDocs navigation tree from curriculum.yaml."""
+    """Build complete MkDocs navigation tree from curriculum.yaml with dynamic extra-doc discovery."""
     sz_nav: list[Any] = ["00-station-zero/index.md"]
     for grp in data["station_zero"]["groups"]:
         for mod in grp["modules"]:
             slug = mod["slug"]
             base_dir = f"00-station-zero/{slug}"
+            registered = {f"{base_dir}/index.md", f"{base_dir}/assignment.md"}
             children: list[Any] = [
                 f"{base_dir}/index.md",
                 {f"الواجب — {mod['title_ar']}": f"{base_dir}/assignment.md"},
             ]
-            sample_note = f"{base_dir}/examples/sample_design_note.md"
-            if sample_note in extra_md_files:
-                children.append({"نموذج Design Note": sample_note})
+            _append_extra_unit_docs(base_dir, children, extra_md_files, registered)
             sz_nav.append({f"{int(mod['number']):02d} · {mod['title_ar']}": children})
 
     tracks_nav: list[Any] = []
@@ -1066,39 +1163,49 @@ def _build_nav_tree(data: dict[str, Any], extra_md_files: set[str]) -> list[Any]
             for st in lvl["stations"]:
                 st_slug = st["slug"]
                 st_dir = f"tracks/{tr_slug}/{lvl_slug}/{st_slug}"
+                registered = {f"{st_dir}/index.md", f"{st_dir}/assignment.md"}
                 st_children: list[Any] = [f"{st_dir}/index.md"]
                 if f"{st_dir}/worksheet.md" in extra_md_files:
                     st_children.append({f"ورقة العمل — {st['title_ar']}": f"{st_dir}/worksheet.md"})
+                    registered.add(f"{st_dir}/worksheet.md")
                 st_children.append({f"الواجب — {st['title_ar']}": f"{st_dir}/assignment.md"})
+                _append_extra_unit_docs(st_dir, st_children, extra_md_files, registered)
                 lvl_items.append({f"{int(st['number']):02d} · {st['title_ar']}": st_children})
 
-            pr = lvl["project"]
-            pr_dir = f"tracks/{tr_slug}/{lvl_slug}/{pr['slug']}"
-            pr_children: list[Any] = [f"{pr_dir}/index.md"]
-            if f"{pr_dir}/starter/index.md" in extra_md_files:
-                pr_children.append({"دليل البداية (Starter)": f"{pr_dir}/starter/index.md"})
-            if f"{pr_dir}/starter/runbook_template.md" in extra_md_files:
-                pr_children.append({"قالب Runbook": f"{pr_dir}/starter/runbook_template.md"})
-            lvl_items.append({f"مشروع المستوى · {pr['title_ar']}": pr_children})
+            pr = lvl.get("project")
+            if pr:
+                pr_dir = f"tracks/{tr_slug}/{lvl_slug}/{pr['slug']}"
+                registered = {f"{pr_dir}/index.md"}
+                pr_children: list[Any] = [f"{pr_dir}/index.md"]
+                if f"{pr_dir}/starter/index.md" in extra_md_files:
+                    pr_children.append({KNOWN_EXTRA_DOC_LABELS["starter/index.md"]: f"{pr_dir}/starter/index.md"})
+                    registered.add(f"{pr_dir}/starter/index.md")
+                _append_extra_unit_docs(pr_dir, pr_children, extra_md_files, registered)
+                lvl_items.append({f"مشروع المستوى · {pr['title_ar']}": pr_children})
 
             tr_items.append({f"المستوى {int(lvl['number'])} — {lvl['title_ar']}": lvl_items})
         tracks_nav.append({f"{int(tr['number']):02d} · {tr['title_ar']}": tr_items})
 
-    return [
+    nav: list[Any] = [
         {"الرئيسية": "index.md"},
         {"ابدأ هنا": "START-HERE.md"},
         {"محطة صفر": sz_nav},
-        {"المسارات الثمانية": tracks_nav},
+        {"المسارات التخصصية": tracks_nav},
         {"متتبع التقدّم": "PROGRESS-TRACKER.md"},
         {"الشهادات": "CERTIFICATIONS.md"},
         {"فيديوهات YouTube": "YOUTUBE-PLAYLISTS.md"},
+    ]
+    if "BOOKS.md" in extra_md_files:
+        nav.append({"مكتبة الكتب": "BOOKS.md"})
+    nav.append(
         {
             "المساهمة والسياسات": [
                 {"دليل المساهمة": "CONTRIBUTING.md"},
                 {"ميثاق السلوك": "CODE_OF_CONDUCT.md"},
             ]
-        },
-    ]
+        }
+    )
+    return nav
 
 
 def _render_mkdocs_yml(
@@ -1108,14 +1215,28 @@ def _render_mkdocs_yml(
     data: dict[str, Any],
     nav_tree: list[Any],
 ) -> str:
-    """Render MkDocs Material configuration with Dark-first palette, RTL, Mermaid, and WideRoad JS."""
+    """Render MkDocs Material configuration with dynamic site_description, Dark-first palette, RTL, and WideRoad JS."""
     cfg_dir = config_path.resolve().parent
     docs_rel = posixpath.relpath(docs_dir.resolve().as_posix(), start=cfg_dir.as_posix())
     overrides_rel = posixpath.relpath(overrides_dir.resolve().as_posix(), start=cfg_dir.as_posix())
     nav_yaml = yaml.safe_dump({"nav": nav_tree}, sort_keys=False, allow_unicode=True)
 
+    tracks = data["tracks"]
+    sz_modules = [m for grp in data["station_zero"]["groups"] for m in grp["modules"]]
+    total_stations = sum(len(lvl["stations"]) for t in tracks for lvl in t["levels"])
+    total_learning = len(sz_modules) + total_stations
+    total_colab = sum(1 for m in sz_modules if m["format"] == "colab_notebook") + sum(
+        1 for t in tracks for lvl in t["levels"] for st in lvl["stations"] if st["format"] == "colab_notebook"
+    )
+    total_projects = sum(1 for t in tracks for lvl in t["levels"] if lvl.get("project"))
+
+    site_desc = (
+        f"خريطة طريق الذكاء الاصطناعي التطبيقية المفتوحة من المجتمع السعودي للمطورين: "
+        f"{len(tracks)} مسارات، {total_learning} وحدة، {total_colab} دفتراً تفاعلياً، و{total_projects} مشروعاً"
+    )
+
     header = f"""site_name: "خريطة طريق الذكاء الاصطناعي — SDC"
-site_description: "خريطة طريق الذكاء الاصطناعي التطبيقية المفتوحة من المجتمع السعودي للمطورين: 8 مسارات، 169 وحدة، 156 دفتراً تفاعلياً، و32 مشروعاً"
+site_description: "{site_desc}"
 site_url: "https://sdc-saudi.github.io/ai-roadmap/"
 repo_name: "sdc-saudi/ai-roadmap"
 repo_url: "{data['repo']['github_url']}"
@@ -1223,8 +1344,9 @@ def verify_staged_site(
     out_docs: Path,
     nav_tree: list[Any],
     ordered_units: list[dict[str, Any]],
+    expected_catalog_count: int,
 ) -> list[str]:
-    """Verify nav completeness, link resolution, anchors, 9 WideRoad shells, JSON catalogs, and 201 units."""
+    """Verify nav completeness, link resolution, anchors, WideRoad shells, JSON catalogs, and all units."""
     errors: list[str] = []
 
     nav_paths = _iter_nav_paths(nav_tree)
@@ -1261,8 +1383,10 @@ def verify_staged_site(
             errors.append("index.md missing #sdc-road-catalog JSON script")
         else:
             cat_obj = json.loads(m_cat.group(1))
-            if len(cat_obj) != 9:
-                errors.append(f"Expected 9 tracks in #sdc-road-catalog, found {len(cat_obj)}")
+            if len(cat_obj) != expected_catalog_count:
+                errors.append(
+                    f"Expected {expected_catalog_count} tracks in #sdc-road-catalog, found {len(cat_obj)}"
+                )
             for slug, tr_obj in cat_obj.items():
                 if tr_obj.get("url") not in valid_url_dirs:
                     errors.append(f"#sdc-road-catalog invalid track url ({slug}): {tr_obj.get('url')}")
@@ -1349,14 +1473,15 @@ def build_site(repo_root: Path, out_docs: Path, out_config: Path, verify: bool) 
 
     github_url = data["repo"]["github_url"].rstrip("/")
     branch = data["repo"]["branch"]
+    pdf_path = str(data["repo"]["pdf_path"]).lstrip("/")
 
     _safe_rmtree(out_docs, repo_root)
     out_docs.mkdir(parents=True, exist_ok=True)
     out_config.parent.mkdir(parents=True, exist_ok=True)
 
     shutil.copytree(repo_root / "assets", out_docs / "assets")
-    (out_docs / "docs").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(repo_root / data["repo"]["pdf_path"], out_docs / data["repo"]["pdf_path"])
+    (out_docs / pdf_path).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(repo_root / pdf_path, out_docs / pdf_path)
     shutil.copytree(repo_root / "site_assets" / "stylesheets", out_docs / "stylesheets")
     shutil.copytree(repo_root / "site_assets" / "javascripts", out_docs / "javascripts")
 
@@ -1367,7 +1492,8 @@ def build_site(repo_root: Path, out_docs: Path, out_config: Path, verify: bool) 
             source_mds.append(p)
     for folder in ("00-station-zero", "tracks"):
         for p in sorted((repo_root / folder).rglob("*.md")):
-            if any(part in {".git", "__pycache__", "_pages_docs", "_pages_site"} for part in p.parts):
+            rel_parts = p.relative_to(repo_root).parts
+            if any(part in EXCLUDE_STAGE_PARTS for part in rel_parts):
                 continue
             source_mds.append(p)
 
@@ -1384,20 +1510,20 @@ def build_site(repo_root: Path, out_docs: Path, out_config: Path, verify: bool) 
         stage_rel = _stage_rel_for_md(src_rel)
         raw_text = src_path.read_text(encoding="utf-8")
         rewritten = _rewrite_markdown_links(
-            raw_text, src_rel, stage_rel, repo_root, staged_mds, github_url, branch
+            raw_text, src_rel, stage_rel, repo_root, staged_mds, github_url, branch, pdf_path
         )
         if src_rel in unit_by_source:
             rewritten = _inject_unit_bar(rewritten, unit_by_source[src_rel])
         elif src_rel == "00-station-zero/README.md":
-            rewritten = _wrap_station_zero_page(rewritten, data, ordered_units)
+            rewritten = _wrap_station_zero_page(rewritten, data, ordered_units, pdf_path)
         elif src_rel in track_by_readme:
-            rewritten = _wrap_track_page(track_by_readme[src_rel], rewritten, ordered_units)
+            rewritten = _wrap_track_page(track_by_readme[src_rel], rewritten, ordered_units, pdf_path)
 
         dest_path = out_docs / stage_rel
         dest_path.parent.mkdir(parents=True, exist_ok=True)
         dest_path.write_text(rewritten, encoding="utf-8")
 
-    (out_docs / "index.md").write_text(_render_landing_page(data, ordered_units), encoding="utf-8")
+    (out_docs / "index.md").write_text(_render_landing_page(data, ordered_units, pdf_path), encoding="utf-8")
     (out_docs / "PROGRESS-TRACKER.md").write_text(_render_tracker_page(data, ordered_units), encoding="utf-8")
 
     extra_md_files = {_stage_rel_for_md(p.relative_to(repo_root).as_posix()) for p in source_mds}
@@ -1411,7 +1537,8 @@ def build_site(repo_root: Path, out_docs: Path, out_config: Path, verify: bool) 
     )
 
     if verify:
-        errors = verify_staged_site(out_docs, nav_tree, ordered_units)
+        expected_catalog_count = 1 + len(data["tracks"])
+        errors = verify_staged_site(out_docs, nav_tree, ordered_units, expected_catalog_count)
         if errors:
             print(f"VERIFY FAILED with {len(errors)} error(s):")
             for err in errors[:30]:
