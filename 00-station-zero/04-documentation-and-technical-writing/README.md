@@ -1,108 +1,100 @@
-[⬅️ الوحدة السابقة](../03-git-and-github/README.md) · [🧭 محطة صفر](../README.md) · [🏠 الرئيسية](../../README.md) · [الوحدة التالية ➡️](../05-ai-fundamentals/README.md)
+[الوحدة السابقة: Git وGitHub](../03-git-and-github/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [الوحدة التالية: أساسيات الذكاء الاصطناعي](../05-ai-fundamentals/README.md)
 
----
+# التوثيق الهندسي وقابلية إعادة الإنتاج وبطاقات النماذج (`Diátaxis` و`ADR` و`Model Card`)
 
-# الوحدة 04 — `Documentation & technical writing` | التوثيق والكتابة التقنية
-
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المجموعة** | إلزامية لجميع المسارات (`Mandatory`) |
-| **الصيغة** | معمل تطبيقي (`Hands-on Lab`) |
-| **الوقت المتوقع** | 35 دقيقة (قراءة + فحص عملي + واجب خفيف) |
-| **المتطلب السابق** | [الوحدة 03 — التحكم بالإصدارات Git و GitHub](../03-git-and-github/README.md) |
-| **ملفات التطبيق** | [`examples/sample_design_note.md`](examples/sample_design_note.md) · [`examples/reproducibility_check.py`](examples/reproducibility_check.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المجموعة والصيغة** | إلزامية لجميع المسارات (`Mandatory`) — معمل عملي (`Hands-on Lab`) |
+| **الوقت الواقعي** | **75 دقيقة** (`20 د` إطار Diátaxis وADR وModel Card + `20 د` فحص الأمثلة والمدقق الآلي + `15 د` كسر وتشخيص + `20 د` بوابة `pytest`) |
+| **المتطلب السابق** | [الوحدة 03 — التحكم بالإصدارات Git وGitHub](../03-git-and-github/README.md) |
+| **ملفات العمل** | [`examples/reproducibility_check.py`](examples/reproducibility_check.py) · [`examples/sample_design_note.md`](examples/sample_design_note.md) · [`examples/sample_model_card.md`](examples/sample_model_card.md) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_docs_checkpoint.py`](tests/test_docs_checkpoint.py) |
+
+## المشكلة الهندسية والقرار المعماري
+
+في هندسة الذكاء الاصطناعي، النموذج غير القابل لإعادة التشغيل أو غير الموثق قراراته يعد مخاطرة تشغيلية لا إنجازاً هندسياً. بعد أسابيع قليلة من إطلاق النظام، يتعذر على الفريق الإجابة عن أربعة أسئلة حاسمة: **ما الأوامر الدقيقة وقيمة التهيئة العشوائية (`random_state=42`) التي أعطت هذه النتائج؟ ولماذا اختير هذا النموذج بدلاً من البدائل؟ وأين يفشل النظام؟ وما التزامات الخصوصية والتحيز (مثل نظام حماية البيانات الشخصية السعودي PDPL)؟**
+
+بنهاية هذه الوحدة ستبني وتتحقق عملياً مما يلي:
+- تنظيم التوثيق التقني وفق مصفوفة **Diátaxis** وقواعد **Google Technical Writing** لتجنب الخلط بين الشرح المفاهيمي وأوامر التشغيل.
+- كتابة ملف `README.md` قابل لإعادة الإنتاج يغطي أربع ركائز إلزامية: الإعداد (`Setup`)، وتثبيت الإصدارات (`Pinning / Lockfile`)، وأمر إعادة التشغيل (`Reproduction Command`)، والمخرجات المتوقعة مع ثابت التهيئة العشوائية (`Expected Output & Seed`).
+- صياغة مذكرة قرار معماري موجزة (`ADR / Design Note`) تقارن بديلين على الأقل وتوثّق المقايضات، على غرار [`examples/sample_design_note.md`](examples/sample_design_note.md).
+- إعداد **بطاقة نموذج / نظام ذكاء اصطناعي (`AI Model Card / System Card`)** بمعيار أواخر 2026 تغطي الاستخدام المقصود، والقيود وخارج النطاق، ومصدر بيانات التدريب والتقييم، والمقاييس الكمية، ومخاطر الأمان والتحيز و`PDPL`، والإصدارات — على غرار [`examples/sample_model_card.md`](examples/sample_model_card.md).
+- التحقق من جاهزية أي مجلد مشروع عبر المدقق الصارم [`examples/reproducibility_check.py`](examples/reproducibility_check.py) واجتياز [`tests/test_docs_checkpoint.py`](tests/test_docs_checkpoint.py).
+
+### التوصية الإنتاجية الافتراضية (أواخر 2026) والمفاضلات
+
+اعتمد **حزمة التوثيق الهندسي الرباعية** في كل مستودع ذكاء اصطناعي ينتقل من التجربة إلى المراجعة أو الإنتاج، مع تطبيق تصنيف **Diátaxis** لفصل أغراض الكتابة:
+
+| نوع الوثيقة | الغرض الهندسي (وفق Diátaxis) | ما يجب أن تحتويه بالحد الأدنى | ما يجب تجنبه |
+| :--- | :--- | :--- | :--- |
+| **`README.md` التشغيلي** | دليل عملي (`How-to`) + مرجع سريع | الإعداد، وقفل الاعتماديات (`uv.lock`/`pyproject.toml`)، وأمر تشغيل منسوخ حرفياً، والمخرجات المتوقعة مع `seed=42` | عبارة «شغّل `main.py`» بلا أوامر تثبيت ولا مخرجات متوقعة |
+| **`DESIGN_NOTE.md` (`ADR`)** | شرح القرار (`Explanation`) | السياق والقيود، ومقارنة بديلين على الأقل، والقرار النهائي، والمقايضات وقابلية إعادة الإنتاج | سرد إنشائي يصف الكود سطراً بسطر دون شرح *لماذا* رُفضت البدائل |
+| **`MODEL_CARD.md` / `SYSTEM_CARD.md`** | مرجع الحوكمة (`Reference`) | الإصدار، والاستخدام المقصود، وخارج النطاق والقيود، ومصدر البيانات، ومقاييس كمية رقمية، ومخاطر التحيز والخصوصية (`PDPL`) | كتابة عبارات دعائية («دقة عالية جداً») بلا أرقام ولا تقييم شرائح ولا حدود أمان |
+| **دليل تعليمي (`Tutorial`)** | تعلّم موجه خطوة بخطوة | خطوات متسلسلة من الصفر تضمن نجاح المبتدئ بأول نتيجة ملموسة | خلط تفاصيل التصميم المتقدمة والمرجع الكامل داخل أول تجربة تشغيل |
+
+> **متى لا تكتب `ADR` أو `Model Card` مطوّلاً؟**
+> لا تكتب بطاقة نموذج كاملة ولا مذكرة تصميم رسمية لسكربت تحليل استكشافي مؤقت أو تجربة محلية قصيرة لن تُسلَّم لفريق ولن تخدم مستخدمين نهائيين؛ يكفي حينها `README.md` من `15` سطراً يوثّق أمر التشغيل وتاريخ البيانات. أما بمجرد اتخاذ قرار معماري مكلف التراجع، أو نشر نموذج/نظام ذكاء اصطناعي يؤثر في مستخدمين أو بيانات حقيقية، يصبح كل من `ADR` و`Model Card` شرطاً هندسياً إلزامياً قبل الدمج.
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## تدفق التحقق الآلي من التوثيق وقابلية إعادة الإنتاج
 
-في هندسة الذكاء الاصطناعي، يُعد النموذج الممتاز غير الموثق مشروعاً غير مكتمل. بعد أشهر قليلة من بناء أي نظام، يصعب تذكّر تفاصيل أساسية مثل نسخة البيانات المستخدمة، أو مبررات اختيار عتبة القرار (`threshold = 0.72`)، أو خطوات التشغيل من الصفر.  
-ترفع الكتابة التقنية الرصينة قيمة أي مشروع في معرض الأعمال (`Portfolio`)، وتختصر ساعات النقاش في الفرق الهندسية عبر `README` واضح و`Design Note` مقتضب يشرح **لماذا** اتُّخذ القرار قبل **كيف**.
-
----
-
-## 2. الأهداف العملية لهذه الوحدة
-
-بنهاية هذه الوحدة تكون الحصيلة العملية:
-
-1. بناء ملف `README.md` احترافي يتيح لأي زائر فهم المشروع وتشغيله خلال 3 دقائق.
-2. كتابة مذكرة تصميم خفيفة (`Design Note / ADR`) تقارن الخيارات وتوثّق المقايضات (`Trade-offs`).
-3. تطبيق قائمة قابلية إعادة الإنتاج (`Reproducibility Checklist`) الخاصة بمشاريع AI وML.
-4. استخدام فحص آلي بسيط للتحقق من جاهزية توثيق أي مشروع قبل نشره على GitHub.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### أ) تشريح ملف `README.md` الاحترافي (5 أقسام لا غنى عنها)
-
-| القسم | السؤال الذي يجيب عليه | نصيحة عملية |
-| :--- | :--- | :--- |
-| **1. الملخص السريع** | ما المشكلة وما المخرج في سطرين؟ | أضف مثال مخرجات أو لقطة شاشة |
-| **2. المعمارية** | كيف تتدفق البيانات من المدخل للمخرج؟ | ارسم مخطط `Mermaid` مبسط في 5 عقد |
-| **3. التشغيل السريع** | ما الأوامر الدقيقة للتشغيل من الصفر؟ | انسخ الأوامر وجرّبها في بيئة نظيفة |
-| **4. النتائج والتقييم** | ما دقة النموذج أو زمن الاستجابة الفعلي؟ | اذكر الأرقام والمجموعة المختبرة (`Baseline vs Final`) |
-| **5. المحددات والخطوة التالية** | أين يفشل النظام حالياً وما حدوده؟ | الشفافية هنا تدل على نضج هندسي عالٍ |
-
-### ب) قابلية إعادة الإنتاج في الذكاء الاصطناعي (AI Reproducibility)
-لضمان أن يحصل زميلك على نفس النتائج عند تشغيل مشروعك:
-- ثبّت البذور العشوائية (`random_state=42`، `torch.manual_seed(42)`).
-- احفظ إصدارات المكتبات في `requirements.txt` أو `pyproject.toml`.
-- وثّق مصدر البيانات وتاريخها وحجمها (والمعاملات مثل `chunk_size`، `temperature`، `top_k`).
-
-### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
-
-| الخطأ الشائع | أثره على القارئ أو الفريق | الحل الصحيح |
-| :--- | :--- | :--- |
-| كتابة «شغّل `main.py`» دون ذكر البيئة أو المتغيرات | يتوقف المستخدم عند أول خطأ `ModuleNotFoundError` | اكتب أوامر التثبيت والتشغيل كاملة كما اختبرتها |
-| إغفال سبب القرار الهندسي (`Why`) والاكتفاء بوصف الكود | يعيد الفريق نفس النقاش كل شهر | أضف `Design Note` قصير من نصف صفحة يوثق البدائل والمبرر |
-| نسيان توثيق قيود النموذج وأخطائه | يُساء استخدام النظام خارج نطاقه الآمن | خصّص قسماً موجزاً للقيود (`Limitations`) وحالات الفشل |
-
----
-
-## 4. المصادر التعليمية المنتقاة
-
-### أ) المصادر الأساسية
-- [Google Technical Writing Courses](https://developers.google.com/tech-writing) — دورة Google المفتوحة لكتابة توثيق هندسي واضح وموجز وقابل للتنفيذ.
-- [Diátaxis — Technical Documentation Framework](https://diataxis.fr/) — إطار هندسي منهجي لتنظيم التوثيق إلى دروس وأدلة ومرجع وشرح.
-
-### ب) مصادر إضافية مختارة
-- [Make a README](https://www.makeareadme.com/) — دليل عملي قصير لهيكلة ملفات `README.md` للمشاريع مفتوحة المصدر.
-- [Architecture Decision Records (ADRs)](https://adr.github.io/) — قوالب خفيفة لتوثيق القرارات التقنية والمعمارية.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — Git and GitHub for Beginners (Crash Course)](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN)* — *تنظيم ملفات المشروع وملف README بوضوح داخل المستودعات.*
-- [Elzero Web School — Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) *(عربي)* — *إدارة الإصدارات والفروع والتعاون عبر Git وGitHub بالعربية.*
-
----
-
-## 5. التطبيق العملي (`examples/`)
-
-- [`examples/sample_design_note.md`](examples/sample_design_note.md) — مثال واقعي لمذكرة تصميم قصيرة تقارن بين قواعد النصوص (`Regex Rules`) ونموذج `Embeddings` لتوجيه التذاكر.
-- [`examples/reproducibility_check.py`](examples/reproducibility_check.py) — سكربت بلغة بايثون يفحص أي مجلد مشروع ويعطيه درجة جاهزية توثيق من 100 نقطة:
-
-```bash
-python3 examples/reproducibility_check.py
+```mermaid
+flowchart LR
+    PROJ["Project Repository"] --> RM["validate_readme_reproducibility()<br/>Setup + Pinning + Run Cmd + Seed"]
+    PROJ --> DEP["Explicit Manifest Check<br/>pyproject.toml / uv.lock + .gitignore"]
+    PROJ --> ADR["validate_adr()<br/>Metadata + Context + >=2 Options + Decision"]
+    PROJ --> MC["validate_model_card()<br/>Use + Limits + Provenance + Metrics + PDPL + Version"]
+    RM & DEP & ADR & MC --> GATE["audit_project() Score >= 80 & README PASS"]
 ```
 
 ---
 
-## 6. الواجب الخفيف (`assignment.md`)
+## أعطال التوثيق الشائعة في الإنتاج ودليل التشخيص السريع
 
-جرّب كتابة ملف `README.md` ومذكرة قرار مصغرة وفحصهما آلياً في 20 دقيقة عبر:
-- 📄 **[افتح ملف الواجب الخفيف هنا (`assignment.md`)](assignment.md)**
-
----
-
-## 7. مراجعة سريعة قبل الانتقال
-
-- [ ] معرفة العناصر الخمسة الأساسية في أي `README.md` احترافي.
-- [ ] مراجعة [`examples/sample_design_note.md`](examples/sample_design_note.md) والتمييز بين الوصف وتوثيق القرار.
-- [ ] تشغيل [`examples/reproducibility_check.py`](examples/reproducibility_check.py) وإتمام [`assignment.md`](assignment.md).
+| العطل الواقعي | البصمة الظاهرة | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. فحص سطحي ينخدع بملفات فارغة** | أداة فحص تعطي `+10` لمجرد وجود أي ملف `notes.md` فارغ | استخدام بحث عشوائي مثل `any(dir.glob("*.md"))` بدلاً من التحقق الهيكلي الصريح | اشتراط ملفات صريحة (`README.md` و`DESIGN_NOTE.md` و`MODEL_CARD.md`) وفحص أقسامها ومحتواها فعلياً |
+| **2. توثيق متقادم لا يعمل عند النسخ** | أول أمر في `README.md` يفشل بخطأ `FileNotFoundError` أو `ModuleNotFoundError` | كتابة الأوامر من الذاكرة دون اختبارها في بيئة نظيفة أو في CI | اختبار أوامر `README.md` داخل بيئة معزولة جديدة قبل كل إصدار |
+| **3. نتائج تقييم غير قابلة للتكرار** | اختلاف `Macro-F1` بين تشغيلك وتشغيل المراجع بمقدار `4%` | عدم توثيق إصدار الحزم (`uv.lock`) أو إهمال تثبيت ثابت التهيئة العشوائية (`random_state=42`) | توثيق ملف القفل وإصدار البيانات وثابت التهيئة العشوائية في `README.md` و`MODEL_CARD.md` |
+| **4. تكرار النقاش المعماري كل ربع سنة** | مهندس جديد يقترح استبدال النموذج المحلي بواجهة API خارجية نوقشت ورُفضت سابقاً | غياب سجل قرارات (`ADR`) يوثّق قيود الكمون والكلفة وإقامة البيانات (`PDPL`) | حفظ `DESIGN_NOTE.md` مختصر من صفحة واحدة داخل المستودع يربط القرار بالأرقام |
+| **5. إساءة استخدام النموذج خارج نطاقه** | فريق آخر يدمج مصنف التذاكر في مسار قانوني أو طبي حساس | غياب قسم صريح لحدود الاستخدام (`Out-of-Scope & Limitations`) وتفاوت الأداء بين اللغات | إلزام كل إصدار ببطاقة `MODEL_CARD.md` توضح خارج النطاق وفجوة الأداء بين العربية والإنجليزية |
 
 ---
 
-[⬅️ الوحدة السابقة](../03-git-and-github/README.md) · [🧭 محطة صفر](../README.md) · [🏠 الرئيسية](../../README.md) · [الوحدة التالية ➡️](../05-ai-fundamentals/README.md)
+## التطبيق العملي (`examples/`)
+
+- [`examples/sample_design_note.md`](examples/sample_design_note.md): مذكرة قرار معماري (`ADR`) كاملة تقارن بين القواعد النصية، والتضمينات المحلية، والنماذج اللغوية الخارجية مع أرقام الكمون والدقة وقيود `PDPL`.
+- [`examples/sample_model_card.md`](examples/sample_model_card.md): بطاقة نموذج ذكاء اصطناعي بمعيار أواخر 2026 تشمل الهوية والإصدار، والاستخدام المقصود، وخارج النطاق، ومصدر البيانات، والمقاييس الكمية حسب اللغة، ومخاطر الخصوصية (`PDPL`) والتحيز.
+- [`examples/reproducibility_check.py`](examples/reproducibility_check.py): مدقق برمجي صارم من `100` نقطة يتحقق من الملفات الصريحة وأقسام `README` و`ADR` و`Model Card` دون قبول ملفات `.md` عشوائية.
+
+شغّل التحقق الذاتي على النماذج المرفقة ثم افحص بوابة `pytest`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 examples/reproducibility_check.py
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_docs_checkpoint.py
+```
+
+### توزيع الوقت المقترح (75 دقيقة)
+
+1. **إطار التوثيق الهندسي (20 دقيقة):** استيعاب مصفوفة Diátaxis، ومبادئ Google Technical Writing، وبنية `ADR` و`Model Card`.
+2. **فحص الأمثلة المرجعية (20 دقيقة):** قراءة [`examples/sample_design_note.md`](examples/sample_design_note.md) و[`examples/sample_model_card.md`](examples/sample_model_card.md) وتشغيل [`examples/reproducibility_check.py`](examples/reproducibility_check.py).
+3. **التجربة والكسر (15 دقيقة):** إنشاء مجلد مؤقت يحوي `notes.md` فارغاً للتأكد من حصوله على `0/100`، ثم استكمال ملفات المشروع للوصول إلى `100/100`.
+4. **بوابة إثبات البناء (20 دقيقة):** إتمام [`assignment.md`](assignment.md) واجتياز [`tests/test_docs_checkpoint.py`](tests/test_docs_checkpoint.py) بالكامل.
+
+---
+
+## المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية أساسية
+- [Google Technical Writing Courses](https://developers.google.com/tech-writing) — دورة Google المفتوحة للكتابة التقنية الدقيقة والواضحة للمهندسين.
+- [Diátaxis — Technical Documentation Framework](https://diataxis.fr/) — الإطار المرجعي لتقسيم التوثيق إلى دروس، وأدلة تنفيذ، ومرجع، وشرح.
+- [Architecture Decision Records (ADRs)](https://adr.github.io/) — المرجع العملي لقوالب وممارسات توثيق القرارات المعمارية.
+- [Hugging Face — Model Cards Guide](https://huggingface.co/docs/hub/en/model-cards) — التوثيق القياسي لإعداد بطاقات نماذج الذكاء الاصطناعي والقيود والبيانات والمقاييس.
+- [Make a README](https://www.makeareadme.com/) — دليل عملي مختصر لبناء ملفات `README.md` قابلة للتنفيذ.
+
+### شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) *(EN — راجع جزء تنظيم ملفات المستودع و`README.md`)*.
+- [Elzero Web School — Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) *(عربي — تنظيم المستودعات والتوثيق التعاوني على GitHub)*.
+
+[الوحدة السابقة: Git وGitHub](../03-git-and-github/README.md) · [محطة صفر](../README.md) · [الرئيسية](../../README.md) · [الوحدة التالية: أساسيات الذكاء الاصطناعي](../05-ai-fundamentals/README.md)

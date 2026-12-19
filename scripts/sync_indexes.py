@@ -134,6 +134,7 @@ def render_station_zero_readme(data: dict[str, Any]) -> str:
         "| حماية الخصوصية وقياس التحيز وأمن تطبيقات النماذج اللغوية | `06` الذكاء الاصطناعي المسؤول والأمن |",
         "| التعامل مع REST APIs وJSON والمصادقة (لمسارات التطبيق `01`، `05`، `08`) | `07` APIs & JSON |",
         "| تحليل البيانات والرسوم البيانية وSQL (لمسارات البيانات `02` و`07`) | `08` · `09` · `10` (حسب الحاجة) |",
+        "| الجبر الخطي والتفاضل والتحسين والاحتمالات ونظرية المعلومات (لمسارات `01`–`07`) | `11` · `12` · `13` (الأساس الرياضي) |",
         "",
         "---",
         "",
@@ -335,6 +336,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
     total_stations = sum(len(lvl["stations"]) for t in tracks for lvl in t["levels"])
     total_projects = sum(1 for t in tracks for lvl in t["levels"] if lvl.get("project"))
 
+    sz_unit_word = "وحدة" if total_sz >= 11 else "وحدات"
     lines: list[str] = [
         AUTO_HEADER.rstrip("\n"),
         "[🏠 الرئيسية](README.md) · [🚀 ابدأ هنا](START-HERE.md) · [🧭 محطة صفر](00-station-zero/README.md) · [🎓 الشهادات](CERTIFICATIONS.md)",
@@ -343,7 +345,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
         "",
         "# متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker",
         "",
-        f"> **الإجمالي:** `{total_sz}` وحدات في محطة صفر · `{len(tracks)}` مسارات · `{total_stations}` محطة تخصصية · `{total_projects}` مشروعاً تطبيقياً.",
+        f"> **الإجمالي:** `{total_sz}` {sz_unit_word} في محطة صفر · `{len(tracks)}` مسارات · `{total_stations}` محطة تخصصية · `{total_projects}` مشروعاً تطبيقياً.",
         "",
         "### طريقة استخدام متتبع التقدم",
         "1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).",

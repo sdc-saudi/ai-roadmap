@@ -27,7 +27,7 @@ jobs:
       - name: Install CI, Pages, and offline test dependencies
         run: |
           uv venv .venv --python 3.12
-          uv pip install --python .venv/bin/python --group ci --group pages --group pilots
+          uv pip install --python .venv/bin/python --group ci --group pages --group pilots --group track-00
 
       - name: Verify generated indexes and root README parity
         run: .venv/bin/python scripts/sync_indexes.py --check

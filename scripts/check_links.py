@@ -263,6 +263,18 @@ def collect_repo_urls(repo_root: Path) -> dict[str, Any]:
     dup_ratio = (len(yaml_resource_urls) / len(unique_yaml)) if unique_yaml else 0.0
     missing_from_playlists = sorted(set(yt_in_units.keys()) - yt_in_playlists)
 
+    colab_base = str(manifest.get("repo", {}).get("colab_base", "")).rstrip("/")
+    colab_prefix = f"{colab_base}/" if colab_base else ""
+    colab_urls_checked = 0
+    missing_local_colab: list[dict[str, Any]] = []
+    if colab_prefix:
+        for u in sorted(all_urls):
+            if classify_url(u) == "colab" and u.startswith(colab_prefix):
+                colab_urls_checked += 1
+                rel_nb = urllib.parse.unquote(u[len(colab_prefix) :])
+                if not (repo_root / rel_nb).is_file():
+                    missing_local_colab.append({"url": u, "rel_path": rel_nb, "sources": sorted(set(all_urls[u]))[:3]})
+
     return {
         "all_urls": all_urls,
         "yaml_resource_total": len(yaml_resource_urls),
@@ -272,6 +284,8 @@ def collect_repo_urls(repo_root: Path) -> dict[str, Any]:
         "missing_youtube_in_playlists": [
             {"key": k, "units": sorted(yt_in_units[k])} for k in missing_from_playlists
         ],
+        "colab_urls_checked": colab_urls_checked,
+        "missing_local_colab": missing_local_colab,
     }
 
 
@@ -409,6 +423,10 @@ def main() -> int:
         f"({collected['yaml_resource_total']} placements / {collected['yaml_resource_unique']} unique URLs)"
     )
     print(f"Missing in YOUTUBE-PLAYLISTS: {len(collected['missing_youtube_in_playlists'])}")
+    print(
+        f"Local Colab notebooks      : {collected['colab_urls_checked']} verified "
+        f"({len(collected['missing_local_colab'])} missing)"
+    )
 
     results: list[dict[str, Any]] = []
     dead_results: list[dict[str, Any]] = []
@@ -447,6 +465,11 @@ def main() -> int:
 
     exit_code = 0
     if dead_results:
+        exit_code = 1
+    if collected["missing_local_colab"]:
+        print(f"\nFAILED: {len(collected['missing_local_colab'])} Colab URL(s) point to missing local notebooks:")
+        for item in collected["missing_local_colab"]:
+            print(f"  - {item['rel_path']} (referenced in {item['sources']})")
         exit_code = 1
     if args.enforce_dup_ratio and collected["yaml_dup_ratio"] >= args.max_dup_ratio:
         print(

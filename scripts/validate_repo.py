@@ -306,10 +306,9 @@ def _check_quality_tier1_ratchet(
     canonical_slug: str,
     fmt: str | None,
     required_libraries: list[str],
-    strict_ratchet: bool,
     errors: list[str],
 ) -> None:
-    """Enforce required_libraries import verification and (when strict) full anti-slop ratchet."""
+    """Unconditionally enforce required_libraries AST imports and the full anti-slop ratchet on every quality_tier=1 unit."""
     rel_dir = unit_dir.relative_to(root).as_posix()
 
     # Collect AST imports across unit implementation .py files (examples/, starter/, src/, app/) and notebook.ipynb
@@ -364,9 +363,6 @@ def _check_quality_tier1_ratchet(
                 f"{canonical_slug}: quality_tier=1 declares required_libraries={req_lib!r} "
                 f"(import '{expected_mod}') but it is never imported in unit code/notebook"
             )
-
-    if not strict_ratchet:
-        return
 
     # Strict Ratchet Gate 1 & 2: Notebook multi-line arrays & saved execution outputs
     if fmt == "colab_notebook" and isinstance(nb_data, dict):
@@ -575,16 +571,13 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                 )
                 if mod.get("quality_tier") == 1:
                     tier1_count += 1
-                    strict = bool(mod.get("proof_of_build", False))
-                    if strict:
-                        strict_tier1_count += 1
+                    strict_tier1_count += 1
                     _check_quality_tier1_ratchet(
                         unit_dir,
                         root,
                         canonical,
                         mod["format"],
                         mod.get("required_libraries", []),
-                        strict_ratchet=strict,
                         errors=errors,
                     )
 
@@ -701,7 +694,6 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                             canonical,
                             st["format"],
                             st.get("required_libraries", []),
-                            strict_ratchet=True,
                             errors=errors,
                         )
 
@@ -745,7 +737,6 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                             p_canonical,
                             None,
                             proj.get("required_libraries", []),
-                            strict_ratchet=True,
                             errors=errors,
                         )
 
@@ -1032,7 +1023,10 @@ def main() -> int:
     print(f"Track stations       : {stats['stations']}")
     print(f"Capstone projects    : {stats['projects']}")
     print(f"Certifications       : {stats['certs']}")
-    print(f"Tier 1 Verified Labs : {stats['tier1']} ({stats['strict_tier1']} strict Proof-of-Build)")
+    print(
+        f"Tier 1 Verified Labs : {stats['tier1']} "
+        f"({stats['strict_tier1']} strict Proof-of-Build, 0 exemptions)"
+    )
     print(f"Markdown files       : {md_files} ({links_checked} relative links verified)")
     print(f"Mermaid blocks       : {mermaid_blocks}")
     print(f"Markdown tables      : {table_count}")

@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`169` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`172` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -31,8 +31,17 @@
 
 | القناة / المقدّم | الدورة أو قائمة التشغيل | المحطات المرتبطة | موضوع الشرح |
 | :--- | :--- | :--- | :--- |
-| **3Blue1Brown** | [Essence of Calculus (قائمة تشغيل، 12 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) | المسار `03` (`03`) | حدس الاشتقاق والتدرجات والتحسين الرياضي في التعلّم العميق |
-| **3Blue1Brown** | [Essence of Linear Algebra (قائمة تشغيل، 16 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) | محطة صفر `08` | حدس المتجهات والمصفوفات والتحويلات الخطية للذكاء الاصطناعي |
+| **3Blue1Brown** | [Essence of Calculus (قائمة تشغيل، 12 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) | محطة صفر `12` · المسار `03` (`03`) | حدس الاشتقاق والتدرجات والتحسين الرياضي في التعلّم العميق |
+| **3Blue1Brown** | [Essence of Linear Algebra (قائمة تشغيل، 16 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) | محطة صفر `08`، `11` | حدس المتجهات والمصفوفات والتحويلات الخطية للذكاء الاصطناعي |
+| **3Blue1Brown** | [Gradient Descent, How Neural Networks Learn (Ch. 2)](https://www.youtube.com/watch?v=IHZwWFHWa-w) | محطة صفر `12` · المسار `03` (`03`) | شرح بصري للهبوط بالتدرج وتقليل دالة الخسارة |
+| **3Blue1Brown** | [Backpropagation Calculus (Ch. 4)](https://www.youtube.com/watch?v=tIeHLnjs5U8) | محطة صفر `12` · المسار `03` (`04`) | الاشتقاق الدقيق لقاعدة السلسلة داخل الانتشار الخلفي |
+| **3Blue1Brown** | [Bayes Theorem, the Geometry of Changing Beliefs](https://www.youtube.com/watch?v=HZGCoVF3YvM) | محطة صفر `13` | الحدس الهندسي لمبرهنة بايز ومغالطة المعدل الأساسي |
+| **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | محطة صفر `11` · المسارات `01` (`06`)، `02` (`12`)، `03` (`12`)، `04` (`02`) | شرح التشابه الجيبي وتطبيقه في التمثيلات والبحث الدلالي |
+| **StatQuest** | [Principal Component Analysis (PCA), Step-by-Step](https://www.youtube.com/watch?v=FgakZw6K1QQ) | محطة صفر `11` · المسار `02` (`08`) | تفصيل خطوة بخطوة لتحليل المكونات الرئيسية وتفسير التباين |
+| **StatQuest** | [Maximum Likelihood, Clearly Explained](https://www.youtube.com/watch?v=XepXtl9YKwc) | محطة صفر `13` | شرح مفهوم الإمكان الأعظم `MLE` وملاءمة التوزيعات الإحصائية |
+| **StatQuest** | [Bootstrapping Main Ideas](https://www.youtube.com/watch?v=isEcgoCmlO0) | محطة صفر `13` · المسار `07` (`08`) | إعادة المعاينة بالبوتستراب وبناء فترات ثقة غير معلمية |
+| **StatQuest** | [Entropy for Data Science](https://www.youtube.com/watch?v=YtebGVx-Fxw) | محطة صفر `13` · المسار `03` (`03`) | شرح انتروبي شانون وقياس عدم اليقين في التوزيعات |
+| **StatQuest** | [Cross Entropy](https://www.youtube.com/watch?v=6ArSys5qHAU) | محطة صفر `13` | العلاقة بين الانتروبي المتقاطع وخسارة النماذج اللغوية والتصنيف |
 | **3Blue1Brown** | [But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) | محطة صفر `05` · المسار `03` (`01`) | البنية الأساسية للشبكات العصبية بصرياً |
 | **Alex The Analyst** | [Free Data Analyst Bootcamp (Reference)](https://www.youtube.com/watch?v=cnjhHZNJEDk) | محطة صفر `08` · المسار `07` (`01`، `09`، `11`، `16`، `20`) | مرجع تطبيقي شامل لتحليل البيانات وSQL ولوحات الأعمال |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | محطة صفر `07` · المسار `01` (`04`، `05`، `17`) · المسار `04` (`08`) · المسار `05` (`03`) · المسار `08` (`03`) | بناء خدمات FastAPI الإنتاجية وتوثيق العقود |

@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Tracks-8-0B2E26?style=for-the-badge" alt="8 Tracks" />
-  <img src="https://img.shields.io/badge/Stations-169-145A46?style=for-the-badge" alt="169 Stations" />
+  <img src="https://img.shields.io/badge/Stations-172-145A46?style=for-the-badge" alt="172 Stations" />
   <img src="https://img.shields.io/badge/Projects-32-B8F27C?style=for-the-badge&labelColor=0B2E26" alt="32 Projects" />
   <img src="https://img.shields.io/badge/Colab-Ready-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab Ready" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-2E7D32?style=for-the-badge" alt="License" />
@@ -51,7 +51,7 @@
 ```mermaid
 flowchart TD
     START["تحديد نقطة الانطلاق"] --> Q1{"هل الأساسيات متقنة (Python + Git)؟"}
-    Q1 -- "بحاجة لتأسيس أو مراجعة" --> SZ["🧭 محطة صفر (10 وحدات تأسيسية)"]
+    Q1 -- "بحاجة لتأسيس أو مراجعة" --> SZ["🧭 محطة صفر (13 وحدة تأسيسية)"]
     Q1 -- "نعم" --> Q2{"ما التخصص المستهدف؟"}
     SZ --> Q2
 
@@ -71,12 +71,13 @@ flowchart TD
 
 ## محطة صفر — الأساس المشترك (`00-station-zero`)
 
-تضم **10 وحدات** تأسيسية مرتّبة من الأساس إلى ما يليه بحسب حاجة كل مسار:
+تضم **13 وحدة** تأسيسية مرتّبة من الأساس إلى ما يليه بحسب حاجة كل مسار:
 - **6 وحدات إلزامية لجميع المسارات:** بيئات التطوير · Python · Git & GitHub · التوثيق والكتابة التقنية · أساسيات الذكاء الاصطناعي · الذكاء الاصطناعي المسؤول والأمن.
 - **وحدة إلزامية لمسارات التطبيق:** APIs & JSON.
 - **3 وحدات حسب الحاجة:** NumPy & Pandas · SQL & databases · Data visualization.
+- **3 وحدات للأساس الرياضي للذكاء الاصطناعي:** الجبر الخطي للذكاء الاصطناعي · التفاضل والتدرجات والتحسين · الاحتمالات والإحصاء ونظرية المعلومات.
 
-➡️ **[استكشف محطة صفر والتقييم السريع](00-station-zero/README.md)** *(متاحة بالكامل الآن — 10/10 وحدات)*
+➡️ **[استكشف محطة صفر والتقييم السريع](00-station-zero/README.md)** *(متاحة بالكامل الآن — 13/13 وحدة)*
 
 ---
 
@@ -87,13 +88,13 @@ flowchart TD
 | # | المسار | Track | قبل البدء (Prerequisites) | المحطات | المشاريع | حالة المحتوى |
 | :-: | :--- | :--- | :--- | :-: | :-: | :---: |
 | **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 19 | 4 | ✅ متاح |
-| **02** | [**تعلّم الآلة**](tracks/02-machine-learning/README.md) | Machine Learning | `Python + data handling` | 20 | 4 | ✅ متاح |
-| **03** | [**التعلّم العميق**](tracks/03-deep-learning/README.md) | Deep Learning | `Python + ML concepts` | 20 | 4 | ✅ متاح |
-| **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + ML basics` | 20 | 4 | ✅ متاح |
-| **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + LLM basics` | 20 | 4 | ✅ متاح |
-| **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + image basics` | 20 | 4 | ✅ متاح |
-| **07** | [**علم البيانات والتحليل**](tracks/07-data-science-analytics/README.md) | Data Science & Analytics | `Python or SQL` | 20 | 4 | ✅ متاح |
-| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + model lifecycle` | 20 | 4 | ✅ متاح |
+| **02** | [**تعلّم الآلة**](tracks/02-machine-learning/README.md) | Machine Learning | `Python + NumPy & Pandas + Math Spine (11–13)` | 20 | 4 | ✅ متاح |
+| **03** | [**التعلّم العميق**](tracks/03-deep-learning/README.md) | Deep Learning | `Python + Math Spine (11–13) + Machine Learning (Track 02)` | 20 | 4 | ✅ متاح |
+| **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + Math Spine (11–13) + Deep Learning (Track 03)` | 20 | 4 | ✅ متاح |
+| **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + AI Engineering (Track 01)` | 20 | 4 | ✅ متاح |
+| **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + Linear Algebra & Calculus (11–12) + Deep Learning (Track 03)` | 20 | 4 | ✅ متاح |
+| **07** | [**علم البيانات والتحليل**](tracks/07-data-science-analytics/README.md) | Data Science & Analytics | `Python + SQL + NumPy/Viz + Probability & Stats (13)` | 20 | 4 | ✅ متاح |
+| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + APIs` | 20 | 4 | ✅ متاح |
 
 ---
 
@@ -111,7 +112,7 @@ flowchart TD
 ## الوثائق والملفات المرجعية
 
 - [`START-HERE.md`](START-HERE.md) — دليل البدء: أسلوب الدراسة، تشغيل Colab، وحل الواجبات والمشاريع.
-- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (10 وحدات + 159 محطة + 32 مشروعاً).
+- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (13 وحدة + 159 محطة + 32 مشروعاً).
 - [`CERTIFICATIONS.md`](CERTIFICATIONS.md) — دليل الشهادات المقترحة (32 شهادة) حسب المسار والمستوى.
 - [`YOUTUBE-PLAYLISTS.md`](YOUTUBE-PLAYLISTS.md) — مكتبة الشروحات المرئية العربية والإنجليزية الموثّقة على YouTube.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — دليل المساهمة في إثراء المحتوى والأمثلة ومعايير الجودة.

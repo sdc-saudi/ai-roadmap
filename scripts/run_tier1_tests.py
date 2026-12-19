@@ -15,20 +15,27 @@ import yaml
 
 def discover_tier1_test_dirs(
     root: Path, data: dict[str, Any], track_filter: str | None = None, unit_filter: str | None = None
-) -> list[Path]:
-    """Return sorted list of tests/ directories belonging to quality_tier=1 units."""
+) -> tuple[list[Path], list[str]]:
+    """Return `(test_dirs, missing_units)` across every quality_tier=1 unit with zero grandfather exemptions."""
     candidates: list[Path] = []
+    missing_units: list[str] = []
+
+    def _matches_unit(rel_unit: str) -> bool:
+        return not unit_filter or unit_filter.strip("/") in rel_unit
 
     if not track_filter or track_filter == "00-station-zero":
         for grp in data.get("station_zero", {}).get("groups", []):
             for mod in grp.get("modules", []):
                 if mod.get("quality_tier") != 1:
                     continue
-                unit_dir = root / "00-station-zero" / mod["slug"]
-                for rel in ("tests",):
-                    tdir = unit_dir / rel
-                    if tdir.is_dir() and any(tdir.glob("test_*.py")):
-                        candidates.append(tdir)
+                rel_unit = f"00-station-zero/{mod['slug']}"
+                if not _matches_unit(rel_unit):
+                    continue
+                tdir = root / rel_unit / "tests"
+                if tdir.is_dir() and any(tdir.glob("test_*.py")):
+                    candidates.append(tdir)
+                else:
+                    missing_units.append(rel_unit)
 
     for tr in data.get("tracks", []):
         t_slug = tr["slug"]
@@ -39,22 +46,30 @@ def discover_tier1_test_dirs(
             for st in lvl.get("stations", []):
                 if st.get("quality_tier") != 1:
                     continue
-                tdir = root / "tracks" / t_slug / l_slug / st["slug"] / "tests"
+                rel_unit = f"tracks/{t_slug}/{l_slug}/{st['slug']}"
+                if not _matches_unit(rel_unit):
+                    continue
+                tdir = root / rel_unit / "tests"
                 if tdir.is_dir() and any(tdir.glob("test_*.py")):
                     candidates.append(tdir)
+                else:
+                    missing_units.append(rel_unit)
             proj = lvl.get("project")
             if proj and proj.get("quality_tier") == 1:
-                pdir = root / "tracks" / t_slug / l_slug / proj["slug"]
+                rel_unit = f"tracks/{t_slug}/{l_slug}/{proj['slug']}"
+                if not _matches_unit(rel_unit):
+                    continue
+                pdir = root / rel_unit
+                found_proj_tests = False
                 for rel in ("tests", "starter/tests"):
                     tdir = pdir / rel
                     if tdir.is_dir() and any(tdir.glob("test_*.py")):
                         candidates.append(tdir)
+                        found_proj_tests = True
+                if not found_proj_tests:
+                    missing_units.append(rel_unit)
 
-    if unit_filter:
-        norm = unit_filter.strip("/")
-        candidates = [c for c in candidates if norm in c.relative_to(root).as_posix()]
-
-    return sorted(dict.fromkeys(candidates))
+    return sorted(dict.fromkeys(candidates)), missing_units
 
 
 def main() -> int:
@@ -65,7 +80,13 @@ def main() -> int:
 
     root = Path(__file__).resolve().parent.parent
     data = yaml.safe_load((root / "curriculum.yaml").read_text(encoding="utf-8"))
-    test_dirs = discover_tier1_test_dirs(root, data, track_filter=args.track, unit_filter=args.unit)
+    test_dirs, missing_units = discover_tier1_test_dirs(root, data, track_filter=args.track, unit_filter=args.unit)
+
+    if missing_units:
+        print("FAILED: quality_tier=1 unit(s) missing Proof-of-Build tests/test_*.py suites:")
+        for mu in missing_units:
+            print(f"  - {mu}")
+        return 1
 
     if not test_dirs:
         print("OK: 0 quality_tier=1 unit test suites discovered yet; skipping pytest cleanly.")
