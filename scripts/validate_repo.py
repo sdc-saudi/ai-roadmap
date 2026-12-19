@@ -22,6 +22,7 @@ VALID_STATUSES = {"planned", "in_progress", "ready"}
 VALID_CERT_STATUSES = {"pending_verification", "verified", "portfolio_recommended"}
 VALID_RUNTIMES = {"cpu", "t4_gpu", "local_docker"}
 VALID_TIERS = {1, 2, 3, 4}
+UNIT_NUM_RE = re.compile(r"^\d{2}[a-z]$")
 
 IGNORE_DIRS = {
     ".git",
@@ -78,7 +79,7 @@ FAKE_HEALTHCHECK_RE = re.compile(
     r"HEALTHCHECK[^\n]*python3?\s+-c\s+['\"]print\(['\"]ok['\"]\)['\"]", re.IGNORECASE
 )
 ARABIC_TATWEEL_PREFIX_RE = re.compile(
-    r"(?:^|[\s(\[«\"'،؛:])(?:لل|ال|ب|ل|ك)ـ(?=[A-Za-z`])"
+    r"(?:^|[\s(\[«\"'،؛:])(?:لل|ال|ب|ل|ك)ـ\s*(?=[A-Za-z0-9`])"
 )
 ARABIC_ASCII_COMMA_RE = re.compile(r"[\u0600-\u06FF]\s*,|,\s*[\u0600-\u06FF]")
 
@@ -170,8 +171,17 @@ def _validate_unit_schema(
             elif p not in valid_slugs:
                 errors.append(f"{canonical_slug}: unknown prerequisite slug {p!r}")
 
-    if not is_project and item.get("format") not in VALID_FORMATS:
-        errors.append(f"{canonical_slug}: invalid format {item.get('format')!r}")
+    if not is_project:
+        num = item.get("number")
+        valid_num = (_is_int(num) and num >= 1) or (
+            isinstance(num, str) and bool(UNIT_NUM_RE.fullmatch(num))
+        )
+        if not valid_num:
+            errors.append(
+                f"{canonical_slug}: number must be an integer >= 1 or match '^\\d{{2}}[a-z]$' (got {num!r})"
+            )
+        if item.get("format") not in VALID_FORMATS:
+            errors.append(f"{canonical_slug}: invalid format {item.get('format')!r}")
     if item.get("status") not in VALID_STATUSES:
         errors.append(f"{canonical_slug}: invalid status {item.get('status')!r}")
 
@@ -731,6 +741,38 @@ def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> di
                     if proj.get("quality_tier") == 1:
                         tier1_count += 1
                         strict_tier1_count += 1
+                        starter_readme = starter_dir / "README.md"
+                        if not starter_readme.is_file():
+                            errors.append(f"{p_canonical}: quality_tier=1 project missing starter/README.md")
+                        else:
+                            _check_arabic_prose_hygiene(
+                                starter_readme, starter_readme.relative_to(root).as_posix(), errors
+                            )
+                        has_manifest = (starter_dir / "pyproject.toml").is_file() or (
+                            starter_dir / "requirements.txt"
+                        ).is_file()
+                        if not has_manifest:
+                            errors.append(
+                                f"{p_canonical}: quality_tier=1 project missing starter/pyproject.toml or starter/requirements.txt"
+                            )
+                        starter_impl_py = (
+                            [
+                                p
+                                for p in sorted(starter_dir.rglob("*.py"))
+                                if not any(
+                                    part in IGNORE_DIRS or part == "tests"
+                                    for part in p.relative_to(starter_dir).parts
+                                )
+                                and not p.name.startswith("test_")
+                                and p.name != "conftest.py"
+                            ]
+                            if starter_dir.is_dir()
+                            else []
+                        )
+                        if not starter_impl_py:
+                            errors.append(
+                                f"{p_canonical}: quality_tier=1 project must contain at least 1 non-test .py file under starter/"
+                            )
                         _check_quality_tier1_ratchet(
                             proj_dir,
                             root,

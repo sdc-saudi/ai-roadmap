@@ -47,6 +47,17 @@ CERT_STATUS_LABELS = {
     "pending_verification": "🔍 قيد التحقق",
 }
 
+UNIT_NUM_RE = re.compile(r"^\d{2}[a-z]$")
+
+
+def _format_unit_num(val: int | str) -> str:
+    """Format a module or station number (int >= 1 -> '01', or string matching '^\\d{2}[a-z]$')."""
+    if isinstance(val, int) and not isinstance(val, bool) and val >= 1:
+        return f"{val:02d}"
+    if isinstance(val, str) and UNIT_NUM_RE.fullmatch(val):
+        return val
+    raise ValueError(f"Invalid unit number {val!r}: expected int >= 1 or '^\\d{{2}}[a-z]$'")
+
 
 def load_curriculum(root: Path) -> dict[str, Any]:
     """Load curriculum.yaml from the repository root."""
@@ -150,7 +161,7 @@ def render_station_zero_readme(data: dict[str, Any]) -> str:
             ]
         )
         for mod in group["modules"]:
-            num = f"{mod['number']:02d}"
+            num = _format_unit_num(mod["number"])
             slug = mod["slug"]
             status = mod["status"]
             fmt = FORMAT_LABELS[mod["format"]]
@@ -264,7 +275,7 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
             ]
         )
         for st in level["stations"]:
-            st_num = f"{st['number']:02d}"
+            st_num = _format_unit_num(st["number"])
             st_slug = st["slug"]
             st_status = st["status"]
             fmt = FORMAT_LABELS[st["format"]]
@@ -361,7 +372,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
     for group in sz["groups"]:
         lines.append(f"### {group['title_ar']} ({group['title_en']})")
         for mod in group["modules"]:
-            label = f"{mod['number']:02d}. {mod['title_ar']} — {mod['title_en']}"
+            label = f"{_format_unit_num(mod['number'])}. {mod['title_ar']} — {mod['title_en']}"
             if mod["status"] == "ready":
                 lines.append(f"- [ ] [{label}](00-station-zero/{mod['slug']}/README.md)")
             else:
@@ -379,7 +390,7 @@ def render_progress_tracker(data: dict[str, Any]) -> str:
         for level in track["levels"]:
             lines.append(f"### {level['title_ar']} ({level['title_en']})")
             for st in level["stations"]:
-                st_label = f"{st['number']:02d}. {st['title_ar']} — {st['title_en']}"
+                st_label = f"{_format_unit_num(st['number'])}. {st['title_ar']} — {st['title_en']}"
                 if st["status"] == "ready":
                     lines.append(f"- [ ] [{st_label}](tracks/{t_slug}/{level['slug']}/{st['slug']}/README.md)")
                 else:

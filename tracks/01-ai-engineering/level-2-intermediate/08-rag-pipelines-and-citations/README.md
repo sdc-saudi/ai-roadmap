@@ -1,4 +1,4 @@
-[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التقييم الآلي](../09-evaluation-datasets-and-regression/README.md)
+[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى: نظام سؤال وجواب RAG](../project-document-qa-rag-citations/README.md)
 
 # خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق
 
@@ -132,4 +132,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_rag_checkpoint.py
 ### مرجع مرئي اختياري (تعمق إضافي خارج وقت المحطة)
 - [freeCodeCamp.org — Production RAG with LangChain & Vector Databases](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN — مدة كاملة `7.6` ساعات؛ راجع فقط فصول الاسترجاع الهجين والتقييم عند الحاجة، وليس مطلوباً مشاهدته كاملاً داخل وقت هذه المحطة)*.
 
-[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التقييم الآلي](../09-evaluation-datasets-and-regression/README.md)
+[المحطة السابقة: مخازن المتجهات والفهرسة](../07-vector-stores-and-indexing/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى: نظام سؤال وجواب RAG](../project-document-qa-rag-citations/README.md)

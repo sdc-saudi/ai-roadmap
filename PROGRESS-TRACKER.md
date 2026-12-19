@@ -45,6 +45,7 @@
 - [ ] [01. أنظمة الذكاء الاصطناعي ودورة حياتها — AI systems & lifecycle](tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle/README.md)
 - [ ] [02. واجهات النماذج والرموز والسياق — Model APIs, tokens & context](tracks/01-ai-engineering/level-1-beginner/02-model-apis-tokens-and-context/README.md)
 - [ ] [03. هندسة الأوامر والمخرجات المهيكلة — Prompt design & structured output](tracks/01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output/README.md)
+- [ ] [03b. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression](tracks/01-ai-engineering/level-1-beginner/03b-evaluation-datasets-and-regression/README.md)
 - [ ] [04. تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء — AI UX and error handling](tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling/README.md)
 - [ ] [🏁 **مشروع المستوى:** مساعد ذكي بمخرجات مهيكلة — AI assistant with structured output](tracks/01-ai-engineering/level-1-beginner/project-ai-assistant-structured-output/README.md)
 
@@ -53,7 +54,6 @@
 - [ ] [06. التمثيلات الدلالية والبحث الدلالي — Embeddings and semantic search](tracks/01-ai-engineering/level-2-intermediate/06-embeddings-and-semantic-search/README.md)
 - [ ] [07. مخازن المتجهات والفهرسة — Vector stores and indexing](tracks/01-ai-engineering/level-2-intermediate/07-vector-stores-and-indexing/README.md)
 - [ ] [08. خطوط الاسترجاع المعزز للتوليد (RAG) وتوثيق الاستشهادات القابل للتحقق — RAG pipelines and citations](tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations/README.md)
-- [ ] [09. مجموعات التقييم واختبارات التراجع — Evaluation datasets and regression](tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression/README.md)
 - [ ] [🏁 **مشروع المستوى:** نظام سؤال وجواب على المستندات مع استشهادات — Document Q&A RAG with citations](tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations/README.md)
 
 ### المستوى المتقدم (Advanced)

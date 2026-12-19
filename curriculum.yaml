@@ -324,80 +324,107 @@ tracks:
       slug: 01-ai-systems-and-lifecycle
       title_en: AI systems & lifecycle
       title_ar: أنظمة الذكاء الاصطناعي ودورة حياتها
-      skills: [AI system architecture, provider adapters, evaluation lifecycle]
+      skills: [AI system architecture, pluggable httpx adapters, prompt versioning, telemetry & golden checks]
       format: colab_notebook
-      estimated_minutes: 80
-      quality_tier: 3
+      estimated_minutes: 90
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/03-git-and-github, 00-station-zero/07-apis-and-json]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: Anthropic — Building Effective Agents & AI Workflows
         url: https://www.anthropic.com/research/building-effective-agents
       - title: OpenAI API — Production Best Practices
         url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: HTTPX — Official Documentation
+        url: https://www.python-httpx.org/
     - number: 2
       slug: 02-model-apis-tokens-and-context
       title_en: Model APIs, tokens & context
       title_ar: واجهات النماذج والرموز والسياق
-      skills: [LLM APIs, tokenization, context window budgeting, prompt caching]
+      skills: [tiktoken Arabic vs English fertility, Responses vs Messages APIs, prompt caching cost math, reasoning budgets]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle]
-      required_libraries: []
+      required_libraries: [tiktoken, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI Tokenizer & Token Counting Guide
-        url: https://platform.openai.com/tokenizer
-      - title: Claude Docs — Prompt Engineering Overview
-        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+      - title: OpenAI tiktoken — Fast BPE Tokenizer
+        url: https://github.com/openai/tiktoken
+      - title: OpenAI API — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: Claude Docs — Prompt Caching
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
     - number: 3
       slug: 03-prompt-design-and-structured-output
       title_en: Prompt design & structured output
       title_ar: هندسة الأوامر والمخرجات المهيكلة
-      skills: [structured outputs, JSON Schema, Pydantic validation, prompt engineering]
+      skills: [strict Pydantic v2 schemas, JSON Schema constrained decoding, bounded 1-shot repair, refusal & incomplete handling]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-1-beginner/02-model-apis-tokens-and-context]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
-      - title: Prompting Guide — Few-Shot & Delimiters
-        url: https://www.promptingguide.ai/
       - title: OpenAI API — Structured Model Outputs
         url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: Pydantic v2 — Validators & JSON Schema
+        url: https://docs.pydantic.dev/latest/concepts/validators/
+      - title: Claude Docs — Prompt Engineering Overview
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+    - number: "03b"
+      slug: 03b-evaluation-datasets-and-regression
+      title_en: Evaluation datasets and regression
+      title_ar: مجموعات التقييم واختبارات التراجع
+      skills: [bilingual JSONL golden datasets, Hit@K MRR & NDCG@K, LLM-as-a-Judge bias mitigation, CI regression gates]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output]
+      required_libraries: [pydantic, numpy, httpx, respx]
+      status: ready
+      resources:
+      - title: Promptfoo — Open-Source LLM Evaluation & Regression
+        url: https://www.promptfoo.dev/docs/intro/
+      - title: Evidently AI — LLM-as-a-Judge Complete Guide
+        url: https://www.evidentlyai.com/llm-guide/llm-as-a-judge
+      - title: Claude Docs — Define Success Criteria & Evaluations
+        url: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
     - number: 4
       slug: 04-ai-ux-and-error-handling
       title_en: AI UX and error handling
       title_ar: تجربة مستخدم الذكاء الاصطناعي ومعالجة الأخطاء
-      skills: [SSE streaming, TTFT latency, retries with jitter, circuit breakers]
+      skills: [FastAPI SSE streaming, true TTFT vs ITL/TPOT, tenacity jitter retries, Circuit Breaker & cancellation]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 3
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output]
-      required_libraries: []
+      prerequisites: [tracks/01-ai-engineering/level-1-beginner/03b-evaluation-datasets-and-regression]
+      required_libraries: [fastapi, httpx, tenacity, pydantic]
       status: ready
       resources:
-      - title: OpenAI — Streaming Responses & Error Codes
+      - title: OpenAI API — Streaming Responses Guide
         url: https://developers.openai.com/api/docs/guides/streaming-responses
-      - title: Pydantic v2 — Validation & Structured Schemas
-        url: https://pydantic.dev/docs/validation/latest/get-started/
+      - title: FastAPI — StreamingResponse Documentation
+        url: https://fastapi.tiangolo.com/advanced/custom-response/
+      - title: Tenacity — Exponential Backoff & Jitter
+        url: https://tenacity.readthedocs.io/en/latest/
     project:
       slug: project-ai-assistant-structured-output
       title_en: AI assistant with structured output
       title_ar: مساعد ذكي بمخرجات مهيكلة
-      skills: [structured LLM assistant, Pydantic schemas, token budgeting, pytest evaluation]
+      skills: [modular Pydantic v2 assistant, tiktoken token budgets, tenacity + Circuit Breaker, 15-case golden eval gate]
       estimated_minutes: 480
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-1-beginner/04-ai-ux-and-error-handling]
-      required_libraries: []
+      required_libraries: [pydantic, tiktoken, httpx, tenacity, respx]
       status: ready
     certification:
       name: AWS Certified AI Practitioner (AIF-C01)
@@ -484,23 +511,6 @@ tracks:
         url: https://pydantic.dev/docs/validation/latest/get-started/
       - title: OpenAI API — Structured Model Outputs
         url: https://developers.openai.com/api/docs/guides/structured-outputs
-    - number: 9
-      slug: 09-evaluation-datasets-and-regression
-      title_en: Evaluation datasets and regression
-      title_ar: مجموعات التقييم واختبارات التراجع
-      skills: [golden datasets, Recall@K & MRR, NDCG, regression gates]
-      format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 3
-      colab_runtime: cpu
-      prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: Evidently AI — How to Evaluate RAG Systems
-        url: https://www.evidentlyai.com/llm-guide/rag-evaluation
-      - title: Promptfoo — Open-Source LLM Evaluation Docs
-        url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-document-qa-rag-citations
       title_en: Document Q&A RAG with citations
@@ -509,7 +519,7 @@ tracks:
       estimated_minutes: 720
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/09-evaluation-datasets-and-regression]
+      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/08-rag-pipelines-and-citations]
       required_libraries: []
       status: ready
     certification:

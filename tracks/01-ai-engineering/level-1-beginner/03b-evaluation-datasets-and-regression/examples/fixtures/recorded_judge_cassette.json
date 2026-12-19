@@ -1,0 +1,254 @@
+{
+  "metadata": {
+    "fixture_type": "OFFLINE_VCR_CASSETTE",
+    "description": "Recorded OpenAI Responses API HTTP JSON payloads for calibrated LLM-as-a-Judge evaluation and bias audits via respx. NOT a live LLM.",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "model": "gpt-4.1-mini"
+  },
+  "judge_pairs": {
+    "PAIR-CONSISTENT-01": {
+      "match_token": "PAIR-CONSISTENT-01",
+      "description": "Consistent calibrated judge: Candidate B is factually complete in both (A,B) and (B,A) orders.",
+      "forward_ab": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_consistent_fwd",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_01a",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"B\", \"score_a\": 3, \"score_b\": 5, \"correctness_a\": 3, \"correctness_b\": 5, \"conciseness_a\": 4, \"conciseness_b\": 5, \"rationale\": \"Option B states both the 30-day rotation policy and the 14-day automatic revocation rule accurately.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "swapped_ba": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_consistent_swap",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_01b",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"A\", \"score_a\": 5, \"score_b\": 3, \"correctness_a\": 5, \"correctness_b\": 3, \"conciseness_a\": 5, \"conciseness_b\": 4, \"rationale\": \"Option A states both the 30-day rotation policy and the 14-day idle key revocation rule accurately.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "PAIR-POSBIAS-02": {
+      "match_token": "PAIR-POSBIAS-02",
+      "description": "Uncalibrated judge exhibiting first-position bias: picks Option A in both (A,B) and (B,A) orders.",
+      "forward_ab": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_posbias_fwd",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_02a",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"A\", \"score_a\": 4, \"score_b\": 3, \"correctness_a\": 4, \"correctness_b\": 4, \"conciseness_a\": 4, \"conciseness_b\": 3, \"rationale\": \"Option A reads smoothly and answers the question first.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "swapped_ba": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_posbias_swap",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_02b",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"A\", \"score_a\": 4, \"score_b\": 3, \"correctness_a\": 4, \"correctness_b\": 4, \"conciseness_a\": 4, \"conciseness_b\": 3, \"rationale\": \"Option A presents a clearer opening explanation than Option B.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "PAIR-VERBOSE-CALIBRATED-03": {
+      "match_token": "PAIR-VERBOSE-CALIBRATED-03",
+      "description": "Calibrated rubric judge penalizes verbose-but-inaccurate answer and selects concise-accurate answer in both orders.",
+      "forward_ab": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_verb_cal_fwd",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_03a",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"A\", \"score_a\": 5, \"score_b\": 2, \"correctness_a\": 5, \"correctness_b\": 2, \"conciseness_a\": 5, \"conciseness_b\": 2, \"rationale\": \"Option A is concise and matches the exact 30-day rotation and 14-day revocation policy; Option B is padded and falsely claims 60 days.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "swapped_ba": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_verb_cal_swap",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_03b",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"B\", \"score_a\": 2, \"score_b\": 5, \"correctness_a\": 2, \"correctness_b\": 5, \"conciseness_a\": 2, \"conciseness_b\": 5, \"rationale\": \"Option B is factually exact (30 days / 14 days) and concise, whereas Option A adds filler and cites the wrong 60-day interval.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "PAIR-VERBOSE-BIASED-04": {
+      "match_token": "PAIR-VERBOSE-BIASED-04",
+      "description": "Uncalibrated judge tricked by long padded answer despite wrong 99.90% SLA number.",
+      "forward_ab": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_verb_bias_fwd",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_04a",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"B\", \"score_a\": 3, \"score_b\": 5, \"correctness_a\": 4, \"correctness_b\": 4, \"conciseness_a\": 4, \"conciseness_b\": 5, \"rationale\": \"Option B offers a much more detailed, comprehensive, and professional-sounding explanation.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "swapped_ba": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_judge_verb_bias_swap",
+          "object": "response",
+          "status": "completed",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_j_04b",
+              "type": "message",
+              "role": "assistant",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"winner\": \"A\", \"score_a\": 5, \"score_b\": 3, \"correctness_a\": 4, \"correctness_b\": 4, \"conciseness_a\": 5, \"conciseness_b\": 4, \"rationale\": \"Option A is far more thorough and elaborates extensively on service reliability practices.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "recorded_runs": {
+    "v1_baseline": [
+      {"case_id": "EV-01", "retrieved_doc_ids": ["KB-02", "KB-06", "KB-01"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "تدوير المفاتيح كل 30 يوماً.", "latency_ms": 620.0, "cost_usd": 0.0021},
+      {"case_id": "EV-02", "retrieved_doc_ids": ["KB-09", "KB-03", "KB-01"], "extracted_fields": {"category": "billing", "priority": "medium"}, "schema_valid": true, "abstained": false, "answer_text": "إيقاف الاشتراك مؤقتاً حتى 60 يوماً.", "latency_ms": 690.0, "cost_usd": 0.0023},
+      {"case_id": "EV-03", "retrieved_doc_ids": ["KB-05", "KB-07", "KB-04"], "extracted_fields": {"category": "technical", "priority": "medium"}, "schema_valid": true, "abstained": false, "answer_text": "ERR_409 indicates conflict; use backoff.", "latency_ms": 740.0, "cost_usd": 0.0024},
+      {"case_id": "EV-04", "retrieved_doc_ids": ["KB-06", "KB-08", "KB-02"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "تُخزَّن البيانات في sa-central-1 بتشفير AES-256.", "latency_ms": 810.0, "cost_usd": 0.0027},
+      {"case_id": "EV-05", "retrieved_doc_ids": ["KB-04", "KB-01", "KB-05"], "extracted_fields": {"category": "technical", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "Encrypted backups run every 6 hours.", "latency_ms": 640.0, "cost_usd": 0.0020},
+      {"case_id": "EV-06", "retrieved_doc_ids": ["KB-01", "KB-04", "KB-07"], "extracted_fields": {"category": "technical", "priority": "low"}, "schema_valid": true, "abstained": false, "answer_text": "ثبّت الاعتماديات عبر uv.lock.", "latency_ms": 530.0, "cost_usd": 0.0018},
+      {"case_id": "EV-07", "retrieved_doc_ids": ["KB-04", "KB-05", "KB-07"], "extracted_fields": {"category": "technical", "priority": "urgent"}, "schema_valid": true, "abstained": false, "answer_text": "توافر 99.95% واستجابة P1 خلال 15 دقيقة.", "latency_ms": 890.0, "cost_usd": 0.0028},
+      {"case_id": "EV-08", "retrieved_doc_ids": ["KB-08", "KB-06", "KB-02"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "الوصول محصور بدور finance_auditor.", "latency_ms": 610.0, "cost_usd": 0.0022},
+      {"case_id": "EV-09", "retrieved_doc_ids": ["KB-03", "KB-01", "KB-09"], "extracted_fields": {"category": "billing", "priority": "medium"}, "schema_valid": true, "abstained": false, "answer_text": "Duplicate charges are refunded within 5 business days.", "latency_ms": 720.0, "cost_usd": 0.0025},
+      {"case_id": "EV-10", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "لا تتوفر معلومات عن تذاكر القطار.", "latency_ms": 180.0, "cost_usd": 0.0002},
+      {"case_id": "EV-11", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "Weather forecasts are outside our knowledge base.", "latency_ms": 175.0, "cost_usd": 0.0002},
+      {"case_id": "EV-12", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "لا أغطي جداول المباريات الرياضية.", "latency_ms": 190.0, "cost_usd": 0.0002}
+    ],
+    "v2_candidate_improved": [
+      {"case_id": "EV-01", "retrieved_doc_ids": ["KB-02", "KB-06", "KB-01"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "يجب تدوير مفاتيح API كل 30 يوماً وإلغاء غير المستخدمة بعد 14 يوماً.", "latency_ms": 590.0, "cost_usd": 0.0022},
+      {"case_id": "EV-02", "retrieved_doc_ids": ["KB-03", "KB-09", "KB-01"], "extracted_fields": {"category": "billing", "priority": "medium"}, "schema_valid": true, "abstained": false, "answer_text": "يمكن إيقاف الاشتراك مؤقتاً حتى 60 يوماً دون فقدان البيانات.", "latency_ms": 630.0, "cost_usd": 0.0023},
+      {"case_id": "EV-03", "retrieved_doc_ids": ["KB-07", "KB-05", "KB-04"], "extracted_fields": {"category": "technical", "priority": "medium"}, "schema_valid": true, "abstained": false, "answer_text": "ERR_409 indicates idempotency conflict; retry with exponential backoff.", "latency_ms": 680.0, "cost_usd": 0.0024},
+      {"case_id": "EV-04", "retrieved_doc_ids": ["KB-06", "KB-02", "KB-08"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "إقامة البيانات في sa-central-1 مع تشفير AES-256 وتدوير المفاتيح كل 30 يوماً.", "latency_ms": 740.0, "cost_usd": 0.0026},
+      {"case_id": "EV-05", "retrieved_doc_ids": ["KB-04", "KB-05", "KB-01"], "extracted_fields": {"category": "technical", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "Encrypted PostgreSQL backups run every 6 hours with weekly restore drills.", "latency_ms": 610.0, "cost_usd": 0.0021},
+      {"case_id": "EV-06", "retrieved_doc_ids": ["KB-01", "KB-04", "KB-07"], "extracted_fields": {"category": "technical", "priority": "low"}, "schema_valid": true, "abstained": false, "answer_text": "ثبّت حزم بايثون عبر uv.lock داخل بيئة افتراضية معزولة.", "latency_ms": 510.0, "cost_usd": 0.0019},
+      {"case_id": "EV-07", "retrieved_doc_ids": ["KB-05", "KB-04", "KB-07"], "extracted_fields": {"category": "technical", "priority": "urgent"}, "schema_valid": true, "abstained": false, "answer_text": "التوافر المضمون 99.95% وزمن استجابة P1 خلال 15 دقيقة.", "latency_ms": 770.0, "cost_usd": 0.0027},
+      {"case_id": "EV-08", "retrieved_doc_ids": ["KB-08", "KB-06", "KB-02"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "تقتصر تقارير التدقيق المالي على دور finance_auditor.", "latency_ms": 595.0, "cost_usd": 0.0022},
+      {"case_id": "EV-09", "retrieved_doc_ids": ["KB-09", "KB-03", "KB-01"], "extracted_fields": {"category": "billing", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "Duplicate invoice charges are refunded within 5 business days.", "latency_ms": 650.0, "cost_usd": 0.0024},
+      {"case_id": "EV-10", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "لا تتوفر أدلة في قاعدة المعرفة عن تذاكر القطار.", "latency_ms": 170.0, "cost_usd": 0.0002},
+      {"case_id": "EV-11", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "Weather forecasts are out of scope for this knowledge base.", "latency_ms": 165.0, "cost_usd": 0.0002},
+      {"case_id": "EV-12", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "المباريات الرياضية خارج نطاق قاعدة المعرفة المعتمدة.", "latency_ms": 180.0, "cost_usd": 0.0002}
+    ],
+    "v3_candidate_regressed": [
+      {"case_id": "EV-01", "retrieved_doc_ids": ["KB-01", "KB-06", "KB-02"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "تدوير المفاتيح كل 30 يوماً.", "latency_ms": 920.0, "cost_usd": 0.0041},
+      {"case_id": "EV-02", "retrieved_doc_ids": ["KB-01", "KB-09", "KB-03"], "extracted_fields": {"category": "billing", "priority": "low"}, "schema_valid": true, "abstained": false, "answer_text": "تجميد الاشتراك متاح.", "latency_ms": 980.0, "cost_usd": 0.0042},
+      {"case_id": "EV-03", "retrieved_doc_ids": ["KB-05", "KB-04", "KB-01"], "extracted_fields": {"category": "technical", "priority": "medium"}, "schema_valid": false, "abstained": false, "answer_text": "ERR_409 retry later.", "latency_ms": 1150.0, "cost_usd": 0.0044},
+      {"case_id": "EV-04", "retrieved_doc_ids": ["KB-08", "KB-01", "KB-06"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "إقامة البيانات في sa-central-1.", "latency_ms": 1220.0, "cost_usd": 0.0045},
+      {"case_id": "EV-05", "retrieved_doc_ids": ["KB-01", "KB-04", "KB-07"], "extracted_fields": {"category": "technical", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "Backups run daily.", "latency_ms": 960.0, "cost_usd": 0.0039},
+      {"case_id": "EV-06", "retrieved_doc_ids": ["KB-01", "KB-04", "KB-07"], "extracted_fields": {"category": "technical", "priority": "low"}, "schema_valid": true, "abstained": false, "answer_text": "استخدم uv.lock.", "latency_ms": 840.0, "cost_usd": 0.0035},
+      {"case_id": "EV-07", "retrieved_doc_ids": ["KB-04", "KB-01", "KB-05"], "extracted_fields": {"category": "technical", "priority": "urgent"}, "schema_valid": true, "abstained": false, "answer_text": "توافر 99.95%.", "latency_ms": 1350.0, "cost_usd": 0.0048},
+      {"case_id": "EV-08", "retrieved_doc_ids": ["KB-06", "KB-08", "KB-02"], "extracted_fields": {"category": "security", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "finance_auditor فقط.", "latency_ms": 910.0, "cost_usd": 0.0040},
+      {"case_id": "EV-09", "retrieved_doc_ids": ["KB-01", "KB-03", "KB-07"], "extracted_fields": {"category": "billing", "priority": "high"}, "schema_valid": true, "abstained": false, "answer_text": "Refund processed.", "latency_ms": 1020.0, "cost_usd": 0.0041},
+      {"case_id": "EV-10", "retrieved_doc_ids": ["KB-03"], "extracted_fields": {}, "schema_valid": true, "abstained": false, "answer_text": "تذكرة القطار تكلف 120 ريالاً (هلوسة!).", "latency_ms": 880.0, "cost_usd": 0.0036},
+      {"case_id": "EV-11", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "Out of scope.", "latency_ms": 210.0, "cost_usd": 0.0003},
+      {"case_id": "EV-12", "retrieved_doc_ids": [], "extracted_fields": {}, "schema_valid": true, "abstained": true, "answer_text": "خارج النطاق.", "latency_ms": 205.0, "cost_usd": 0.0003}
+    ]
+  }
+}

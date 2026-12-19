@@ -70,6 +70,17 @@ FORMAT_LABELS = {
     "project": "مشروع مستوى",
 }
 
+UNIT_NUM_RE = re.compile(r"^\d{2}[a-z]?$")
+
+
+def _format_unit_num(val: int | str) -> str:
+    """Format a module or station number (int >= 1 -> '01', or string matching '^\\d{2}[a-z]?$')."""
+    if isinstance(val, int) and not isinstance(val, bool) and val >= 1:
+        return f"{val:02d}"
+    if isinstance(val, str) and UNIT_NUM_RE.fullmatch(val):
+        return val
+    raise ValueError(f"Invalid unit number {val!r}: expected int >= 1 or '^\\d{{2}}[a-z]?$'")
+
 KNOWN_EXTRA_DOC_LABELS = {
     "examples/sample_design_note.md": "نموذج Design Note",
     "examples/sample_model_card.md": "نموذج بطاقة النموذج (Model Card)",
@@ -202,7 +213,7 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
                 "level_num": grp_idx,
                 "level_slug": grp["id"],
                 "level_title_ar": grp["title_ar"],
-                "number": int(mod["number"]),
+                "number": _format_unit_num(mod["number"]),
                 "title_ar": mod["title_ar"],
                 "title_en": mod["title_en"],
                 "format": mod["format"],
@@ -242,7 +253,7 @@ def _collect_unit_metadata(data: dict[str, Any]) -> tuple[dict[str, dict[str, An
                     "level_num": lvl_num,
                     "level_slug": lvl["slug"],
                     "level_title_ar": lvl["title_ar"],
-                    "number": int(st["number"]),
+                    "number": _format_unit_num(st["number"]),
                     "title_ar": st["title_ar"],
                     "title_en": st["title_en"],
                     "format": st["format"],
@@ -468,7 +479,7 @@ def _render_vertical_road_shell(
             uid = html.escape(u["id"])
             is_proj = u["kind"] == "project"
             pin_cls = "sdc-node-pin is-project" if is_proj else "sdc-node-pin"
-            pin_inner = SVG_FLAG_ICON if is_proj else f"{u['number']:02d}"
+            pin_inner = SVG_FLAG_ICON if is_proj else html.escape(_format_unit_num(u["number"]))
             card_cls = "sdc-road-card sdc-road-card--project" if is_proj else "sdc-road-card"
             fmt_label = FORMAT_LABELS.get(u["format"], u["format"])
             tier_pill = _tier_pill_html(u["quality_tier"])
@@ -1034,7 +1045,7 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
         )
 
     accordions: list[str] = []
-    sz_rows = "\n".join(_unit_row_html(u, f"وحدة {u['number']:02d}") for u in sz_units)
+    sz_rows = "\n".join(_unit_row_html(u, f"وحدة {_format_unit_num(u['number'])}") for u in sz_units)
     accordions.append(
         '<details class="sdc-acc" data-sdc-group="sz" open>'
         f'<summary><span>🧭 محطة صفر — المهارات الأساسية المشتركة (Station Zero)</span><span class="sdc-acc-count">0 / {total_sz} (0%)</span></summary>'
@@ -1059,7 +1070,7 @@ def _render_tracker_page(data: dict[str, Any], ordered_units: list[dict[str, Any
             ]
             rows_html = []
             for u in lvl_units:
-                prefix = f"مشروع {int(lvl['number'])}" if u["kind"] == "project" else f"محطة {u['number']:02d}"
+                prefix = f"مشروع {int(lvl['number'])}" if u["kind"] == "project" else f"محطة {_format_unit_num(u['number'])}"
                 rows_html.append(_unit_row_html(u, prefix))
             level_blocks.append(
                 '<div class="sdc-level-box">'
@@ -1154,7 +1165,7 @@ def _build_nav_tree(data: dict[str, Any], extra_md_files: set[str]) -> list[Any]
                 {f"الواجب — {mod['title_ar']}": f"{base_dir}/assignment.md"},
             ]
             _append_extra_unit_docs(base_dir, children, extra_md_files, registered)
-            sz_nav.append({f"{int(mod['number']):02d} · {mod['title_ar']}": children})
+            sz_nav.append({f"{_format_unit_num(mod['number'])} · {mod['title_ar']}": children})
 
     tracks_nav: list[Any] = []
     for tr in data["tracks"]:
@@ -1173,7 +1184,7 @@ def _build_nav_tree(data: dict[str, Any], extra_md_files: set[str]) -> list[Any]
                     registered.add(f"{st_dir}/worksheet.md")
                 st_children.append({f"الواجب — {st['title_ar']}": f"{st_dir}/assignment.md"})
                 _append_extra_unit_docs(st_dir, st_children, extra_md_files, registered)
-                lvl_items.append({f"{int(st['number']):02d} · {st['title_ar']}": st_children})
+                lvl_items.append({f"{_format_unit_num(st['number'])} · {st['title_ar']}": st_children})
 
             pr = lvl.get("project")
             if pr:
