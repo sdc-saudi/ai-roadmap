@@ -182,10 +182,11 @@ station_zero:
       slug: 08-numpy-and-pandas
       title_en: NumPy & Pandas
       title_ar: التعامل مع البيانات باستخدام NumPy وPandas
-      skills: [Arrays, frames, cleaning]
+      skills: [numpy-vectorization, cosine-similarity, pandas-cleaning-imputation, pyarrow-polars-awareness, vectorized-kpis]
       format: colab_notebook
       estimated_minutes: 135
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: [numpy, pandas]
@@ -195,14 +196,19 @@ station_zero:
         url: https://numpy.org/doc/stable/user/absolute_beginners.html
       - title: Pandas — 10 Minutes to Pandas
         url: https://pandas.pydata.org/docs/user_guide/10min.html
+      - title: Pandas — PyArrow Functionality
+        url: https://pandas.pydata.org/docs/user_guide/pyarrow.html
+      - title: Polars User Guide
+        url: https://docs.pola.rs/
     - number: 9
       slug: 09-sql-and-databases
       title_en: SQL & databases
       title_ar: قواعد البيانات و SQL
-      skills: [Queries, joins, data models]
+      skills: [relational-schema-fk, joins-anti-joins, ctes-window-functions, parameterized-queries, explain-query-plan]
       format: colab_notebook
       estimated_minutes: 135
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: []
@@ -212,14 +218,19 @@ station_zero:
         url: https://www.postgresql.org/docs/current/tutorial.html
       - title: SQLite SQL Language Reference
         url: https://www.sqlite.org/lang.html
+      - title: SQLite Foreign Key Support (PRAGMA foreign_keys)
+        url: https://www.sqlite.org/foreignkeys.html
+      - title: SQLite EXPLAIN QUERY PLAN
+        url: https://www.sqlite.org/eqp.html
     - number: 10
       slug: 10-data-visualization
       title_en: Data visualization
       title_ar: تصوير البيانات
-      skills: [Matplotlib, charts, storytelling]
+      skills: [matplotlib-oo-api, visual-diagnostics, chart-makeover, tail-vs-outliers, cli-headless-export]
       format: colab_notebook
-      estimated_minutes: 100
+      estimated_minutes: 105
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/08-numpy-and-pandas]
       required_libraries: [numpy, matplotlib]
@@ -227,8 +238,12 @@ station_zero:
       resources:
       - title: Matplotlib Official Tutorials
         url: https://matplotlib.org/stable/tutorials/index.html
-      - title: Seaborn User Guide & Tutorial
-        url: https://seaborn.pydata.org/tutorial.html
+      - title: Matplotlib — Quick Start Guide (OO API)
+        url: https://matplotlib.org/stable/users/explain/quick_start.html
+      - title: Matplotlib — Choosing Colormaps (Colorblind-Safe)
+        url: https://matplotlib.org/stable/users/explain/colors/colormaps.html
+      - title: From Data to Viz — Chart Decision Tree
+        url: https://www.data-to-viz.com/
 tracks:
 - number: 1
   slug: 01-ai-engineering
