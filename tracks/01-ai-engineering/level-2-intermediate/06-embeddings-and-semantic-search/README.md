@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../05-fastapi-and-async-services/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-vector-stores-and-indexing/README.md)
+[⬅️ المحطة السابقة](../05b-provider-gateways-prompt-caching-and-tool-calling/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-vector-stores-and-indexing/README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | **المسار** | هندسة الذكاء الاصطناعي (`AI Engineering`) |
 | **المستوى** | المستوى المتوسط (`Intermediate`) |
 | **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 05 — خدمات FastAPI والبرمجة غير المتزامنة](../05-fastapi-and-async-services/README.md) |
+| **المتطلب السابق** | [المحطة 05b — بوابات المزودين والتخزين المؤقت للموجه واستدعاء الأدوات](../05b-provider-gateways-prompt-caching-and-tool-calling/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/semantic_search_engine.py`](examples/semantic_search_engine.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
@@ -104,4 +104,4 @@ $$\text{CosineSimilarity}(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \math
 
 ---
 
-[⬅️ المحطة السابقة](../05-fastapi-and-async-services/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-vector-stores-and-indexing/README.md)
+[⬅️ المحطة السابقة](../05b-provider-gateways-prompt-caching-and-tool-calling/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-vector-stores-and-indexing/README.md)

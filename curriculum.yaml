@@ -309,7 +309,7 @@ tracks:
   prerequisites_label: Python + Git + APIs
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/03-git-and-github, 00-station-zero/07-apis-and-json]
-  station_count: 19
+  station_count: 20
   status: ready
   summary_ar: بناء أنظمة وتطبيقات ذكاء اصطناعي متكاملة من واجهات النماذج وخطوط الاسترجاع (RAG) إلى التقييم والمراقبة والتوسع
     الإنتاجي.
@@ -440,19 +440,46 @@ tracks:
       slug: 05-fastapi-and-async-services
       title_en: FastAPI & async services
       title_ar: خدمات FastAPI والبرمجة غير المتزامنة
-      skills: [FastAPI, async I/O, concurrency limits, streaming endpoints]
+      skills: [FastAPI lifespan httpx pool, asyncio.Semaphore backpressure, bounded gather & SSE streaming, strict Pydantic v2 ErrorEnvelope]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-1-beginner/project-ai-assistant-structured-output]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: FastAPI Official Documentation — Concurrency and async / await
+      - title: FastAPI — Concurrency and async / await
         url: https://fastapi.tiangolo.com/async/
-      - title: FastAPI Official Tutorial
-        url: https://fastapi.tiangolo.com/tutorial/
+      - title: FastAPI — Lifespan Dependencies & Startup/Shutdown
+        url: https://fastapi.tiangolo.com/advanced/lifespan/
+      - title: FastAPI — Handling Errors & Custom Exception Handlers
+        url: https://fastapi.tiangolo.com/tutorial/handling-errors/
+      - title: FastAPI — Async Tests (HTTPX ASGITransport)
+        url: https://fastapi.tiangolo.com/advanced/async-tests/
+    - number: "05b"
+      slug: 05b-provider-gateways-prompt-caching-and-tool-calling
+      title_en: Provider gateways, prompt caching & tool calling
+      title_ar: بوابات المزودين والتخزين المؤقت للموجه واستدعاء الأدوات
+      skills: [unified OpenAI/Anthropic gateway, deterministic prompt caching & SHA-256 prefix, reasoning-effort budget routing, strict single-turn typed tool calling]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services]
+      required_libraries: [httpx, pydantic, tiktoken, tenacity, respx]
+      status: ready
+      resources:
+      - title: OpenAI API — Function Calling (Tools) Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: OpenAI API — Reasoning Models & Effort Budgets
+        url: https://developers.openai.com/api/docs/guides/reasoning
+      - title: Claude Docs — Tool Use Overview
+        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+      - title: Claude Docs — Extended Thinking & Budget Tokens
+        url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+      - title: Cloudflare AI Gateway — Overview & Caching/Routing
+        url: https://developers.cloudflare.com/ai-gateway/
     - number: 6
       slug: 06-embeddings-and-semantic-search
       title_en: Embeddings and semantic search
@@ -462,7 +489,7 @@ tracks:
       estimated_minutes: 135
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services]
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/01-ai-engineering/level-2-intermediate/05b-provider-gateways-prompt-caching-and-tool-calling]
       required_libraries: []
       status: ready
       resources:
