@@ -2079,20 +2079,27 @@ tracks:
     - number: 7
       slug: 07-mcp-concepts-and-servers
       title_en: MCP concepts and servers
-      title_ar: مفاهيم وخوادم بروتوكول MCP
-      skills: [Model Context Protocol, FastMCP servers, stdio & Streamable HTTP, tool-poisoning defense]
+      title_ar: 'بروتوكول سياق النموذج (MCP): بناء الخوادم الآمنة عبر FastMCP والنقل القياسي'
+      skills: [mcp-fastmcp-server-and-client-session, stdio-vs-streamable-http-transports, mcp-tools-resources-prompts-annotations, mcp-security-tool-poisoning-rug-pull-oauth21]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration]
-      required_libraries: []
+      prerequisites:
+      - tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling
+      - tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas
+      - tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration
+      required_libraries: [mcp, pydantic]
       status: ready
       resources:
-      - title: JSON-RPC 2.0 Specification
-        url: https://www.jsonrpc.org/specification
       - title: Model Context Protocol (MCP) — Official Specification
         url: https://modelcontextprotocol.io/specification
+      - title: Official MCP Python SDK (FastMCP & ClientSession)
+        url: https://github.com/modelcontextprotocol/python-sdk
+      - title: OWASP LLM01:2025 — Prompt Injection & Indirect Tool Attacks
+        url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+      - title: JSON-RPC 2.0 Specification
+        url: https://www.jsonrpc.org/specification
     - number: 8
       slug: 08-memory-and-retrieval
       title_en: Memory and retrieval

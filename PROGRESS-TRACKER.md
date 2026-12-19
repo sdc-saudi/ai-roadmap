@@ -181,7 +181,7 @@
 
 ### المستوى المتوسط (Intermediate)
 - [ ] [06. التخطيط والتنسيق (Planning & Orchestration) — Planning and orchestration](tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/README.md)
-- [ ] [07. مفاهيم وخوادم بروتوكول MCP — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
+- [ ] [07. بروتوكول سياق النموذج (MCP): بناء الخوادم الآمنة عبر FastMCP والنقل القياسي — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
 - [ ] [08. الذاكرة والاسترجاع للوكلاء — Memory and retrieval](tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/README.md)
 - [ ] [09. الموافقات البشرية داخل الحلقة (HITL) — Human-in-the-loop approvals](tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/README.md)
 - [ ] [10. حالات اختبار الوكلاء — Agent test cases](tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases/README.md)
