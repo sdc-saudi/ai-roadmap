@@ -108,36 +108,46 @@ station_zero:
       slug: 05-ai-fundamentals
       title_en: AI fundamentals
       title_ar: أساسيات الذكاء الاصطناعي
-      skills: [AI vs ML vs DL, limitations, lifecycle]
+      skills: [ai-vs-ml-vs-dl-vs-genai, naive-bayes-baseline, stratified-eval-metrics, confusion-matrix, ai-lifecycle]
       format: colab_notebook
-      estimated_minutes: 80
+      estimated_minutes: 90
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python]
       required_libraries: []
       status: ready
       resources:
-      - title: Microsoft Learn — Get Started with AI Apps & Agents
-        url: https://learn.microsoft.com/en-us/training/paths/get-started-ai-apps-agents/
       - title: Google Machine Learning Crash Course
         url: https://developers.google.com/machine-learning/crash-course
+      - title: Google — Introduction to ML Problem Framing
+        url: https://developers.google.com/machine-learning/problem-framing
+      - title: Rules of Machine Learning (Google)
+        url: https://developers.google.com/machine-learning/guides/rules-of-ml
+      - title: Anthropic Engineering — Building Effective Agents
+        url: https://www.anthropic.com/research/building-effective-agents
     - number: 6
       slug: 06-responsible-ai-and-security
       title_en: Responsible AI & security
       title_ar: الذكاء الاصطناعي المسؤول والأمن
-      skills: [Privacy, bias, safe data handling]
+      skills: [pii-secret-redaction, fairness-disparate-impact, saudi-pdpl-sdaia, owasp-llm-2025, prompt-injection-defense]
       format: colab_notebook
-      estimated_minutes: 80
-      quality_tier: 2
+      estimated_minutes: 90
+      quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
       prerequisites: [00-station-zero/05-ai-fundamentals]
       required_libraries: []
       status: ready
       resources:
-      - title: OWASP Top 10 for LLM Applications
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: OWASP Top 10 for LLM Applications (2025)
+        url: https://genai.owasp.org/llm-top-10/
       - title: SDAIA — بوابة الذكاء الاصطناعي والأخلاقيات (سدايا)
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: NIST AI Risk Management Framework (AI RMF)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: Microsoft Presidio — PII Detection & Anonymization
+        url: https://microsoft.github.io/presidio/
   - id: applied_mandatory
     title_ar: إلزامية لمسارات التطبيق
     title_en: Mandatory for Applied Tracks
@@ -146,19 +156,24 @@ station_zero:
       slug: 07-apis-and-json
       title_en: APIs & JSON
       title_ar: واجهات البرمجة و JSON
-      skills: [REST, HTTP, authentication, schemas]
+      skills: [http-rest-contracts, httpx-retries-backoff, pydantic-v2-strict-validation, utf8-arabic-json, error-handling]
       format: colab_notebook
       estimated_minutes: 105
       quality_tier: 1
+      proof_of_build: true
       colab_runtime: cpu
-      prerequisites: [00-station-zero/02-python]
-      required_libraries: []
+      prerequisites: [00-station-zero/02-python, 00-station-zero/06-responsible-ai-and-security]
+      required_libraries: [httpx, pydantic]
       status: ready
       resources:
-      - title: FastAPI Official Tutorial
-        url: https://fastapi.tiangolo.com/tutorial/
-      - title: Pydantic v2 — Validation & JSON Schemas
-        url: https://pydantic.dev/docs/validation/latest/get-started/
+      - title: MDN Web Docs — An Overview of HTTP
+        url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+      - title: MDN Web Docs — HTTP Response Status Codes
+        url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+      - title: HTTPX Official Quickstart
+        url: https://www.python-httpx.org/quickstart/
+      - title: Pydantic v2 — Strict Mode Validation
+        url: https://pydantic.dev/docs/validation/latest/concepts/strict_mode/
   - id: as_needed
     title_ar: حسب الحاجة
     title_en: As Needed
