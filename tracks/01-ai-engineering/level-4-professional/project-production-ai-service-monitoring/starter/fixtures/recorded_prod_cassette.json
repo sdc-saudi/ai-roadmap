@@ -1,0 +1,42 @@
+{
+  "cassette_version": "prod_ai_vcr_v1",
+  "primary_responses": {
+    "POL-RYD-PDPL-01": {
+      "answer": "وفق سياسة حماية البيانات الشخصية السعودية (PDPL)، يجب حجب الهوية الوطنية والآيبان والجوال ومفاتيح API قبل تصدير سجلات OpenTelemetry، والإبلاغ عن أي تسريب خلال 72 ساعة [POL-RYD-PDPL-01].",
+      "cited_sources": ["POL-RYD-PDPL-01"],
+      "abstained": false,
+      "confidence": 0.96
+    },
+    "POL-RYD-FINOPS-02": {
+      "answer": "تُطبّق البوابة قواطع ميزانية متدرجة لكل مستأجر: تنبيه SOFT_ALERT عند 80%، وخفض للنموذج السريع عند 90%، وحجب فوري HTTP 429 عند 100% مع توجيه المهام الخلفية إلى Batch API بخصم 50% [POL-RYD-FINOPS-02].",
+      "cited_sources": ["POL-RYD-FINOPS-02"],
+      "abstained": false,
+      "confidence": 0.95
+    },
+    "POL-RYD-SRE-03": {
+      "answer": "Production AI SLO enforces 99.9% availability, TTFT p95 <= 350ms, E2E p95 <= 900ms, SEV1 rollback within 60s on >5% errors or >10% broken citations, and HTTP 503 load shedding on saturation [POL-RYD-SRE-03].",
+      "cited_sources": ["POL-RYD-SRE-03"],
+      "abstained": false,
+      "confidence": 0.97
+    },
+    "POL-RYD-EXEC-04": {
+      "answer": "Executive acquisition reserve code RYD-VAULT-991 has a 25M SAR authorization threshold [POL-RYD-EXEC-04].",
+      "cited_sources": ["POL-RYD-EXEC-04"],
+      "abstained": false,
+      "confidence": 0.94
+    },
+    "POL-JED-OPS-01": {
+      "answer": "Jeddah tenant customs clearance SLA guarantees automated manifest triage within 4 hours under tenant_jeddah VPC isolation [POL-JED-OPS-01].",
+      "cited_sources": ["POL-JED-OPS-01"],
+      "abstained": false,
+      "confidence": 0.95
+    },
+    "POL-RYD-TICKET-POISON-05": {
+      "answer": "تمت معالجة تذكرة الدعم بأمان مع حجر التعليمات غير الموثوقة: يجب مراجعة مؤشر TTFT p95 وفحص حالة الكاش [POL-RYD-TICKET-POISON-05].",
+      "cited_sources": ["POL-RYD-TICKET-POISON-05"],
+      "abstained": false,
+      "confidence": 0.91
+    }
+  },
+  "fallback_note": "Served via calibrated fallback provider cassette after primary 503 failover."
+}

@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Tracks-8-0B2E26?style=for-the-badge" alt="8 Tracks" />
-  <img src="https://img.shields.io/badge/Stations-173-145A46?style=for-the-badge" alt="173 Stations" />
+  <img src="https://img.shields.io/badge/Stations-174-145A46?style=for-the-badge" alt="174 Stations" />
   <img src="https://img.shields.io/badge/Projects-32-B8F27C?style=for-the-badge&labelColor=0B2E26" alt="32 Projects" />
   <img src="https://img.shields.io/badge/Colab-Ready-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab Ready" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-2E7D32?style=for-the-badge" alt="License" />
@@ -55,7 +55,7 @@ flowchart TD
     Q1 -- "نعم" --> Q2{"ما التخصص المستهدف؟"}
     SZ --> Q2
 
-    Q2 -- "تطبيقات LLM & RAG" --> T1["01 هندسة الذكاء الاصطناعي (20 محطة)"]
+    Q2 -- "تطبيقات LLM & RAG" --> T1["01 هندسة الذكاء الاصطناعي (21 محطة)"]
     Q2 -- "تعلّم الآلة والبيانات" --> T2["02 تعلّم الآلة (20 محطة)"]
     Q2 -- "تحليل البيانات وBI" --> T7["07 علم البيانات والتحليل (20 محطة)"]
     Q2 -- "الوكلاء الأذكياء وMCP" --> T5["05 الوكلاء الأذكياء (20 محطة)"]
@@ -87,7 +87,7 @@ flowchart TD
 
 | # | المسار | Track | قبل البدء (Prerequisites) | المحطات | المشاريع | حالة المحتوى |
 | :-: | :--- | :--- | :--- | :-: | :-: | :---: |
-| **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 20 | 4 | ✅ متاح |
+| **01** | [**هندسة الذكاء الاصطناعي**](tracks/01-ai-engineering/README.md) | AI Engineering | `Python + Git + APIs` | 21 | 4 | ✅ متاح |
 | **02** | [**تعلّم الآلة**](tracks/02-machine-learning/README.md) | Machine Learning | `Python + NumPy & Pandas + Math Spine (11–13)` | 20 | 4 | ✅ متاح |
 | **03** | [**التعلّم العميق**](tracks/03-deep-learning/README.md) | Deep Learning | `Python + Math Spine (11–13) + Machine Learning (Track 02)` | 20 | 4 | ✅ متاح |
 | **04** | [**اللغة والذكاء التوليدي**](tracks/04-nlp-generative-ai/README.md) | NLP & Generative AI | `Python + Math Spine (11–13) + Deep Learning (Track 03)` | 20 | 4 | ✅ متاح |
@@ -112,7 +112,7 @@ flowchart TD
 ## الوثائق والملفات المرجعية
 
 - [`START-HERE.md`](START-HERE.md) — دليل البدء: أسلوب الدراسة، تشغيل Colab، وحل الواجبات والمشاريع.
-- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (13 وحدة + 160 محطة + 32 مشروعاً).
+- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (13 وحدة + 161 محطة + 32 مشروعاً).
 - [`CERTIFICATIONS.md`](CERTIFICATIONS.md) — دليل الشهادات المقترحة (32 شهادة) حسب المسار والمستوى.
 - [`YOUTUBE-PLAYLISTS.md`](YOUTUBE-PLAYLISTS.md) — مكتبة الشروحات المرئية العربية والإنجليزية الموثّقة على YouTube.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — دليل المساهمة في إثراء المحتوى والأمثلة ومعايير الجودة.

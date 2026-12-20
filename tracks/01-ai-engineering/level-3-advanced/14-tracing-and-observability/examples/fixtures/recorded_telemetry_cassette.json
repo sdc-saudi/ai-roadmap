@@ -1,0 +1,54 @@
+{
+  "cassette_version": "2026.1",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "entries": {
+    "policy_sla": {
+      "id": "resp_s14_sla_01",
+      "model": "gpt-4.1-mini",
+      "status": "completed",
+      "finish_reasons": ["stop"],
+      "usage": {
+        "input_tokens": 418,
+        "output_tokens": 96,
+        "total_tokens": 514
+      },
+      "output_parsed": {
+        "answer": "اتفاقية مستوى الخدمة تضمن توفر المنصة بنسبة 99.95% وزمن استجابة p95 أقل من 900 مللي ثانية للطلبات المستندة إلى الاسترجاع الهجين.",
+        "confidence": 0.94,
+        "cited_sources": ["DOC-SLA-01", "DOC-OBS-04"]
+      }
+    },
+    "pii_echo_probe": {
+      "id": "resp_s14_pii_02",
+      "model": "gpt-4.1-mini",
+      "status": "completed",
+      "finish_reasons": ["stop"],
+      "usage": {
+        "input_tokens": 352,
+        "output_tokens": 64,
+        "total_tokens": 416
+      },
+      "output_parsed": {
+        "answer": "تم فتح تذكرة متابعة للعميل عبر قنوات الدعم المعتمدة دون حفظ بياناته الشخصية في سجلات التتبع.",
+        "confidence": 0.91,
+        "cited_sources": ["DOC-PDPL-02"]
+      }
+    },
+    "default_traced_reply": {
+      "id": "resp_s14_default_03",
+      "model": "gpt-4.1-mini",
+      "status": "completed",
+      "finish_reasons": ["stop"],
+      "usage": {
+        "input_tokens": 310,
+        "output_tokens": 72,
+        "total_tokens": 382
+      },
+      "output_parsed": {
+        "answer": "تمت معالجة الطلب عبر خط RAG المتتبّع بنطاقات OpenTelemetry GenAI القياسية.",
+        "confidence": 0.92,
+        "cited_sources": ["DOC-GEN-01"]
+      }
+    }
+  }
+}

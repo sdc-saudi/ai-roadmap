@@ -497,10 +497,14 @@ def _check_quality_tier1_ratchet(
             f"{rel_dir}: quality_tier=1 unit must include a non-empty tests/test_*.py suite with test_* functions"
         )
 
-    # Strict Ratchet Gate 7: Arabic prose hygiene on README.md
+    # Strict Ratchet Gate 7: Arabic prose hygiene on README.md (and worksheet.md for case studies)
     readme_path = unit_dir / "README.md"
     if readme_path.is_file():
         _check_arabic_prose_hygiene(readme_path, readme_path.relative_to(root).as_posix(), errors)
+    if fmt == "case_study_worksheet":
+        worksheet_path = unit_dir / "worksheet.md"
+        if worksheet_path.is_file():
+            _check_arabic_prose_hygiene(worksheet_path, worksheet_path.relative_to(root).as_posix(), errors)
 
 
 def validate_manifest(data: dict[str, Any], root: Path, errors: list[str]) -> dict[str, int]:

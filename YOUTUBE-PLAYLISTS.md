@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`173` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`174` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -44,7 +44,7 @@
 | **StatQuest** | [Cross Entropy](https://www.youtube.com/watch?v=6ArSys5qHAU) | محطة صفر `13` | العلاقة بين الانتروبي المتقاطع وخسارة النماذج اللغوية والتصنيف |
 | **3Blue1Brown** | [But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) | محطة صفر `05` · المسار `03` (`01`) | البنية الأساسية للشبكات العصبية بصرياً |
 | **Alex The Analyst** | [Free Data Analyst Bootcamp (Reference)](https://www.youtube.com/watch?v=cnjhHZNJEDk) | محطة صفر `08` · المسار `07` (`01`، `09`، `11`، `16`، `20`) | مرجع تطبيقي شامل لتحليل البيانات وSQL ولوحات الأعمال |
-| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | محطة صفر `07` · المسار `01` (`04`، `05`، `17`) · المسار `04` (`08`) · المسار `05` (`03`) · المسار `08` (`03`) | بناء خدمات FastAPI الإنتاجية وتوثيق العقود |
+| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | محطة صفر `07` · المسار `01` (`04`، `05`، `15`، `17`) · المسار `04` (`08`) · المسار `05` (`03`) · المسار `08` (`03`) | بناء خدمات FastAPI الإنتاجية وتوثيق العقود |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | محطة صفر `06` · المسار `01` (`13`) · المسار `03` (`19`) · المسار `04` (`15`، `18`) · المسار `05` (`14`، `17`، `19`) · المسار `08` (`14`، `19`) | مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | محطة صفر `06` · المسار `01` (`08`، `19`) · المسار `03` (`19`) · المسار `04` (`10`، `13`) | أسباب هلوسة النماذج اللغوية وطرق رصدها وتقليلها |
 | **Programming with Mosh** | [Python Full Course for Beginners](https://www.youtube.com/watch?v=_uQrJ0TkZlc) | محطة صفر `02` | دورة تأسيسية شاملة في لغة Python |
@@ -68,17 +68,17 @@
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `01`، `12`، `14`، `18` |
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `01`، `12` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `02`، `05` |
-| **Andrej Karpathy** | [Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `02`، `05b` |
+| **Andrej Karpathy** | [Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `02`، `05b`، `11b` |
 | **IBM Technology** | [4 Methods of Prompt Engineering](https://www.youtube.com/watch?v=1c9iyoVIwDs) | EN | `03` |
 | **Coursera** | [Prompt Engineering: A Beginner's Guide](https://www.youtube.com/watch?v=OeVzbJ6XwYs) | EN | `03` |
-| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `04`، `05`، `17` |
+| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `04`، `05`، `15`، `17` |
 | **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `06`، `10` |
 | **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `06` |
 | **Schovia** | [Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) | EN | `07` |
 | **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `07`، `08`، `10`، `14` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `08`، `19` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `03b` |
-| **IBM Technology** | [RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) | EN | `03b` |
+| **IBM Technology** | [RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) | EN | `03b`، `11b` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `11` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `13` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `13` |

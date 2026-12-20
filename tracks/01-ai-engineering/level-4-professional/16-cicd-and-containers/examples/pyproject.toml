@@ -1,0 +1,15 @@
+[project]
+name = "sdc-ai-eval-service"
+version = "1.0.0"
+description = "Containerized FastAPI AI application entrypoint with /health, /ready, and /v1/infer."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "pydantic>=2.9,<3",
+    "httpx>=0.27,<1",
+    "pyyaml>=6.0,<7",
+]
+
+[tool.uv]
+package = false

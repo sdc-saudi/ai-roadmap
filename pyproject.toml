@@ -68,6 +68,9 @@ track-01-ci = [
     "tiktoken>=0.8,<1",
     "tenacity>=9.0,<10",
     "respx>=0.21,<1",
+    "opentelemetry-sdk>=1.28,<2",
+    "pillow>=11.0,<14",
+    "pymupdf>=1.24,<2",
 ]
 track-02 = [
     "numpy>=1.26,<3",

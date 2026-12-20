@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-multimodal-rag-eval"
+version = "1.0.0"
+description = "Level 3 Capstone: Production Multimodal RAG Service with PyMuPDF/Pillow Ingestion, Hybrid Qdrant ACL + BM25 + Reranking, >= 0.92 Scoped Semantic Cache, Spotlighting Security, OpenTelemetry GenAI Tracing & Red-Team Eval Suite."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "pydantic>=2.9,<3",
+    "qdrant-client>=1.12,<2",
+    "rank-bm25>=0.2.2,<1",
+    "pillow>=11.0,<14",
+    "pymupdf>=1.24,<2",
+    "opentelemetry-sdk>=1.28,<2",
+    "httpx>=0.27,<1",
+    "respx>=0.21,<1",
+    "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-asyncio>=0.24,<1",
+    "ruff>=0.8,<1",
+]
+
+[project.scripts]
+sdc-multimodal-rag = "multimodal_rag_pkg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["multimodal_rag_pkg*"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"
+testpaths = ["../tests"]
+asyncio_mode = "auto"

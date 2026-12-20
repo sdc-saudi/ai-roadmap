@@ -309,7 +309,7 @@ tracks:
   prerequisites_label: Python + Git + APIs
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/03-git-and-github, 00-station-zero/07-apis-and-json]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: بناء أنظمة وتطبيقات ذكاء اصطناعي متكاملة من واجهات النماذج وخطوط الاسترجاع (RAG) إلى التقييم والمراقبة والتوسع
     الإنتاجي.
@@ -573,97 +573,148 @@ tracks:
       slug: 10-advanced-retrieval-and-reranking
       title_en: Advanced retrieval & reranking
       title_ar: الاسترجاع المتقدم وإعادة الترتيب
-      skills: [hybrid search, Reciprocal Rank Fusion, cross-encoder reranking, latency trade-offs]
+      skills: [Arabic-normalized BM25Okapi & Qdrant hybrid search, Reciprocal Rank Fusion k=60, two-stage Cross-Encoder / Cohere Rerank v2, NDCG@K & MRR vs p95 latency budgets]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations]
-      required_libraries: []
+      required_libraries: [rank-bm25, qdrant-client, numpy, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: Cormacks et al. — Reciprocal Rank Fusion Paper Summary & Elasticsearch RRF Docs
+      - title: Elasticsearch Reference — Reciprocal Rank Fusion (RRF)
         url: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion
-      - title: Ragas — RAG Evaluation Framework Docs
-        url: https://docs.ragas.io/en/stable/
+      - title: Cohere Docs — Rerank 2 Overview & API v2
+        url: https://docs.cohere.com/docs/rerank-2
+      - title: Sentence Transformers — Cross-Encoder Usage Guide
+        url: https://www.sbert.net/docs/cross_encoder/usage/usage.html
+      - title: Qdrant Documentation — Hybrid Queries
+        url: https://qdrant.tech/documentation/concepts/hybrid-queries/
+      - title: BAAI/bge-reranker-v2-m3 — Multilingual Cross-Encoder
+        url: https://huggingface.co/BAAI/bge-reranker-v2-m3
     - number: 11
       slug: 11-multimodal-integrations
       title_en: Multimodal integrations
       title_ar: التكامل متعدد الوسائط
-      skills: [vision LLM APIs, PDF & document parsing, image preprocessing, audio transcription]
+      skills: [binary file signature & size guards, Pillow EXIF normalization & 512x512 vision token math, PyMuPDF digital vs scanned PDF rasterization, strict VLM structured extraction & audio STT]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking]
-      required_libraries: []
+      required_libraries: [pillow, pymupdf, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI — Vision & Multimodal Images Guide
+      - title: OpenAI API — Images & Vision Guide
         url: https://developers.openai.com/api/docs/guides/images-vision
       - title: OpenAI API — Structured Model Outputs
         url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: OpenAI API — Speech to Text (Audio Transcriptions)
+        url: https://developers.openai.com/api/docs/guides/speech-to-text
+      - title: Pillow (PIL Fork) — Official Documentation
+        url: https://pillow.readthedocs.io/en/stable/
+      - title: PyMuPDF — Official Documentation
+        url: https://pymupdf.readthedocs.io/en/latest/
+    - number: "11b"
+      slug: 11b-context-engineering-and-long-context-patterns
+      title_en: Context engineering & long-context patterns
+      title_ar: هندسة السياق وأنماط النوافذ الطويلة
+      skills: [long-context + prompt caching vs RAG break-even math, Lost-in-the-Middle positional mitigation, Contextual Retrieval chunk-header synthesis, frozen-prefix multi-turn compaction]
+      format: colab_notebook
+      estimated_minutes: 135
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations]
+      required_libraries: [tiktoken, pydantic, numpy, httpx, respx]
+      status: ready
+      resources:
+      - title: Anthropic — Contextual Retrieval in AI Systems
+        url: https://www.anthropic.com/research/contextual-retrieval
+      - title: Anthropic Engineering — Effective Context Engineering for AI Agents
+        url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+      - title: Claude Docs — Prompt Caching
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+      - title: "Liu et al. — Lost in the Middle (arXiv:2307.03172)"
+        url: https://arxiv.org/abs/2307.03172
     - number: 12
       slug: 12-model-routing-and-caching
       title_en: Model routing and caching
       title_ar: توجيه النماذج والتخزين المؤقت
-      skills: [model cascades, prompt caching, semantic caching, cost routing]
+      skills: [exact SHA-256 & provider prefix caching, tenant-scoped Qdrant semantic cache >= 0.92, cache-poisoning PII/abstention guards, confidence-gated model cascades & reasoning-effort routing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations]
-      required_libraries: []
+      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11b-context-engineering-and-long-context-patterns]
+      required_libraries: [qdrant-client, pydantic, numpy, tiktoken, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI — Prompt Caching & Latency Optimization
+      - title: OpenAI API — Prompt Caching Guide
         url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: OpenAI API — Reasoning Models & Effort Budgets
+        url: https://developers.openai.com/api/docs/guides/reasoning
       - title: Redis Docs — Semantic Caching Guide
         url: https://redis.io/docs/latest/develop/use-cases/semantic-cache/
+      - title: Qdrant Documentation — Payload Filtering Concepts
+        url: https://qdrant.tech/documentation/concepts/filtering/
+      - title: "Ong et al. — RouteLLM: Learning to Route LLMs (arXiv:2406.18665)"
+        url: https://arxiv.org/abs/2406.18665
     - number: 13
       slug: 13-prompt-injection-and-access-control
       title_en: Prompt injection and access control
       title_ar: حقن الأوامر والتحكم بالوصول
-      skills: [prompt injection defense, RBAC pre-filtering, context spotlighting, red-teaming]
+      skills: [Qdrant DB-level RBAC/ACL pre-filtering, post-filter starvation proof, nonce-bound spotlighting & indirect quarantine, output DLP & least-privilege tool guards]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching]
-      required_libraries: []
+      required_libraries: [qdrant-client, pydantic, numpy, httpx, respx]
       status: ready
       resources:
-      - title: OWASP Top 10 for LLM Applications — LLM01 Prompt Injection
-        url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-      - title: OWASP Top 10 for LLM Applications
+      - title: OWASP Top 10 for Large Language Model Applications
         url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: OWASP Top 10 LLM Applications (GitHub Specification)
+        url: https://github.com/OWASP/www-project-top-10-for-large-language-model-applications
+      - title: "Hines et al. — Defending Against Indirect Prompt Injection With Spotlighting (arXiv:2403.14720)"
+        url: https://arxiv.org/abs/2403.14720
+      - title: "Wallace et al. — The Instruction Hierarchy (arXiv:2404.13208)"
+        url: https://arxiv.org/abs/2404.13208
+      - title: Microsoft Learn — Prompt Shields & Jailbreak Detection
+        url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
     - number: 14
       slug: 14-tracing-and-observability
       title_en: Tracing and observability
       title_ar: التتبع والمراقبة اللحظية للأنظمة
-      skills: [OpenTelemetry GenAI, distributed tracing, span trees, cost & latency telemetry]
+      skills: [OpenTelemetry SDK TracerProvider & nested span trees, GenAI Semantic Conventions, pre-export PII & secret redacting SpanProcessor, numpy p50/p95/p99 bottleneck analysis]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy, httpx, respx]
       status: ready
       resources:
       - title: OpenTelemetry — Traces & Spans Concepts
         url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: OpenTelemetry — GenAI Span Attributes Specification
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/
+      - title: OpenTelemetry Python — Instrumentation & SDK Guide
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
       - title: Langfuse — Open-Source LLM Observability Docs
         url: https://langfuse.com/docs
     project:
       slug: project-multimodal-rag-eval-suite
       title_en: Multimodal RAG service with eval suite
       title_ar: خدمة RAG متعددة الوسائط مع حزمة تقييم
-      skills: [multimodal RAG, reranking, OTel tracing, security & eval suite]
-      estimated_minutes: 1020
-      quality_tier: 3
+      skills: [PyMuPDF & Pillow multimodal ingestion, hybrid Qdrant ACL + BM25 + reranking, tenant-scoped >= 0.92 semantic cache, OpenTelemetry GenAI & red-team eval suite]
+      estimated_minutes: 960
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, qdrant-client, rank-bm25, pillow, pymupdf, opentelemetry-sdk, httpx, respx, numpy]
       status: ready
     certification:
       name: Azure AI Apps and Agents Developer (AI-103)
@@ -679,97 +730,133 @@ tracks:
       slug: 15-architecture-and-scalability
       title_en: Architecture and scalability
       title_ar: المعمارية وقابلية التوسع
-      skills: [RPM/TPM rate limiting, backpressure, load shedding, provider failover]
+      skills: [dual RPM/TPM tiktoken rate limiting, bounded concurrency load shedding, httpx/respx provider failover, FastAPI lifespan ingestion worker]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/project-multimodal-rag-eval-suite]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
-      - title: AWS Architecture Blog — Load Shedding & Graceful Degradation
+      - title: AWS Builders' Library — Using Load Shedding to Avoid Overload
         url: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
       - title: OpenAI API — Production Best Practices
         url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: FastAPI Official Docs — Lifespan Events
+        url: https://fastapi.tiangolo.com/advanced/events/
+      - title: HTTPX Official Docs — Async Support
+        url: https://www.python-httpx.org/async/
+      - title: RESPX Official Docs — Mock HTTPX
+        url: https://lundberg.github.io/respx/
+      - title: OpenAI tiktoken Repository
+        url: https://github.com/openai/tiktoken
     - number: 16
       slug: 16-cicd-and-containers
       title_en: CI/CD and containers
       title_ar: التكامل والتسليم المستمر والحاويات
-      skills: [multi-stage Docker, uv packaging, GitHub Actions CI, automated eval gates]
+      skills: [multi-stage uv Dockerfile, non-root HTTP HEALTHCHECK, GitHub Actions AI eval CI, golden-set regression & secret gates]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/01-ai-engineering/level-4-professional/15-architecture-and-scalability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, pyyaml]
       status: ready
       resources:
       - title: Docker Docs — Best Practices for Writing Dockerfiles
         url: https://docs.docker.com/build/building/best-practices/
-      - title: Docker Learn — Official Container Guides
-        url: https://docs.docker.com/learn/
+      - title: Docker Docs — Multi-Stage Builds
+        url: https://docs.docker.com/build/building/multi-stage/
+      - title: Astral uv Docs — Using uv in Docker
+        url: https://docs.astral.sh/uv/guides/integration/docker/
+      - title: Docker Reference — HEALTHCHECK Instruction
+        url: https://docs.docker.com/reference/dockerfile/#healthcheck
+      - title: GitHub Actions — Building and Testing Python
+        url: https://docs.github.com/en/actions/tutorials/build-and-test-code/python
     - number: 17
       slug: 17-reliability-and-load-testing
       title_en: Reliability and load testing
       title_ar: الاعتمادية واختبارات التحمل
-      skills: [load testing, TTFT & TPOT p95, SLO error budgets, fault injection]
+      skills: [SSE StreamingASGITransport load testing, TTFT & TPOT numpy percentiles, cache-hit vs cache-busting analysis, Google SRE multi-window burn-rate alerts]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-4-professional/16-cicd-and-containers]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, numpy]
       status: ready
       resources:
       - title: Google SRE Book — Service Level Objectives
         url: https://sre.google/sre-book/service-level-objectives/
-      - title: Langfuse — Open-Source LLM Observability Docs
-        url: https://langfuse.com/docs
+      - title: Google SRE Workbook — Alerting on SLOs
+        url: https://sre.google/workbook/alerting-on-slos/
+      - title: Locust Documentation (Python Load Testing)
+        url: https://docs.locust.io/en/stable/
+      - title: MDN Web Docs — Using Server-Sent Events (SSE)
+        url: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+      - title: FastAPI Official Docs — StreamingResponse
+        url: https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse
     - number: 18
       slug: 18-governance-and-cost-optimization
       title_en: Governance and cost optimization
       title_ar: الحوكمة وتحسين التكلفة
-      skills: [AI FinOps, TCO modeling, spend caps, PDPL & NIST AI RMF]
+      skills: [AI Systems TCO modeling, prompt caching & Batch 50% economics, reasoning-token multipliers & vector infra TCO, tenant spend-cap circuit-breakers & SDAIA PDPL / NIST AI RMF]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-4-professional/17-reliability-and-load-testing]
-      required_libraries: []
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
-      - title: Pydantic v2 — Validation Docs
-        url: https://pydantic.dev/docs/validation/latest/get-started/
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: OpenAI API — Batch API Guide (50% Cost Discount)
+        url: https://developers.openai.com/api/docs/guides/batch
+      - title: OpenAI API — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: Claude Docs — Batch Processing
+        url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     - number: 19
       slug: 19-production-evaluation-and-incident-response
       title_en: Production evaluation and incident response
       title_ar: التقييم الإنتاجي والاستجابة للحوادث
-      skills: [online evaluation, drift alerts, SEV incident runbooks, regression capture]
+      skills: [OpenTelemetry GenAI JSONL trace monitoring, exact numpy TTFT/E2E p95 & online eval alerts, SEV1/SEV2 classification & deterministic prompt/model rollback, PDPL/secret-sanitized incident-to-regression exporter]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-4-professional/18-governance-and-cost-optimization]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
-      - title: Google SRE Book — Managing Incidents & Blameless Postmortems
+      - title: Google SRE Book — Managing Incidents
         url: https://sre.google/sre-book/managing-incidents/
+      - title: Google SRE Book — Postmortem Culture
+        url: https://sre.google/sre-book/postmortem-culture/
+      - title: OpenTelemetry — GenAI Metrics & Semantic Conventions
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/
       - title: Evidently AI — LLM Evaluation Guide
         url: https://www.evidentlyai.com/llm-guide/llm-evaluation
+      - title: Langfuse — Open-Source LLM Observability & Tracing Docs
+        url: https://langfuse.com/docs
     project:
       slug: project-production-ai-service-monitoring
       title_en: Production-ready AI service with monitoring
       title_ar: خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
-      skills: [containerized AI service, load testing, CI/CD eval gates, SRE runbooks]
-      estimated_minutes: 1500
-      quality_tier: 3
+      skills: [multi-stage uv Docker & PyYAML CI gates, hybrid Qdrant ACL + Arabic BM25 + RRF RAG, dual RPM/TPM tiktoken & 503 load shedding, FinOps spend-caps + OpenTelemetry GenAI + SEV1 rollback]
+      estimated_minutes: 1440
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, qdrant-client, rank-bm25, tiktoken, opentelemetry-sdk, httpx, respx, numpy, pyyaml]
       status: ready
     certification:
       name: Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional

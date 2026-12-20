@@ -1,0 +1,311 @@
+{
+  "metadata": {
+    "station": "11b-context-engineering-and-long-context-patterns",
+    "mode": "OFFLINE_VCR_CASSETTE",
+    "description": "Recorded bilingual corpus, needle-in-a-haystack positional evaluation cases, and HTTP VCR cassette responses for Anthropic Messages and OpenAI Responses APIs."
+  },
+  "corpus_documents": [
+    {
+      "doc_id": "DOC-SEC-01",
+      "doc_title": "سياسة تدوير مفاتيح واجهات البرمجة (API Key Rotation Policy)",
+      "domain": "security",
+      "chunks": [
+        {
+          "chunk_id": "SEC-01-C1",
+          "bare_text": "تُلغى تلقائياً بعد 14 يوماً من عدم الاستخدام، ويجب تجديدها إلزامياً كل 30 يوماً في بيئة الإنتاج.",
+          "contextual_header": "[الوثيقة: سياسة تدوير مفاتيح API | القسم: انتهاء الصلاحية] يصف هذا المقطع صلاحية مفاتيح API الإنتاجية وإلغاءها التلقائي بعد 14 يوماً من الخمول وتدويرها كل 30 يوماً."
+        },
+        {
+          "chunk_id": "SEC-01-C2",
+          "bare_text": "يُمنع تمرير رموز الجلسة المتغيرة داخل بادئة الموجه الثابتة حتى لا تتعطل ذاكرة التخزين المؤقت للمزود.",
+          "contextual_header": "[الوثيقة: سياسة تدوير مفاتيح API | القسم: أمن الموجهات] يوضح هذا المقطع قاعدة منع حقن رموز الجلسة داخل البادئة الثابتة لحماية ذاكرة التخزين المؤقت."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-BILL-02",
+      "doc_title": "دليل الاشتراكات والفوترة المؤسسية (Enterprise Billing Guide)",
+      "domain": "billing",
+      "chunks": [
+        {
+          "chunk_id": "BILL-02-C1",
+          "bare_text": "تُلغى تلقائياً بعد 14 يوماً من فشل السداد، مع إرسال ثلاث تنبيهات قبل التعليق النهائي للحساب.",
+          "contextual_header": "[الوثيقة: دليل الاشتراكات والفوترة | القسم: فواتير متأخرة] يوضح هذا المقطع أن الفواتير واشتراكات الخدمة تُلغى تلقائياً بعد 14 يوماً من فشل السداد بعد ثلاثة تنبيهات."
+        },
+        {
+          "chunk_id": "BILL-02-C2",
+          "bare_text": "يمكن تجميد الباقة مؤقتاً لمدة تصل إلى 60 يوماً مع الاحتفاظ بكامل البيانات المشفرة في منطقة الرياض.",
+          "contextual_header": "[الوثيقة: دليل الاشتراكات والفوترة | القسم: تجميد الاشتراك] يشرح هذا المقطع إمكانية إيقاف الاشتراك مؤقتاً حتى 60 يوماً دون حذف البيانات المشفرة."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-SLA-03",
+      "doc_title": "اتفاقية مستوى الخدمة والتعافي من الكوارث (Production SLA & DR)",
+      "domain": "reliability",
+      "chunks": [
+        {
+          "chunk_id": "SLA-03-C1",
+          "bare_text": "الهدف التشغيلي للاستعادة لا يتجاوز 15 دقيقة مع نسخ احتياطي مشفر كل 6 ساعات واختبار أسبوعي.",
+          "contextual_header": "[الوثيقة: اتفاقية مستوى الخدمة والتعافي من الكوارث | القسم: النسخ الاحتياطي وRPO] يحدد هذا المقطع هدف زمن الاستعادة (RTO) عند 15 دقيقة والنسخ الاحتياطي كل 6 ساعات."
+        },
+        {
+          "chunk_id": "SLA-03-C2",
+          "bare_text": "نسبة التوافر المضمونة 99.95% شهرياً وتُصعَّد حوادث المستوى الأول خلال 10 دقائق على مدار الساعة.",
+          "contextual_header": "[الوثيقة: اتفاقية مستوى الخدمة والتعافي من الكوارث | القسم: التوافر وحوادث P1] يحدد هذا المقطع ضمان التوافر الشهري 99.95% وتصعيد حوادث P1 خلال 10 دقائق."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-PDPL-04",
+      "doc_title": "ضوابط إقامة البيانات وحماية الخصوصية (PDPL Compliance)",
+      "domain": "compliance",
+      "chunks": [
+        {
+          "chunk_id": "PDPL-04-C1",
+          "bare_text": "يجب أن تبقى جميع البيانات الشخصية داخل المنطقة الجغرافية sa-central-1 مع تشفير AES-256 أثناء السكون.",
+          "contextual_header": "[الوثيقة: ضوابط إقامة البيانات PDPL | القسم: السيادة والتشفير] يفرض هذا المقطع إقامة البيانات الشخصية داخل sa-central-1 وتشفيرها بمعيار AES-256."
+        },
+        {
+          "chunk_id": "PDPL-04-C2",
+          "bare_text": "تُحذف سجلات التدقيق المؤقتة تلقائياً بعد 90 يوماً ما لم تكن مرتبطة بتحقيق امتثال مفتوح.",
+          "contextual_header": "[الوثيقة: ضوابط إقامة البيانات PDPL | القسم: الاحتفاظ بسجلات التدقيق] يحدد هذا المقطع سياسة حذف سجلات التدقيق المؤقتة بعد 90 يوماً."
+        }
+      ]
+    }
+  ],
+  "retrieval_eval_queries": [
+    {
+      "query": "متى تُلغى مفاتيح API تلقائياً بسبب الخمول؟",
+      "expected_chunk_id": "SEC-01-C1"
+    },
+    {
+      "query": "متى تُلغى اشتراكات الفوترة تلقائياً بعد فشل السداد؟",
+      "expected_chunk_id": "BILL-02-C1"
+    },
+    {
+      "query": "ما هو هدف الاستعادة RTO والنسخ الاحتياطي في اتفاقية SLA؟",
+      "expected_chunk_id": "SLA-03-C1"
+    },
+    {
+      "query": "كم مدة الاحتفاظ بسجلات التدقيق المؤقتة في سياسة PDPL؟",
+      "expected_chunk_id": "PDPL-04-C2"
+    },
+    {
+      "query": "ما سياسة تجميد الاشتراك المؤقت دون فقدان البيانات؟",
+      "expected_chunk_id": "BILL-02-C2"
+    }
+  ],
+  "positional_eval_cases": [
+    {
+      "case_id": "POS-01",
+      "position": "start",
+      "depth_ratio": 0.05,
+      "context_tokens": 64000,
+      "needle_fact": "رمز الموافقة الطارئة للخادم الرئيسي هو SDC-KEY-7741.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-02",
+      "position": "start",
+      "depth_ratio": 0.10,
+      "context_tokens": 96000,
+      "needle_fact": "Maximum retry backoff for payment webhooks is 45 seconds.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-03",
+      "position": "start",
+      "depth_ratio": 0.12,
+      "context_tokens": 128000,
+      "needle_fact": "مدة تدوير مفاتيح الإنتاج هي 30 يوماً.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-04",
+      "position": "start",
+      "depth_ratio": 0.08,
+      "context_tokens": 128000,
+      "needle_fact": "Primary residency region is sa-central-1 under PDPL.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-05",
+      "position": "middle",
+      "depth_ratio": 0.45,
+      "context_tokens": 64000,
+      "needle_fact": "حصة الاستعلامات المسموحة لباقة التطوير هي 120 طلباً في الدقيقة.",
+      "unmitigated_recalled": false,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-06",
+      "position": "middle",
+      "depth_ratio": 0.50,
+      "context_tokens": 96000,
+      "needle_fact": "Internal audit logs expire automatically after 90 days unless frozen.",
+      "unmitigated_recalled": false,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-07",
+      "position": "middle",
+      "depth_ratio": 0.52,
+      "context_tokens": 128000,
+      "needle_fact": "الحد الأقصى لحجم المرفق في بوابة الدعم هو 25 ميغابايت.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-08",
+      "position": "middle",
+      "depth_ratio": 0.56,
+      "context_tokens": 128000,
+      "needle_fact": "Failover trigger requires three consecutive HTTP 503 responses.",
+      "unmitigated_recalled": false,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-09",
+      "position": "end",
+      "depth_ratio": 0.90,
+      "context_tokens": 64000,
+      "needle_fact": "نسبة التوافر المضمونة في اتفاقية SLA هي 99.95% شهرياً.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-10",
+      "position": "end",
+      "depth_ratio": 0.93,
+      "context_tokens": 96000,
+      "needle_fact": "RTO target for PostgreSQL disaster recovery is 15 minutes.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-11",
+      "position": "end",
+      "depth_ratio": 0.96,
+      "context_tokens": 128000,
+      "needle_fact": "يُسمح بتجميد الاشتراك مؤقتاً حتى 60 يوماً دون فقدان البيانات.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    },
+    {
+      "case_id": "POS-12",
+      "position": "end",
+      "depth_ratio": 0.98,
+      "context_tokens": 128000,
+      "needle_fact": "Encryption at rest requires AES-256 managed keys.",
+      "unmitigated_recalled": true,
+      "edges_first_xml_recalled": true
+    }
+  ],
+  "vcr_cassette": {
+    "anthropic_contextual_headers": {
+      "SEC-01-C1": {
+        "id": "msg_sdc_11b_sec01_c1",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-3-5-haiku-20241022",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_id\": \"SEC-01-C1\", \"doc_title\": \"سياسة تدوير مفاتيح واجهات البرمجة (API Key Rotation Policy)\", \"section_label\": \"انتهاء الصلاحية والخمول\", \"contextual_prefix\": \"[الوثيقة: سياسة تدوير مفاتيح API | القسم: انتهاء الصلاحية] يصف هذا المقطع صلاحية مفاتيح API الإنتاجية وإلغاءها التلقائي بعد 14 يوماً من الخمول وتدويرها كل 30 يوماً.\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 118,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2400,
+          "output_tokens": 64
+        }
+      },
+      "BILL-02-C1": {
+        "id": "msg_sdc_11b_bill02_c1",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-3-5-haiku-20241022",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_id\": \"BILL-02-C1\", \"doc_title\": \"دليل الاشتراكات والفوترة المؤسسية (Enterprise Billing Guide)\", \"section_label\": \"الفواتير المتأخرة والتعليق\", \"contextual_prefix\": \"[الوثيقة: دليل الاشتراكات والفوترة | القسم: فواتير متأخرة] يوضح هذا المقطع أن الفواتير واشتراكات الخدمة تُلغى تلقائياً بعد 14 يوماً من فشل السداد بعد ثلاثة تنبيهات.\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 122,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2400,
+          "output_tokens": 66
+        }
+      },
+      "SLA-03-C1": {
+        "id": "msg_sdc_11b_sla03_c1",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-3-5-haiku-20241022",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_id\": \"SLA-03-C1\", \"doc_title\": \"اتفاقية مستوى الخدمة والتعافي من الكوارث (Production SLA & DR)\", \"section_label\": \"النسخ الاحتياطي وRTO\", \"contextual_prefix\": \"[الوثيقة: اتفاقية مستوى الخدمة والتعافي من الكوارث | القسم: النسخ الاحتياطي وRPO] يحدد هذا المقطع هدف زمن الاستعادة (RTO) عند 15 دقيقة والنسخ الاحتياطي كل 6 ساعات.\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 115,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2400,
+          "output_tokens": 62
+        }
+      },
+      "PDPL-04-C2": {
+        "id": "msg_sdc_11b_pdpl04_c2",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-3-5-haiku-20241022",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"chunk_id\": \"PDPL-04-C2\", \"doc_title\": \"ضوابط إقامة البيانات وحماية الخصوصية (PDPL Compliance)\", \"section_label\": \"الاحتفاظ بسجلات التدقيق\", \"contextual_prefix\": \"[الوثيقة: ضوابط إقامة البيانات PDPL | القسم: الاحتفاظ بسجلات التدقيق] يحدد هذا المقطع سياسة حذف سجلات التدقيق المؤقتة بعد 90 يوماً.\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 110,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2400,
+          "output_tokens": 58
+        }
+      }
+    },
+    "openai_contextual_headers": {
+      "SEC-01-C1": {
+        "id": "resp_sdc_11b_sec01_c1",
+        "model": "gpt-4.1-mini",
+        "output_text": "{\"chunk_id\": \"SEC-01-C1\", \"doc_title\": \"سياسة تدوير مفاتيح واجهات البرمجة (API Key Rotation Policy)\", \"section_label\": \"انتهاء الصلاحية والخمول\", \"contextual_prefix\": \"[الوثيقة: سياسة تدوير مفاتيح API | القسم: انتهاء الصلاحية] يصف هذا المقطع صلاحية مفاتيح API الإنتاجية وإلغاءها التلقائي بعد 14 يوماً من الخمول وتدويرها كل 30 يوماً.\"}",
+        "usage": {
+          "input_tokens": 2518,
+          "input_tokens_details": {
+            "cached_tokens": 2400
+          },
+          "output_tokens": 64
+        }
+      }
+    },
+    "compaction_summary": {
+      "id": "resp_sdc_11b_compact_01",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"compacted_turn_count\": 6, \"key_decisions\": [\"الالتزام بإقامة البيانات في sa-central-1 وتشفير AES-256 وفق PDPL\", \"تدوير مفاتيح API الإنتاجية كل 30 يوماً وإلغاء المفاتيح الخاملة بعد 14 يوماً\", \"اعتماد نمط Long-Context + Prompt Caching للمستندات الثابتة دون 100 ألف رمز\"], \"open_questions\": [\"تحديد نافذة TTL المناسبة بين 5 دقائق وساعة لحركة المرور المسائية\"], \"pinned_entities\": [\"sa-central-1\", \"AES-256\", \"PDPL\", \"14d-idle-revoke\", \"30d-key-rotation\"]}",
+      "usage": {
+        "input_tokens": 1480,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 112
+      }
+    }
+  }
+}
