@@ -2479,70 +2479,84 @@ tracks:
       slug: 11-multi-agent-coordination
       title_en: Multi-agent coordination
       title_ar: تنسيق الوكلاء المتعددين
-      skills: [supervisor patterns, structured handoffs, shared state contracts, deadlock prevention]
+      skills: [LangGraph orchestrator-workers, evaluator-optimizer, structured handoffs, A2A contracts, token amplification]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-2-intermediate/project-mcp-enabled-agent-approval]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: OpenAI Agents SDK — Python Docs
-        url: https://openai.github.io/openai-agents-python/
+      - title: LangGraph — Workflows and Multi-Agent Patterns
+        url: https://docs.langchain.com/oss/python/langgraph/workflows-agents
+      - title: OpenAI Agents SDK — Structured Handoffs
+        url: https://openai.github.io/openai-agents-python/handoffs/
+      - title: Agent2Agent (A2A) Open Protocol Spec
+        url: https://a2a-protocol.org/latest/
     - number: 12
       slug: 12-long-running-agents-and-recovery
       title_en: Long-running agents and recovery
       title_ar: الوكلاء طويلو التشغيل والتعافي من الأخطاء
-      skills: [SQLite checkpointing, idempotent replay, crash recovery, async job resumption]
+      skills: [SQLite WAL checkpointing, lease fencing tokens, transactional outbox, idempotent replay]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/11-multi-agent-coordination]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: MCP Official Python SDK (GitHub)
-        url: https://github.com/modelcontextprotocol/python-sdk
+      - title: SQLite — Write-Ahead Logging (WAL)
+        url: https://www.sqlite.org/wal.html
+      - title: LangGraph — Persistence & Checkpointing
+        url: https://docs.langchain.com/oss/python/langgraph/persistence
+      - title: Temporal — Durable Workflows Architecture
+        url: https://docs.temporal.io/workflows
+      - title: Microservices.io — Transactional Outbox Pattern
+        url: https://microservices.io/patterns/data/transactional-outbox.html
     - number: 13
       slug: 13-agent-evaluation-and-tracing
       title_en: Agent evaluation and tracing
       title_ar: تقييم وتتبع مسارات الوكلاء
-      skills: [OpenTelemetry agent spans, tool-call tracing, step-level evals, failure taxonomy]
+      skills: [OpenTelemetry GenAI spans, critical-path latency DAG, PII SpanProcessor, trace evaluation]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
       - title: OpenTelemetry — Traces Concept
         url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
       - title: Arize Phoenix — Agent Tracing & Evaluation Docs
         url: https://arize.com/docs/phoenix
+      - title: Langfuse — Open-Source LLM Observability Docs
+        url: https://langfuse.com/docs
     - number: 14
       slug: 14-prompt-injection-and-tool-security
       title_en: Prompt injection and tool security
       title_ar: حقن الأوامر وأمن الأدوات
-      skills: [indirect prompt injection, MCP rug-pull defense, least-privilege scopes, OAuth 2.1]
+      skills: [provenance taint tracking, nonce spotlighting, Dual-LLM CaMeL isolation, capability tool firewall]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/13-agent-evaluation-and-tracing]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: OWASP LLM01 — Prompt Injection
         url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-      - title: OWASP Top 10 for LLM Applications
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: CaMeL — Defeating Prompt Injections by Design (arXiv:2503.18813)
+        url: https://arxiv.org/abs/2503.18813
+      - title: Spotlighting — Indirect Prompt Injection Defense (arXiv:2403.14720)
+        url: https://arxiv.org/abs/2403.14720
+      - title: Simon Willison — The Dual LLM Pattern
+        url: https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
     - number: 15
       slug: 15-cost-and-latency-budgets
       title_en: Cost and latency budgets
