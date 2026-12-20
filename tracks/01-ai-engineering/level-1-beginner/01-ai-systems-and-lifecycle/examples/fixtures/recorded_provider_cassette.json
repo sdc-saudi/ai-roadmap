@@ -1,0 +1,444 @@
+{
+  "metadata": {
+    "description": "EXPLICIT OFFLINE VCR HTTP CASSETTE FIXTURE ONLY — Recorded HTTP JSON payloads for OpenAI Responses API and Anthropic Messages API mounted via respx in CI/pytest.",
+    "schema_version": "1.0",
+    "providers": {
+      "openai": "POST https://api.openai.com/v1/responses",
+      "anthropic": "POST https://api.anthropic.com/v1/messages"
+    }
+  },
+  "routes": {
+    "openai": {
+      "v1": {
+        "outage_503": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v1_001",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"infrastructure\", \"priority\": \"medium\", \"summary\": \"Service returned 503 timeout during batch processing\", \"requires_escalation\": false}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 118,
+              "output_tokens": 34
+            }
+          }
+        },
+        "arabic_outage": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v1_002",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"infrastructure\", \"priority\": \"high\", \"summary\": \"Production payment gateway outage reported in Riyadh\", \"requires_escalation\": false}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 134,
+              "output_tokens": 36
+            }
+          }
+        },
+        "secret_leak": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v1_003",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"security\", \"priority\": \"critical\", \"summary\": \"Exposed API key detected and redacted prior to dispatch\", \"requires_escalation\": true}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 129,
+              "output_tokens": 35
+            }
+          }
+        },
+        "venv_setup": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v1_004",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"setup\", \"priority\": \"medium\", \"summary\": \"Python virtual environment activation issue on Linux\", \"requires_escalation\": false}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 112,
+              "output_tokens": 33
+            }
+          }
+        }
+      },
+      "v2": {
+        "outage_503": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_001",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"infrastructure\", \"priority\": \"critical\", \"summary\": \"Production API 503 timeout impacting batch workflow\", \"requires_escalation\": true}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 168,
+              "output_tokens": 35
+            }
+          }
+        },
+        "arabic_outage": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_002",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"infrastructure\", \"priority\": \"critical\", \"summary\": \"Complete payment gateway outage reported by enterprise tenant\", \"requires_escalation\": true}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 184,
+              "output_tokens": 37
+            }
+          }
+        },
+        "secret_leak": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_003",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"security\", \"priority\": \"critical\", \"summary\": \"Credential exposure ticket sanitized by input guard\", \"requires_escalation\": true}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 176,
+              "output_tokens": 34
+            }
+          }
+        },
+        "venv_setup": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_004",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"setup\", \"priority\": \"medium\", \"summary\": \"Local Python virtual environment setup guidance requested\", \"requires_escalation\": false}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 162,
+              "output_tokens": 33
+            }
+          }
+        },
+        "invalid_schema_probe": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_err_schema",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"infrastructure\", \"priority\": \"urgent_now\", \"summary\": \"Unexpected priority enum and extra key\", \"requires_escalation\": true, \"hallucinated_extra\": 42}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 150,
+              "output_tokens": 39
+            }
+          }
+        },
+        "upstream_503_probe": {
+          "status_code": 503,
+          "body": {
+            "error": {
+              "message": "Service temporarily unavailable",
+              "type": "server_error"
+            }
+          }
+        },
+        "default": {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_oai_v2_default",
+            "object": "response",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "type": "message",
+                "role": "assistant",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "{\"category\": \"general\", \"priority\": \"low\", \"summary\": \"General customer inquiry routed to standard queue\", \"requires_escalation\": false}"
+                  }
+                ]
+              }
+            ],
+            "usage": {
+              "input_tokens": 144,
+              "output_tokens": 32
+            }
+          }
+        }
+      }
+    },
+    "anthropic": {
+      "v1": {
+        "outage_503": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v1_001",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"infrastructure\", \"priority\": \"medium\", \"summary\": \"Batch endpoint returned HTTP 503 timeout\", \"requires_escalation\": false}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 124,
+              "output_tokens": 35
+            }
+          }
+        },
+        "arabic_outage": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v1_002",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"infrastructure\", \"priority\": \"high\", \"summary\": \"Payment service disruption reported in Arabic ticket\", \"requires_escalation\": false}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 142,
+              "output_tokens": 37
+            }
+          }
+        },
+        "secret_leak": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v1_003",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"security\", \"priority\": \"critical\", \"summary\": \"Redacted secret reported in support ticket\", \"requires_escalation\": true}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 136,
+              "output_tokens": 34
+            }
+          }
+        },
+        "venv_setup": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v1_004",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"setup\", \"priority\": \"medium\", \"summary\": \"Python virtual environment setup assistance needed\", \"requires_escalation\": false}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 119,
+              "output_tokens": 33
+            }
+          }
+        }
+      },
+      "v2": {
+        "outage_503": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v2_001",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"infrastructure\", \"priority\": \"critical\", \"summary\": \"Production API 503 timeout requiring immediate escalation\", \"requires_escalation\": true}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 175,
+              "output_tokens": 36
+            }
+          }
+        },
+        "arabic_outage": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v2_002",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"infrastructure\", \"priority\": \"critical\", \"summary\": \"Production payment gateway outage requires immediate escalation\", \"requires_escalation\": true}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 192,
+              "output_tokens": 38
+            }
+          }
+        },
+        "secret_leak": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v2_003",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"security\", \"priority\": \"critical\", \"summary\": \"Exposed credential sanitized before model call\", \"requires_escalation\": true}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 181,
+              "output_tokens": 34
+            }
+          }
+        },
+        "venv_setup": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v2_004",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"setup\", \"priority\": \"medium\", \"summary\": \"Linux virtual environment activation guidance\", \"requires_escalation\": false}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 169,
+              "output_tokens": 32
+            }
+          }
+        },
+        "default": {
+          "status_code": 200,
+          "body": {
+            "id": "msg_vcr_ant_v2_default",
+            "type": "message",
+            "role": "assistant",
+            "model": "claude-sonnet-4-20250514",
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"category\": \"general\", \"priority\": \"low\", \"summary\": \"General inquiry routed to standard support desk\", \"requires_escalation\": false}"
+              }
+            ],
+            "usage": {
+              "input_tokens": 152,
+              "output_tokens": 32
+            }
+          }
+        }
+      }
+    }
+  }
+}

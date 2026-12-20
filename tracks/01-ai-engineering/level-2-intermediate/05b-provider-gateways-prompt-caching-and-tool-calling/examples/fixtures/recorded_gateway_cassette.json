@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "description": "EXPLICIT OFFLINE VCR HTTP CASSETTE FIXTURE ONLY — Recorded OpenAI Responses API and Anthropic Messages API payloads covering prompt caching, reasoning-effort budgets, provider failover, and single-turn typed tool calling for Track 01 / Station 05b.",
+    "mode": "OFFLINE_VCR_CASSETTE",
+    "providers": {
+      "openai": "POST https://api.openai.com/v1/responses",
+      "anthropic": "POST https://api.anthropic.com/v1/messages"
+    },
+    "schema_version": "1.0"
+  },
+  "openai": {
+    "cold_prefix": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_cold",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "الطلب الأول يبني الذاكرة المخبئية للبادئة الثابتة دون خصم فوري، وتُحتسب جميع رموز الإدخال بالسعر الأساسي."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 2400,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 180,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2580
+        }
+      }
+    },
+    "warm_prefix": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_warm",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "بثبات ترتيب تعليمات النظام ومخططات الأدوات والسياق الثابت، أصابت الذاكرة المخبئية 2048 رمزاً بخصم 75%."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 2400,
+          "input_tokens_details": {
+            "cached_tokens": 2048
+          },
+          "output_tokens": 180,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2580
+        }
+      }
+    },
+    "reasoning_high": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_reason",
+        "object": "response",
+        "model": "o4-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "تم التوجيه إلى مستوى استدلال عالٍ ضمن الميزانية القصوى مع فصل رموز التفكير الداخلي عن الإجابة الظاهرة."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 2100,
+          "input_tokens_details": {
+            "cached_tokens": 1536
+          },
+          "output_tokens": 940,
+          "output_tokens_details": {
+            "reasoning_tokens": 720
+          },
+          "total_tokens": 3040
+        }
+      }
+    },
+    "tool_call_valid": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_tool_ok",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "function_call",
+            "id": "fc_oai_001",
+            "call_id": "call_oai_001",
+            "name": "lookup_policy",
+            "arguments": "{\"policy_code\": \"PDPL-01\", \"locale\": \"ar\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 2200,
+          "input_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "output_tokens": 42,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2242
+        }
+      }
+    },
+    "tool_call_invalid_args": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_tool_bad",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "function_call",
+            "id": "fc_oai_002",
+            "call_id": "call_oai_002",
+            "name": "lookup_policy",
+            "arguments": "{\"policy_code\": \"PDPL-01\", \"locale\": \"ar\", \"unauthorized_extra\": true}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 2200,
+          "input_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "output_tokens": 48,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2248
+        }
+      }
+    },
+    "tool_call_unknown": {
+      "status_code": 200,
+      "body": {
+        "id": "resp_vcr_05b_oai_tool_unknown",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "function_call",
+            "id": "fc_oai_003",
+            "call_id": "call_oai_003",
+            "name": "run_shell_command",
+            "arguments": "{\"cmd\": \"whoami\"}"
+          }
+        ],
+        "usage": {
+          "input_tokens": 2200,
+          "input_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "output_tokens": 35,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2235
+        }
+      }
+    }
+  },
+  "anthropic": {
+    "cold_prefix": {
+      "status_code": 200,
+      "body": {
+        "id": "msg_vcr_05b_ant_cold",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-20250514",
+        "content": [
+          {
+            "type": "text",
+            "text": "عند تفعيل cache_control: ephemeral في الطلب الأول يُدفع معامل كتابة 1.25x على البادئة الثابتة، وتُجمع حقول الاستخدام تراكمياً."
+          }
+        ],
+        "usage": {
+          "input_tokens": 352,
+          "cache_creation_input_tokens": 2048,
+          "cache_read_input_tokens": 0,
+          "output_tokens": 180
+        }
+      }
+    },
+    "warm_prefix": {
+      "status_code": 200,
+      "body": {
+        "id": "msg_vcr_05b_ant_warm",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-20250514",
+        "content": [
+          {
+            "type": "text",
+            "text": "في الطلب الثاني وما بعده تُقرأ 2048 رمزاً من الذاكرة المخبئية بمعامل 0.10x (خصم 90%) مما يغطي تكلفة الكتابة من الطلب الثاني."
+          }
+        ],
+        "usage": {
+          "input_tokens": 352,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 2048,
+          "output_tokens": 180
+        }
+      }
+    },
+    "reasoning_high": {
+      "status_code": 200,
+      "body": {
+        "id": "msg_vcr_05b_ant_reason",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-20250514",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Verify budget_tokens < max_tokens and synthesize architecture trade-offs."
+          },
+          {
+            "type": "text",
+            "text": "في واجهة Anthropic Messages يتطلب التفكير الممتد أن يكون max_tokens أكبر صراحة من thinking.budget_tokens."
+          }
+        ],
+        "usage": {
+          "input_tokens": 564,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1536,
+          "output_tokens": 980
+        }
+      }
+    },
+    "tool_call_valid": {
+      "status_code": 200,
+      "body": {
+        "id": "msg_vcr_05b_ant_tool_ok",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-20250514",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_ant_001",
+            "name": "estimate_token_cost",
+            "input": {
+              "model": "gpt-4.1-mini",
+              "input_tokens": 50000,
+              "cached_tokens": 40000,
+              "output_tokens": 2000
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 310,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1890,
+          "output_tokens": 54
+        }
+      }
+    },
+    "failover_ok": {
+      "status_code": 200,
+      "body": {
+        "id": "msg_vcr_05b_ant_failover",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-sonnet-4-20250514",
+        "content": [
+          {
+            "type": "text",
+            "text": "تم التحويل التلقائي إلى Anthropic Messages API بعد استنفاد محاولات التعافي من عطل 503 لدى المزوّد الأساسي."
+          }
+        ],
+        "usage": {
+          "input_tokens": 340,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1920,
+          "output_tokens": 145
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "metadata": {
+    "description": "EXPLICIT OFFLINE VCR HTTP CASSETTE FIXTURE ONLY — Recorded OpenAI Responses API payloads for FastAPI lifespan pool, concurrency bounding, batch fan-out, and SSE streaming in Track 01 / Station 05.",
+    "mode": "OFFLINE_VCR_CASSETTE",
+    "upstream_endpoint": "POST https://api.openai.com/v1/responses",
+    "schema_version": "1.0"
+  },
+  "default_model": "gpt-4.1-mini",
+  "scenarios": {
+    "ar_fastapi_lifespan": {
+      "prompt_hint": "lifespan",
+      "response": {
+        "id": "resp_vcr_s05_001",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "يهيئ مدير lifespan عميل httpx.AsyncClient مشتركاً مرة واحدة عند الإقلاع ويعيد استخدام اتصالات TCP/TLS ثم يغلقه بنظافة عند الإطفاء."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 28,
+          "total_tokens": 70
+        }
+      },
+      "stream_tokens": [
+        "يهيئ ",
+        "مدير ",
+        "`lifespan` ",
+        "عميل ",
+        "`httpx.AsyncClient` ",
+        "مشتركاً ",
+        "مرة ",
+        "واحدة ",
+        "ويغلقه ",
+        "بنظافة ",
+        "عند ",
+        "الإطفاء."
+      ]
+    },
+    "en_semaphore_backpressure": {
+      "prompt_hint": "semaphore",
+      "response": {
+        "id": "resp_vcr_s05_002",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Bounding in-flight LLM calls with asyncio.Semaphore and a short acquire timeout returns 503 backpressure instead of exhausting worker memory."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 36,
+          "output_tokens": 24,
+          "total_tokens": 60
+        }
+      },
+      "stream_tokens": [
+        "Bounding ",
+        "in-flight ",
+        "LLM ",
+        "calls ",
+        "with ",
+        "asyncio.Semaphore ",
+        "returns ",
+        "503 ",
+        "backpressure ",
+        "under ",
+        "saturation."
+      ]
+    },
+    "ar_readiness_probe": {
+      "prompt_hint": "readiness",
+      "response": {
+        "id": "resp_vcr_s05_003",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "يفحص مسار /health بقاء العملية حية بينما يتحقق /ready من جاهزية تجمع الاتصالات وعدم دخول الخدمة في وضع متدهور قبل استقبال حركة المرور."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 48,
+          "output_tokens": 31,
+          "total_tokens": 79
+        }
+      },
+      "stream_tokens": [
+        "يفحص ",
+        "`/health` ",
+        "حياة ",
+        "العملية ",
+        "بينما ",
+        "يفحص ",
+        "`/ready` ",
+        "تجمع ",
+        "الاتصالات ",
+        "والجاهزية."
+      ]
+    },
+    "en_batch_gather": {
+      "prompt_hint": "batch",
+      "response": {
+        "id": "resp_vcr_s05_004",
+        "object": "response",
+        "model": "gpt-4.1-mini",
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Bounded asyncio.gather fan-out accelerates I/O-heavy batches while isolating individual timeouts without failing healthy requests."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "input_tokens": 39,
+          "output_tokens": 21,
+          "total_tokens": 60
+        }
+      },
+      "stream_tokens": [
+        "Bounded ",
+        "asyncio.gather ",
+        "accelerates ",
+        "I/O ",
+        "batches ",
+        "and ",
+        "isolates ",
+        "per-item ",
+        "errors."
+      ]
+    }
+  },
+  "default_scenario": "ar_fastapi_lifespan"
+}

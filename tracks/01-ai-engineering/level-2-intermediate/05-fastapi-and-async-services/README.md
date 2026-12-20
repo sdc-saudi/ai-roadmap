@@ -1,107 +1,133 @@
-[⬅️ مشروع المستوى المبتدئ](../../level-1-beginner/project-ai-assistant-structured-output/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../06-embeddings-and-semantic-search/README.md)
+[مشروع المستوى المبتدئ: مساعد ذكي بمخرجات مهيكلة](../../level-1-beginner/project-ai-assistant-structured-output/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: بوابات المزودين والتخزين المؤقت للموجه واستدعاء الأدوات](../05b-provider-gateways-prompt-caching-and-tool-calling/README.md)
 
----
-
-# المحطة 05 — `FastAPI & async services` | خدمات FastAPI والبرمجة غير المتزامنة
+# خدمات FastAPI والبرمجة غير المتزامنة (`Lifespan Pool`، `Semaphore Backpressure`، `SSE` & `ErrorEnvelope`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/01-ai-engineering/level-2-intermediate/05-fastapi-and-async-services/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | هندسة الذكاء الاصطناعي (`AI Engineering`) |
-| **المستوى** | المستوى المتوسط (`Intermediate`) |
-| **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المستوى المبتدئ — المحطات `01`–`04`](../../level-1-beginner/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/async_ai_service.py`](examples/async_ai_service.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | هندسة الذكاء الاصطناعي (`01-ai-engineering`) — المستوى المتوسط (`Intermediate`) |
+| **الوقت الواقعي** | **135 دقيقة** (`25 د` قرارات معمارية + `45 د` بناء خدمة `FastAPI` وتجربة `lifespan` و`Semaphore` في Colab + `30 د` اختبار الضغط العكسي و`SSE` وعزل أخطاء الدفعات + `35 د` بوابة `pytest`) |
+| **المتطلبات السابقة** | إتمام مشروع المستوى المبتدئ ([`project-ai-assistant-structured-output`](../../level-1-beginner/project-ai-assistant-structured-output/README.md)) |
+| **الحزم الفعلية** | `fastapi>=0.115`، `pydantic>=2.9`، `httpx>=0.27`، `respx>=0.21`، `pytest-asyncio` |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/async_ai_service.py`](examples/async_ai_service.py) · [`examples/fixtures/recorded_upstream_cassette.json`](examples/fixtures/recorded_upstream_cassette.json) · [`assignment.md`](assignment.md) · [`tests/test_fastapi_checkpoint.py`](tests/test_fastapi_checkpoint.py) |
+
+## المشكلة الهندسية والقرار المعماري
+
+خدمات الذكاء الاصطناعي الإنتاجية تختلف عن خدمات `CRUD` التقليدية في جانب جوهري واحد: **الانتظار الشبكي الطويل (`I/O-Bound Tail Latency`)**. استدعاء نموذج لغوي واحد قد يستغرق `0.8s–12s`، بينما يظل المعالج (`CPU`) شبه خامل طوال فترة انتظار استجابة المزوّد.
+
+في البيئات الحقيقية تنهار خدمات `FastAPI` الساذجة عبر أربع نقاط فشل متكررة:
+1. **إنشاء عميل `httpx.AsyncClient` جديد لكل طلب:** يُهدر مئات الميلي ثانية في مصافحات `TCP/TLS` المتكررة، ويستنزف مقابس النظام (`File Descriptor Exhaustion`) تحت الحمل العالي بدلاً من مشاركة تجمع اتصالات واحد عبر مدير دورة الحياة (`lifespan`).
+2. **التزامن غير المقيد (`Unbounded Fan-Out`):** تمرير `100` طلب إلى `asyncio.gather()` دفعة واحدة دون سقف `asyncio.Semaphore` ومهلة حجز (`acquire_timeout_s`) يُغرق مزوّد النماذج بأخطاء `429` ويُراكم طلبات معلّقة في الذاكرة حتى يتعطل الخادم (`OOM`).
+3. **الخلط بين فحص الحياة (`Liveness`) وفحص الجاهزية (`Readiness`):** إرجاع `200 OK` ثابت من مسار واحد دون فحص حالة تجمع الاتصالات أو راية التدهور (`degraded`) يجعل موازن الأحمال (`Load Balancer` أو `Kubernetes`) يوجّه حركة المرور إلى نسخة غير جاهزة أو معزولة.
+4. **استجابات خطأ غير متسقة:** خلط صيغة أخطاء التحقق الافتراضية (`422`) مع رسائل `503` و`504` عشوائية يمنع العملاء والواجهات الأمامية من التمييز البرمجي بين الخطأ القابل لإعادة المحاولة (`retryable=True`) والخطأ الدائم في الإدخال (`retryable=False`).
+
+بنهاية هذه المحطة ستبني وتختبر خدمة مصغّرة حقيقية مبنية على **`FastAPI` + `Pydantic v2`** (`extra="forbid"`) تتضمن:
+- مدير **`lifespan`** يهيّئ عميل **`httpx.AsyncClient`** مشتركاً بحدود اتصالات صريحة (`httpx.Limits`)، ويعيد استخدامه عبر جميع الطلبات، ثم يغلقه بنظافة عند الإطفاء.
+- محدّد تزامن **`asyncio.Semaphore`** مع مقاييس حية (`active_concurrency`، `peak_concurrency`، `rejected_backpressure_total`) وإرجاع ضغط عكسي فوري **`HTTP 503`** مع ترويسة `Retry-After` عند التشبع.
+- خمس نقاط نهاية حقيقية: `/health` (حياة العملية)، و`/ready` (جاهزية التجمع ووضع التدهور)، و`/v1/infer` (استدلال مفرد غير متزامن)، و`/v1/batch-infer` (توازي مضبوط عبر `asyncio.gather` مع عزل أخطاء كل عنصر)، و`/v1/stream` (بث `SSE` حقيقي عبر `StreamingResponse`).
+- غلاف أخطاء موحّد **`ErrorEnvelope`** (`request_id`، `error_code`، `message`، `retryable`) عبر معالجات استثناءات `FastAPI` مع ترويسة التتبع `X-Request-ID`.
+
+### التوصية الإنتاجية الافتراضية (أواخر 2026) والمفاضلات
+
+| طبقة الخدمة | التوصية الافتراضية (2026) | بديل عملي ومتى تختاره | ما يجب تجنبه في الإنتاج |
+| :--- | :--- | :--- | :--- |
+| **إطار الويب والعقود** | **`FastAPI` + `Pydantic v2`** مع `ConfigDict(extra="forbid")` ومعالجات أخطاء موحدة (`ErrorEnvelope`) | **`Litestar`** للفرق التي تعتمد حقن التبعيات الطبقي مسبقاً، أو **`gRPC`** للاتصال الداخلي الثنائي عالي الكثافة | قبول `dict[str, Any]` غير متحقق منه، أو ترك مسارات معلّقة (`# @app.post`) بلا اختبار ASGI حقيقي |
+| **تجمع اتصالات HTTP** | عميل **`httpx.AsyncClient`** واحد لكل عملية عامل (`Worker`) يُنشأ ويُغلق داخل `lifespan` مع `httpx.Limits` | عميل `SDK` الرسمي إذا كان مبنياً فوق `httpx.AsyncClient` مشترك وقابل للإغلاق في `lifespan` | فتح `async with httpx.AsyncClient()` داخل دالة المسار عند كل طلب جديد |
+| **ضبط التزامن والضغط العكسي** | **`asyncio.Semaphore`** + مهلة حجز (`acquire_timeout_s`) تُرجع **`503` + `Retry-After`** عند التشبع | قوائم انتظار موزعة (`Redis` / `NATS` / `SQS`) للدفعات الكبيرة غير المتزامنة التي تتجاوز `30` ثانية | طوابير غير محدودة داخل ذاكرة العملية، أو استدعاء `time.sleep` و`requests` داخل `async def` |
+| **فحوصات التشغيل** | فصل **`GET /health`** (بقاء العملية حية) عن **`GET /ready`** (جاهزية التجمع وعدم التدهور) | إضافة مسار `/metrics` لنظام `Prometheus` في المحطات الإنتاجية اللاحقة | دمج الفحصين في مسار واحد يقتل الحاوية (`Restart Loop`) لمجرد تعطل مزوّد خارجي مؤقت |
+| **الاختبار الحتمي** | **`httpx.AsyncClient(transport=httpx.ASGITransport(app=app))`** مع دخول صريح إلى `app.router.lifespan_context(app)` وناقل **`respx`** معزول | `TestClient` المتزامن فقط في اختبارات دخانية صغيرة غير متزامنة | اختبارات تعتمد على مفاتيح حية في `CI`، أو تعديل شامل على `httpx` يكسر عزل الاختبارات |
+
+> **متى لا تستخدم هذا النمط؟ (`When NOT to Use`)**
+> لا تستخدم نقاط `FastAPI` تفاعلية (`HTTP Request/Response`) مع `asyncio.gather` داخل الذاكرة لمعالجة وظائف دفعات ضخمة (`10,000+` مستند أو فهرسة ليلية) أو مهام ثقيلة مقيدة بالمعالج (`CPU-Bound` مثل ترميز الفيديو أو تشغيل نموذج محلي ثقيل داخل نفس حلقة الأحداث). في المهام الطويلة، اعتمد طابور مهام غير متزامن (`Worker Queue` مثل `ARQ` / `Celery` / `Temporal` أو واجهات `Batch API` للمزودين) مع تخزين الحالة في قاعدة بيانات، وافصل عمليات المعالج الثقيلة في `ProcessPoolExecutor` أو خدمة استدلال مستقلة (`vLLM`).
 
 ---
 
-## 1. نبذة وأهمية الموضوع
-
-تطبيقات الذكاء الاصطناعي تعتمد على عمليات انتظار شبكة طويلة (`I/O-Bound`): استدعاء نموذج لغوي يستغرق ثانية، والبحث في مخزن متجهات يستغرق 100 ميلي ثانية.  
-إذا نُفّذت هذه الاستدعاءات بشكل متسلسل متزامن (`Synchronous / Blocking`) فسيغلق الخادم أبوابه أمام بقية المستخدمين! تمنح **FastAPI** مع **`asyncio`** قدرة فائقة على معالجة عشرات الطلبات المتزامنة معاً مع تحديد السقف الآمن عبر **`asyncio.Semaphore`** وتوثيق العقود البرمجية باستخدام **Pydantic**.
-
----
-
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. التمييز بين المهام المقيدة بالشبكة (`I/O-bound`) والمهام المقيدة بالمعالج (`CPU-bound`) واختيار `async def` مقابل `def` في FastAPI.
-2. تسريع استدعاءات الدفعات (`Batch AI Requests`) عبر `asyncio.gather` مع ضبط التوازي عبر `asyncio.Semaphore`.
-3. تصميم عقود طلبات واستجابات FastAPI واضحة تتحقق من المدخلات وتفرض مهلاً زمنية (`asyncio.wait_for`).
-4. تجنّب الكود الحاجب (`time.sleep`، و`requests.get`) داخل حلقات الأحداث غير المتزامنة (`Event Loop`).
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### مقارنة التنفيذ المتسلسل مقابل غير المتزامن المحكوم عبر `Semaphore`
+## الآلية الأساسية والرياضيات الداعمة
 
 ```mermaid
-flowchart LR
-    BATCH["5 طلبات لنموذج (كل طلب 0.2s)"] --> SEQ["Synchronous<br/>5 × 0.2s = 1.0s"]
-    BATCH --> ASYNC["Async + Semaphore(3)<br/>~0.4s (تحكم كامل بدون إغراق المزوّد)"]
+flowchart TD
+    CLI["Client / ASGI Test Runner"] --> MW["Middleware: Attach X-Request-ID"]
+    MW --> VAL{"Strict Pydantic v2<br/>extra='forbid'?"}
+    VAL -- "Invalid Payload" --> E422["HTTP 422 ErrorEnvelope<br/>(retryable=False)"]
+    VAL -- "Valid" --> READY{"Pool Open &<br/>not degraded?"}
+    READY -- "No" --> E503R["HTTP 503 ErrorEnvelope<br/>(SERVICE_NOT_READY)"]
+    READY -- "Yes" --> SEM{"Acquire asyncio.Semaphore<br/>within acquire_timeout_s?"}
+    SEM -- "Saturated" --> E503S["HTTP 503 ErrorEnvelope<br/>(SERVICE_SATURATED + Retry-After)"]
+    SEM -- "Slot Granted" --> POOL["Shared Lifespan httpx.AsyncClient<br/>(Live API OR Isolated respx Cassette)"]
+    POOL -- "Timeout" --> E504["HTTP 504 ErrorEnvelope<br/>(UPSTREAM_TIMEOUT, release slot)"]
+    POOL -- "200 OK" --> OUT["200 JSON (/v1/infer, /v1/batch-infer)<br/>or SSE StreamingResponse (/v1/stream)"]
 ```
 
-### متى نستخدم `async def` مقابل `def` في FastAPI؟
+### 1. قانون ليتل (`Little's Law`) وحد التزامن الآمن
 
-| نوع المسار (`Endpoint`) | الكلمة المفتاحية | مثال عملي |
-| :--- | :--- | :--- |
-| استدعاء `httpx.AsyncClient` أو DB غير متزامنة | `async def` | مسار `/v1/chat` الذي ينتظر API النموذج |
-| عمليات CPU ثقيلة أو مكتبات متزامنة قديمة | `def` (يعمل في ThreadPool) | استدعاء مكتبة OCR أو تقطيع CPU خالص |
+يربط قانون ليتل بين متوسط عدد الطلبات الجارية داخل الخدمة ($L$) ومعدل وصول الطلبات ($\lambda$ بالطلب في الثانية) ومتوسط زمن الاستجابة ($W$ بالثانية):
 
-### أبرز الأخطاء الشائعة في الواقع
+$$L = \lambda \cdot W$$
 
-| الخطأ الشائع | أثره الخطير في الخدمة | الحل الصحيح |
-| :--- | :--- | :--- |
-| استخدام `time.sleep()` أو `requests.post()` داخل `async def` | يجمّد حلقة الأحداث (`Event Loop`) بالكامل ويعطل جميع المستخدمين! | استخدام `await asyncio.sleep()` و`httpx.AsyncClient` |
-| إطلاق `asyncio.gather()` على 500 طلب دفعة واحدة بدون سقف | يتلقى النظام حظر `429 Rate Limit` فورياً | تقييد التزامن عبر `async with asyncio.Semaphore(max_concurrency)` |
+إذا كان سقف **`asyncio.Semaphore`** هو $C_{\max}$، فإن الحد الأعلى لمعدل الإنتاجية المستقر (`Throughput Ceiling`) الذي تتحمله الخدمة قبل بدء الضغط العكسي (`503 SERVICE_SATURATED`) هو:
 
----
+$$\lambda_{\max} = \frac{C_{\max}}{W}$$
 
-## 4. المصادر التعليمية المنتقاة
+فمثلاً إذا كان متوسط استجابة المزوّد $W = 1.5\text{ s}$ وضبطت $C_{\max} = 12$، فإن هذه العملية تخدم حتى $\lambda_{\max} = 8\text{ req/s}$ بثبات؛ وأي تدفق أعلى يُرفض بسرعة وبأمان عبر `503` لحماية زمن استجابة الطلبات المقبولة بدلاً من انهيار العملية بالكامل.
 
-### أ) المصادر الأساسية
-- [FastAPI Official Documentation — Concurrency and async / await](https://fastapi.tiangolo.com/async/) — المرجع الأدق لفهم `async def` مقابل `def` في FastAPI.
-- [FastAPI Official Tutorial](https://fastapi.tiangolo.com/tutorial/) — المرجع الرسمي لبناء خدمات ويب غير متزامنة عالية الأداء لـ APIs الذكاء الاصطناعي.
+### 2. زمن معالجة الدفعة والتسارع المقيّد باستخدام `Semaphore`
 
-### ب) مصادر إضافية مختارة
-- [Python `asyncio` Official Documentation](https://docs.python.org/3/library/asyncio-task.html) — مرجع `gather` و`Semaphore` و`wait_for`.
+عند معالجة دفعة من $N$ طلبات عبر `/v1/batch-infer` بزمن متوسط $\bar{t}$ لكل طلب وبحد تزامن فعّال $C = \min(C_{\text{req}}, C_{\max})$، ينخفض الزمن الكلي من التنفيذ المتسلسل $T_{\text{seq}} = N \cdot \bar{t}$ إلى:
 
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN)* — *بناء خدمات ويب غير متزامنة والتحقق من المخططات عبر FastAPI.*
-- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN)* — *مبادئ خدمات REST والأداء الخلفي للواجهات.*
+$$T_{\text{batch}}(N, C) \approx \left\lceil \frac{N}{C} \right\rceil \cdot \bar{t} + \epsilon_{\text{overhead}}, \qquad \text{Speedup} = \frac{T_{\text{seq}}}{T_{\text{batch}}} \le C$$
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## أعطال الإنتاج الشائعة ودليل التشخيص السريع
 
-يقيس المثال عملياً الفرق بين معالجة دفعة من `6` استعلامات بالطريقة المتسلسلة مقابل التنفيذ غير المتزامن المضبوط عبر `asyncio.Semaphore` ومهلة `asyncio.wait_for` مع نموذج محاكاة عقد خدمة FastAPI.
-
-1. التشغيل التفاعلي على Colab عبر **`Open in Colab`**.
-2. التشغيل المحلي:
-   ```bash
-   python3 examples/async_ai_service.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — مقارنة حدود التوازي وعزل الأخطاء عبر `return_exceptions=True` (`assignment.md`)](assignment.md)**
+| العطل الإنتاجي | البصمة الظاهرة في السجلات | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. نسيان تفعيل `lifespan` في اختبارات ASGI** | `/ready` يعيد `503 POOL_NOT_READY` و`app.state.http_client` قيمته `None` داخل الاختبار | ناقل `httpx.ASGITransport` لا يشغّل أحداث `startup/shutdown` تلقائياً | استخدام `async with app.router.lifespan_context(app):` (عبر `running_asgi_client`) في الاختبارات |
+| **2. تجميد حلقة الأحداث (`Event Loop Blocking`)** | ارتفاع مفاجئ في `p99` لمسار `/health` إلى `2s+` أثناء معالجة `/v1/infer` | استدعاء `time.sleep` أو `requests.post` المتزامن داخل مسار `async def` | الالتزام التام بعمليات غير متزامنة (`httpx.AsyncClient`، `await asyncio.sleep`) أو نقل الكود الحاجب إلى `def` |
+| **3. تسريب خانة `Semaphore` عند فشل البث أو المهلة** | تعليق جميع الطلبات اللاحقة برمز `503` رغم توقف الحمل تماماً | حجز `semaphore.acquire()` قبل `StreamingResponse` دون `try ... finally: release()` | تحرير الخانة داخل كتلة `finally` في مولّد `SSE` وفي أي مسار خطأ يسبق إرجاع `StreamingResponse` |
+| **4. سقوط دفعة كاملة بسبب عنصر واحد تالف** | فشل `/v1/batch-infer` بالكامل برمز `500` عند انتهاء مهلة عنصر واحد من `10` | إطلاق `asyncio.gather(*tasks)` دون عزل الاستثناءات لكل عنصر على حدة | التقاط أخطاء كل عنصر وتحويلها إلى `BatchItemResult(status="timeout" \| "upstream_error")` داخل الدفعة |
+| **5. استنزاف مقابس النظام (`Socket Exhaustion`)** | ظهور `Too many open files` أو بطء شديد تحت ضغط معتدل | إنشاء `httpx.AsyncClient()` جديد في كل طلب بدلاً من تجمع مشترك | تهيئة عميل واحد في `lifespan` مع `httpx.Limits(max_connections, max_keepalive_connections)` وإغلاقه في `finally` |
+| **6. إعادة تشغيل متكررة للحاوية عند عطل المزوّد** | `Kubernetes` يقتل الحاوية كل `30s` (`CrashLoopBackOff`) رغم سلامة الخادم | فحص المزوّد الخارجي داخل `/health` (Liveness) بدلاً من `/ready` (Readiness) | إبقاء `/health` خفيفاً لقياس حياة العملية فقط، وحصر فحص التجمع والتدهور في `/ready` |
 
 ---
 
-## 7. مراجعة سريعة قبل الانتقال
+## التطبيق العملي الثنائي الوضع (`Colab` + محلياً)
 
-- [ ] فهم أثر `blocking I/O` على Event Loop وكيفية استبداله بالكلمة المفتاحية `await`.
-- [ ] استخدام `asyncio.Semaphore` لمنع إغراق مزوّد الواجهة البرمجية (`API`) بالطلبات المتزامنة.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/async_ai_service.py`](examples/async_ai_service.py) وإتمام [`assignment.md`](assignment.md).
+تعمل الخدمة بوضعين صريحين دون أي التباس:
+- **الوضع الحي (`MODE=LIVE_API`):** عند توفير `OPENAI_API_KEY` عبر `Colab Secrets` (`google.colab.userdata`) أو متغيرات البيئة وتمرير `force_offline=False`، يربط `lifespan` العميل المشترك `httpx.AsyncClient` مباشرةً بنقطة `https://api.openai.com/v1/responses`.
+- **الوضع الحتمي للاختبارات (`MODE=OFFLINE_VCR_CASSETTE`):** يُركّب `respx.MockRouter` معزولاً عبر `RespxRouterTransport` داخل عميل `httpx.AsyncClient` المشترك لقراءة الاستجابات المسجلة من [`examples/fixtures/recorded_upstream_cassette.json`](examples/fixtures/recorded_upstream_cassette.json) مع محاكاة زمن الشبكة وأعطال `[SIMULATE_SLOW]` و`[SIMULATE_503]` بدقة تامة ودون أي مكالمات خارجية.
+
+```bash
+# تشغيل العرض التطبيقي (lifespan + /health + /ready + /v1/infer + /v1/batch-infer + /v1/stream + 422)
+PYTHONDONTWRITEBYTECODE=1 python3 examples/async_ai_service.py
+
+# تشغيل بوابة اختبارات إثبات البناء (10 اختبارات ASGI حقيقية)
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_fastapi_checkpoint.py
+```
+
+### توزيع الوقت المقترح (135 دقيقة)
+
+1. **القراءة والقرارات المعمارية (25 دقيقة):** استيعاب `lifespan`، وقانون ليتل لحساب `max_concurrency`، والفرق بين `/health` و`/ready`، ومتى تتجنب `FastAPI` للدفعات الضخمة.
+2. **تشغيل الخدمة المصغّرة في Colab (45 دقيقة):** تنفيذ خلايا [`notebook.ipynb`](notebook.ipynb) لفحص إعادة استخدام تجمع `httpx.AsyncClient`، ومقارنة الدفعة المتسلسلة مقابل التوازي المضبوط عبر `Semaphore`.
+3. **تجارب الضغط العكسي و`SSE` والأخطاء (30 دقيقة):** إشباع `Semaphore` لمراقبة `503 SERVICE_SATURATED`، وحقن `[SIMULATE_SLOW]` و`[SIMULATE_503]` داخل `/v1/batch-infer`، واستهلاك بث `/v1/stream`.
+4. **بوابة إثبات البناء (35 دقيقة):** إكمال تحدي `# TODO` في الدفتر وخطوات [`assignment.md`](assignment.md) واجتياز `pytest -v tests/test_fastapi_checkpoint.py` بنسبة `100%`.
 
 ---
 
-[⬅️ مشروع المستوى المبتدئ](../../level-1-beginner/project-ai-assistant-structured-output/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../06-embeddings-and-semantic-search/README.md)
+## المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية أساسية
+- [FastAPI — Concurrency and async / await](https://fastapi.tiangolo.com/async/) — المرجع الرسمي للتمييز الدقيق بين `async def` و`def` وحلقة الأحداث في FastAPI.
+- [FastAPI — Lifespan Dependencies & Startup/Shutdown](https://fastapi.tiangolo.com/advanced/lifespan/) — إدارة الموارد المشتركة مثل تجمعات `httpx.AsyncClient` عند الإقلاع والإطفاء.
+- [FastAPI — Handling Errors & Custom Exception Handlers](https://fastapi.tiangolo.com/tutorial/handling-errors/) — تخصيص معالجات `RequestValidationError` وبناء أغلفة أخطاء موحدة.
+- [FastAPI — Async Tests (HTTPX ASGITransport)](https://fastapi.tiangolo.com/advanced/async-tests/) — اختبار نقاط FastAPI غير المتزامنة مباشرة عبر `httpx.AsyncClient` و`ASGITransport`.
+- [HTTPX — Resource Limits & Connection Pooling](https://www.python-httpx.org/advanced/resource-limits/) — ضبط `httpx.Limits` لإدارة اتصالات `keepalive` والحد الأقصى للاتصالات المتزامنة.
+- [Python `asyncio` — Synchronization Primitives (`Semaphore`)](https://docs.python.org/3/library/asyncio-sync.html) — المرجع الرسمي لأداة `asyncio.Semaphore` لضبط التزامن الآمن.
+- [RESPX — Deterministic HTTPX Mocking & Recorded Cassettes](https://lundberg.github.io/respx/) — توثيق توجيه طلبات `httpx` وتسجيل الاستجابات الحتمية في الاختبارات.
+
+### مراجع مرئية اختيارية (تعمق إضافي خارج وقت المحطة)
+- [Corey Schafer — Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) *(EN — مرجع عملي لبناء خدمات FastAPI والعقود البرمجية)*.
+- [freeCodeCamp.org — APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) *(EN — أساسيات REST وتصميم نقاط النهاية وحالات HTTP)*.
+
+[مشروع المستوى المبتدئ: مساعد ذكي بمخرجات مهيكلة](../../level-1-beginner/project-ai-assistant-structured-output/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: بوابات المزودين والتخزين المؤقت للموجه واستدعاء الأدوات](../05b-provider-gateways-prompt-caching-and-tool-calling/README.md)

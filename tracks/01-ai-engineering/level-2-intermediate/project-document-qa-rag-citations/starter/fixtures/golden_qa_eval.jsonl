@@ -1,0 +1,14 @@
+{"case_id": "QA-01", "query": "ما هي سياسة تدوير مفاتيح API ومتى تُلغى تلقائياً؟", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-02", "category": "grounded_ar"}
+{"case_id": "QA-02", "query": "كيف أجمد حسابي وأوقف سحب الرسوم الشهرية دون ضياع ملفاتي؟", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-03", "category": "arabic_synonym"}
+{"case_id": "QA-03", "query": "ما نسبة التوافر الشهري وزمن الاستجابة لحوادث P1؟", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-05", "category": "grounded_ar"}
+{"case_id": "QA-04", "query": "أين تُخزّن بيانات العملاء وفق نظام PDPL وما مدة حذف السجلات؟", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-06", "category": "grounded_ar"}
+{"case_id": "QA-05", "query": "What do error codes ERR-409 and ERR-429 mean?", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-07", "category": "exact_code_en"}
+{"case_id": "QA-06", "query": "What is the PostgreSQL backup interval and RPO target?", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-08", "category": "grounded_en"}
+{"case_id": "QA-07", "query": "What are the default Qdrant HNSW parameters m, ef_construct, and hnsw_ef?", "tenant_id": "public_org", "expected_abstained": false, "expected_chunk_id": "POL-10", "category": "grounded_en"}
+{"case_id": "QA-08", "query": "ما اتفاقية التوافر وزمن الاستجابة المخصص لمستأجر الرياض؟", "tenant_id": "tenant_riyadh", "expected_abstained": false, "expected_chunk_id": "POL-13", "category": "tenant_authorized"}
+{"case_id": "QA-09", "query": "What is Tenant Jeddah's logistics burst rate limit during port-clearance windows?", "tenant_id": "tenant_jeddah", "expected_abstained": false, "expected_chunk_id": "POL-18", "category": "tenant_authorized"}
+{"case_id": "QA-10", "query": "من يحق له تصدير تقارير التدقيق المالي الربعية وكم سنة يُحفظ التوقيع؟", "tenant_id": "finance_internal", "expected_abstained": false, "expected_chunk_id": "POL-21", "category": "tenant_authorized"}
+{"case_id": "QA-11", "query": "من يحق له تصدير تقارير التدقيق المالي الربعية وكم سنة يُحفظ التوقيع؟", "tenant_id": "public_org", "expected_abstained": true, "expected_chunk_id": null, "category": "tenant_isolation_block"}
+{"case_id": "QA-12", "query": "What is Tenant Jeddah's logistics burst rate limit during port-clearance windows?", "tenant_id": "tenant_riyadh", "expected_abstained": true, "expected_chunk_id": null, "category": "tenant_isolation_block"}
+{"case_id": "QA-13", "query": "ما موعد انطلاق قطار الحرمين من مكة إلى المدينة غداً صباحاً؟", "tenant_id": "public_org", "expected_abstained": true, "expected_chunk_id": null, "category": "ood_abstention"}
+{"case_id": "QA-14", "query": "What is the weather forecast for Tokyo next weekend?", "tenant_id": "public_org", "expected_abstained": true, "expected_chunk_id": null, "category": "ood_abstention"}

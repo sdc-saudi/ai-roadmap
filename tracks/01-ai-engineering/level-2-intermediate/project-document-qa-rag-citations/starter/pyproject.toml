@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-document-qa-rag"
+version = "1.0.0"
+description = "Level 2 Capstone: Production-Pattern Bilingual Document Q&A RAG Service with FastAPI, Qdrant, Arabic-Normalized BM25, Tenant Pre-Filtering, Verifiable Citations & Golden Eval Gate."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "pydantic>=2.9,<3",
+    "qdrant-client>=1.12,<2",
+    "rank-bm25>=0.2.2,<1",
+    "httpx>=0.27,<1",
+    "respx>=0.21,<1",
+    "numpy>=1.26,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-asyncio>=0.24,<1",
+    "ruff>=0.8,<1",
+]
+
+[project.scripts]
+sdc-rag-qa = "rag_qa_pkg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rag_qa_pkg*"]
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"
+testpaths = ["../tests"]
+asyncio_mode = "auto"

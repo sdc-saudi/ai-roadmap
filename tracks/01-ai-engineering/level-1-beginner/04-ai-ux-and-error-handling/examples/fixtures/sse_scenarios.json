@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "description": "Recorded bilingual SSE token streams and fault-injection test scenarios for Track 01 / Station 04.",
+    "mode": "OFFLINE_LOCAL_ASGI_SSE_FIXTURE"
+  },
+  "streams": {
+    "ar_env_setup": {
+      "prompt": "كيف أعد بيئة بايثون معزولة باستخدام uv؟",
+      "primary_tokens": [
+        "لإعداد ",
+        "بيئة ",
+        "بايثون ",
+        "معزولة ",
+        "نفّذ ",
+        "الأمر ",
+        "`uv venv .venv` ",
+        "ثم ",
+        "فعّلها ",
+        "وثبّت ",
+        "الحزم ",
+        "بدقة."
+      ],
+      "fallback_tokens": [
+        "رد ",
+        "احتياطي ",
+        "سريع: ",
+        "أنشئ ",
+        "بيئة ",
+        "باستخدام ",
+        "`uv venv`."
+      ]
+    },
+    "en_sse_explain": {
+      "prompt": "Why does streaming improve perceived AI latency?",
+      "primary_tokens": [
+        "Streaming ",
+        "reduces ",
+        "Time-To-First-Token ",
+        "(TTFT) ",
+        "so ",
+        "users ",
+        "read ",
+        "progressively ",
+        "instead ",
+        "of ",
+        "waiting ",
+        "for ",
+        "full ",
+        "completion."
+      ],
+      "fallback_tokens": [
+        "Fallback ",
+        "summary: ",
+        "SSE ",
+        "delivers ",
+        "tokens ",
+        "as ",
+        "they ",
+        "decode."
+      ]
+    }
+  },
+  "fault_scenarios": {
+    "transient_429_then_ok": [429, 429, 200],
+    "transient_503_exhausted": [503, 503, 503, 503],
+    "permanent_401_auth": [401, 200],
+    "permanent_400_bad_request": [400, 200]
+  }
+}

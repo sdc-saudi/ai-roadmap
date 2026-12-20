@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "description": "EXPLICIT OFFLINE VCR HTTP CASSETTE FIXTURE ONLY — Recorded OpenAI Responses API & Anthropic Messages API payloads demonstrating cold vs warm prompt caching and reasoning-token usage.",
+    "schema_version": "1.0",
+    "providers": {
+      "openai": "POST https://api.openai.com/v1/responses",
+      "anthropic": "POST https://api.anthropic.com/v1/messages"
+    }
+  },
+  "routes": {
+    "openai": {
+      "cold_prefix": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_vcr_s02_oai_cold",
+          "object": "response",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "تُخزَّن بادئة التعليمات الثابتة في أول طلب دون خصم فوري، ثم تستفيد الطلبات اللاحقة تلقائياً من خصم الرموز المخبّأة."
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 2400,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 180,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 2580
+          }
+        }
+      },
+      "warm_prefix": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_vcr_s02_oai_warm",
+          "object": "response",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "عند ثبات بادئة الموجه فوق 1024 رمزاً، أصابت الذاكرة المخبئية 2048 رمزاً بخصم 75% على رموز الإدخال المخبّأة."
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 2400,
+            "input_tokens_details": {
+              "cached_tokens": 2048
+            },
+            "output_tokens": 180,
+            "output_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "total_tokens": 2580
+          }
+        }
+      },
+      "reasoning_turn": {
+        "status_code": 200,
+        "body": {
+          "id": "resp_vcr_s02_oai_reason",
+          "object": "response",
+          "model": "o4-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "يجب أن يشمل سقف max_output_tokens كلاً من رموز الاستدلال الداخلي ورموز الإجابة الظاهرة معاً."
+                }
+              ]
+            }
+          ],
+          "usage": {
+            "input_tokens": 1800,
+            "input_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "output_tokens": 1120,
+            "output_tokens_details": {
+              "reasoning_tokens": 860
+            },
+            "total_tokens": 2920
+          }
+        }
+      }
+    },
+    "anthropic": {
+      "cold_prefix": {
+        "status_code": 200,
+        "body": {
+          "id": "msg_vcr_s02_ant_cold",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-sonnet-4-20250514",
+          "content": [
+            {
+              "type": "text",
+              "text": "في الطلب الأول مع cache_control ephemeral يُدفع معامل كتابة 1.25x على البادئة المخبّأة، وتُجمع حقول usage تراكمياً."
+            }
+          ],
+          "usage": {
+            "input_tokens": 352,
+            "cache_creation_input_tokens": 2048,
+            "cache_read_input_tokens": 0,
+            "output_tokens": 180
+          }
+        }
+      },
+      "warm_prefix": {
+        "status_code": 200,
+        "body": {
+          "id": "msg_vcr_s02_ant_warm",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-sonnet-4-20250514",
+          "content": [
+            {
+              "type": "text",
+              "text": "في الطلبات اللاحقة تُقرأ 2048 رمزاً بمعامل 0.10x (خصم 90%) مما يخفض تكلفة الإدخال الإجمالية بشكل حاد."
+            }
+          ],
+          "usage": {
+            "input_tokens": 352,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 2048,
+            "output_tokens": 180
+          }
+        }
+      },
+      "reasoning_turn": {
+        "status_code": 200,
+        "body": {
+          "id": "msg_vcr_s02_ant_reason",
+          "type": "message",
+          "role": "assistant",
+          "model": "claude-sonnet-4-20250514",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Evaluate budget_tokens constraint: max_tokens must strictly exceed thinking.budget_tokens."
+            },
+            {
+              "type": "text",
+              "text": "في واجهة Anthropic يجب أن يتجاوز max_tokens قيمة thinking.budget_tokens لضمان وجود هامش للإجابة الظاهرة."
+            }
+          ],
+          "usage": {
+            "input_tokens": 420,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 1536,
+            "output_tokens": 1240
+          }
+        }
+      }
+    }
+  }
+}
