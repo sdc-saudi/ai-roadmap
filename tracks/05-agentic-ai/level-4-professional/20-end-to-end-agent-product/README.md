@@ -1,115 +1,118 @@
-[⬅️ المحطة السابقة](../19-governance-and-audit-trails/README.md) · [📚 المستوى المحترف](../README.md) · [🗺️ فهرس المسار](../../README.md) · [مشروع المستوى ➡️](../project-governed-production-agent-audit-logs/README.md)
+[المحطة السابقة: وكلاء البرمجة واستخدام الحاسوب](../19b-coding-and-computer-use-agents/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى المحترف](../project-governed-production-agent-audit-logs/README.md)
 
----
-
-# المحطة 20 — `End-to-end agent product` | منتج وكيل ذكي متكامل
+# المحطة 20 — بناء منتج وكيل ذكي متكامل (`End-to-End Agent Product`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | الوكلاء الأذكياء (`Agentic AI`) |
-| **المستوى** | المستوى المحترف (`Professional`) |
-| **الوقت المتوقع** | 60 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 19 — الحوكمة وسجلات التدقيق](../19-governance-and-audit-trails/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | الوكلاء الأذكياء (`05-agentic-ai`) — المستوى المحترف (`Professional`) |
+| **الصيغة التعليمية** | دفتر تفاعلي + خدمة `FastAPI` و`FastMCP` متكاملة (`Colab Notebook` على `CPU`) |
+| **الوقت الواقعي** | **180 دقيقة** (`30 د` تصميم المعمارية الموحدة للمنتج + `55 د` ربط `FastAPI` بخادم `FastMCP` حقيقي عبر `stdio` + `55 د` دمج `SQLite HITL` وحاكم `tiktoken` وتتبع `OpenTelemetry` وسجل `HMAC-SHA256` + `40 د` واجب إثبات البناء وبوابة `12` اختباراً) |
+| **المتطلبات السابقة** | [وكلاء البرمجة واستخدام الحاسوب (`19b`)](../19b-coding-and-computer-use-agents/README.md) · [الحوكمة وسجلات التدقيق (`19`)](../19-governance-and-audit-trails/README.md) · [المراقبة والتعامل مع الحوادث (`18`)](../18-observability-and-incident-handling/README.md) |
+| **الحزم الفعلية** | `fastapi>=0.115`، `mcp>=1.12` (`FastMCP` و`ClientSession` و`stdio_client`)، `opentelemetry-sdk>=1.28`، `pydantic>=2.9`، `tiktoken>=0.7`، `httpx>=0.27`، `respx>=0.21`، `pytest>=8.0` |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) · [`examples/mcp_ops_server.py`](examples/mcp_ops_server.py) · [`examples/fixtures/recorded_e2e_agent_cassette.json`](examples/fixtures/recorded_e2e_agent_cassette.json) · [`assignment.md`](assignment.md) · [`tests/test_e2e_product_checkpoint.py`](tests/test_e2e_product_checkpoint.py) |
+
+## المشكلة الهندسية والقرار المعماري
+
+كثيراً ما ينجح المهندس في بناء كل طبقة على حدة (أداة `MCP` مستقلة، أو قاطع ميزانية معزول، أو سجل تدقيق منفرد)، ثم ينهار النظام عند دمجها في **منتج خدمة وكيل حقيقي (`Production Agent Product`)**: يتسرّب سطر طباعة إلى `stdout` فيُفسد بروتوكول `MCP stdio`، أو يُعاد تشغيل الخادم فتضيع تذاكر الموافقة البشرية `HITL` المخزنة في الذاكرة، أو تُسجّل بيانات العملاء الشخصية داخل خصائص `OpenTelemetry` قبل التنقيح، أو تتضخم فاتورة رموز الاستدلال دون قاطع دائرة.
+
+يبني [`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) و[`examples/mcp_ops_server.py`](examples/mcp_ops_server.py) **خدمة عمليات ثنائية اللغة متكاملة فوق `FastAPI` و`FastMCP`** تربط جميع ركائز المسار الست في خط تشغيل إنتاجي واحد قابل للاختبار الحتمي:
+
+1. **خادم أدوات `FastMCP` حقيقي عبر عملية `stdio` فرعية (`examples/mcp_ops_server.py`):** يعرّف معاملات مسطّحة عبر `Annotated[..., Field(...)]`، ووسوم `ToolAnnotations` تفرّق بوضوح بين القراءة (`get_order_status` مع `readOnlyHint=True`) والعمليات المالية الحساسة (`issue_customer_refund` مع `destructiveHint=True`)، مع مورد السياسة `ops://policies/refunds` وسجلات `stderr` حصرية.
+2. **مخطّط ثنائي الوضع (`DualModeProductPlanner`):** يرسل مخطط `OpenAI strict: true` التكراري عبر `httpx` (سواء نحو واجهة OpenAI الحية عبر `resolve_api_key` وأسرار Colab أو عبر شريط `respx VCR` الحتمي).
+3. **بوابة موافقة بشرية دائمة فوق `SQLite WAL` (`SQLiteHITLApprovalStore`):** تُعلّق تلقائياً أي أداة تحمل `destructiveHint=True` وتقيّد معاملاتها ببصمة `SHA-256` معيارية تمنع التلاعب بين وقت الموافقة والتنفيذ (`TOCTOU`) وتضبط مهلة الانتهاء بساعة رتيبة قابلة للحقن.
+4. **حاكم تكلفة وكمون عبر `tiktoken` (`TokenCostBudgetGovernor`):** يحتسب الرموز المخبّأة (`cached_tokens`) ورموز الاستدلال (`reasoning_tokens`) عبر ترميز `o200k_base` ويفتح قاطع الدائرة (`BUDGET_CIRCUIT_OPEN` أو `LATENCY_SLA_EXCEEDED`) فور تجاوز السقف.
+5. **تتبع شجري عبر `opentelemetry-sdk` وسجل تدقيق `HMAC-SHA256`:** يُصدر نطاقات أب-ابن (`agent.run -> gen_ai.plan -> mcp.tool_call`) مع معالج حجب مسبق آمن للست عشري وفق `SDAIA / PDPL`، ويوثق كل قرار في ملف `.jsonl` موقّع بسلسلة `SHA-256` + `HMAC-SHA256` وثلاثية المساءلة (`acting_human_id -> delegating_agent_id -> tool_name`).
+
+### التوصية الإنتاجية الافتراضية (أواخر 2026) والمفاضلات
+
+| طبقة المنتج | التوصية الافتراضية (أواخر 2026) | بديل عملي ومتى تختاره | ما يجب تجنبه في الإنتاج |
+| :--- | :--- | :--- | :--- |
+| **واجهة الخدمة والأدوات** | `FastAPI` (`lifespan`) + خادم `FastMCP` قياسي (`stdio` محلياً أو `Streamable HTTP` عبر الشبكة) بوسوم `ToolAnnotations` | استدعاءات `gRPC` داخلية عالية الكثافة للخدمات التي لا تحتاج منظومة عملاء `MCP` | محاكاة `MCP` بقاموس دوال داخل الذاكرة أو كتابة السجلات إلى `stdout` |
+| **حالة الموافقات (`HITL`)** | تخزين دائم في `SQLite WAL` (للنسخة المفردة) أو `PostgreSQL` (متعددة النسخ) مع ربط `SHA-256` ومهلة `TTL` | ربط الموافقات بمحرك سير عمل مستديم (`Temporal` / `LangGraph Checkpointer`) للمهام الممتدة لأيام | حفظ تذاكر الموافقة في قاموس `dict` داخل الذاكرة فيضيع عند إعادة التشغيل |
+| **ضبط التكلفة والمراقبة** | عدّاد `tiktoken` لرموز التخزين المؤقت والاستدلال + `opentelemetry-sdk` (`gen_ai.*`) مع تنقيح مسبق آمن للست عشري | التصدير إلى مجمع `OTel Collector` خارجي (`Langfuse` / `Arize Phoenix`) مع تصفية مزدوجة | تصدير نص الطلب الخام إلى التتبع أو تجاهل تكلفة رموز الاستدلال |
+| **سجل التدقيق والمساءلة** | ملف `.jsonl` إلحاقي موقّع بخوارزمية `HMAC-SHA256` وثلاثية `acting_human_id -> delegating_agent_id -> tool_name` | إرسال القيود الموقّعة إلى مخزن `WORM` مركزي مع تدوير دوري لمعرّف `key_id` | الاكتفاء بسجل نصي عادي قابل للتعديل دون توقيع تشفيري أو نسبة بشرية |
+
+> **متى لا تستخدم هذا النمط؟ (`When NOT to Use`)**
+> لا تُغلّف استعلاماً بسيطاً للقراءة فقط داخل خدمة `FastAPI` كاملة مع عملية `FastMCP` فرعية ومخزن `SQLite HITL` وسجل `HMAC-SHA256` إذا لم تكن هناك أدوات تعديلية أو التزامات تدقيق رقابية؛ عندها يكفي مسار خفيف بمخرج منظم (`Structured Outputs`) وتتبع أساسي. يُبرَّر هذا التكامل الكامل حين يجمع المنتج بين أدوات قراءة وتنفيذ مالي وموافقات بشرية وامتثال رقابي صارم.
 
 ---
 
-## 1. نبذة وأهمية الموضوع
-
-في المحطة الختامية للمسار، نجمع جميع المكونات الهندسية في **منتج وكيل ذكي متكامل وجاهز للإنتاج**: يقرأ الطلبات بأسلوب `MCP`، يطهر النصوص الخارجية من حقن الأوامر، يفرض صلاحيات `RBAC`، يوقف العمليات الحساسة عند بوابة `HITL`، يراقب سقف الرموز، ويوثق كل خطوة في سجل تدقيق `SHA-256` غير قابل للتلاعب.
-يمثل هذا التصميم القالب المرجعي الذي ينطلق منه المهندس لبناء منتجات الوكلاء في بيئات العمل الحقيقية.
-
----
-
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. توحيد الطبقات الست في خط تشغيل واحد: `Sanitizer -> Budget -> Router -> RBAC -> HITL -> AuditLedger`.
-2. ضمان تمرير كل استثناء أو رفض أمني (`SECURITY_BLOCK` و`RBAC_DENIED`) إلى سجل التدقيق المشفر.
-3. تنفيذ سيناريو متكامل يجمع القراءة العادية، تحييد الحقن غير المباشر، رفض الصلاحية، والموافقة البشرية.
-4. التحقق الرياضي من سلامة سلسلة التدقيق بعد اكتمال دورة حياة المنتج.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### المعمارية المرجعية لمنتج الوكيل الذكي المتكامل
+## الآلية المعمارية والرياضيات الداعمة
 
 ```mermaid
 flowchart LR
-    IN["User Request + External Note"] --> SAN["1. Injection Sanitizer"]
-    SAN --> BUD["2. Token & Cost Budget"]
-    BUD --> RBAC{"3. RBAC & Tool Contract"}
-    RBAC -- "Denied" --> AUD["SHA-256 Audit Ledger"]
-    RBAC -- "Allowed" --> HITL{"4. HITL Risk Gate"}
-    HITL -- "LOW" --> EXEC["5. Execute Tool"]
-    HITL -- "HIGH" --> PAUSE["Pause & Resume on Approval"]
-    PAUSE --> EXEC
-    EXEC --> AUD
+    API["FastAPI /v1/agent/run<br/>(lifespan + /health)"] --> OTEL["OpenTelemetry Root Span<br/>(gen_ai.* + Hex-Safe PII Redaction)"]
+    OTEL --> PLAN["1. Dual-Mode LLM Planner<br/>(OpenAI strict: true · httpx/respx)"]
+    PLAN --> BUD{"2. tiktoken Budget<br/>& Latency Gate"}
+    BUD -- "Exceeded" --> BLK["BUDGET_CIRCUIT_OPEN"]
+    BUD -- "OK" --> ANN{"3. FastMCP ToolAnnotations<br/>destructiveHint?"}
+    ANN -- "False (Read-Only)" --> MCP1["4a. FastMCP stdio Call<br/>get_order_status"]
+    ANN -- "True (Destructive)" --> HITL["4b. SQLite WAL HITL Gate<br/>(SHA-256 TOCTOU + Clock TTL)"]
+    HITL -- "POST /v1/approvals/{id}/decision" --> MCP2["5. FastMCP stdio Call<br/>issue_customer_refund"]
+    MCP1 & MCP2 & BLK --> AUD["6. HMAC-SHA256 JSONL Ledger<br/>(Human -> Agent -> Tool)"]
 ```
 
-### تكامل محطات المسار داخل المنتج النهائي
+### معادلات تكلفة الجلسة وقيد السلامة المجمّع للمنتج (`Product Cost & Safety Equations`)
 
-| الطبقة في المنتج | المحطة المقابلة في المسار | وظيفتها الحيوية |
-| :--- | :--- | :--- |
-| **`Sanitizer & Firewall`** | المحطتان `14` و`17` | تحييد حقن الأوامر وعزل الصلاحيات |
-| **`Budget & Orchestrator`** | المحطتان `15` و`16` | ضبط الرموز وحماية الاعتمادية |
-| **`HITL & AuditLedger`** | المحطتان `09` و`19` | الموافقات البشرية وسلسلة التدقيق `SHA-256` |
+1. **معادلة التكلفة الدقيقة مع الرموز المخبّأة ورموز الاستدلال (`Token-Tiered Cost Equation`):**
+   بفصل رموز الإدخال المخبّأة $T_{\text{cached}}$ عن غير المخبّأة $(T_{\text{in}} - T_{\text{cached}})$ وفصل رموز الاستدلال $T_{\text{reason}}$ عن المخرجات القياسية $(T_{\text{out}} - T_{\text{reason}})$، تُحسب تكلفة الجولة الواحدة كما يلي:
 
-### أبرز الأخطاء الشائعة في الواقع
+$$C_{\text{turn}} = \frac{(T_{\text{in}} - T_{\text{cached}}) r_{\text{in}} + T_{\text{cached}} r_{\text{cached}} + (T_{\text{out}} - T_{\text{reason}}) r_{\text{out}} + T_{\text{reason}} r_{\text{reason}}}{10^6}$$
 
-| الخطأ الشائع | أثره في الإنتاج | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| تسجيل العمليات الناجحة فقط في سجل التدقيق وإغفال محاولات الرفض والحقن | تختفي إشارات الهجوم ومحاولات تجاوز الصلاحية | تسجيل كل حدث (`SECURITY_BLOCK`، `RBAC_DENIED`، `HITL_PAUSED`، `EXECUTED`) |
-| تعقيد المنتج قبل وجود اختبار شامل يربط الطبقات من البداية للنهاية | تعارض بين فحص الأمان وتنفيذ الأداة يظهر متأخراً | كتابة اختبار مسار كامل (`End-to-End Flow`) يتحقق من التفاعل والتسلسل |
+2. **شرط السماح بتنفيذ أداة `MCP` تعديلية (`Destructive Tool Execution Invariant`):**
+   لا يُستدعى خادم `FastMCP` لأي أداة تحمل `destructiveHint=True` إلا عند تطابق بصمة المعاملات المعتمدة مع المعاملات الفعلية داخل مهلة الساعة الرتيبة:
+
+$$\text{ExecuteDestructive}(\tau, \mathbf{a}, \text{id}) \iff \bigl(\text{Status}(\text{id}) = \texttt{APPROVED}\bigr) \;\land\; \bigl(t_{\text{now}} \le t_{\text{exp}}(\text{id})\bigr) \;\land\; \bigl(\text{SHA256}(\tau, \mathbf{a}) = h_{\text{bound}}(\text{id})\bigr)$$
 
 ---
 
-## 4. المصادر التعليمية المنتقاة
+## أعطال الإنتاج الشائعة ودليل التشخيص السريع
 
-### أ) المصادر الأساسية
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — النظرة الشمولية لبناء أنظمة وكيلة بسيطة وموثوقة وقابلة للتوسع.
-- [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) — تكامل التتبع والحوكمة وبناء منتج وكيل جاهز للإنتاج.
-
-### ب) مصادر إضافية مختارة
-- [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — دمج واجهة الأدوات والموارد القياسية في المنتج النهائي.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *بناء منتج وكيل ذكي يجمع الاسترجاع وMCP والمراقبة.*
-- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — *نشر خدمة وكلاء متكاملة مع الاختبارات والضوابط.*
+| العطل الإنتاجي | العرض الظاهر في الإنتاج | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. انهيار اتصال `FastMCP stdio`** | فشل فك `JSON-RPC` عند بدء تشغيل `FastAPI lifespan` | طباعة سجلات تشخيصية أو رسائل `print()` إلى `stdout` داخل خادم `MCP` | توجيه `logging.basicConfig(stream=sys.stderr)` حصراً ومنع أي كتابة حرة على `stdout` |
+| **2. تنفيذ مبلغ استرداد مختلف عن المعتمد** | اعتماد `450` ريالاً ثم تنفيذ `9999` ريالاً عند الاستئناف | غياب ربط تشفيري بين تذكرة الموافقة ومعاملات الأداة الفعلية (`TOCTOU`) | حساب `canonical_args_digest` عبر `SHA-256` ومقارنته عبر `hmac.compare_digest` قبل الاستدعاء |
+| **3. فقدان تذاكر `HITL` بعد إعادة التشغيل** | عودة `404` لقرارات المراجعين بعد نشر نسخة جديدة | تخزين التذاكر في ذاكرة العملية (`dict`) بدلاً من قاعدة بيانات دائمة | نقل جدول الموافقات إلى `SQLite WAL` (أو `PostgreSQL`) مع اختبار إعادة فتح قاعدة البيانات |
+| **4. تسرب بيانات العملاء في `OpenTelemetry`** | ظهور الهوية الوطنية أو مفتاح `sk-proj-*` في لوحة التتبع | إرسال خصائص النطاقات دون معالج تنقيح مسبق آمن للست عشري | إضافة `PIIRedactingSpanProcessor` قبل `SimpleSpanProcessor` بحدود `(?<![A-Za-z0-9_])` |
+| **5. فاتورة غير متوقعة من رموز الاستدلال** | تجاوز الميزانية اليومية رغم صغر طول النص الظاهر | احتساب رموز النص الظاهر فقط وإغفال `reasoning_tokens` | تفعيل `TokenCostBudgetGovernor` فوق `tiktoken` وفتح قاطع `BUDGET_CIRCUIT_OPEN` فور التجاوز |
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-يشغّل المثال منتجاً متكاملاً يمر بأربع حالات متتابعة (قراءة مع نص ملغوم، محاولة استرداد غير مخولة، تعليق استرداد مشغل، ثم اعتماده) ويتحقق من سلامة 6 قيود في سجل التدقيق.
+يشغّل [`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) و[`notebook.ipynb`](notebook.ipynb) كامل خدمة `FastAPI` عبر `httpx.ASGITransport` مقترنةً بخادم `FastMCP` حي عبر `stdio`: استعلام عربي قرائي لطلب `ORD-9001`، ثم طلب استرداد تعديلي يُعلّق في `SQLite WAL` ويُعتمد عبر `/v1/approvals/{id}/decision`، مع التحقق من نطاقات `OpenTelemetry` المنقّحة وسلامة سجل التدقيق `HMAC-SHA256`.
 
-1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/end_to_end_agent_product.py
-   ```
+```bash
+# تشغيل العرض المتكامل لخدمة FastAPI + FastMCP stdio + SQLite HITL + OTel + HMAC Audit
+PYTHONDONTWRITEBYTECODE=1 python3 examples/end_to_end_agent_product.py
 
----
+# تشغيل بوابة اختبارات إثبات البناء (12 اختباراً حتمياً عبر ASGI وFastMCP stdio)
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_e2e_product_checkpoint.py
+```
 
-## 6. الواجب الخفيف (`assignment.md`)
+### توزيع الوقت المقترح (180 دقيقة)
 
-- 📄 **[الواجب الخفيف — إضافة حالة رفض HITL ومقارنة أثر تلاعب في سلسلة التدقيق (`assignment.md`)](assignment.md)**
-
----
-
-## 7. مراجعة سريعة قبل الانتقال
-
-- [ ] ربط طبقات الأمان والميزانية والموافقة البشرية (`HITL`) والتدقيق في منتج واحد متماسك.
-- [ ] تسجيل جميع أحداث السماح والرفض في سلسلة `SHA-256`.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) وإتمام [`assignment.md`](assignment.md)، ثم الانتقال إلى [**مشروع المستوى المحترف**](../project-governed-production-agent-audit-logs/README.md).
+1. **معمارية المنتج الموحدة (30 دقيقة):** مراجعة تدفق الطلب عبر الطبقات الست وعقود `FastAPI` و`FastMCP`.
+2. **تشغيل خادم `FastMCP` عبر `stdio` واختبارات `ASGI` (55 دقيقة):** فحص [`examples/mcp_ops_server.py`](examples/mcp_ops_server.py) و[`examples/end_to_end_agent_product.py`](examples/end_to_end_agent_product.py) والتحقق من `ToolAnnotations` والموارد.
+3. **تدقيق `SQLite HITL` و`tiktoken` و`OTel` و`HMAC-SHA256` (55 دقيقة):** تشغيل [`notebook.ipynb`](notebook.ipynb) والتحقق من صد `TOCTOU` وانتهاء `TTL` وفتح قاطع الميزانية.
+4. **واجب إثبات البناء (40 دقيقة):** إتمام تحدي `# TODO` ومهام [`assignment.md`](assignment.md) واجتياز `12/12` اختباراً في `pytest`.
 
 ---
 
-[⬅️ المحطة السابقة](../19-governance-and-audit-trails/README.md) · [📚 المستوى المحترف](../README.md) · [🗺️ فهرس المسار](../../README.md) · [مشروع المستوى ➡️](../project-governed-production-agent-audit-logs/README.md)
+## المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200 / oEmbed 200)
+
+### مراجع هندسية وتوثيق رسمي
+- [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) — المبادئ المرجعية لتصميم منتجات الوكلاء الموثوقة والقابلة للصيانة.
+- [Model Context Protocol — Specification](https://modelcontextprotocol.io/specification) — المواصفة القياسية لبروتوكول الأدوات والموارد والوسوم التوضيحية (`ToolAnnotations`).
+- [Official MCP Python SDK (`modelcontextprotocol/python-sdk`)](https://github.com/modelcontextprotocol/python-sdk) — مكتبة `FastMCP` و`ClientSession` والنقل القياسي `stdio`.
+- [FastAPI — Lifespan Events](https://fastapi.tiangolo.com/advanced/events/) — إدارة بدء التشغيل والإغلاق الآمن لاتصالات الوكيل والمخازن الدائمة.
+- [FastAPI — Async Tests with `httpx.ASGITransport`](https://fastapi.tiangolo.com/advanced/async-tests/) — اختبار خدمات الوكلاء غير المتزامنة حتمياً دون خادم شبكة خارجي.
+- [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai) — المعيار الموحّد لتتبع عمليات النماذج والأدوات في الإنتاج.
+
+### شروحات مرئية منتقاة (YouTube)
+- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — دمج `MCP` والوكلاء في منتج عملي قابل للاختبار.
+- [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN)* — بناء خوادم `MCP` بلغة `Python` وربطها بالخدمات الإنتاجية.
+
+[المحطة السابقة: وكلاء البرمجة واستخدام الحاسوب](../19b-coding-and-computer-use-agents/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى المحترف](../project-governed-production-agent-audit-logs/README.md)

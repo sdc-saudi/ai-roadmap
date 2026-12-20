@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `164` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `165` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -176,7 +176,7 @@
 - [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
 
-## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`23` محطة)
+## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`24` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. الفرق بين الوكيل وسير العمل الثابت — Agent vs workflow](tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow/README.md)
@@ -210,6 +210,7 @@
 - [ ] [17. الصلاحيات والعزل الأمني (Sandboxing) — Permissions and sandboxing](tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing/README.md)
 - [ ] [18. المراقبة والتعامل مع الحوادث — Observability and incident handling](tracks/05-agentic-ai/level-4-professional/18-observability-and-incident-handling/README.md)
 - [ ] [19. الحوكمة وسجلات التدقيق (Audit Trails) — Governance and audit trails](tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails/README.md)
+- [ ] [19b. وكلاء البرمجة وسطر الأوامر واستخدام الحاسوب — Coding and computer-use agents](tracks/05-agentic-ai/level-4-professional/19b-coding-and-computer-use-agents/README.md)
 - [ ] [20. منتج وكيل ذكي متكامل — End-to-end agent product](tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** وكيل إنتاجي محكوم مع سجلات تدقيق — Governed production agent with audit logs](tracks/05-agentic-ai/level-4-professional/project-governed-production-agent-audit-logs/README.md)
 

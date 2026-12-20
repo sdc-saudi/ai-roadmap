@@ -2181,7 +2181,7 @@ tracks:
   prerequisites_label: Python + APIs + AI Engineering (Track 01)
   prerequisite_tracks: [01-ai-engineering]
   prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-  station_count: 23
+  station_count: 24
   status: ready
   summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة
     الإنتاجية.
@@ -2688,33 +2688,50 @@ tracks:
         url: https://airc.nist.gov/
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+    - number: "19b"
+      slug: 19b-coding-and-computer-use-agents
+      title_en: Coding and computer-use agents
+      title_ar: وكلاء البرمجة وسطر الأوامر واستخدام الحاسوب
+      skills: [deterministic verification loops, ast patch guard, anti-reward-hacking, workspace jail, computer-use confirmation gates]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails]
+      required_libraries: [pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: Anthropic Engineering — Claude Code Best Practices
+        url: https://www.anthropic.com/engineering/claude-code-best-practices
+      - title: SWE-bench Official Benchmark
+        url: https://www.swebench.com/
     - number: 20
       slug: 20-end-to-end-agent-product
       title_en: End-to-end agent product
       title_ar: منتج وكيل ذكي متكامل
-      skills: [production agent architecture, policy enforcement, sandboxed tools, release readiness]
+      skills: [fastapi agent service, fastmcp stdio integration, sqlite wal hitl, tiktoken budget governor, opentelemetry genai tracing, hmac-sha256 audit ledger]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-4-professional/19b-coding-and-computer-use-agents]
+      required_libraries: [fastapi, mcp, opentelemetry-sdk, pydantic, tiktoken, httpx, respx]
       status: ready
       resources:
       - title: Anthropic — Building Effective Agents
         url: https://www.anthropic.com/research/building-effective-agents
       - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
     project:
       slug: project-governed-production-agent-audit-logs
       title_en: Governed production agent with audit logs
       title_ar: وكيل إنتاجي محكوم مع سجلات تدقيق
-      skills: [governed agent service, sandboxed execution, audit log chain, CI security suite]
-      estimated_minutes: 1050
-      quality_tier: 4
+      skills: [governed fastapi fastmcp platform, mcp manifest pinning, taint & ssrf security, circuit-breaker bulkhead resilience, sqlite wal hitl & kill-switch, hmac-sha256 audit key rotation, container & ci gates]
+      estimated_minutes: 1080
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product]
-      required_libraries: []
+      required_libraries: [fastapi, mcp, opentelemetry-sdk, pydantic, tiktoken, tenacity, httpx, respx, pyyaml]
       status: ready
     certification:
       name: 'NVIDIA-Certified Professional: Agentic AI (NCP-AAI)'

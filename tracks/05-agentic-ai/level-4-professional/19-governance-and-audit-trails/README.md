@@ -1,4 +1,4 @@
-[المحطة السابقة: المراقبة والتعامل مع الحوادث](../18-observability-and-incident-handling/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: بناء منتج وكيل ذكي متكامل](../20-end-to-end-agent-product/README.md)
+[المحطة السابقة: المراقبة والتعامل مع الحوادث](../18-observability-and-incident-handling/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: وكلاء البرمجة واستخدام الحاسوب](../19b-coding-and-computer-use-agents/README.md)
 
 # المحطة 19 — الحوكمة وسجلات التدقيق (`Governance and Audit Trails`)
 
@@ -119,4 +119,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_audit_ledger_checkpoint.py
 - [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — توثيق سجلات التدقيق وحوكمة قرارات وأدوات الوكلاء المؤسسية.
 - [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — تحليل مخاطر اختراق مسارات الوكلاء وضرورة سجلات التدقيق المقاومة للتلاعب.
 
-[المحطة السابقة: المراقبة والتعامل مع الحوادث](../18-observability-and-incident-handling/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: بناء منتج وكيل ذكي متكامل](../20-end-to-end-agent-product/README.md)
+[المحطة السابقة: المراقبة والتعامل مع الحوادث](../18-observability-and-incident-handling/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: وكلاء البرمجة واستخدام الحاسوب](../19b-coding-and-computer-use-agents/README.md)

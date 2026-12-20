@@ -10,7 +10,7 @@
 | البند | التفاصيل |
 | :--- | :--- |
 | **المتطلب المسبق (قبل البدء)** | `Python + APIs + AI Engineering (Track 01)` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
-| **إجمالي المحطات** | `23` محطة عبر `4` مستويات |
+| **إجمالي المحطات** | `24` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
 | **حالة المسار** | ✅ متاح بالكامل |
 | **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
@@ -24,7 +24,7 @@ flowchart LR
     PRE["قبل البدء: Python + APIs + AI Engineering (Track 01)"] --> L1["المستوى 1: المستوى المبتدئ (6 محطات + مشروع)"]
     L1 --> L2["المستوى 2: المستوى المتوسط (6 محطات + مشروع)"]
     L2 --> L3["المستوى 3: المستوى المتقدم (6 محطات + مشروع)"]
-    L3 --> L4["المستوى 4: المستوى المحترف (5 محطات + مشروع)"]
+    L3 --> L4["المستوى 4: المستوى المحترف (6 محطات + مشروع)"]
     L4 --> NEXT["المسارات التالية"]
 ```
 
@@ -86,9 +86,10 @@ flowchart LR
 | 17 | [الصلاحيات والعزل الأمني (Sandboxing) — **Permissions and sandboxing**](level-4-professional/17-permissions-and-sandboxing/README.md) | Colab Notebook | 150د | [OWASP LLM Top 10 — Excessive Agency](https://genai.owasp.org/llm-top-10/) · [MCP Official Python SDK (GitHub)](https://github.com/modelcontextprotocol/python-sdk) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing/notebook.ipynb) | ✅ Verified Lab (T1) |
 | 18 | [المراقبة والتعامل مع الحوادث — **Observability and incident handling**](level-4-professional/18-observability-and-incident-handling/README.md) | Colab Notebook | 135د | [Google SRE Book — Managing Incidents](https://sre.google/sre-book/managing-incidents/) · [Langfuse — Open-Source Agent Observability Docs](https://langfuse.com/docs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/18-observability-and-incident-handling/notebook.ipynb) | ✅ Verified Lab (T1) |
 | 19 | [الحوكمة وسجلات التدقيق (Audit Trails) — **Governance and audit trails**](level-4-professional/19-governance-and-audit-trails/README.md) | Case Study Worksheet | 105د | [NIST AI Resource Center (AIRC) — AI RMF](https://airc.nist.gov/) · [SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية](https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx) | Worksheet | ✅ Verified Lab (T1) |
-| 20 | [منتج وكيل ذكي متكامل — **End-to-end agent product**](level-4-professional/20-end-to-end-agent-product/README.md) | Colab Notebook | 210د | [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) · [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/notebook.ipynb) | 🔧 قيد الترقية (T3) |
+| 19b | [وكلاء البرمجة وسطر الأوامر واستخدام الحاسوب — **Coding and computer-use agents**](level-4-professional/19b-coding-and-computer-use-agents/README.md) | Colab Notebook | 150د | [Anthropic Engineering — Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices) · [SWE-bench Official Benchmark](https://www.swebench.com/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/19b-coding-and-computer-use-agents/notebook.ipynb) | ✅ Verified Lab (T1) |
+| 20 | [منتج وكيل ذكي متكامل — **End-to-end agent product**](level-4-professional/20-end-to-end-agent-product/README.md) | Colab Notebook | 180د | [Anthropic — Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) · [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/notebook.ipynb) | ✅ Verified Lab (T1) |
 
-> 🏁 **مشروع المستوى المحترف:** [وكيل إنتاجي محكوم مع سجلات تدقيق — **Governed production agent with audit logs**](level-4-professional/project-governed-production-agent-audit-logs/README.md) (`17.5س` · ⚠️ قيد الإصلاح (T4))  
+> 🏁 **مشروع المستوى المحترف:** [وكيل إنتاجي محكوم مع سجلات تدقيق — **Governed production agent with audit logs**](level-4-professional/project-governed-production-agent-audit-logs/README.md) (`18س` · ✅ Verified Lab (T1))  
 > 🎓 **الشهادة المقترحة:** [NVIDIA-Certified Professional: Agentic AI (NCP-AAI)](https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/) (✅ موثّقة)
 
 ---

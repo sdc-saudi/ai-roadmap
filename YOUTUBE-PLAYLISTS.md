@@ -193,10 +193,10 @@
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `02`، `03` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `03` |
 | **IBM Technology** | [Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) | EN | `04`، `08` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `07`، `07b`، `14`، `14b`، `16`، `17`، `18`، `19` |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `07`، `07b`، `14`، `14b`، `16`، `17`، `18`، `19`، `19b` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `09`، `10`، `13`، `18` |
 | **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `08`، `13`، `15` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `07b`، `14`، `14b`، `17`، `19` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `07b`، `14`، `14b`، `17`، `19`، `19b` |
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `15` |
 
 ### المسار `06` — [الرؤية الحاسوبية (`Computer Vision`)](tracks/06-computer-vision/README.md)

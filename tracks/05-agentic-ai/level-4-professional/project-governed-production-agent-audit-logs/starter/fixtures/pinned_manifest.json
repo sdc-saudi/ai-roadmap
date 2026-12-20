@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "4ef729dd695b86038c3b80c8f12ef992f6ac5a9edbb4f40e2fba715a8bd955a7",
+  "pinned_tools": [
+    "execute_refund_disbursement",
+    "lookup_account_summary"
+  ],
+  "server_name": "sdc-governed-ops-mcp"
+}
