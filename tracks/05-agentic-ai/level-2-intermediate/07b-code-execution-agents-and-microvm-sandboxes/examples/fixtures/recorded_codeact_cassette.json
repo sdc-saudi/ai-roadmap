@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "provider": "openai_chat_completions_v1",
+  "description": "Recorded OpenAI Chat Completions CodeAct Python-action turns for Station 07b (smolagents CodeAgent).",
+  "scenarios": {
+    "codeact_invoice_aggregation": {
+      "turns": [
+        {
+          "id": "chatcmpl_s07b_codeact_01",
+          "object": "chat.completion",
+          "model": "gpt-4.1-mini",
+          "choices": [
+            {
+              "index": 0,
+              "finish_reason": "stop",
+              "message": {
+                "role": "assistant",
+                "content": "Thought: Instead of 6 sequential JSON tool turns, I can loop across all three Saudi regions, convert USD invoices to SAR via get_fx_rate_sar, compute aggregate latency statistics, check SLA breach, and return the final structured summary in a single CodeAct turn.\n<code>\nimport statistics\n\nregions = [\"riyadh\", \"jeddah\", \"dammam\"]\nusd_to_sar = get_fx_rate_sar(currency=\"USD\")\ntotal_sar = 0.0\nall_latencies = []\nper_region_sar = {}\n\nfor region in regions:\n    rows = fetch_region_invoices(region=region)\n    region_sum = 0.0\n    for inv in rows:\n        amt = inv[\"amount\"] * usd_to_sar if inv[\"currency\"] == \"USD\" else inv[\"amount\"]\n        region_sum += amt\n        all_latencies.append(inv[\"latency_ms\"])\n    per_region_sar[region] = round(region_sum, 2)\n    total_sar += region_sum\n\navg_latency = round(statistics.mean(all_latencies), 2)\nsla = check_sla_breach(avg_latency_ms=avg_latency, threshold_ms=300.0)\nfinal_answer({\n    \"regions_processed\": len(regions),\n    \"total_sar\": round(total_sar, 2),\n    \"per_region_sar\": per_region_sar,\n    \"avg_latency_ms\": avg_latency,\n    \"sla_breached\": sla[\"breached\"],\n    \"severity\": sla[\"severity\"],\n})\n</code>"
+              }
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 410,
+            "completion_tokens": 215,
+            "total_tokens": 625
+          }
+        }
+      ]
+    },
+    "codeact_two_turn_audit": {
+      "turns": [
+        {
+          "id": "chatcmpl_s07b_audit_01",
+          "object": "chat.completion",
+          "model": "gpt-4.1-mini",
+          "choices": [
+            {
+              "index": 0,
+              "finish_reason": "stop",
+              "message": {
+                "role": "assistant",
+                "content": "Thought: First inspect Riyadh and Jeddah invoices and print their latencies.\n<code>\nimport statistics\nriyadh_rows = fetch_region_invoices(region=\"riyadh\")\njeddah_rows = fetch_region_invoices(region=\"jeddah\")\ncombined_lat = [r[\"latency_ms\"] for r in riyadh_rows + jeddah_rows]\navg_lat = round(statistics.mean(combined_lat), 2)\nprint(f\"Combined avg latency: {avg_lat}ms\")\n</code>"
+              }
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 395,
+            "completion_tokens": 92,
+            "total_tokens": 487
+          }
+        },
+        {
+          "id": "chatcmpl_s07b_audit_02",
+          "object": "chat.completion",
+          "model": "gpt-4.1-mini",
+          "choices": [
+            {
+              "index": 0,
+              "finish_reason": "stop",
+              "message": {
+                "role": "assistant",
+                "content": "Thought: Now evaluate SLA breach for the computed latency and return final_answer.\n<code>\nsla_res = check_sla_breach(avg_latency_ms=avg_lat, threshold_ms=250.0)\nfinal_answer({\n    \"avg_latency_ms\": avg_lat,\n    \"sla_breached\": sla_res[\"breached\"],\n    \"severity\": sla_res[\"severity\"],\n})\n</code>"
+              }
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 520,
+            "completion_tokens": 74,
+            "total_tokens": 594
+          }
+        }
+      ]
+    }
+  }
+}

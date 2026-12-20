@@ -2181,7 +2181,7 @@ tracks:
   prerequisites_label: Python + APIs + AI Engineering (Track 01)
   prerequisite_tracks: [01-ai-engineering]
   prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-  station_count: 21
+  station_count: 22
   status: ready
   summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة
     الإنتاجية.
@@ -2331,19 +2331,23 @@ tracks:
       slug: 06-planning-and-orchestration
       title_en: Planning and orchestration
       title_ar: التخطيط والتنسيق (Planning & Orchestration)
-      skills: [state-graph orchestration, LangGraph patterns, conditional routing, retry edges]
+      skills: [kahn-topological-dag-waves, asyncio-gather-wave-concurrency, langgraph-stategraph-replanning, strict-structured-fallback-planning]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 2
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/project-single-agent-safe-tool]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI Platform — Reasoning & Planning Best Practices
-        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: LangGraph — Overview & Graph API
+        url: https://docs.langchain.com/oss/python/langgraph/graph-api
       - title: Anthropic — Building Effective AI Agents
         url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI API — Structured Outputs Guide
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: OpenAI API — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
     - number: 7
       slug: 07-mcp-concepts-and-servers
       title_en: MCP concepts and servers
@@ -2368,40 +2372,67 @@ tracks:
         url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
       - title: JSON-RPC 2.0 Specification
         url: https://www.jsonrpc.org/specification
+    - number: "07b"
+      slug: 07b-code-execution-agents-and-microvm-sandboxes
+      title_en: Code-execution agents and microVM sandboxes
+      title_ar: وكلاء تنفيذ الشيفرة وصناديق العزل الدقيقة (CodeAct & MicroVM Sandboxes)
+      skills: [smolagents-codeact-vs-json-tool-calling, ast-allowlisting-local-python-executor, isolated-subprocess-rlimit-scrubbed-env, docker-pyodide-firecracker-microvm-isolation]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers]
+      required_libraries: [smolagents, pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: Hugging Face smolagents — Secure Code Execution
+        url: https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution
+      - title: CodeAct Paper — Executable Code Actions Elicit Better LLM Agents (ICML 2024)
+        url: https://arxiv.org/abs/2402.01030
+      - title: Docker Engine Security & Hardening
+        url: https://docs.docker.com/engine/security/
+      - title: E2B — Secure Sandboxes for AI Agents
+        url: https://docs.e2b.dev
     - number: 8
       slug: 08-memory-and-retrieval
       title_en: Memory and retrieval
       title_ar: الذاكرة والاسترجاع للوكلاء
-      skills: [episodic vs semantic memory, scoped retrieval, memory eviction, cross-session isolation]
+      skills: [episodic-semantic-procedural-memory, sqlite-qdrant-tenant-isolated-retrieval, arabic-normalization-recency-decay, conflict-resolution-and-memory-poisoning-defense]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07b-code-execution-agents-and-microvm-sandboxes]
+      required_libraries: [qdrant-client, pydantic, numpy]
       status: ready
       resources:
-      - title: Anthropic — Contextual Retrieval
-        url: https://www.anthropic.com/research/contextual-retrieval
       - title: Qdrant — Vector Search Documentation
         url: https://qdrant.tech/documentation/
+      - title: Qdrant — Multi-Tenancy Isolation
+        url: https://qdrant.tech/documentation/manage-data/multitenancy/
+      - title: Anthropic — Contextual Retrieval
+        url: https://www.anthropic.com/research/contextual-retrieval
     - number: 9
       slug: 09-human-in-the-loop-approvals
       title_en: Human-in-the-loop approvals
       title_ar: الموافقات البشرية داخل الحلقة (HITL)
-      skills: [approval gates, interrupt/resume workflows, risk tiering, action previews]
+      skills: [langgraph-interrupt-command-resume, durable-sqlite-approval-tickets, sha256-toctou-argument-binding, monotonic-ttl-and-single-use-replay-defense]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
+      - title: LangGraph — Human-in-the-Loop Interrupts
+        url: https://docs.langchain.com/oss/python/langgraph/interrupts
+      - title: LangGraph — Checkpointers & Persistence
+        url: https://docs.langchain.com/oss/python/langgraph/persistence
+      - title: Anthropic — Building Effective AI Agents
         url: https://www.anthropic.com/research/building-effective-agents
-      - title: Hugging Face smolagents Documentation
-        url: https://huggingface.co/docs/smolagents/index
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     - number: 10
       slug: 10-agent-test-cases
       title_en: Agent test cases

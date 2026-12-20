@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "provider": "openai_responses_v1",
+  "description": "Recorded OpenAI Responses API structured replanning decisions for Station 06 (LangGraph DAG Orchestrator).",
+  "scenarios": {
+    "incident_replan_backup_metrics": {
+      "turns": [
+        {
+          "id": "resp_s06_replan_01",
+          "object": "response",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_s06_replan_01",
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"action\":\"substitute_and_retry\",\"rationale\":\"تعذر الوصول إلى مخزن السجلات fetch_logs؛ يتم استبداله بعقدة fetch_backup_metrics من قياسات Prometheus البديلة وإعادة ربط العقد التابعة لاستكمال تحليل السبب الجذري.\",\"replacement_nodes\":[{\"task_id\":\"fetch_backup_metrics\",\"description\":\"Collect backup Prometheus latency and 503 error metrics for payments-svc\",\"depends_on\":[]},{\"task_id\":\"correlate_root_cause\",\"description\":\"Correlate backup error metrics with recent deployment timeline\",\"depends_on\":[\"fetch_backup_metrics\",\"fetch_deploy\"]},{\"task_id\":\"check_sla_impact\",\"description\":\"Estimate affected SLA credits from backup metrics\",\"depends_on\":[\"fetch_backup_metrics\"]},{\"task_id\":\"draft_report\",\"description\":\"Write bilingual Arabic/English RCA summary after backup recovery\",\"depends_on\":[\"correlate_root_cause\",\"check_sla_impact\"]}]}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "incident_replan_cyclic_invalid": {
+      "turns": [
+        {
+          "id": "resp_s06_replan_cycle_01",
+          "object": "response",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_s06_replan_cycle_01",
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"action\":\"substitute_and_retry\",\"rationale\":\"Invalid cyclic fallback plan proposed by model for Kahn cycle rejection test.\",\"replacement_nodes\":[{\"task_id\":\"correlate_root_cause\",\"description\":\"Cyclic node A\",\"depends_on\":[\"draft_report\"]},{\"task_id\":\"draft_report\",\"description\":\"Cyclic node B\",\"depends_on\":[\"correlate_root_cause\"]}]}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "incident_replan_exhausted": {
+      "turns": [
+        {
+          "id": "resp_s06_replan_exhaust_01",
+          "object": "response",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "id": "msg_s06_replan_exhaust_01",
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"action\":\"substitute_and_retry\",\"rationale\":\"Fallback attempt 1 via secondary log mirror.\",\"replacement_nodes\":[{\"task_id\":\"fetch_secondary_logs\",\"description\":\"Query secondary log mirror (also unreachable in test)\",\"depends_on\":[]},{\"task_id\":\"correlate_root_cause\",\"description\":\"Correlate secondary logs with deploy\",\"depends_on\":[\"fetch_secondary_logs\",\"fetch_deploy\"]},{\"task_id\":\"check_sla_impact\",\"description\":\"Estimate SLA impact from secondary logs\",\"depends_on\":[\"fetch_secondary_logs\"]},{\"task_id\":\"draft_report\",\"description\":\"Draft incident report\",\"depends_on\":[\"correlate_root_cause\",\"check_sla_impact\"]}]}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

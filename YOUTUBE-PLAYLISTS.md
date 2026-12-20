@@ -188,15 +188,15 @@
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
 | **Ansh Lamba** | [LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) | EN | `01`، `01b`، `04`، `05`، `06`، `09`، `11`، `12`، `16` |
-| **freeCodeCamp.org** | [RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) | EN | `01`، `01b`، `05`، `06`، `07`، `08`، `10`، `20` |
+| **freeCodeCamp.org** | [RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) | EN | `01`، `01b`، `05`، `06`، `07`، `10`، `20` |
 | **freeCodeCamp.org** | [Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) | EN | `02`، `07`، `11`، `12`، `20` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `02`، `03` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `03` |
 | **IBM Technology** | [Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) | EN | `04`، `08` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `07`، `14`، `16`، `17`، `18`، `19` |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `07`، `07b`، `14`، `16`، `17`، `18`، `19` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `09`، `10`، `13`، `18` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `13`، `15` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `14`، `17`، `19` |
+| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `08`، `13`، `15` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `07b`، `14`، `17`، `19` |
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `15` |
 
 ### المسار `06` — [الرؤية الحاسوبية (`Computer Vision`)](tracks/06-computer-vision/README.md)

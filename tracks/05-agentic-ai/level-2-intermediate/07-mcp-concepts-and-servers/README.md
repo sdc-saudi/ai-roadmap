@@ -1,4 +1,4 @@
-[المحطة السابقة: التخطيط والتنسيق](../06-planning-and-orchestration/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: الذاكرة والاسترجاع](../08-memory-and-retrieval/README.md)
+[المحطة السابقة: التخطيط والتنسيق](../06-planning-and-orchestration/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: وكلاء تنفيذ الشيفرة وصناديق العزل الدقيقة](../07b-code-execution-agents-and-microvm-sandboxes/README.md)
 
 # بروتوكول سياق النموذج (MCP): بناء الخوادم الآمنة عبر FastMCP والنقل القياسي
 
@@ -128,4 +128,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_mcp_checkpoint.py
 - [freeCodeCamp.org — Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) *(EN — `72.7` دقيقة — تطبيق عملي كامل لبناء خوادم وعملاء MCP بلغة Python)*.
 - [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN — `130.3` دقيقة — مرجع معمّق في أمن MCP: Tool Poisoning وRug-Pull وOAuth 2.1؛ اختياري للتعمق بعد إتمام المحطة)*.
 
-[المحطة السابقة: التخطيط والتنسيق](../06-planning-and-orchestration/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: الذاكرة والاسترجاع](../08-memory-and-retrieval/README.md)
+[المحطة السابقة: التخطيط والتنسيق](../06-planning-and-orchestration/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: وكلاء تنفيذ الشيفرة وصناديق العزل الدقيقة](../07b-code-execution-agents-and-microvm-sandboxes/README.md)
