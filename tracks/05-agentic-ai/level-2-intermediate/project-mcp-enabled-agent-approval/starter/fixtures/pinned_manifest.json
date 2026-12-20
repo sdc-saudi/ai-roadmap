@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "description": "Pinned SHA-256 MCP tool manifests generated from live FastMCP stdio tools/list handshake.",
+  "servers": {
+    "sdc-capstone-ops-mcp": {
+      "manifest_sha256": "16e1e312f22f8d5041eecf7805db1c648c5dcee515ed1a2ca1603f33b5ad0d02",
+      "tools": [
+        "drain_service_traffic",
+        "get_service_status",
+        "list_active_incidents",
+        "restart_service"
+      ]
+    }
+  }
+}

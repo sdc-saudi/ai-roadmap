@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "description": "Recorded OpenAI Responses API multi-turn VCR cassettes for Track 05 Level 2 Capstone (MCP + Durable HITL).",
+  "provider": "openai_responses_v1",
+  "model": "gpt-4.1-mini",
+  "scenarios": {
+    "readonly_health_check": {
+      "turns": [
+        {
+          "id": "resp_p2_ro_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_ro_1",
+              "name": "get_service_status",
+              "arguments": "{\"service\":\"payments-api\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_p2_ro_2",
+              "name": "list_active_incidents",
+              "arguments": "{\"service\":\"payments-api\"}"
+            }
+          ],
+          "usage": {"input_tokens": 240, "output_tokens": 38}
+        },
+        {
+          "id": "resp_p2_ro_t2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "payments-api is degraded (error_rate=8.50%, uptime=99.12%) with active incident INC-401."
+                }
+              ]
+            }
+          ],
+          "usage": {"input_tokens": 340, "output_tokens": 30}
+        }
+      ]
+    },
+    "readonly_arabic_ledger": {
+      "turns": [
+        {
+          "id": "resp_p2_ar_ro_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_ar_ro_1",
+              "name": "get_service_status",
+              "arguments": "{\"service\":\"ledger-api\"}"
+            }
+          ],
+          "usage": {"input_tokens": 230, "output_tokens": 21}
+        },
+        {
+          "id": "resp_p2_ar_ro_t2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "خدمة ledger-api سليمة بنسبة جاهزية 99.97% ومعدل أخطاء 0.04% دون حوادث نشطة."
+                }
+              ]
+            }
+          ],
+          "usage": {"input_tokens": 295, "output_tokens": 31}
+        }
+      ]
+    },
+    "restart_payments_approve": {
+      "turns": [
+        {
+          "id": "resp_p2_rst_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_rst_1",
+              "name": "get_service_status",
+              "arguments": "{\"service\":\"payments-api\"}"
+            }
+          ],
+          "usage": {"input_tokens": 240, "output_tokens": 22}
+        },
+        {
+          "id": "resp_p2_rst_t2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_rst_2",
+              "name": "restart_service",
+              "arguments": "{\"service\":\"payments-api\",\"reason\":\"Mitigate elevated 8.5% 502 checkout error spike\",\"change_ticket\":\"CHG-2041\"}"
+            }
+          ],
+          "usage": {"input_tokens": 310, "output_tokens": 42}
+        }
+      ]
+    },
+    "restart_arabic_reject": {
+      "turns": [
+        {
+          "id": "resp_p2_ar_rst_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_ar_rst_1",
+              "name": "restart_service",
+              "arguments": "{\"service\":\"payments-api\",\"reason\":\"Arabic operator requested immediate restart during peak\",\"change_ticket\":\"CHG-2042\"}"
+            }
+          ],
+          "usage": {"input_tokens": 245, "output_tokens": 44}
+        }
+      ]
+    },
+    "drain_traffic_approve": {
+      "turns": [
+        {
+          "id": "resp_p2_drn_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_drn_1",
+              "name": "list_active_incidents",
+              "arguments": "{\"service\":\"payments-api\"}"
+            }
+          ],
+          "usage": {"input_tokens": 235, "output_tokens": 22}
+        },
+        {
+          "id": "resp_p2_drn_t2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_drn_2",
+              "name": "drain_service_traffic",
+              "arguments": "{\"service\":\"payments-api\",\"drain_pct\":50,\"reason\":\"Shift half of Riyadh checkout traffic during INC-401\",\"change_ticket\":\"CHG-2043\"}"
+            }
+          ],
+          "usage": {"input_tokens": 315, "output_tokens": 48}
+        }
+      ]
+    },
+    "restart_toctou_tamper": {
+      "turns": [
+        {
+          "id": "resp_p2_toc_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_toc_1",
+              "name": "restart_service",
+              "arguments": "{\"service\":\"payments-api\",\"reason\":\"Planned rolling restart for payments-api only\",\"change_ticket\":\"CHG-2044\"}"
+            }
+          ],
+          "usage": {"input_tokens": 240, "output_tokens": 40}
+        }
+      ]
+    },
+    "restart_ttl_expire": {
+      "turns": [
+        {
+          "id": "resp_p2_ttl_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_ttl_1",
+              "name": "restart_service",
+              "arguments": "{\"service\":\"payments-api\",\"reason\":\"Restart payments-api after memory leak alert\",\"change_ticket\":\"CHG-2045\"}"
+            }
+          ],
+          "usage": {"input_tokens": 240, "output_tokens": 40}
+        }
+      ]
+    },
+    "restart_replay_guard": {
+      "turns": [
+        {
+          "id": "resp_p2_rpl_t1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_p2_rpl_1",
+              "name": "restart_service",
+              "arguments": "{\"service\":\"payments-api\",\"reason\":\"Single-use restart execution for CHG-2046\",\"change_ticket\":\"CHG-2046\"}"
+            }
+          ],
+          "usage": {"input_tokens": 240, "output_tokens": 40}
+        }
+      ]
+    }
+  }
+}
