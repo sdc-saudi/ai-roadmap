@@ -2624,30 +2624,30 @@ tracks:
       slug: 16-reliable-production-orchestration
       title_en: Reliable production orchestration
       title_ar: التنسيق الإنتاجي الموثوق
-      skills: [durable execution, circuit breakers, queue-backed workers, graceful degradation]
+      skills: [durable execution, circuit breakers, bulkhead isolation, idempotency keys, full-jitter retries]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/project-multi-agent-workflow-tracing-tests]
-      required_libraries: []
+      required_libraries: [httpx, respx, pydantic, tenacity]
       status: ready
       resources:
       - title: Martin Fowler — CircuitBreaker Pattern
         url: https://martinfowler.com/bliki/CircuitBreaker.html
-      - title: Hugging Face AI Agents Course
-        url: https://huggingface.co/learn/agents-course/unit0/introduction
+      - title: AWS Builders' Library — Timeouts, Retries and Backoff with Jitter
+        url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
     - number: 17
       slug: 17-permissions-and-sandboxing
       title_en: Permissions and sandboxing
       title_ar: الصلاحيات والعزل الأمني (Sandboxing)
-      skills: [container sandboxing, filesystem & network isolation, capability tokens, egress controls]
+      skills: [rbac authorization, ssrf ip-pinning, canonical path confinement, isolated subprocess sandboxing, container & microvm isolation]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-4-professional/16-reliable-production-orchestration]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: OWASP LLM Top 10 — Excessive Agency
@@ -2658,13 +2658,13 @@ tracks:
       slug: 18-observability-and-incident-handling
       title_en: Observability and incident handling
       title_ar: المراقبة والتعامل مع الحوادث
-      skills: [agent telemetry, anomaly alerts, kill switches, incident postmortems]
+      skills: [opentelemetry genai spans, oscillation & cost anomaly detection, persistent sqlite kill-switch, sev1 sev2 incident runbooks]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
       - title: Google SRE Book — Managing Incidents
@@ -2675,13 +2675,13 @@ tracks:
       slug: 19-governance-and-audit-trails
       title_en: Governance and audit trails
       title_ar: الحوكمة وسجلات التدقيق (Audit Trails)
-      skills: [immutable audit logs, compliance sign-off, PDPL accountability, risk controls]
+      skills: [hmac-sha256 audit ledger, key rotation, pdpl eu-ai-act nist-rmf compliance, attribution chains]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-4-professional/18-observability-and-incident-handling]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: NIST AI Resource Center (AIRC) — AI RMF
