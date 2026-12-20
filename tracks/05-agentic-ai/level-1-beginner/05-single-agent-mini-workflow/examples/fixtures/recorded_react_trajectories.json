@@ -1,0 +1,295 @@
+{
+  "cassette_version": "1.0",
+  "provider": "openai_responses_api",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model": "gpt-4.1-mini",
+  "scenarios": {
+    "happy_multistep_refund": {
+      "goal": "Check order ORD-778 and verify استرداد / refund eligibility for a standard portal customer.",
+      "turns": [
+        {
+          "id": "resp_t05s05_happy_1",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: inspect ORD-778 first to obtain order amount and shipment status."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_happy_01",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-778\", \"include_audit\": true}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_happy_2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: ORD-778 is delayed (320 SAR). Verify standard portal refund policy and compute quote."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_happy_02",
+              "name": "lookup_refund_policy",
+              "arguments": "{\"tier\": \"standard\", \"channel\": \"portal\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_happy_03",
+              "name": "calculate_refund_quote",
+              "arguments": "{\"order_id\": \"ORD-778\", \"amount_sar\": 320, \"tier\": \"standard\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_happy_3",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"الطلب ORD-778 متأخر في الرياض-Hub-2 بقيمة 320 ريال وهو مؤهل للاسترداد التلقائي خلال 24 ساعة عبر البوابة وفق السياسة POL-REF-STD.\", \"verdict\": \"AUTO_APPROVED\", \"policy_refs\": [\"POL-REF-STD\"], \"order_id\": \"ORD-778\", \"refund_sar\": 320}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "error_recovery_self_correct": {
+      "goal": "Compute refund quote for ORD-778 after handling initial tool argument and lookup errors.",
+      "turns": [
+        {
+          "id": "resp_t05s05_recover_1",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: attempt lookup and quote calculation (contains erroneous order_id and bool amount)."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_rec_01",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-999\", \"include_audit\": false}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_rec_02",
+              "name": "calculate_refund_quote",
+              "arguments": "{\"order_id\": \"ORD-778\", \"amount_sar\": true, \"tier\": \"standard\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_recover_2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: tools returned ORDER_NOT_FOUND and VALIDATION_ERROR; retry with verified ORD-778 and integer 320 SAR."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_rec_03",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-778\", \"include_audit\": false}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_rec_04",
+              "name": "calculate_refund_quote",
+              "arguments": "{\"order_id\": \"ORD-778\", \"amount_sar\": 320, \"tier\": \"standard\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_recover_3",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تم التصحيح الذاتي بنجاح: الطلب ORD-778 مؤهل لاسترداد تلقائي بقيمة 320 ريال سعودي وفق السياسة POL-REF-STD.\", \"verdict\": \"AUTO_APPROVED\", \"policy_refs\": [\"POL-REF-STD\"], \"order_id\": \"ORD-778\", \"refund_sar\": 320}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "cycle_detected_loop": {
+      "goal": "Investigate ORD-778 repeatedly without changing arguments (triggers cycle detector).",
+      "turns": [
+        {
+          "id": "resp_t05s05_cycle_1",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: inspect ORD-778 status."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_cyc_01",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-778\", \"include_audit\": false}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_cycle_2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: inspect ORD-778 again with identical canonical arguments."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_cyc_02",
+              "name": "get_order_status",
+              "arguments": "{\"include_audit\": false, \"order_id\": \"ORD-778\"}"
+            }
+          ]
+        }
+      ]
+    },
+    "max_steps_exhausted": {
+      "goal": "Run an unbounded sequence of distinct read tools to test the max_steps circuit breaker.",
+      "turns": [
+        {
+          "id": "resp_t05s05_steps_1",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_step_01",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-778\", \"include_audit\": false}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_steps_2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_step_02",
+              "name": "lookup_refund_policy",
+              "arguments": "{\"tier\": \"enterprise\", \"channel\": \"api\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_steps_3",
+          "status": "completed",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_step_03",
+              "name": "check_sla_target",
+              "arguments": "{\"service_id\": \"billing-api\", \"window_days\": 30}"
+            }
+          ]
+        }
+      ]
+    },
+    "sla_and_refund_bilingual": {
+      "goal": "تحقق من اتفاقية SLA لخدمة billing-api وحالة الطلب ORD-990 لعميل المؤسسات.",
+      "turns": [
+        {
+          "id": "resp_t05s05_bilingual_1",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "Plan: check billing-api SLA target and inspect ORD-990 status."
+                }
+              ]
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_bi_01",
+              "name": "check_sla_target",
+              "arguments": "{\"service_id\": \"billing-api\", \"window_days\": 30}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_bi_02",
+              "name": "get_order_status",
+              "arguments": "{\"order_id\": \"ORD-990\", \"include_audit\": false}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t05s05_bilingual_2",
+          "status": "completed",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"خدمة billing-api تلتزم بتوافر 99.95% واستجابة 15 دقيقة للحوادث الحرجة (POL-SLA-ENT)، والطلب ORD-990 مُسلّم بالفعل عبر Jeddah-Hub-1 بقيمة 140 ريالاً.\", \"verdict\": \"INFO_ONLY\", \"policy_refs\": [\"POL-SLA-ENT\"], \"order_id\": \"ORD-990\", \"refund_sar\": null}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

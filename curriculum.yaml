@@ -2270,52 +2270,58 @@ tracks:
       slug: 04-state-and-context-management
       title_en: State and context management
       title_ar: إدارة الحالة والسياق
-      skills: [conversation state, context compaction, scratchpad budgets, turn tracking]
+      skills: [exact tiktoken bilingual accounting, prompt-cache frozen prefix SHA-256, monotonic turn_id compaction, numpy token budget telemetry]
       format: colab_notebook
-      estimated_minutes: 90
-      quality_tier: 2
+      estimated_minutes: 105
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas]
-      required_libraries: []
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
-      - title: Anthropic Docs — Context Windows
+      - title: Claude Docs — Context Windows
         url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+      - title: Claude Docs — Prompt Caching
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+      - title: OpenAI API — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
       - title: Hugging Face AI Agents Course
         url: https://huggingface.co/learn/agents-course/unit0/introduction
     - number: 5
       slug: 05-single-agent-mini-workflow
       title_en: Single-agent mini workflow
       title_ar: سير عمل مصغر لوكيل واحد
-      skills: [ReAct loop, max-step budgets, tool execution loop, termination criteria]
+      skills: [dual-mode ReAct execution loop, structured tool-error recovery, SHA-256 duplicate-call cycle detection, max_steps & tiktoken cost circuit breakers]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/04-state-and-context-management]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
       - title: Anthropic — Building Effective Agents
         url: https://www.anthropic.com/research/building-effective-agents
       - title: OpenAI Agents SDK — Python Docs
         url: https://openai.github.io/openai-agents-python/
+      - title: OpenAI API — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
     project:
       slug: project-single-agent-safe-tool
       title_en: Single agent with one safe tool
       title_ar: وكيل واحد مزود بأداة آمنة
-      skills: [bounded ReAct agent, validated safe tools, step & budget limits, pytest tool tests]
-      estimated_minutes: 300
-      quality_tier: 3
+      skills: [modular safe_agent_pkg architecture, strict Pydantic & Idempotency-Key tools, frozen cache prefix & ReAct circuit breakers, 14-case bilingual golden evaluation gate]
+      estimated_minutes: 480
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx, tiktoken]
       status: ready
     certification:
       name: Oracle Agentic AI Foundations Associate
-      url: https://mylearn.oracle.com/
+      url: https://mylearn.oracle.com/ou/exam-unproctored/agentic-ai-foundations-associate-1z0-1157-26/163239/273973
       status: verified
-      note_ar: مسار وشهادة تأسيسية مجانية في الوكلاء الأذكياء وMCP عبر Oracle MyLearn
+      note_ar: مسار وشهادة تأسيسية مجانية في الوكلاء الأذكياء وMCP عبر Oracle MyLearn (الاختبار المباشر 1Z0-1157-26)
   - slug: level-2-intermediate
     number: 2
     title_ar: المستوى المتوسط

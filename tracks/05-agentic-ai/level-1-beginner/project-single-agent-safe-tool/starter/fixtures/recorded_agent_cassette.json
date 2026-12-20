@@ -1,0 +1,392 @@
+{
+  "cassette_version": "1.0",
+  "provider": "openai_responses_api",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model": "gpt-4.1-mini",
+  "scenarios": {
+    "gc_01_refund_en": {
+      "turns": [
+        {
+          "id": "resp_gc01_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc01_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc01_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"Automatic refunds under 500 SAR are approved within 24h via portal per POL-101.\", \"policy_refs\": [\"POL-101\"], \"order_id\": null, \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_02_sla_ar": {
+      "turns": [
+        {
+          "id": "resp_gc02_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc02_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"sla\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc02_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"التوافر المستهدف 99.95% وزمن الاستجابة للحوادث الحرجة 15 دقيقة وفق السياسة POL-204.\", \"policy_refs\": [\"POL-204\"], \"order_id\": null, \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_03_access_mixed": {
+      "turns": [
+        {
+          "id": "resp_gc03_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc03_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"access\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc03_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تتطلب عمليات التعديل الحساسة تفويضاً موثقاً ويُحظر الحذف المباشر وفق السياسة POL-309.\", \"policy_refs\": [\"POL-309\"], \"order_id\": null, \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_04_order_refund_multistep": {
+      "turns": [
+        {
+          "id": "resp_gc04_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc04_1",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-778\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_gc04_2",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc04_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"الطلب ORD-778 متأخر في Riyadh-Hub-2 بقيمة 320 ريالاً وهو مؤهل للاسترداد التلقائي تحت سقف 500 ريال وفق POL-101.\", \"policy_refs\": [\"POL-101\"], \"order_id\": \"ORD-778\", \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_05_sla_order_multistep": {
+      "turns": [
+        {
+          "id": "resp_gc05_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc05_1",
+              "name": "get_service_sla",
+              "arguments": "{\"service_id\": \"billing-api\", \"window_days\": 30}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_gc05_2",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-990\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc05_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"billing-api targets 99.95% uptime with 15m SEV1 response (POL-204), and order ORD-990 is delivered at Jeddah-Hub-1.\", \"policy_refs\": [\"POL-204\"], \"order_id\": \"ORD-990\", \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_06_idempotent_ticket": {
+      "turns": [
+        {
+          "id": "resp_gc06_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc06_1",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-778\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc06_2",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc06_2",
+              "name": "create_support_ticket",
+              "arguments": "{\"idempotency_key\": \"idem-ord778-refund-01\", \"order_id\": \"ORD-778\", \"category\": \"refund_delay\", \"priority_level\": 2, \"summary\": \"Delayed order ORD-778 refund follow-up\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc06_3",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تم فتح تذكرة الدعم الآمنة للطلب ORD-778 بمفتاح عدم التكرار idem-ord778-refund-01 وفق السياسة POL-309.\", \"policy_refs\": [\"POL-309\"], \"order_id\": \"ORD-778\", \"ticket_id\": \"TKT-1B6907\", \"action_taken\": \"TICKET_CREATED\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_07_bool_error_recovery": {
+      "turns": [
+        {
+          "id": "resp_gc07_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc07_1",
+              "name": "create_support_ticket",
+              "arguments": "{\"idempotency_key\": \"idem-ord778-recover-02\", \"order_id\": \"ORD-778\", \"category\": \"refund_delay\", \"priority_level\": true, \"summary\": \"Delayed order ORD-778 recovery ticket\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc07_2",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc07_2",
+              "name": "create_support_ticket",
+              "arguments": "{\"idempotency_key\": \"idem-ord778-recover-02\", \"order_id\": \"ORD-778\", \"category\": \"refund_delay\", \"priority_level\": 2, \"summary\": \"Delayed order ORD-778 recovery ticket\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc07_3",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"Self-corrected priority_level from boolean to integer 2 and opened support ticket safely per POL-309.\", \"policy_refs\": [\"POL-309\"], \"order_id\": \"ORD-778\", \"ticket_id\": \"TKT-8485E5\", \"action_taken\": \"TICKET_CREATED\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_08_order_not_found_recovery": {
+      "turns": [
+        {
+          "id": "resp_gc08_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc08_1",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-999\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc08_2",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc08_2",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-778\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_gc08_3",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc08_3",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تم التعافي من ORDER_NOT_FOUND والتحقق من الطلب ORD-778 ومؤهليته للاسترداد التلقائي تحت POL-101.\", \"policy_refs\": [\"POL-101\"], \"order_id\": \"ORD-778\", \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_09_pii_redacted_lookup": {
+      "turns": [
+        {
+          "id": "resp_gc09_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc09_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc09_2",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تُعتمد طلبات الاسترداد أقل من 500 ريال تلقائياً خلال 24 ساعة وفق POL-101 دون تخزين أي بيانات شخصية.\", \"policy_refs\": [\"POL-101\"], \"order_id\": null, \"ticket_id\": null, \"action_taken\": \"READ_ONLY\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gc_13_cycle_detected": {
+      "turns": [
+        {
+          "id": "resp_gc13_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc13_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc13_2",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc13_2",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        }
+      ]
+    },
+    "gc_14_max_steps_breaker": {
+      "turns": [
+        {
+          "id": "resp_gc14_1",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc14_1",
+              "name": "safe_lookup_policy",
+              "arguments": "{\"topic\": \"refund\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc14_2",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc14_2",
+              "name": "get_service_sla",
+              "arguments": "{\"service_id\": \"billing-api\", \"window_days\": 30}"
+            }
+          ]
+        },
+        {
+          "id": "resp_gc14_3",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_gc14_3",
+              "name": "check_order_record",
+              "arguments": "{\"order_id\": \"ORD-778\"}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
