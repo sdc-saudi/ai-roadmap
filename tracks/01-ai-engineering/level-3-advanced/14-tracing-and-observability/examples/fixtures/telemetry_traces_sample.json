@@ -1,0 +1,26 @@
+{
+  "schema_version": "otel_genai_jsonl_v1",
+  "description": "Calibrated production-like RAG trace latency sample (ms) for deterministic p50/p95/p99 and bottleneck attribution without time.sleep.",
+  "traces": [
+    {"trace_id": "a1000000000000000000000000000001", "spans": {"rag.retrieve": 38.2, "rag.rerank": 24.5, "gen_ai.chat": 285.0, "rag.verify": 11.4}},
+    {"trace_id": "a1000000000000000000000000000002", "spans": {"rag.retrieve": 41.0, "rag.rerank": 26.1, "gen_ai.chat": 310.5, "rag.verify": 12.0}},
+    {"trace_id": "a1000000000000000000000000000003", "spans": {"rag.retrieve": 35.8, "rag.rerank": 22.9, "gen_ai.chat": 295.2, "rag.verify": 10.6}},
+    {"trace_id": "a1000000000000000000000000000004", "spans": {"rag.retrieve": 44.5, "rag.rerank": 28.0, "gen_ai.chat": 340.1, "rag.verify": 13.2}},
+    {"trace_id": "a1000000000000000000000000000005", "spans": {"rag.retrieve": 39.1, "rag.rerank": 25.4, "gen_ai.chat": 302.8, "rag.verify": 11.9}},
+    {"trace_id": "a1000000000000000000000000000006", "spans": {"rag.retrieve": 47.3, "rag.rerank": 29.7, "gen_ai.chat": 365.4, "rag.verify": 14.1}},
+    {"trace_id": "a1000000000000000000000000000007", "spans": {"rag.retrieve": 36.4, "rag.rerank": 23.8, "gen_ai.chat": 290.6, "rag.verify": 10.8}},
+    {"trace_id": "a1000000000000000000000000000008", "spans": {"rag.retrieve": 42.9, "rag.rerank": 27.2, "gen_ai.chat": 328.9, "rag.verify": 12.5}},
+    {"trace_id": "a1000000000000000000000000000009", "spans": {"rag.retrieve": 51.2, "rag.rerank": 31.4, "gen_ai.chat": 412.0, "rag.verify": 15.0}},
+    {"trace_id": "a1000000000000000000000000000010", "spans": {"rag.retrieve": 40.0, "rag.rerank": 25.0, "gen_ai.chat": 308.4, "rag.verify": 11.7}},
+    {"trace_id": "a1000000000000000000000000000011", "spans": {"rag.retrieve": 43.1, "rag.rerank": 26.8, "gen_ai.chat": 334.0, "rag.verify": 12.8}},
+    {"trace_id": "a1000000000000000000000000000012", "spans": {"rag.retrieve": 37.6, "rag.rerank": 24.1, "gen_ai.chat": 298.7, "rag.verify": 11.1}},
+    {"trace_id": "a1000000000000000000000000000013", "spans": {"rag.retrieve": 49.0, "rag.rerank": 30.2, "gen_ai.chat": 389.5, "rag.verify": 14.5}},
+    {"trace_id": "a1000000000000000000000000000014", "spans": {"rag.retrieve": 41.8, "rag.rerank": 26.5, "gen_ai.chat": 318.2, "rag.verify": 12.3}},
+    {"trace_id": "a1000000000000000000000000000015", "spans": {"rag.retrieve": 38.9, "rag.rerank": 24.9, "gen_ai.chat": 305.1, "rag.verify": 11.6}},
+    {"trace_id": "a1000000000000000000000000000016", "spans": {"rag.retrieve": 45.6, "rag.rerank": 28.4, "gen_ai.chat": 352.0, "rag.verify": 13.7}},
+    {"trace_id": "a1000000000000000000000000000017", "spans": {"rag.retrieve": 39.7, "rag.rerank": 25.3, "gen_ai.chat": 311.6, "rag.verify": 12.1}},
+    {"trace_id": "a1000000000000000000000000000018", "spans": {"rag.retrieve": 56.4, "rag.rerank": 34.0, "gen_ai.chat": 485.0, "rag.verify": 16.2}},
+    {"trace_id": "a1000000000000000000000000000019", "spans": {"rag.retrieve": 68.0, "rag.rerank": 41.5, "gen_ai.chat": 980.0, "rag.verify": 18.4}},
+    {"trace_id": "a1000000000000000000000000000020", "spans": {"rag.retrieve": 84.5, "rag.rerank": 52.0, "gen_ai.chat": 1640.0, "rag.verify": 22.0}}
+  ]
+}

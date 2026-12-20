@@ -663,46 +663,58 @@ tracks:
       slug: 13-prompt-injection-and-access-control
       title_en: Prompt injection and access control
       title_ar: حقن الأوامر والتحكم بالوصول
-      skills: [prompt injection defense, RBAC pre-filtering, context spotlighting, red-teaming]
+      skills: [Qdrant DB-level RBAC/ACL pre-filtering, post-filter starvation proof, nonce-bound spotlighting & indirect quarantine, output DLP & least-privilege tool guards]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching]
-      required_libraries: []
+      required_libraries: [qdrant-client, pydantic, numpy, httpx, respx]
       status: ready
       resources:
-      - title: OWASP Top 10 for LLM Applications — LLM01 Prompt Injection
-        url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-      - title: OWASP Top 10 for LLM Applications
+      - title: OWASP Top 10 for Large Language Model Applications
         url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: OWASP Top 10 LLM Applications (GitHub Specification)
+        url: https://github.com/OWASP/www-project-top-10-for-large-language-model-applications
+      - title: "Hines et al. — Defending Against Indirect Prompt Injection With Spotlighting (arXiv:2403.14720)"
+        url: https://arxiv.org/abs/2403.14720
+      - title: "Wallace et al. — The Instruction Hierarchy (arXiv:2404.13208)"
+        url: https://arxiv.org/abs/2404.13208
+      - title: Microsoft Learn — Prompt Shields & Jailbreak Detection
+        url: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection
     - number: 14
       slug: 14-tracing-and-observability
       title_en: Tracing and observability
       title_ar: التتبع والمراقبة اللحظية للأنظمة
-      skills: [OpenTelemetry GenAI, distributed tracing, span trees, cost & latency telemetry]
+      skills: [OpenTelemetry SDK TracerProvider & nested span trees, GenAI Semantic Conventions, pre-export PII & secret redacting SpanProcessor, numpy p50/p95/p99 bottleneck analysis]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy, httpx, respx]
       status: ready
       resources:
       - title: OpenTelemetry — Traces & Spans Concepts
         url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: OpenTelemetry — GenAI Span Attributes Specification
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-spans/
+      - title: OpenTelemetry Python — Instrumentation & SDK Guide
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
       - title: Langfuse — Open-Source LLM Observability Docs
         url: https://langfuse.com/docs
     project:
       slug: project-multimodal-rag-eval-suite
       title_en: Multimodal RAG service with eval suite
       title_ar: خدمة RAG متعددة الوسائط مع حزمة تقييم
-      skills: [multimodal RAG, reranking, OTel tracing, security & eval suite]
-      estimated_minutes: 1020
-      quality_tier: 3
+      skills: [PyMuPDF & Pillow multimodal ingestion, hybrid Qdrant ACL + BM25 + reranking, tenant-scoped >= 0.92 semantic cache, OpenTelemetry GenAI & red-team eval suite]
+      estimated_minutes: 960
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, qdrant-client, rank-bm25, pillow, pymupdf, opentelemetry-sdk, httpx, respx, numpy]
       status: ready
     certification:
       name: Azure AI Apps and Agents Developer (AI-103)
