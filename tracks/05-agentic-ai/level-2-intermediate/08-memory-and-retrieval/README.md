@@ -1,110 +1,131 @@
-[⬅️ المحطة السابقة](../07-mcp-concepts-and-servers/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-human-in-the-loop-approvals/README.md)
+[المحطة السابقة: وكلاء تنفيذ الشيفرة وعزل MicroVM](../07b-code-execution-agents-and-microvm-sandboxes/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: الموافقات البشرية داخل الحلقة](../09-human-in-the-loop-approvals/README.md)
 
----
-
-# المحطة 08 — `Memory and retrieval` | الذاكرة والاسترجاع للوكلاء
+# المحطة 08 — الذاكرة طويلة المدى والاسترجاع الهجين (`Agent Memory & Retrieval`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | الوكلاء الأذكياء (`Agentic AI`) |
-| **المستوى** | المستوى المتوسط (`Intermediate`) |
-| **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 07 — مفاهيم وخوادم بروتوكول MCP](../07-mcp-concepts-and-servers/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/agent_memory_store.py`](examples/agent_memory_store.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | الوكلاء الأذكياء (`05-agentic-ai`) — المستوى المتوسط (`Intermediate`) |
+| **الوقت الواقعي** | **120 دقيقة** (`30 د` معمارية الذاكرة وحماية التسميم + `40 د` بناء وتجربة SQLite وQdrant في Colab + `20 د` اختبار الدمج والتلاشي والعربية + `30 د` واجب وبوابة `pytest`) |
+| **المتطلبات السابقة** | [وكلاء تنفيذ الشيفرة وعزل MicroVM (`07b`)](../07b-code-execution-agents-and-microvm-sandboxes/README.md) · [إدارة الحالة والسياق (`04`)](../../level-1-beginner/04-state-and-context-management/README.md) |
+| **الحزم الفعلية** | `qdrant-client>=1.12`، `pydantic>=2.9`، `numpy>=2.0`، `sqlite3` القياسية، `pytest>=8.0` |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/agent_memory_store.py`](examples/agent_memory_store.py) · [`assignment.md`](assignment.md) · [`tests/test_memory_checkpoint.py`](tests/test_memory_checkpoint.py) |
+
+## المشكلة الهندسية والقرار المعماري
+
+تخزين ذاكرة الوكيل في قائمة مؤقتة داخل الذاكرة العشوائية (`RAM`) ينهار فور إعادة تشغيل الخدمة، كما أن حشر كل التفاعلات السابقة في فهرس متجهات واحد بلا تصنيف أو فحص مسبق يولّد أربعة أعطال إنتاجية متكررة:
+
+1. **اختلاط أنواع الذاكرة وفقدان الحقيقة المعتمدة:** دمج سجل حادثة عابرة (`Episodic`) مع تفضيل عميل مستقر (`Semantic`) وإجراء تشغيلي معتمد (`Procedural`) يجعل الوكيل يستعيد حقائق قديمة متناقضة مع التحديثات الجديدة ما لم توجد آلية **دمج وحل تعارضات (`Consolidation & Supersession`)** تحفظ سلسلة النسب (`Lineage`) وتعيد الحقيقة النشطة فقط.
+2. **تسرب البيانات بين المستأجرين (`Cross-Tenant Leakage`):** تنفيذ البحث المتجهي العام ثم تصفية `tenant_id` بعد استرجاع `Top-K` يفتح ثغرة تسرب فادحة ويفسد نتائج البحث عندما تطغى سجلات مستأجر آخر؛ الصواب هو **تصفية حمولات `Qdrant` قبل الاسترجاع (`Pre-Retrieval Payload Filtering`)** على `tenant_id` و`status == "active"`.
+3. **تسميم الذاكرة وحقن التعليمات غير المباشر (`Memory Poisoning`):** إذا خزّن الوكيل نصاً خارجياً يحمل أمراً خبيثاً مثل `ignore previous instructions` أو بيانات هوية وطنية سعودية (`10` أرقام) أو `IBAN` دون **بوابة فحص قبل الكتابة (`Pre-Write Screening`)**، تتحول الذاكرة نفسها إلى هجوم دائم يعاد تفعيله في كل جلسة لاحقة.
+4. **ضعف الاسترجاع العربي وتضخم الذكريات القديمة:** تفاوت كتابة الهمزات (`أ/إ/آ`) والتاء المربوطة (`ة/ه`) والألف المقصورة (`ى/ي`) والحركات يُفشل المطابقة النصية البسيطة، كما أن غياب **تلاشي الحداثة الأسي (`Exponential Recency Decay`)** يجعل الوكيل يتصرف وفق حوادث متقادمة.
+
+### التوصية الإنتاجية الافتراضية (أواخر 2026) والمفاضلات
+
+| طبقة الذاكرة | التوصية الافتراضية (أواخر 2026) | بديل عملي ومتى تختاره | ما يجب تجنبه في الإنتاج |
+| :--- | :--- | :--- | :--- |
+| **مصدر الحقيقة الدائم (`Source of Truth`)** | قاعدة علائقية دائمة (`SQLite` محلياً أو `PostgreSQL` في الإنتاج) تحفظ السجل الكامل وحالة الاستبدال (`superseded_by`) وسلسلة النسب | جداول `Postgres` مع فهارس `JSONB` عند تعدد العقد والكتابة المتزامنة | تخزين الذاكرة في قائمة `Python` داخل الذاكرة العشوائية أو الاعتماد على الفهرس المتجهي كمصدر وحيد |
+| **فهرس الاسترجاع المتجهي (`Vector Index`)** | `Qdrant` مع تصفية حمولات صارمة قبل الاسترجاع (`models.Filter` على `tenant_id` و`status` و`kind`) وإعادة تعبئة تلقائية من `SQLite` | `pgvector` داخل `PostgreSQL` نفسها عندما ترغب في معاملات `ACID` موحدة دون خدمة منفصلة | التصفية بعد الاسترجاع (`Post-Filtering`) أو مشاركة مجموعة متجهات بلا قيد `tenant_id` إلزامي |
+| **هيكلة الذاكرة (`Memory Taxonomy`)** | فصل صريح بين `episodic` و`semantic` و`procedural` مع عقود `Pydantic v2` (`extra="forbid"`) ومفتاح حقيقة (`fact_key`) | رسوم معرفة (`Knowledge Graph`) فقط عند الحاجة لاستدلالات متعددة الخطوات بين كيانات متشابكة | إلقاء نصوص الدردشة الخام في سلة واحدة دون تصنيف أو حل تعارضات |
+| **تطبيع العربية والتمثيل المتجهي** | تطبيع إملائي عربي (`أإآٱ -> ا` و`ى -> ي` و`ة -> ه` وإزالة التشكيل) قبل التضمين المتجهي وتجزئة المقاطع الثلاثية (`char 3-grams`) | نماذج تضمين متعددة اللغات (`bge-m3` أو `text-embedding-3-large`) فوق التطبيع نفسه في الأنظمة واسعة النطاق | الاعتماد على تقطيع إنجليزي خام يفقد الجذور العربية عند اختلاف الهمزات أو الحركات |
+| **بوابة أمان الكتابة (`Write Gate`)** | فحص مسبق لحقن التعليمات (`EN/AR`) وحجب الهوية الوطنية السعودية و`IBAN` والجوال والمفاتيح بحدود آمنة للسداسي عشري `(?<![A-Za-z0-9_])` | مصنف أمان خفيف مضاف فوق القواعد الحتمية لاكتشاف الهجمات الدلالية المعقدة | استخدام حدود كلمات `\b` ساذجة تتسبب بإنذارات كاذبة على بصمات `SHA` أو السماح بالكتابة ثم التنظيف لاحقاً |
+
+> **متى لا تستخدم الذاكرة طويلة المدى؟ (`When NOT to Use`)**
+> لا تستخدم ذاكرة طويلة المدى مبنية على الاسترجاع المتجهي في المهام عديمة الحالة (`Stateless Tasks`) مثل تلخيص مستند مفرد أو تصنيف تذكرة مستقلة، ولا تستخدمها لتخزين حقائق منظمة تتطلب دقة قطعية مثل الأرصدة المالية أو جداول الصلاحيات أو المخزون اللحظي؛ في هذه الحالات استعلم مباشرة من قاعدة البيانات العلائقية أو واجهة الخدمة المعتمدة. كما تجنب تخزين البيانات الشخصية الحساسة (`PII`) أو الأسرار داخل ذاكرة الوكيل أصلاً.
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## أنواع الذاكرة الوكيلة (`Episodic` مقابل `Semantic` مقابل `Procedural`)
 
-كي يتعلم الوكيل من التجارب السابقة ولا يعيد سؤال المستخدم عن تفضيلاته في كل جلسة، يحتاج إلى **ذاكرة طويلة المدى (`Long-Term Memory`)** مقسّمة إلى **ذاكرة عرضية (`Episodic`: أحداث وحوادث سابقة)** و**ذاكرة دلالية (`Semantic`: حقائق وتفضيلات مستقرة)**.
-ولأن التشابه النصي وحده قد يجلب ذكريات قديمة لم تعد صالحة، نجمع بين **تشابه TF-IDF الجيبي (`Cosine Similarity`)**، و**تلاشي الحداثة الأسي (`Recency Decay`)**، و**عزل المستأجرين (`User/Tenant Isolation`)**.
-
----
-
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. التمييز بين الذاكرة العرضية (`Episodic`) والذاكرة الدلالية (`Semantic`) في الوكلاء.
-2. حساب الاسترجاع الهجين باستخدام `TF-IDF Cosine` مع عامل اضمحلال الحداثة (`exp(-lambda * age_days)`).
-3. فرض عزل البيانات حسب `user_id` قبل أي حساب تشابه لمنع تسرب الذكريات بين المستخدمين.
-4. دعم الاستعلام العربي والإنجليزي عبر تقسيم رموز ثنائي اللغة (`TOKEN_RE`).
+| النوع (`MemoryKind`) | ماذا يمثّل؟ | سياسة التحديث والتعارض | مثال عملي |
+| :--- | :--- | :--- | :--- |
+| **`episodic`** | وقائع وأحداث مؤرخة جرت في جلسات سابقة | تبقى كسجل زمني يتلاشى وزنه عبر `Recency Decay` ويمكن تشذيبه عبر `prune_older_than` | معالجة انقطاع `Redis` في بوابة الدفع بالرياض قبل يوم واحد |
+| **`semantic`** | حقائق وتفضيلات وسياسات مستقرة تخص المستأجر | يدعم `fact_key`: أي تحديث جديد يستبدل السجل النشط السابق (`superseded`) مع حفظ النسب | يفضل العميل التقارير العربية وعملة الريال السعودي `SAR` |
+| **`procedural`** | خطوات تشغيلية وإجراءات عمل (`Runbooks`) مجربة | يدعم `fact_key`: يضمن اتباع الوكيل لأحدث إجراء تشغيلي معتمد فقط | تشغيل `pytest` والتحقق من بصمة الإصدار قبل النشر التدريجي |
 
 ---
 
-## 3. الشرح المفاهيمي والتقني المركز
-
-### خط الاسترجاع الهجين للذاكرة مع عزل المستخدمين
+## الآلية المعمارية والرياضيات الداعمة
 
 ```mermaid
-flowchart LR
-    Q["Query + user_id + kind"] --> FILT["1. Tenant & Kind Filter<br/>(user_id == target)"]
-    FILT --> TFIDF["2. TF-IDF Cosine Similarity"]
-    TFIDF --> DEC["3. Recency Decay & Importance<br/>exp(-ln(2)/half_life * age_days)"]
-    DEC --> TOP["4. Top-K Ranked Memories"]
+flowchart TD
+    IN["طلب كتابة ذاكرة<br/>(MemoryRecordInput / Pydantic v2)"] --> SCR{"1. بوابة فحص قبل الكتابة<br/>(Prompt Injection + Hex-Safe Saudi PII)"}
+    SCR -- "مخالف" --> REJ["رفض فوري:<br/>MemoryWriteRejectedError<br/>(دون لمس SQLite أو Qdrant)"]
+    SCR -- "آمن" --> CON{"2. هل يوجد fact_key<br/>لنوع semantic/procedural؟"}
+    CON -- "نعم (تعارض مع سجل نشط)" --> SUP["تحديث السجل القديم إلى<br/>status=superseded + superseded_by=new_id"]
+    CON -- "لا" --> WR["3. كتابة السجل النشط في SQLite<br/>+ تضمين NumPy مع تطبيع عربي"]
+    SUP --> WR
+    WR --> QUP["4. إدراج المتجه والحمولة في Qdrant<br/>(tenant_id, kind, status=active)"]
+    Q["استعلام استرجاع<br/>(tenant_id, query, kind)"] --> QFILT["5. Qdrant Pre-Retrieval Filter<br/>tenant_id == target AND status == active"]
+    QFILT --> RANK["6. إعادة الترتيب:<br/>Cosine × Recency Decay × Importance"]
+    RANK --> OUT["Top-K ScoredMemory"]
 ```
 
-### أنواع الذاكرة في الأنظمة الوكيلة
+### 1. تلاشي الحداثة الأسي (`Exponential Recency Decay`)
 
-| نوع الذاكرة | ماذا تخزن؟ | مثال عملي |
-| :--- | :--- | :--- |
-| **`Working Memory`** | حالة الجلسة الحالية والسياق النشط | `ticket_id=INC-404` في الجلسة المفتوحة |
-| **`Episodic Memory`** | تجارب وأحداث زمنية سابقة | حل عطل Redis الأسبوع الماضي بطريقة X |
-| **`Semantic Memory`** | حقائق وتفضيلات طويلة العمر | يفضل العميل الملخصات العربية وعملة SAR |
+عند عمر سجل $\Delta t \ge 0$ (بالأيام) ونصف عمر $t_{1/2} > 0$ (الافتراضي `14` يوماً)، يُحسب وزن الحداثة بحيث ينخفض إلى النصف بالضبط بعد مرور $t_{1/2}$ يوماً:
 
-### أبرز الأخطاء الشائعة في الواقع
+$$w(\Delta t) = 2^{-\Delta t / t_{1/2}}$$
 
-| الخطأ الشائع | أثره في الإنتاج | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| البحث في جميع الذكريات ثم تصفية `user_id` بعد الترتيب | قد يؤثر قاموس IDF أو يعرض نتائج فارغة أو يسرّب بيانات عند خطأ برمجي | التصفية الصارمة على `user_id` كخطوة أولى قبل بناء المتجهات |
-| إعطاء الذاكرة القديمة الوزن نفسه للذاكرة الحديثة | يتبع الوكيل سياسة أو بنية قديمة متوقفة | تطبيق عامل تلاشي الحداثة (`Recency Decay`) مع نصف عمر مناسب |
+فعند $\Delta t = 0$ يكون $w(0) = 1.0$، وعند $\Delta t = 14$ يوماً يصبح $w(14) = 0.5$، وعند $\Delta t = 42$ يوماً يهبط إلى $w(42) = 0.125$.
 
----
+### 2. درجة الاسترجاع الهجينة (`Combined Retrieval Score`)
 
-## 4. المصادر التعليمية المنتقاة
+بعد استرجاع المرشحين المصفّين مسبقاً من `Qdrant` وفق تشابه جيب التمام $\cos(\mathbf{v}_q, \mathbf{v}_m)$ للمتجهات المطبّعة بطول `L2 = 1`، تُحسب الدرجة النهائية لكل ذاكرة $m$ بمعامل مزج الحداثة $\beta \in [0, 1]$ (الافتراضي `0.35`) ووزن الأهمية $\alpha_m$:
 
-### أ) المصادر الأساسية
-- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — أساليب تحسين دمج المعلومات المسترجعة في سياق النموذج.
-- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — تصميم الذاكرة طويلة المدى والاسترجاع السياقي للوكلاء.
+$$S(q, m) = \max\bigl(0,\, \cos(\mathbf{v}_q, \mathbf{v}_m)\bigr) \cdot \Bigl((1 - \beta) + \beta \cdot 2^{-\Delta t / t_{1/2}}\Bigr) \cdot \alpha_m$$
 
-### ب) مصادر إضافية مختارة
-- [Qdrant — Payload Filtering & Multi-Tenancy](https://qdrant.tech/documentation/search/filtering/) — مبادئ عزل البيانات وتصفيتها حسب المستخدم قبل الترتيب.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) *(EN)* — *الفرق بين الذاكرة طويلة المدى والاسترجاع الفوري للوكلاء.*
-- [freeCodeCamp.org — RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) *(EN)* — *دمج قواعد المعرفة واسترجاعها داخل بيئة MCP.*
+يضمن هذا المزج أن يبقى التطابق الدلالي المحرك الأساسي للترتيب، بينما ترجّح الحداثة الكفة بوضوح عندما يتنافس سجلان متشابهان في الموضوع ومختلفان في العمر.
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## أعطال الإنتاج الشائعة ودليل التشخيص السريع
 
-يطبّق المثال مخزن ذاكرة هجين (`Episodic + Semantic`) بمكتبات Python القياسية، مثبّتاً تفوق الحدث الأحدث والأقرب وتطبيق عزل المستخدمين الصارم.
-
-1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/agent_memory_store.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — إضافة دالة نسيان للذكريات المنتهية الصلاحية واختبار أولوية الحداثة (`assignment.md`)](assignment.md)**
+| العطل الإنتاجي | البصمة الظاهرة في السجلات | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. تسرب ذاكرة مستأجر إلى آخر** | ظهور مرجع أو تفضيل يخص `tenant-b` في إجابة `tenant-a` | تنفيذ البحث المتجهي العام ثم تصفية المستأجر بعد الاسترجاع | فرض `models.Filter(must=[FieldCondition(key="tenant_id", ...)])` داخل `QdrantClient.query_points()` قبل الاسترجاع |
+| **2. تناقض الحقائق القديمة مع الجديدة** | الوكيل يذكر `USD` و`SAR` معاً لنفس العميل في الإجابة الواحدة | إضافة حقائق دلالية جديدة دون استبدال السجل السابق | استخدام `consolidate_fact()` بمفتاح `fact_key` لتحديث القديم إلى `status="superseded"` في `SQLite` و`Qdrant` مع حفظ النسب |
+| **3. إنذار كاذب على بصمات `Git`/`SHA`** | رفض حفظ إجراء تشغيلي يحتوي على `deadbeef1234567890abcd` كرقم هوية سعودية | استخدام تعبير نمطي بحدود `\b` أو دون حدود محيطة للتحقق من `[12]\d{9}` | تطبيق حدود آمنة للسداسي عشري `(?<![A-Za-z0-9_])[12]\d{9}(?![A-Za-z0-9_])` تمنع المطابقة داخل السلاسل الطويلة |
+| **4. ضياع الذاكرة عند إعادة تشغيل الحاوية** | عودة `search()` فارغة بعد إعادة التشغيل أو فقدان فهرس المتجهات | الاحتفاظ بالذكريات في `RAM` فقط أو عدم مزامنة `SQLite` مع `Qdrant` | حفظ الحقيقة في `SQLite` على القرص وتشغيل `_rehydrate_qdrant_from_sqlite()` عند الإقلاع |
+| **5. تسميم الذاكرة بحقن غير مباشر** | تغير سلوك الوكيل في جلسات لاحقة بعد حفظ ملاحظة عميل مشبوهة | غياب بوابة `screen_memory_payload()` قبل الكتابة | حجب عبارات حقن التعليمات العربية والإنجليزية قبل أي كتابة وإصدار `MemoryWriteRejectedError` |
 
 ---
 
-## 7. مراجعة سريعة قبل الانتقال
+## التطبيق العملي (`Colab` + محلياً)
 
-- [ ] التمييز بين الذاكرة العرضية والدلالية والذاكرة العاملة.
-- [ ] تطبيق الاسترجاع الموزون بمعامل `TF-IDF` والحداثة وعزل المستأجرين.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/agent_memory_store.py`](examples/agent_memory_store.py) وإتمام [`assignment.md`](assignment.md).
+ينفّذ [`examples/agent_memory_store.py`](examples/agent_memory_store.py) مخزن `HybridAgentMemoryStore` الكامل محلياً فوق `SQLite` و`QdrantClient` و`NumPy` دون أي اعتماد خارجي على مفاتيح API، ويتحقق من الفصل الثلاثي للذاكرة وتطبيع العربية وعزل المستأجرين وحجب التسميم و`PII` واستمرارية إعادة التشغيل.
+
+```bash
+# تشغيل تجربة المخزن الهجين الدائم (SQLite + Qdrant)
+PYTHONDONTWRITEBYTECODE=1 python3 examples/agent_memory_store.py
+
+# تشغيل بوابة اختبارات إثبات البناء (12 اختباراً)
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_memory_checkpoint.py
+```
+
+### توزيع الوقت المقترح (120 دقيقة)
+
+1. **القراءة والقرارات المعمارية (30 دقيقة):** التمييز بين `episodic` و`semantic` و`procedural`، وفهم التصفية المسبقة في `Qdrant`، وتلاشي الحداثة الأسي، وبوابة فحص التسميم و`PII`.
+2. **التطبيق التفاعلي في Colab (40 دقيقة):** تشغيل [`notebook.ipynb`](notebook.ipynb) لتجربة الاسترجاع العربي المطبّع، ومقارنة منحنى التلاشي الأسي، وتتبع سلسلة `get_lineage()` بعد الدمج.
+3. **اختبار الهجمات واستمرارية القرص (20 دقيقة):** تجربة حقن التعليمات، وأرقام الهوية السعودية و`IBAN` مقابل بصمة السداسي عشري، وإعادة فتح المخزن من ملف `SQLite`.
+4. **بوابة إثبات البناء (30 دقيقة):** إكمال تحدي `# TODO` في الدفتر ومهام [`assignment.md`](assignment.md) واجتياز حزمة `pytest` بنسبة `100%`.
 
 ---
 
-[⬅️ المحطة السابقة](../07-mcp-concepts-and-servers/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-human-in-the-loop-approvals/README.md)
+## المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200 / oEmbed 200)
+
+### مراجع هندسية وتوثيق رسمي
+- [Qdrant — Vector Search Documentation](https://qdrant.tech/documentation/) — المرجع الرسمي لفهرسة المتجهات واستعلام `query_points`.
+- [Qdrant — Payload Filtering](https://qdrant.tech/documentation/search/filtering/) — تصفية الحمولات قبل الاسترجاع لضمان دقة النتائج.
+- [Qdrant — Multi-Tenancy Isolation](https://qdrant.tech/documentation/manage-data/multitenancy/) — أنماط عزل المستأجرين داخل مجموعات المتجهات الإنتاجية.
+- [Anthropic — Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) — تحسين جودة الاسترجاع السياقي للوكلاء.
+- [Python `sqlite3` Persistence Documentation](https://docs.python.org/3/library/sqlite3.html) — التخزين الدائم للمصدر المعتمد وسلاسل النسب محلياً.
+- [NumPy Documentation](https://numpy.org/doc/stable/) — العمليات المتجهية والتطبيع الإقليدي `L2` عالي الكفاءة.
+- [OWASP Top 10 for LLM Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — مخاطر حقن التعليمات غير المباشر وتسميم الذاكرة وتسريب البيانات الحساسة.
+
+### شروحات مرئية منتقاة (YouTube)
+- [IBM Technology — Skills vs MCP vs RAG vs Memory](https://www.youtube.com/watch?v=X4FVEEegCbk) *(EN)* — التفريق المعماري بين الذاكرة طويلة المدى والاسترجاع الفوري وأدوات `MCP`.
+- [freeCodeCamp.org — Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) *(EN)* — بناء أنظمة استرجاع إنتاجية فوق قواعد البيانات المتجهية.
+
+[المحطة السابقة: وكلاء تنفيذ الشيفرة وعزل MicroVM](../07b-code-execution-agents-and-microvm-sandboxes/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: الموافقات البشرية داخل الحلقة](../09-human-in-the-loop-approvals/README.md)

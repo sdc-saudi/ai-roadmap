@@ -2181,7 +2181,7 @@ tracks:
   prerequisites_label: Python + APIs + AI Engineering (Track 01)
   prerequisite_tracks: [01-ai-engineering]
   prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-  station_count: 20
+  station_count: 22
   status: ready
   summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة
     الإنتاجية.
@@ -2196,103 +2196,132 @@ tracks:
       slug: 01-agent-vs-workflow
       title_en: Agent vs workflow
       title_ar: الفرق بين الوكيل وسير العمل الثابت
-      skills: [deterministic workflows, agent autonomy trade-offs, routing & chaining, orchestrator-worker]
+      skills: [deterministic workflows, agent autonomy trade-offs, token & latency variance benchmarking, error blast radius]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx, tiktoken, numpy]
       status: ready
       resources:
-      - title: OpenAI Platform — Production Best Practices
-        url: https://developers.openai.com/api/docs/guides/production-best-practices
       - title: Anthropic — Building Effective AI Agents
         url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI Platform — Production Best Practices
+        url: https://developers.openai.com/api/docs/guides/production-best-practices
+    - number: "01b"
+      slug: 01b-composable-agentic-workflows
+      title_en: Composable agentic workflows
+      title_ar: سير العمل الوكيلي المركب
+      skills: [prompt chaining gates, typed routing, parallel sectioning & voting, orchestrator-workers, evaluator-optimizer loop]
+      format: colab_notebook
+      estimated_minutes: 135
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow]
+      required_libraries: [pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: Anthropic — Building Effective AI Agents
+        url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI Platform — Structured Outputs
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: HTTPX — Async HTTP Client Documentation
+        url: https://www.python-httpx.org/
     - number: 2
       slug: 02-tool-function-calling
       title_en: Tool/function calling
       title_ar: استدعاء الأدوات والدوال (Tool Calling)
-      skills: [tool schemas, function calling, argument validation, tool error recovery]
+      skills: [Pydantic v2 tool schemas, OpenAI strict & Anthropic tool_use, parallel tool calling, structured tool-error self-correction]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-1-beginner/01b-composable-agentic-workflows]
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: OpenAI Platform — Function Calling Guide
         url: https://developers.openai.com/api/docs/guides/function-calling
       - title: Claude Docs — Tool Use Overview
         url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+      - title: Hugging Face smolagents — Intro to Agents & CodeAct
+        url: https://huggingface.co/docs/smolagents/en/conceptual_guides/intro_agents
     - number: 3
       slug: 03-apis-and-json-schemas
       title_en: APIs and JSON schemas
       title_ar: واجهات البرمجة ومخططات JSON للأدوات
-      skills: [JSON Schema contracts, Pydantic v2 tools, idempotency keys, strict output parsing]
+      skills: [FastAPI tool backends, Pydantic v2 strict contracts, SHA-256 Idempotency-Key safety, OpenAPI-to-tool-schema generation]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx]
       status: ready
       resources:
+      - title: FastAPI — Official Documentation
+        url: https://fastapi.tiangolo.com/
       - title: Understanding JSON Schema
         url: https://json-schema.org/understanding-json-schema/
-      - title: OpenAI API — Function Calling Guide
-        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: IETF Draft — The Idempotency-Key HTTP Header Field
+        url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
     - number: 4
       slug: 04-state-and-context-management
       title_en: State and context management
       title_ar: إدارة الحالة والسياق
-      skills: [conversation state, context compaction, scratchpad budgets, turn tracking]
+      skills: [exact tiktoken bilingual accounting, prompt-cache frozen prefix SHA-256, monotonic turn_id compaction, numpy token budget telemetry]
       format: colab_notebook
-      estimated_minutes: 90
-      quality_tier: 2
+      estimated_minutes: 105
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas]
-      required_libraries: []
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
-      - title: Anthropic Docs — Context Windows
+      - title: Claude Docs — Context Windows
         url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+      - title: Claude Docs — Prompt Caching
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+      - title: OpenAI API — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
       - title: Hugging Face AI Agents Course
         url: https://huggingface.co/learn/agents-course/unit0/introduction
     - number: 5
       slug: 05-single-agent-mini-workflow
       title_en: Single-agent mini workflow
       title_ar: سير عمل مصغر لوكيل واحد
-      skills: [ReAct loop, max-step budgets, tool execution loop, termination criteria]
+      skills: [dual-mode ReAct execution loop, structured tool-error recovery, SHA-256 duplicate-call cycle detection, max_steps & tiktoken cost circuit breakers]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/04-state-and-context-management]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
       - title: Anthropic — Building Effective Agents
         url: https://www.anthropic.com/research/building-effective-agents
       - title: OpenAI Agents SDK — Python Docs
         url: https://openai.github.io/openai-agents-python/
+      - title: OpenAI API — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
     project:
       slug: project-single-agent-safe-tool
       title_en: Single agent with one safe tool
       title_ar: وكيل واحد مزود بأداة آمنة
-      skills: [bounded ReAct agent, validated safe tools, step & budget limits, pytest tool tests]
-      estimated_minutes: 300
-      quality_tier: 3
+      skills: [modular safe_agent_pkg architecture, strict Pydantic & Idempotency-Key tools, frozen cache prefix & ReAct circuit breakers, 14-case bilingual golden evaluation gate]
+      estimated_minutes: 480
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/05-single-agent-mini-workflow]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx, tiktoken]
       status: ready
     certification:
       name: Oracle Agentic AI Foundations Associate
-      url: https://mylearn.oracle.com/
+      url: https://mylearn.oracle.com/ou/exam-unproctored/agentic-ai-foundations-associate-1z0-1157-26/163239/273973
       status: verified
-      note_ar: مسار وشهادة تأسيسية مجانية في الوكلاء الأذكياء وMCP عبر Oracle MyLearn
+      note_ar: مسار وشهادة تأسيسية مجانية في الوكلاء الأذكياء وMCP عبر Oracle MyLearn (الاختبار المباشر 1Z0-1157-26)
   - slug: level-2-intermediate
     number: 2
     title_ar: المستوى المتوسط
@@ -2302,19 +2331,23 @@ tracks:
       slug: 06-planning-and-orchestration
       title_en: Planning and orchestration
       title_ar: التخطيط والتنسيق (Planning & Orchestration)
-      skills: [state-graph orchestration, LangGraph patterns, conditional routing, retry edges]
+      skills: [kahn-topological-dag-waves, asyncio-gather-wave-concurrency, langgraph-stategraph-replanning, strict-structured-fallback-planning]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 2
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-1-beginner/project-single-agent-safe-tool]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI Platform — Reasoning & Planning Best Practices
-        url: https://developers.openai.com/api/docs/guides/function-calling
+      - title: LangGraph — Overview & Graph API
+        url: https://docs.langchain.com/oss/python/langgraph/graph-api
       - title: Anthropic — Building Effective AI Agents
         url: https://www.anthropic.com/research/building-effective-agents
+      - title: OpenAI API — Structured Outputs Guide
+        url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: OpenAI API — Function Calling Guide
+        url: https://developers.openai.com/api/docs/guides/function-calling
     - number: 7
       slug: 07-mcp-concepts-and-servers
       title_en: MCP concepts and servers
@@ -2339,67 +2372,98 @@ tracks:
         url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
       - title: JSON-RPC 2.0 Specification
         url: https://www.jsonrpc.org/specification
+    - number: "07b"
+      slug: 07b-code-execution-agents-and-microvm-sandboxes
+      title_en: Code-execution agents and microVM sandboxes
+      title_ar: وكلاء تنفيذ الشيفرة وصناديق العزل الدقيقة (CodeAct & MicroVM Sandboxes)
+      skills: [smolagents-codeact-vs-json-tool-calling, ast-allowlisting-local-python-executor, isolated-subprocess-rlimit-scrubbed-env, docker-pyodide-firecracker-microvm-isolation]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers]
+      required_libraries: [smolagents, pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: Hugging Face smolagents — Secure Code Execution
+        url: https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution
+      - title: CodeAct Paper — Executable Code Actions Elicit Better LLM Agents (ICML 2024)
+        url: https://arxiv.org/abs/2402.01030
+      - title: Docker Engine Security & Hardening
+        url: https://docs.docker.com/engine/security/
+      - title: E2B — Secure Sandboxes for AI Agents
+        url: https://docs.e2b.dev
     - number: 8
       slug: 08-memory-and-retrieval
       title_en: Memory and retrieval
       title_ar: الذاكرة والاسترجاع للوكلاء
-      skills: [episodic vs semantic memory, scoped retrieval, memory eviction, cross-session isolation]
+      skills: [episodic-semantic-procedural-memory, sqlite-qdrant-tenant-isolated-retrieval, arabic-normalization-recency-decay, conflict-resolution-and-memory-poisoning-defense]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-2-intermediate/07b-code-execution-agents-and-microvm-sandboxes]
+      required_libraries: [qdrant-client, pydantic, numpy]
       status: ready
       resources:
-      - title: Anthropic — Contextual Retrieval
-        url: https://www.anthropic.com/research/contextual-retrieval
       - title: Qdrant — Vector Search Documentation
         url: https://qdrant.tech/documentation/
+      - title: Qdrant — Multi-Tenancy Isolation
+        url: https://qdrant.tech/documentation/manage-data/multitenancy/
+      - title: Anthropic — Contextual Retrieval
+        url: https://www.anthropic.com/research/contextual-retrieval
     - number: 9
       slug: 09-human-in-the-loop-approvals
       title_en: Human-in-the-loop approvals
       title_ar: الموافقات البشرية داخل الحلقة (HITL)
-      skills: [approval gates, interrupt/resume workflows, risk tiering, action previews]
+      skills: [langgraph-interrupt-command-resume, durable-sqlite-approval-tickets, sha256-toctou-argument-binding, monotonic-ttl-and-single-use-replay-defense]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
+      - title: LangGraph — Human-in-the-Loop Interrupts
+        url: https://docs.langchain.com/oss/python/langgraph/interrupts
+      - title: LangGraph — Checkpointers & Persistence
+        url: https://docs.langchain.com/oss/python/langgraph/persistence
+      - title: Anthropic — Building Effective AI Agents
         url: https://www.anthropic.com/research/building-effective-agents
-      - title: Hugging Face smolagents Documentation
-        url: https://huggingface.co/docs/smolagents/index
+      - title: OWASP Top 10 for LLM Applications
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
     - number: 10
       slug: 10-agent-test-cases
       title_en: Agent test cases
       title_ar: حالات اختبار الوكلاء
-      skills: [trajectory assertions, pass^k reliability, mocked tool harnesses, adversarial fixtures]
+      skills: [trajectory-match-modes-exact-ordered-unordered, side-effect-post-conditions, pass-at-k-vs-pass-pow-k-reliability, dual-mode-respx-vcr-eval-harness]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals]
-      required_libraries: []
+      required_libraries: [pydantic, numpy, httpx, respx]
       status: ready
       resources:
+      - title: Anthropic — Demystifying Evals for AI Agents
+        url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
       - title: Anthropic — Building Effective Agents
         url: https://www.anthropic.com/research/building-effective-agents
+      - title: tau-bench Paper (arXiv:2406.12045)
+        url: https://arxiv.org/abs/2406.12045
       - title: Promptfoo — Open-Source Agent Evaluation Docs
         url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-mcp-enabled-agent-approval
       title_en: MCP-enabled agent with approval step
       title_ar: وكيل يدعم MCP مع خطوة موافقة بشرية
-      skills: [FastMCP tool server, HITL approval gate, trajectory tests, security assertions]
-      estimated_minutes: 600
-      quality_tier: 3
+      skills: [fastmcp-stdio-subprocess-server, sha256-tool-manifest-pinning-and-poisoning-defense, durable-sqlite-hitl-gate-on-destructive-annotations, dual-mode-respx-vcr-and-golden-mcp-eval]
+      estimated_minutes: 720
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases]
-      required_libraries: []
+      required_libraries: [mcp, pydantic, httpx, respx]
       status: ready
     certification:
       name: GitHub Copilot (GH-300)

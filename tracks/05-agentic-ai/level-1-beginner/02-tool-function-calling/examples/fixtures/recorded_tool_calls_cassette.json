@@ -1,0 +1,241 @@
+{
+  "metadata": {
+    "fixture_type": "OFFLINE_VCR_CASSETTE",
+    "description": "Recorded OpenAI Responses API HTTP JSON payloads demonstrating parallel tool calling and multi-turn structured-error self-correction via respx. NOT a live LLM.",
+    "endpoint": "https://api.openai.com/v1/responses",
+    "model": "gpt-4.1-mini"
+  },
+  "scenarios": {
+    "parallel_incident_triage": {
+      "match_substring": "INC-2026",
+      "description": "Single assistant turn emits 3 parallel function_call items; Turn 2 synthesizes all 3 results.",
+      "turns": [
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_par_01",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "fc_par_01",
+                "type": "function_call",
+                "call_id": "call_owner_01",
+                "name": "lookup_service_owner",
+                "arguments": "{\"service_id\": \"billing-api\"}"
+              },
+              {
+                "id": "fc_par_02",
+                "type": "function_call",
+                "call_id": "call_slo_02",
+                "name": "check_service_slo",
+                "arguments": "{\"service_id\": \"billing-api\", \"window_days\": 30}"
+              },
+              {
+                "id": "fc_par_03",
+                "type": "function_call",
+                "call_id": "call_sla_03",
+                "name": "calculate_sla_credit",
+                "arguments": "{\"downtime_minutes\": 45, \"tier\": \"enterprise\", \"context\": {\"region\": \"me-central-1\", \"incident_id\": \"INC-2026\"}}"
+              }
+            ]
+          }
+        },
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_par_02",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "msg_par_final",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "Incident INC-2026 triage for billing-api: Owner is FinOps Core Team; 30-day SLO is breached (99.82% vs 99.95% target); approved enterprise SLA credit is 180.0 SAR."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "self_correct_bool_and_service": {
+      "match_substring": "SELF-CORRECT-30",
+      "description": "Turn 1 emits a bool-as-int downtime_minutes=true and unknown service slug; Turn 2 self-corrects after receiving structured is_error=true hints; Turn 3 summarizes.",
+      "turns": [
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_fix_01",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "fc_fix_01a",
+                "type": "function_call",
+                "call_id": "call_bad_bool_01",
+                "name": "calculate_sla_credit",
+                "arguments": "{\"downtime_minutes\": true, \"tier\": \"enterprise\", \"context\": null}"
+              },
+              {
+                "id": "fc_fix_01b",
+                "type": "function_call",
+                "call_id": "call_bad_svc_02",
+                "name": "lookup_service_owner",
+                "arguments": "{\"service_id\": \"billing-v2\"}"
+              }
+            ]
+          }
+        },
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_fix_02",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "fc_fix_02a",
+                "type": "function_call",
+                "call_id": "call_ok_sla_03",
+                "name": "calculate_sla_credit",
+                "arguments": "{\"downtime_minutes\": 30, \"tier\": \"enterprise\", \"context\": null}"
+              },
+              {
+                "id": "fc_fix_02b",
+                "type": "function_call",
+                "call_id": "call_ok_svc_04",
+                "name": "lookup_service_owner",
+                "arguments": "{\"service_id\": \"billing-api\"}"
+              }
+            ]
+          }
+        },
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_fix_03",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "msg_fix_final",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "Corrected report for SELF-CORRECT-30: billing-api is owned by FinOps Core Team, and 30 minutes of enterprise downtime yields 120.0 SAR credit."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "self_correct_unknown_tool": {
+      "match_substring": "AUTH-OWNER-CHECK",
+      "description": "Turn 1 hallucinates an unregistered tool name; Turn 2 self-corrects using the registry tool list hint; Turn 3 responds.",
+      "turns": [
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_unk_01",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "fc_unk_01",
+                "type": "function_call",
+                "call_id": "call_hallucinated_01",
+                "name": "get_owner_directory",
+                "arguments": "{\"service_id\": \"auth-gateway\"}"
+              }
+            ]
+          }
+        },
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_unk_02",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "fc_unk_02",
+                "type": "function_call",
+                "call_id": "call_recovered_02",
+                "name": "lookup_service_owner",
+                "arguments": "{\"service_id\": \"auth-gateway\"}"
+              }
+            ]
+          }
+        },
+        {
+          "status_code": 200,
+          "body": {
+            "id": "resp_vcr_t05_s02_unk_03",
+            "object": "response",
+            "status": "completed",
+            "model": "gpt-4.1-mini",
+            "output": [
+              {
+                "id": "msg_unk_final",
+                "type": "message",
+                "role": "assistant",
+                "status": "completed",
+                "content": [
+                  {
+                    "type": "output_text",
+                    "text": "auth-gateway is owned by Platform Security Team (on-call channel: #sec-platform-oncall)."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "golden_agent_cases": [
+    {
+      "case_id": "TC-01",
+      "prompt": "Triage incident INC-2026 on billing-api in me-central-1: find owner, check 30-day SLO, and compute 45m enterprise SLA credit.",
+      "expected_turns": 2,
+      "expected_tool_calls": 3,
+      "expected_errors": 0,
+      "expected_substring": "180.0 SAR"
+    },
+    {
+      "case_id": "TC-02",
+      "prompt": "Run SELF-CORRECT-30: calculate 30-minute enterprise SLA credit and identify the owner of billing-api.",
+      "expected_turns": 3,
+      "expected_tool_calls": 4,
+      "expected_errors": 2,
+      "expected_substring": "120.0 SAR"
+    },
+    {
+      "case_id": "TC-03",
+      "prompt": "AUTH-OWNER-CHECK: Which engineering team owns auth-gateway?",
+      "expected_turns": 3,
+      "expected_tool_calls": 2,
+      "expected_errors": 1,
+      "expected_substring": "Platform Security Team"
+    }
+  ]
+}

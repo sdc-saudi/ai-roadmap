@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `161` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `163` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -176,10 +176,11 @@
 - [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
 
-## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`20` محطة)
+## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`22` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. الفرق بين الوكيل وسير العمل الثابت — Agent vs workflow](tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow/README.md)
+- [ ] [01b. سير العمل الوكيلي المركب — Composable agentic workflows](tracks/05-agentic-ai/level-1-beginner/01b-composable-agentic-workflows/README.md)
 - [ ] [02. استدعاء الأدوات والدوال (Tool Calling) — Tool/function calling](tracks/05-agentic-ai/level-1-beginner/02-tool-function-calling/README.md)
 - [ ] [03. واجهات البرمجة ومخططات JSON للأدوات — APIs and JSON schemas](tracks/05-agentic-ai/level-1-beginner/03-apis-and-json-schemas/README.md)
 - [ ] [04. إدارة الحالة والسياق — State and context management](tracks/05-agentic-ai/level-1-beginner/04-state-and-context-management/README.md)
@@ -189,6 +190,7 @@
 ### المستوى المتوسط (Intermediate)
 - [ ] [06. التخطيط والتنسيق (Planning & Orchestration) — Planning and orchestration](tracks/05-agentic-ai/level-2-intermediate/06-planning-and-orchestration/README.md)
 - [ ] [07. بروتوكول سياق النموذج (MCP): بناء الخوادم الآمنة عبر FastMCP والنقل القياسي — MCP concepts and servers](tracks/05-agentic-ai/level-2-intermediate/07-mcp-concepts-and-servers/README.md)
+- [ ] [07b. وكلاء تنفيذ الشيفرة وصناديق العزل الدقيقة (CodeAct & MicroVM Sandboxes) — Code-execution agents and microVM sandboxes](tracks/05-agentic-ai/level-2-intermediate/07b-code-execution-agents-and-microvm-sandboxes/README.md)
 - [ ] [08. الذاكرة والاسترجاع للوكلاء — Memory and retrieval](tracks/05-agentic-ai/level-2-intermediate/08-memory-and-retrieval/README.md)
 - [ ] [09. الموافقات البشرية داخل الحلقة (HITL) — Human-in-the-loop approvals](tracks/05-agentic-ai/level-2-intermediate/09-human-in-the-loop-approvals/README.md)
 - [ ] [10. حالات اختبار الوكلاء — Agent test cases](tracks/05-agentic-ai/level-2-intermediate/10-agent-test-cases/README.md)
