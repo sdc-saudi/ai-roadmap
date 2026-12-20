@@ -1,4 +1,4 @@
-[المحطة السابقة: تقييم وتتبع مسارات الوكلاء](../13-agent-evaluation-and-tracing/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: ميزانيات التكلفة وزمن الاستجابة](../15-cost-and-latency-budgets/README.md)
+[المحطة السابقة: تقييم وتتبع مسارات الوكلاء](../13-agent-evaluation-and-tracing/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد](../14b-mcp-security-oauth-and-supply-chain/README.md)
 
 # المحطة 14 — حقن الأوامر وأمن الأدوات (`Prompt Injection and Tool Security`)
 
@@ -129,4 +129,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_injection_security_checkpoint.py
 - [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — شرح عملي لكيفية تحول الحقن غير المباشر إلى تسريب بيانات عبر أدوات الوكيل.
 - [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — مبادئ أمن خوادم الأدوات ومبدأ أقل الصلاحيات وعزل التنفيذ.
 
-[المحطة السابقة: تقييم وتتبع مسارات الوكلاء](../13-agent-evaluation-and-tracing/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: ميزانيات التكلفة وزمن الاستجابة](../15-cost-and-latency-budgets/README.md)
+[المحطة السابقة: تقييم وتتبع مسارات الوكلاء](../13-agent-evaluation-and-tracing/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد](../14b-mcp-security-oauth-and-supply-chain/README.md)

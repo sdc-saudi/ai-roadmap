@@ -10,7 +10,7 @@
 | البند | التفاصيل |
 | :--- | :--- |
 | **المتطلب المسبق (قبل البدء)** | `Python + APIs + AI Engineering (Track 01)` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
-| **إجمالي المحطات** | `22` محطة عبر `4` مستويات |
+| **إجمالي المحطات** | `23` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
 | **حالة المسار** | ✅ متاح بالكامل |
 | **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
@@ -23,7 +23,7 @@
 flowchart LR
     PRE["قبل البدء: Python + APIs + AI Engineering (Track 01)"] --> L1["المستوى 1: المستوى المبتدئ (6 محطات + مشروع)"]
     L1 --> L2["المستوى 2: المستوى المتوسط (6 محطات + مشروع)"]
-    L2 --> L3["المستوى 3: المستوى المتقدم (5 محطات + مشروع)"]
+    L2 --> L3["المستوى 3: المستوى المتقدم (6 محطات + مشروع)"]
     L3 --> L4["المستوى 4: المستوى المحترف (5 محطات + مشروع)"]
     L4 --> NEXT["المسارات التالية"]
 ```
@@ -70,10 +70,11 @@ flowchart LR
 | 12 | [الوكلاء طويلو التشغيل والتعافي من الأخطاء — **Long-running agents and recovery**](level-3-advanced/12-long-running-agents-and-recovery/README.md) | Colab Notebook | 150د | [SQLite — Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html) · [LangGraph — Persistence & Checkpointing](https://docs.langchain.com/oss/python/langgraph/persistence) · [Temporal — Durable Workflows Architecture](https://docs.temporal.io/workflows) · [Microservices.io — Transactional Outbox Pattern](https://microservices.io/patterns/data/transactional-outbox.html) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery/notebook.ipynb) | ✅ Verified Lab (T1) |
 | 13 | [تقييم وتتبع مسارات الوكلاء — **Agent evaluation and tracing**](level-3-advanced/13-agent-evaluation-and-tracing/README.md) | Colab Notebook | 135د | [OpenTelemetry — Traces Concept](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai) · [Arize Phoenix — Agent Tracing & Evaluation Docs](https://arize.com/docs/phoenix) · [Langfuse — Open-Source LLM Observability Docs](https://langfuse.com/docs) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/13-agent-evaluation-and-tracing/notebook.ipynb) | ✅ Verified Lab (T1) |
 | 14 | [حقن الأوامر وأمن الأدوات — **Prompt injection and tool security**](level-3-advanced/14-prompt-injection-and-tool-security/README.md) | Colab Notebook | 150د | [OWASP LLM01 — Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [CaMeL — Defeating Prompt Injections by Design (arXiv:2503.18813)](https://arxiv.org/abs/2503.18813) · [Spotlighting — Indirect Prompt Injection Defense (arXiv:2403.14720)](https://arxiv.org/abs/2403.14720) · [Simon Willison — The Dual LLM Pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security/notebook.ipynb) | ✅ Verified Lab (T1) |
-| 15 | [ميزانيات التكلفة وزمن الاستجابة — **Cost and latency budgets**](level-3-advanced/15-cost-and-latency-budgets/README.md) | Colab Notebook | 105د | [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) · [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets/notebook.ipynb) | 🔧 قيد الترقية (T3) |
+| 14b | [أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد — **MCP security, OAuth 2.1, and supply chain**](level-3-advanced/14b-mcp-security-oauth-and-supply-chain/README.md) | Colab Notebook | 150د | [MCP Authorization Specification (2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) · [IETF RFC 8707 — Resource Indicators for OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc8707) · [IETF RFC 9728 — OAuth 2.0 Protected Resource Metadata](https://datatracker.ietf.org/doc/html/rfc9728) · [OAuth 2.1 — Official Overview](https://oauth.net/2.1/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/14b-mcp-security-oauth-and-supply-chain/notebook.ipynb) | ✅ Verified Lab (T1) |
+| 15 | [ميزانيات التكلفة وزمن الاستجابة — **Cost and latency budgets**](level-3-advanced/15-cost-and-latency-budgets/README.md) | Colab Notebook | 105د | [OpenAI Platform — Production Best Practices](https://developers.openai.com/api/docs/guides/production-best-practices) · [OpenAI Platform — Prompt Caching Guide](https://developers.openai.com/api/docs/guides/prompt-caching) · [OpenAI tiktoken — Fast BPE Tokenizer](https://github.com/openai/tiktoken) · [OpenTelemetry — GenAI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets/notebook.ipynb) | ✅ Verified Lab (T1) |
 
-> 🏁 **مشروع المستوى المتقدم:** [سير عمل متعدد الوكلاء مع تتبع واختبارات — **Multi-agent workflow with tracing and tests**](level-3-advanced/project-multi-agent-workflow-tracing-tests/README.md) (`12.5س` · 🔧 قيد الترقية (T3))  
-> 🎓 **الشهادة المقترحة:** [GitHub Agentic AI Developer (GH-600)](https://learn.microsoft.com/en-us/training/courses/gh-600t00) (✅ موثّقة)
+> 🏁 **مشروع المستوى المتقدم:** [سير عمل متعدد الوكلاء مع تتبع واختبارات — **Multi-agent workflow with tracing and tests**](level-3-advanced/project-multi-agent-workflow-tracing-tests/README.md) (`14س` · ✅ Verified Lab (T1))  
+> 🎓 **الشهادة المقترحة:** [GitHub Agentic AI Developer (GH-600)](https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/) (✅ موثّقة)
 
 ---
 

@@ -2181,7 +2181,7 @@ tracks:
   prerequisites_label: Python + APIs + AI Engineering (Track 01)
   prerequisite_tracks: [01-ai-engineering]
   prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-  station_count: 22
+  station_count: 23
   status: ready
   summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة
     الإنتاجية.
@@ -2557,39 +2557,64 @@ tracks:
         url: https://arxiv.org/abs/2403.14720
       - title: Simon Willison — The Dual LLM Pattern
         url: https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
+    - number: "14b"
+      slug: 14b-mcp-security-oauth-and-supply-chain
+      title_en: MCP security, OAuth 2.1, and supply chain
+      title_ar: أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد
+      skills: [OAuth 2.1 PKCE S256 & RFC 8707/9728, confused deputy defense, cross-server tool namespacing, mid-session rug-pull quarantine & supply-chain pinning]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security]
+      required_libraries: [mcp, pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: MCP Authorization Specification (2025-06-18)
+        url: https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization
+      - title: IETF RFC 8707 — Resource Indicators for OAuth 2.0
+        url: https://datatracker.ietf.org/doc/html/rfc8707
+      - title: IETF RFC 9728 — OAuth 2.0 Protected Resource Metadata
+        url: https://datatracker.ietf.org/doc/html/rfc9728
+      - title: OAuth 2.1 — Official Overview
+        url: https://oauth.net/2.1/
     - number: 15
       slug: 15-cost-and-latency-budgets
       title_en: Cost and latency budgets
       title_ar: ميزانيات التكلفة وزمن الاستجابة
-      skills: [token & step caps, loop detection, latency budgets, model tier routing]
+      skills: [tiktoken cached & reasoning token accounting, TTFT & e2e SLA budgets, soft model/reasoning downgrade, hard FinOps circuit-breakers]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14b-mcp-security-oauth-and-supply-chain]
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
       - title: OpenAI Platform — Production Best Practices
         url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: OpenAI Platform — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: OpenAI tiktoken — Fast BPE Tokenizer
+        url: https://github.com/openai/tiktoken
       - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
     project:
       slug: project-multi-agent-workflow-tracing-tests
       title_en: Multi-agent workflow with tracing and tests
       title_ar: سير عمل متعدد الوكلاء مع تتبع واختبارات
-      skills: [multi-agent graph, OTel tracing, checkpoint recovery, security & pass^k CI]
-      estimated_minutes: 750
-      quality_tier: 3
+      skills: [LangGraph orchestrator-workers, SQLite WAL & transactional outbox, OTel GenAI tracing & critical path, Dual-LLM taint firewall & tiktoken budget governor]
+      estimated_minutes: 840
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets]
-      required_libraries: []
+      required_libraries: [langgraph, opentelemetry-sdk, pydantic, tiktoken, httpx, respx, numpy]
       status: ready
     certification:
       name: GitHub Agentic AI Developer (GH-600)
-      url: https://learn.microsoft.com/en-us/training/courses/gh-600t00
+      url: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/
       status: verified
-      note_ar: مسار Developing in Agentic AI Systems (GH-600) لبناء وحوكمة الوكلاء
+      note_ar: شهادة GitHub Agentic AI Developer (GH-600) لبناء وتنسيق وحوكمة الأنظمة الوكيلة
   - slug: level-4-professional
     number: 4
     title_ar: المستوى المحترف

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-multi-agent-tracing-capstone"
+version = "1.0.0"
+description = "Track 05 Level 3 Capstone: Durable LangGraph Orchestrator-Workers system with SQLite WAL checkpoints/outbox, OpenTelemetry GenAI spans, CaMeL/Dual-LLM taint security, and tiktoken budget governance."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.3",
+    "opentelemetry-sdk>=1.25",
+    "pydantic>=2.9,<3",
+    "tiktoken>=0.7",
+    "httpx>=0.27,<1",
+    "respx>=0.21,<1",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["multi_agent_pkg*"]

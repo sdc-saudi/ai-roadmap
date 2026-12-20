@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `163` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `164` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -176,7 +176,7 @@
 - [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
 
-## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`22` محطة)
+## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`23` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. الفرق بين الوكيل وسير العمل الثابت — Agent vs workflow](tracks/05-agentic-ai/level-1-beginner/01-agent-vs-workflow/README.md)
@@ -201,6 +201,7 @@
 - [ ] [12. الوكلاء طويلو التشغيل والتعافي من الأخطاء — Long-running agents and recovery](tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery/README.md)
 - [ ] [13. تقييم وتتبع مسارات الوكلاء — Agent evaluation and tracing](tracks/05-agentic-ai/level-3-advanced/13-agent-evaluation-and-tracing/README.md)
 - [ ] [14. حقن الأوامر وأمن الأدوات — Prompt injection and tool security](tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security/README.md)
+- [ ] [14b. أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد — MCP security, OAuth 2.1, and supply chain](tracks/05-agentic-ai/level-3-advanced/14b-mcp-security-oauth-and-supply-chain/README.md)
 - [ ] [15. ميزانيات التكلفة وزمن الاستجابة — Cost and latency budgets](tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets/README.md)
 - [ ] [🏁 **مشروع المستوى:** سير عمل متعدد الوكلاء مع تتبع واختبارات — Multi-agent workflow with tracing and tests](tracks/05-agentic-ai/level-3-advanced/project-multi-agent-workflow-tracing-tests/README.md)
 
