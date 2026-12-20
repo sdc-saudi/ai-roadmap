@@ -1,0 +1,78 @@
+name: AI Application Eval CI & Container Smoke
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-eval-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-secrets:
+    name: Lint, Types & Secret Hygiene
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Run Ruff lint check
+        run: uv run ruff check examples tests
+
+      - name: Run container & secret hygiene audit
+        run: uv run python examples/ci_gate_check.py --check-hygiene-only
+
+  eval-regression-gate:
+    name: Golden-Set AI Eval Regression Gate
+    runs-on: ubuntu-24.04
+    needs: [lint-and-secrets]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Enforce golden-set accuracy, citation & p95 latency floors
+        run: uv run python examples/ci_gate_check.py --candidate passing_candidate
+
+      - name: Run offline ASGI unit & contract tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run pytest -v tests/test_cicd_checkpoint.py
+
+  docker-build-smoke:
+    name: Multi-Stage Docker Build & Health Smoke
+    runs-on: ubuntu-24.04
+    needs: [eval-regression-gate]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build multi-stage uv container image
+        run: docker build -f examples/Dockerfile -t sdc-ai-eval-service:ci examples/
+
+      - name: Smoke test /health and /ready inside container
+        run: |
+          docker run -d --name sdc-ci-smoke -p 18000:8000 sdc-ai-eval-service:ci
+          trap "docker rm -f sdc-ci-smoke" EXIT
+          python3 -c "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:18000/health', timeout=5); assert r.status == 200"
+          python3 -c "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:18000/ready', timeout=5); assert r.status == 200"

@@ -1,0 +1,86 @@
+{
+  "schema_version": "sdc_failover_cassette_v1",
+  "primary_url": "https://api.openai.com/v1/responses",
+  "fallback_url": "https://api.anthropic.com/v1/messages",
+  "scenarios": {
+    "ok": {
+      "primary_status": 200,
+      "primary_body": {
+        "id": "resp_primary_001",
+        "model": "gpt-4.1-mini",
+        "output_text": "Grounded primary response: enforce dual RPM and TPM token buckets plus bounded concurrency backpressure.",
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 24
+        }
+      },
+      "fallback_status": 200,
+      "fallback_body": {
+        "id": "msg_fallback_unused",
+        "model": "claude-3-7-sonnet",
+        "output_text": "Fallback unused when primary succeeds.",
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 12
+        }
+      }
+    },
+    "503": {
+      "primary_status": 503,
+      "primary_body": {
+        "error": {
+          "type": "service_unavailable",
+          "message": "Primary model cluster temporarily overloaded."
+        }
+      },
+      "fallback_status": 200,
+      "fallback_body": {
+        "id": "msg_fallback_503_001",
+        "model": "claude-3-7-sonnet",
+        "output_text": "Seamless secondary failover response after primary HTTP 503 overload.",
+        "usage": {
+          "input_tokens": 44,
+          "output_tokens": 19
+        }
+      }
+    },
+    "429": {
+      "primary_status": 429,
+      "primary_body": {
+        "error": {
+          "type": "rate_limit_exceeded",
+          "message": "Primary upstream TPM quota exhausted."
+        }
+      },
+      "fallback_status": 200,
+      "fallback_body": {
+        "id": "msg_fallback_429_001",
+        "model": "claude-3-7-sonnet",
+        "output_text": "Seamless secondary failover response after primary HTTP 429 rate limit.",
+        "usage": {
+          "input_tokens": 44,
+          "output_tokens": 20
+        }
+      }
+    },
+    "401": {
+      "primary_status": 401,
+      "primary_body": {
+        "error": {
+          "type": "authentication_error",
+          "message": "Invalid primary provider API credentials."
+        }
+      },
+      "fallback_status": 200,
+      "fallback_body": {
+        "id": "msg_fallback_must_not_be_called",
+        "model": "claude-3-7-sonnet",
+        "output_text": "Must never be invoked on primary 401 authentication failure.",
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      }
+    }
+  }
+}

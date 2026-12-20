@@ -730,53 +730,73 @@ tracks:
       slug: 15-architecture-and-scalability
       title_en: Architecture and scalability
       title_ar: المعمارية وقابلية التوسع
-      skills: [RPM/TPM rate limiting, backpressure, load shedding, provider failover]
+      skills: [dual RPM/TPM tiktoken rate limiting, bounded concurrency load shedding, httpx/respx provider failover, FastAPI lifespan ingestion worker]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/project-multimodal-rag-eval-suite]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
-      - title: AWS Architecture Blog — Load Shedding & Graceful Degradation
+      - title: AWS Builders' Library — Using Load Shedding to Avoid Overload
         url: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
       - title: OpenAI API — Production Best Practices
         url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: FastAPI Official Docs — Lifespan Events
+        url: https://fastapi.tiangolo.com/advanced/events/
+      - title: HTTPX Official Docs — Async Support
+        url: https://www.python-httpx.org/async/
+      - title: RESPX Official Docs — Mock HTTPX
+        url: https://lundberg.github.io/respx/
+      - title: OpenAI tiktoken Repository
+        url: https://github.com/openai/tiktoken
     - number: 16
       slug: 16-cicd-and-containers
       title_en: CI/CD and containers
       title_ar: التكامل والتسليم المستمر والحاويات
-      skills: [multi-stage Docker, uv packaging, GitHub Actions CI, automated eval gates]
+      skills: [multi-stage uv Dockerfile, non-root HTTP HEALTHCHECK, GitHub Actions AI eval CI, golden-set regression & secret gates]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/01-ai-engineering/level-4-professional/15-architecture-and-scalability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, pyyaml]
       status: ready
       resources:
       - title: Docker Docs — Best Practices for Writing Dockerfiles
         url: https://docs.docker.com/build/building/best-practices/
-      - title: Docker Learn — Official Container Guides
-        url: https://docs.docker.com/learn/
+      - title: Docker Docs — Multi-Stage Builds
+        url: https://docs.docker.com/build/building/multi-stage/
+      - title: Astral uv Docs — Using uv in Docker
+        url: https://docs.astral.sh/uv/guides/integration/docker/
+      - title: Docker Reference — HEALTHCHECK Instruction
+        url: https://docs.docker.com/reference/dockerfile/#healthcheck
+      - title: GitHub Actions — Building and Testing Python
+        url: https://docs.github.com/en/actions/tutorials/build-and-test-code/python
     - number: 17
       slug: 17-reliability-and-load-testing
       title_en: Reliability and load testing
       title_ar: الاعتمادية واختبارات التحمل
-      skills: [load testing, TTFT & TPOT p95, SLO error budgets, fault injection]
+      skills: [SSE StreamingASGITransport load testing, TTFT & TPOT numpy percentiles, cache-hit vs cache-busting analysis, Google SRE multi-window burn-rate alerts]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/01-ai-engineering/level-4-professional/16-cicd-and-containers]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, numpy]
       status: ready
       resources:
       - title: Google SRE Book — Service Level Objectives
         url: https://sre.google/sre-book/service-level-objectives/
-      - title: Langfuse — Open-Source LLM Observability Docs
-        url: https://langfuse.com/docs
+      - title: Google SRE Workbook — Alerting on SLOs
+        url: https://sre.google/workbook/alerting-on-slos/
+      - title: Locust Documentation (Python Load Testing)
+        url: https://docs.locust.io/en/stable/
+      - title: MDN Web Docs — Using Server-Sent Events (SSE)
+        url: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+      - title: FastAPI Official Docs — StreamingResponse
+        url: https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse
     - number: 18
       slug: 18-governance-and-cost-optimization
       title_en: Governance and cost optimization

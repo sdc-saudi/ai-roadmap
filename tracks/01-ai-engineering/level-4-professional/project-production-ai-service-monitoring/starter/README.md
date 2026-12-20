@@ -10,5 +10,5 @@ python3 app.py
 
 ## خطوات الإكمال الإنتاجي
 1. لفّ دالة `ProductionAIService.handle()` بمسار FastAPI (`POST /v1/ask`، و`GET /health`).
-2. استخدم [`Dockerfile.reference`](../../16-cicd-and-containers/examples/Dockerfile.reference) لبناء الصورة وتشغيلها محلياً.
+2. استخدم [`Dockerfile`](../../16-cicd-and-containers/examples/Dockerfile) لبناء الصورة وتشغيلها محلياً.
 3. أضف ملف اختبارات حمل ينفّذ `100` طلب متزامن ويتحقق من `SLO` وفق [`runbook_template.md`](runbook_template.md).

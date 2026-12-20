@@ -1,0 +1,24 @@
+# Version control & local environments
+.git
+.gitignore
+.venv
+venv
+
+# Local secrets & environment variable files (never bake into image layers)
+.env
+.env.*
+
+# Python bytecode & tool caches
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# Non-runtime notebooks, tests, and audit artifacts
+tests
+*.ipynb
+_forensic_audit
+README.md
+assignment.md
