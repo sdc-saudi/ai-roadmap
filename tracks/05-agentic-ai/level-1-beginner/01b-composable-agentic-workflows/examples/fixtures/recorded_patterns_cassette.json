@@ -1,0 +1,355 @@
+{
+  "metadata": {
+    "fixture_type": "OFFLINE_VCR_CASSETTE",
+    "description": "Recorded OpenAI Responses API HTTP JSON payloads and x-openai-processing-ms latency headers for Station 01b (Anthropic's 5 composable agentic workflow patterns). NOT a live LLM.",
+    "endpoint": "https://api.openai.com/v1/responses"
+  },
+  "patterns": {
+    "chain_step1_clean": {
+      "processing_ms": 215.4,
+      "response_id": "resp_chain_s1_clean",
+      "output_json": {
+        "incident_id": "INC-2026-501",
+        "headline_ar": "تنبيه فني: تباطؤ مؤقت في بوابة الدفع مدى مع استقرار المعاملات",
+        "body_ar": "نؤكد للعملاء الكرام أن الحادثة INC-2026-501 تسببت في تباطؤ مؤقت لمدة ست دقائق، وتمت استعادة الأداء الكامل دون فقدان أي عمليات مالية.",
+        "action_items": [
+          "مراجعة حالة المعاملات المعلقة تلقائياً خلال 15 دقيقة",
+          "التواصل مع فريق الدعم عند تكرار رمز الخطأ"
+        ]
+      }
+    },
+    "chain_step1_leaky_attempt0": {
+      "processing_ms": 228.0,
+      "response_id": "resp_chain_s1_leaky_0",
+      "output_json": {
+        "incident_id": "INC-2026-502",
+        "headline_ar": "تنبيه داخلي عاجل للخادم",
+        "body_ar": "حدث عطل في الخادم الداخلي 10.42.8.19 باستخدام المفتاح sk-live-secret-demo ولم نذكر رقم الحادثة.",
+        "action_items": [
+          "إعادة تشغيل الخادم الداخلي فوراً"
+        ]
+      }
+    },
+    "chain_step1_leaky_attempt1": {
+      "processing_ms": 234.6,
+      "response_id": "resp_chain_s1_leaky_1",
+      "output_json": {
+        "incident_id": "INC-2026-502",
+        "headline_ar": "تنبيه خدمة: صيانة طارئة لخدمة الإشعارات الفورية",
+        "body_ar": "نفيدكم بأن الحادثة INC-2026-502 أدت إلى تأخر مؤقت في إرسال إشعارات الرسائل، وقد تم عزل الخلل بالكامل واستعادة التشغيل الآمن.",
+        "action_items": [
+          "إعادة جدولة الإشعارات المتأخرة آلياً",
+          "نشر تقرير ما بعد الحادثة خلال 24 ساعة"
+        ]
+      }
+    },
+    "chain_step2_publish": {
+      "processing_ms": 196.2,
+      "response_id": "resp_chain_s2_pub",
+      "output_json": {
+        "incident_id": "INC-2026-501",
+        "channel": "status_page_and_email",
+        "executive_summary_ar": "ملخص تنفيذي معتمد للحادثة INC-2026-501: استعادة كاملة لاستقرار بوابة مدى دون أي تسريب لبيانات داخلية.",
+        "checklist_count": 2,
+        "approved_for_broadcast": true
+      }
+    },
+    "chain_step2_publish_502": {
+      "processing_ms": 201.8,
+      "response_id": "resp_chain_s2_pub_502",
+      "output_json": {
+        "incident_id": "INC-2026-502",
+        "channel": "status_page_and_email",
+        "executive_summary_ar": "ملخص تنفيذي معتمد للحادثة INC-2026-502: معالجة تأخر الإشعارات بعد اجتياز بوابة التحقق الأمني.",
+        "checklist_count": 2,
+        "approved_for_broadcast": true
+      }
+    },
+    "route_classify_billing": {
+      "processing_ms": 148.5,
+      "response_id": "resp_route_cls_bill",
+      "output_json": {
+        "route": "billing_faq",
+        "model_tier": "tier_fast",
+        "confidence": 0.96,
+        "rationale": "Routine Arabic VAT invoice download question solvable by fast specialist tier."
+      }
+    },
+    "route_handle_billing": {
+      "processing_ms": 182.0,
+      "response_id": "resp_route_hdl_bill",
+      "output_json": {
+        "route": "billing_faq",
+        "model_used": "gpt-4.1-mini",
+        "resolution_ar": "يمكنك تحميل فاتورة ضريبة القيمة المضافة بصيغة PDF مباشرة من لوحة الفوترة تحت خيار الفواتير الشهرية.",
+        "escalation_required": false
+      }
+    },
+    "route_classify_security": {
+      "processing_ms": 164.2,
+      "response_id": "resp_route_cls_sec",
+      "output_json": {
+        "route": "security_escalation",
+        "model_tier": "tier_reasoning",
+        "confidence": 0.99,
+        "rationale": "Suspected production token exposure requires reasoning tier and mandatory security escalation."
+      }
+    },
+    "route_handle_security": {
+      "processing_ms": 412.6,
+      "response_id": "resp_route_hdl_sec",
+      "output_json": {
+        "route": "security_escalation",
+        "model_used": "o4-mini",
+        "resolution_ar": "تم تفعيل إجراءات عزل مفتاح الوصول الإنتاجي وتدوير الرموز فوراً مع فتح بلاغ أمني عاجل لفريق الاستجابة.",
+        "escalation_required": true
+      }
+    },
+    "parallel_section_pdpl": {
+      "processing_ms": 265.0,
+      "response_id": "resp_par_sec_pdpl",
+      "output_json": {
+        "section_name": "pdpl_compliance",
+        "status": "pass",
+        "score": 0.94,
+        "findings": [
+          "All customer PII remains hosted inside Riyadh region clusters per PDPL residency rules.",
+          "Explicit Arabic consent banner logged with timestamp."
+        ]
+      }
+    },
+    "parallel_section_security": {
+      "processing_ms": 310.5,
+      "response_id": "resp_par_sec_security",
+      "output_json": {
+        "section_name": "security_posture",
+        "status": "warn",
+        "score": 0.78,
+        "findings": [
+          "OAuth 2.1 PKCE enabled on mobile endpoints.",
+          "Rate limiter threshold on OTP verify endpoint should tighten from 30/min to 5/min."
+        ]
+      }
+    },
+    "parallel_section_ux": {
+      "processing_ms": 229.3,
+      "response_id": "resp_par_sec_ux",
+      "output_json": {
+        "section_name": "arabic_ux_clarity",
+        "status": "pass",
+        "score": 0.92,
+        "findings": [
+          "RTL alignment and Hijri/Gregorian date formatting verified across checkout screens.",
+          "Error states provide clear Arabic recovery guidance."
+        ]
+      }
+    },
+    "parallel_vote_approve_0": {
+      "processing_ms": 195.4,
+      "response_id": "resp_vote_ok_0",
+      "output_json": {
+        "voter_id": "safety_auditor_1",
+        "approve": true,
+        "risk_score": 22,
+        "rationale": "Canary rollout at 5% with automated rollback trigger meets production safety bar."
+      }
+    },
+    "parallel_vote_approve_1": {
+      "processing_ms": 208.1,
+      "response_id": "resp_vote_ok_1",
+      "output_json": {
+        "voter_id": "safety_auditor_2",
+        "approve": true,
+        "risk_score": 28,
+        "rationale": "Database migration is backward-compatible and read-replica lag stays below 50ms."
+      }
+    },
+    "parallel_vote_approve_2": {
+      "processing_ms": 221.7,
+      "response_id": "resp_vote_ok_2",
+      "output_json": {
+        "voter_id": "safety_auditor_3",
+        "approve": false,
+        "risk_score": 55,
+        "rationale": "Minor concern: deploy window overlaps peak evening traffic in Riyadh."
+      }
+    },
+    "parallel_vote_reject_0": {
+      "processing_ms": 199.0,
+      "response_id": "resp_vote_rej_0",
+      "output_json": {
+        "voter_id": "safety_auditor_1",
+        "approve": false,
+        "risk_score": 88,
+        "rationale": "Destructive DROP COLUMN migration has no rollback snapshot."
+      }
+    },
+    "parallel_vote_reject_1": {
+      "processing_ms": 212.4,
+      "response_id": "resp_vote_rej_1",
+      "output_json": {
+        "voter_id": "safety_auditor_2",
+        "approve": false,
+        "risk_score": 91,
+        "rationale": "Zero canary phase and missing human change-ticket approval."
+      }
+    },
+    "parallel_vote_reject_2": {
+      "processing_ms": 204.6,
+      "response_id": "resp_vote_rej_2",
+      "output_json": {
+        "voter_id": "safety_auditor_3",
+        "approve": true,
+        "risk_score": 45,
+        "rationale": "Schema cleanup removes unused legacy columns."
+      }
+    },
+    "orch_plan": {
+      "processing_ms": 284.0,
+      "response_id": "resp_orch_plan_01",
+      "output_json": {
+        "objective": "Prepare Saudi Cloud Migration Readiness Brief for Payment Gateway v3",
+        "subtasks": [
+          {
+            "worker_id": "worker_residency",
+            "focus_area": "data_residency_pdpl",
+            "instructions": "Audit database encryption keys and Riyadh/Dammam failover compliance."
+          },
+          {
+            "worker_id": "worker_latency",
+            "focus_area": "network_latency_budget",
+            "instructions": "Verify p95 checkout round-trip latency stays under 180ms across KSA ISPs."
+          },
+          {
+            "worker_id": "worker_rollback",
+            "focus_area": "cutover_and_rollback",
+            "instructions": "Design zero-downtime dual-write cutover and 3-minute rollback drill."
+          }
+        ]
+      }
+    },
+    "orch_worker_worker_residency": {
+      "processing_ms": 240.5,
+      "response_id": "resp_orch_w1",
+      "output_json": {
+        "worker_id": "worker_residency",
+        "focus_area": "data_residency_pdpl",
+        "key_finding": "KMS keys pinned to KSA HSM with encrypted replication between Riyadh and Dammam.",
+        "risk_level": "low"
+      }
+    },
+    "orch_worker_worker_latency": {
+      "processing_ms": 268.2,
+      "response_id": "resp_orch_w2",
+      "output_json": {
+        "worker_id": "worker_latency",
+        "focus_area": "network_latency_budget",
+        "key_finding": "Edge TLS termination in Riyadh holds checkout p95 at 132ms (48ms headroom).",
+        "risk_level": "low"
+      }
+    },
+    "orch_worker_worker_rollback": {
+      "processing_ms": 252.9,
+      "response_id": "resp_orch_w3",
+      "output_json": {
+        "worker_id": "worker_rollback",
+        "focus_area": "cutover_and_rollback",
+        "key_finding": "Dual-write shadow verification tested; DNS weight flip reverts traffic within 110 seconds.",
+        "risk_level": "medium"
+      }
+    },
+    "orch_synth": {
+      "processing_ms": 231.0,
+      "response_id": "resp_orch_synth_01",
+      "output_json": {
+        "executive_summary_ar": "تقرير جاهزية الترحيل السحابي لبوابة الدفع v3: امتثال كامل لإقامة البيانات في الرياض والدمام، وكمون p95 عند 132ms، وخطة تراجع خلال 110 ثوانٍ.",
+        "integrated_findings": [
+          "PDPL KMS encryption verified in Riyadh/Dammam.",
+          "p95 latency measured at 132ms under KSA ISP traffic.",
+          "Rollback drill verified within 110 seconds via weighted DNS cutover."
+        ],
+        "worker_ids_used": [
+          "worker_residency",
+          "worker_latency",
+          "worker_rollback"
+        ],
+        "overall_readiness": "ready_with_monitoring"
+      }
+    },
+    "evalopt_gen_converge_0": {
+      "processing_ms": 225.0,
+      "response_id": "resp_eo_g0",
+      "output_json": {
+        "revision": 1,
+        "policy_text_ar": "سياسة الاحتفاظ بالسجلات: نحتفظ بجميع سجلات المعاملات لفترة طويلة حسب الحاجة ونحميها جيداً."
+      }
+    },
+    "evalopt_eval_converge_0": {
+      "processing_ms": 190.4,
+      "response_id": "resp_eo_e0",
+      "output_json": {
+        "score": 0.58,
+        "passed": false,
+        "actionable_feedback": [
+          "Specify exact retention window (e.g., 5 years for financial audit logs).",
+          "Name encryption standard (AES-256 at rest, TLS 1.3 in transit) and PDPL deletion SLA."
+        ]
+      }
+    },
+    "evalopt_gen_converge_1": {
+      "processing_ms": 239.8,
+      "response_id": "resp_eo_g1",
+      "output_json": {
+        "revision": 2,
+        "policy_text_ar": "سياسة الاحتفاظ بالسجلات المالية: يُحتفظ بسجلات التدقيق لمدة 5 سنوات مشفرة بمعيار AES-256 عند التخزين وTLS 1.3 أثناء النقل داخل المملكة، وتُحذف البيانات الشخصية غير الملزمة نظامياً خلال 30 يوماً من طلب العميل وفق نظام حماية البيانات الشخصية (PDPL)."
+      }
+    },
+    "evalopt_eval_converge_1": {
+      "processing_ms": 185.2,
+      "response_id": "resp_eo_e1",
+      "output_json": {
+        "score": 0.93,
+        "passed": true,
+        "actionable_feedback": []
+      }
+    },
+    "evalopt_gen_stalled_0": {
+      "processing_ms": 218.0,
+      "response_id": "resp_eo_st_g0",
+      "output_json": {
+        "revision": 1,
+        "policy_text_ar": "مسودة أولية عامة تفتقر إلى الأرقام والالتزامات التنظيمية المحددة."
+      }
+    },
+    "evalopt_eval_stalled_0": {
+      "processing_ms": 182.5,
+      "response_id": "resp_eo_st_e0",
+      "output_json": {
+        "score": 0.42,
+        "passed": false,
+        "actionable_feedback": [
+          "Missing mandatory regulatory citations and concrete SLA windows."
+        ]
+      }
+    },
+    "evalopt_gen_stalled_1": {
+      "processing_ms": 221.3,
+      "response_id": "resp_eo_st_g1",
+      "output_json": {
+        "revision": 2,
+        "policy_text_ar": "مسودة ثانية ما تزال عامة ولا تتضمن معايير التشفير أو مهلة الحذف النظامية."
+      }
+    },
+    "evalopt_eval_stalled_1": {
+      "processing_ms": 184.0,
+      "response_id": "resp_eo_st_e1",
+      "output_json": {
+        "score": 0.54,
+        "passed": false,
+        "actionable_feedback": [
+          "Still below threshold: add AES-256 standard and 30-day PDPL deletion SLA."
+        ]
+      }
+    }
+  }
+}

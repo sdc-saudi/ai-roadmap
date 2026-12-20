@@ -187,8 +187,8 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Ansh Lamba** | [LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) | EN | `01`، `04`، `05`، `06`، `09`، `11`، `12`، `16` |
-| **freeCodeCamp.org** | [RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) | EN | `01`، `05`، `06`، `07`، `08`، `10`، `20` |
+| **Ansh Lamba** | [LangGraph Complete Course (Zero to Hero)](https://www.youtube.com/watch?v=DtW_Lc9hYoU) | EN | `01`، `01b`، `04`، `05`، `06`، `09`، `11`، `12`، `16` |
+| **freeCodeCamp.org** | [RAG & MCP Fundamentals Crash Course](https://www.youtube.com/watch?v=I7_WXKhyGms) | EN | `01`، `01b`، `05`، `06`، `07`، `08`، `10`، `20` |
 | **freeCodeCamp.org** | [Intro to MCP Servers with Python](https://www.youtube.com/watch?v=DosHnyq78xY) | EN | `02`، `07`، `11`، `12`، `20` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `02`، `03` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `03` |
