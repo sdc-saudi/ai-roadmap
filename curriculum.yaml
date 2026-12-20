@@ -309,7 +309,7 @@ tracks:
   prerequisites_label: Python + Git + APIs
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/03-git-and-github, 00-station-zero/07-apis-and-json]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: بناء أنظمة وتطبيقات ذكاء اصطناعي متكاملة من واجهات النماذج وخطوط الاسترجاع (RAG) إلى التقييم والمراقبة والتوسع
     الإنتاجي.
@@ -573,53 +573,92 @@ tracks:
       slug: 10-advanced-retrieval-and-reranking
       title_en: Advanced retrieval & reranking
       title_ar: الاسترجاع المتقدم وإعادة الترتيب
-      skills: [hybrid search, Reciprocal Rank Fusion, cross-encoder reranking, latency trade-offs]
+      skills: [Arabic-normalized BM25Okapi & Qdrant hybrid search, Reciprocal Rank Fusion k=60, two-stage Cross-Encoder / Cohere Rerank v2, NDCG@K & MRR vs p95 latency budgets]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-2-intermediate/project-document-qa-rag-citations]
-      required_libraries: []
+      required_libraries: [rank-bm25, qdrant-client, numpy, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: Cormacks et al. — Reciprocal Rank Fusion Paper Summary & Elasticsearch RRF Docs
+      - title: Elasticsearch Reference — Reciprocal Rank Fusion (RRF)
         url: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion
-      - title: Ragas — RAG Evaluation Framework Docs
-        url: https://docs.ragas.io/en/stable/
+      - title: Cohere Docs — Rerank 2 Overview & API v2
+        url: https://docs.cohere.com/docs/rerank-2
+      - title: Sentence Transformers — Cross-Encoder Usage Guide
+        url: https://www.sbert.net/docs/cross_encoder/usage/usage.html
+      - title: Qdrant Documentation — Hybrid Queries
+        url: https://qdrant.tech/documentation/concepts/hybrid-queries/
+      - title: BAAI/bge-reranker-v2-m3 — Multilingual Cross-Encoder
+        url: https://huggingface.co/BAAI/bge-reranker-v2-m3
     - number: 11
       slug: 11-multimodal-integrations
       title_en: Multimodal integrations
       title_ar: التكامل متعدد الوسائط
-      skills: [vision LLM APIs, PDF & document parsing, image preprocessing, audio transcription]
+      skills: [binary file signature & size guards, Pillow EXIF normalization & 512x512 vision token math, PyMuPDF digital vs scanned PDF rasterization, strict VLM structured extraction & audio STT]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking]
-      required_libraries: []
+      required_libraries: [pillow, pymupdf, pydantic, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI — Vision & Multimodal Images Guide
+      - title: OpenAI API — Images & Vision Guide
         url: https://developers.openai.com/api/docs/guides/images-vision
       - title: OpenAI API — Structured Model Outputs
         url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: OpenAI API — Speech to Text (Audio Transcriptions)
+        url: https://developers.openai.com/api/docs/guides/speech-to-text
+      - title: Pillow (PIL Fork) — Official Documentation
+        url: https://pillow.readthedocs.io/en/stable/
+      - title: PyMuPDF — Official Documentation
+        url: https://pymupdf.readthedocs.io/en/latest/
+    - number: "11b"
+      slug: 11b-context-engineering-and-long-context-patterns
+      title_en: Context engineering & long-context patterns
+      title_ar: هندسة السياق وأنماط النوافذ الطويلة
+      skills: [long-context + prompt caching vs RAG break-even math, Lost-in-the-Middle positional mitigation, Contextual Retrieval chunk-header synthesis, frozen-prefix multi-turn compaction]
+      format: colab_notebook
+      estimated_minutes: 135
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations]
+      required_libraries: [tiktoken, pydantic, numpy, httpx, respx]
+      status: ready
+      resources:
+      - title: Anthropic — Contextual Retrieval in AI Systems
+        url: https://www.anthropic.com/research/contextual-retrieval
+      - title: Anthropic Engineering — Effective Context Engineering for AI Agents
+        url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+      - title: Claude Docs — Prompt Caching
+        url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+      - title: "Liu et al. — Lost in the Middle (arXiv:2307.03172)"
+        url: https://arxiv.org/abs/2307.03172
     - number: 12
       slug: 12-model-routing-and-caching
       title_en: Model routing and caching
       title_ar: توجيه النماذج والتخزين المؤقت
-      skills: [model cascades, prompt caching, semantic caching, cost routing]
+      skills: [exact SHA-256 & provider prefix caching, tenant-scoped Qdrant semantic cache >= 0.92, cache-poisoning PII/abstention guards, confidence-gated model cascades & reasoning-effort routing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations]
-      required_libraries: []
+      prerequisites: [tracks/01-ai-engineering/level-3-advanced/11b-context-engineering-and-long-context-patterns]
+      required_libraries: [qdrant-client, pydantic, numpy, tiktoken, httpx, respx]
       status: ready
       resources:
-      - title: OpenAI — Prompt Caching & Latency Optimization
+      - title: OpenAI API — Prompt Caching Guide
         url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: OpenAI API — Reasoning Models & Effort Budgets
+        url: https://developers.openai.com/api/docs/guides/reasoning
       - title: Redis Docs — Semantic Caching Guide
         url: https://redis.io/docs/latest/develop/use-cases/semantic-cache/
+      - title: Qdrant Documentation — Payload Filtering Concepts
+        url: https://qdrant.tech/documentation/concepts/filtering/
+      - title: "Ong et al. — RouteLLM: Learning to Route LLMs (arXiv:2406.18665)"
+        url: https://arxiv.org/abs/2406.18665
     - number: 13
       slug: 13-prompt-injection-and-access-control
       title_en: Prompt injection and access control

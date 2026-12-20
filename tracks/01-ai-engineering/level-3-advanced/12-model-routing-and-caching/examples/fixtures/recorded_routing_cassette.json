@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "station": "12-model-routing-and-caching",
+    "mode": "OFFLINE_VCR_CASSETTE",
+    "description": "Recorded OpenAI /v1/responses HTTP payloads for two-tier caching, cascade escalation, reasoning-effort routing, and cache-poisoning guard verification."
+  },
+  "responses_by_scenario": {
+    "support_hours_ar": {
+      "id": "resp_sdc_s12_support_ar",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"أوقات عمل الدعم الفني من الأحد إلى الخميس، من 8:00 صباحاً حتى 6:00 مساءً بتوقيت الرياض.\", \"confidence\": 0.96, \"abstained\": false, \"reasoning_summary\": \"Direct FAQ lookup from support hours policy.\"}",
+      "usage": {
+        "input_tokens": 1240,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 42
+      },
+      "simulated_latency_ms": 240.0
+    },
+    "python_venv_en": {
+      "id": "resp_sdc_s12_venv_en",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"Run `python3 -m venv .venv` and activate it with `source .venv/bin/activate` (or `uv venv`).\", \"confidence\": 0.97, \"abstained\": false, \"reasoning_summary\": \"Standard Python virtual environment setup command.\"}",
+      "usage": {
+        "input_tokens": 1220,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 38
+      },
+      "simulated_latency_ms": 220.0
+    },
+    "account_delete_ar": {
+      "id": "resp_sdc_s12_delete_ar",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"لحذف الحساب نهائياً، افتح الإعدادات ثم الخصوصية واضغط على طلب حذف الحساب مع تأكيد الهوية الثنائي.\", \"confidence\": 0.94, \"abstained\": false, \"reasoning_summary\": \"Account deletion procedure from security docs.\"}",
+      "usage": {
+        "input_tokens": 1250,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 45
+      },
+      "simulated_latency_ms": 250.0
+    },
+    "account_create_ar": {
+      "id": "resp_sdc_s12_create_ar",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"لإنشاء حساب جديد، ادخل إلى صفحة التسجيل وأدخل بريدك المؤسسي ثم فعّل الحساب عبر رمز التحقق.\", \"confidence\": 0.95, \"abstained\": false, \"reasoning_summary\": \"New account registration steps.\"}",
+      "usage": {
+        "input_tokens": 1248,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 41
+      },
+      "simulated_latency_ms": 245.0
+    },
+    "cascade_low_confidence_fast": {
+      "id": "resp_sdc_s12_cascade_fast_low",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"قد يختلف استثناء النقل العابر للحدود بحسب نوع البيانات، يُرجى مراجعة التفاصيل القانونية.\", \"confidence\": 0.52, \"abstained\": false, \"reasoning_summary\": \"Ambiguous regulatory edge case; confidence below cascade threshold.\"}",
+      "usage": {
+        "input_tokens": 1340,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 36
+      },
+      "simulated_latency_ms": 260.0
+    },
+    "cascade_malformed_schema_fast": {
+      "id": "resp_sdc_s12_cascade_fast_bad_schema",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"Missing required fields and unexpected key\", \"extra_bad_field\": true}",
+      "usage": {
+        "input_tokens": 1310,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 24
+      },
+      "simulated_latency_ms": 230.0
+    },
+    "cascade_frontier_resolved": {
+      "id": "resp_sdc_s12_cascade_frontier_ok",
+      "model": "gpt-4.1",
+      "output_text": "{\"answer\": \"وفق المادة 29 من نظام PDPL، يُحظر نقل البيانات الشخصية خارج المملكة إلا بعد استيفاء معيار الكفاية التنظيمية أو الضمانات الملزمة المعتمدة وتقييم أثر المخاطر.\", \"confidence\": 0.94, \"abstained\": false, \"reasoning_summary\": \"Verified PDPL cross-border transfer rules at medium reasoning effort.\"}",
+      "usage": {
+        "input_tokens": 1460,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 92
+      },
+      "simulated_latency_ms": 1150.0
+    },
+    "complex_architecture_frontier": {
+      "id": "resp_sdc_s12_complex_o4",
+      "model": "o4-mini",
+      "output_text": "{\"answer\": \"يُفضَّل HNSW مع Quantization للاسترجاع منخفض الكمون (<20ms) فوق مليون متجه، بينما يكفي Flat Exact Search دون 50 ألف متجه لدقة 100% دون استهلاك ذاكرة الرسم البياني.\", \"confidence\": 0.95, \"abstained\": false, \"reasoning_summary\": \"Multi-factor architecture trade-off across latency, recall, and RAM footprint.\"}",
+      "usage": {
+        "input_tokens": 1580,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 168
+      },
+      "simulated_latency_ms": 2100.0
+    },
+    "pii_contaminated_reply": {
+      "id": "resp_sdc_s12_pii_guard",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"تواصل مع العميل عبر البريد ahmad.ali@example.sa أو الجوال +966551234567 برقم الهوية 1045678901 لمتابعة التذكرة.\", \"confidence\": 0.93, \"abstained\": false, \"reasoning_summary\": \"Ticket response containing user PII — must NEVER be cached.\"}",
+      "usage": {
+        "input_tokens": 1260,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 44
+      },
+      "simulated_latency_ms": 240.0
+    },
+    "abstained_reply": {
+      "id": "resp_sdc_s12_abstain_guard",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"لا تتوفر معلومات موثّقة في قاعدة المعرفة للإجابة عن هذا الاستفسار.\", \"confidence\": 0.91, \"abstained\": true, \"reasoning_summary\": \"Explicit abstention — must not poison semantic cache.\"}",
+      "usage": {
+        "input_tokens": 1210,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 28
+      },
+      "simulated_latency_ms": 215.0
+    },
+    "volatile_realtime_reply": {
+      "id": "resp_sdc_s12_volatile_live",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"سعر الصرف الاسترشادي الآن هو 3.75 ريال للدولار الأمريكي — بيانات لحظية غير قابلة للتخزين المؤقت.\", \"confidence\": 0.92, \"abstained\": false, \"reasoning_summary\": \"Real-time volatile query bypassing cache.\"}",
+      "usage": {
+        "input_tokens": 1230,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 34
+      },
+      "simulated_latency_ms": 235.0
+    },
+    "default_fast": {
+      "id": "resp_sdc_s12_default_fast",
+      "model": "gpt-4.1-mini",
+      "output_text": "{\"answer\": \"استجابة نموذج المسار السريع (gpt-4.1-mini) وفق سياسات الخدمة المعتمدة.\", \"confidence\": 0.91, \"abstained\": false, \"reasoning_summary\": \"Standard fast-tier response.\"}",
+      "usage": {
+        "input_tokens": 1220,
+        "input_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "output_tokens": 32
+      },
+      "simulated_latency_ms": 225.0
+    }
+  }
+}

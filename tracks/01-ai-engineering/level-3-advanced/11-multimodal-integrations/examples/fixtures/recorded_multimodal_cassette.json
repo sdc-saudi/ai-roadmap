@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "mode": "OFFLINE_VCR_CASSETTE",
+    "provider": "openai",
+    "endpoints": [
+      "POST https://api.openai.com/v1/responses",
+      "POST https://api.openai.com/v1/audio/transcriptions"
+    ],
+    "notice": "Recorded deterministic Vision Structured Outputs + Audio STT HTTP cassette for zero-cost offline CI & Colab labs. Set OPENAI_API_KEY to invoke live OpenAI endpoints."
+  },
+  "vision_responses": {
+    "IMG-INV-01": {
+      "id": "resp_vcr_img_inv_01",
+      "model": "gpt-4.1-mini",
+      "output": [
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "{\"invoice_number\":\"INV-2026-0841\",\"vendor_name\":\"SDC Cloud Services Ltd.\",\"issue_date\":\"2026-11-15\",\"currency\":\"SAR\",\"subtotal_amount\":4000.0,\"vat_amount\":600.0,\"total_amount\":4600.0,\"line_items\":[{\"description\":\"Managed Qdrant Vector Cluster (1 mo)\",\"quantity\":1,\"unit_price_sar\":2500.0,\"line_total_sar\":2500.0},{\"description\":\"GPU Reranker Inference Node (1 mo)\",\"quantity\":1,\"unit_price_sar\":1500.0,\"line_total_sar\":1500.0}]}"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "input_tokens": 890,
+        "output_tokens": 112
+      }
+    },
+    "PDF-SCN-01": {
+      "id": "resp_vcr_pdf_scn_01",
+      "model": "gpt-4.1-mini",
+      "output": [
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "{\"invoice_number\":\"RCPT-2026-0192\",\"vendor_name\":\"Riyadh Data Center Co.\",\"issue_date\":\"2026-11-15\",\"currency\":\"SAR\",\"subtotal_amount\":4000.0,\"vat_amount\":600.0,\"total_amount\":4600.0,\"line_items\":[{\"description\":\"Managed Qdrant Vector Cluster (1 mo)\",\"quantity\":1,\"unit_price_sar\":2500.0,\"line_total_sar\":2500.0},{\"description\":\"GPU Reranker Inference Node (1 mo)\",\"quantity\":1,\"unit_price_sar\":1500.0,\"line_total_sar\":1500.0}]}"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "input_tokens": 1185,
+        "output_tokens": 114
+      }
+    },
+    "default": {
+      "id": "resp_vcr_default",
+      "model": "gpt-4.1-mini",
+      "output": [
+        {
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "{\"invoice_number\":\"INV-2026-0841\",\"vendor_name\":\"SDC Cloud Services Ltd.\",\"issue_date\":\"2026-11-15\",\"currency\":\"SAR\",\"subtotal_amount\":4000.0,\"vat_amount\":600.0,\"total_amount\":4600.0,\"line_items\":[{\"description\":\"Managed Qdrant Vector Cluster (1 mo)\",\"quantity\":1,\"unit_price_sar\":2500.0,\"line_total_sar\":2500.0},{\"description\":\"GPU Reranker Inference Node (1 mo)\",\"quantity\":1,\"unit_price_sar\":1500.0,\"line_total_sar\":1500.0}]}"
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "input_tokens": 890,
+        "output_tokens": 112
+      }
+    }
+  },
+  "audio_transcriptions": {
+    "default": {
+      "model": "gpt-4o-mini-transcribe",
+      "language": "ar",
+      "duration_seconds": 14.6,
+      "text": "مرحباً، أحتاج مراجعة الفاتورة رقم INV-2026-0841 بمبلغ 4600 ريال سعودي والتأكد من تفعيل عزل البيانات وفق PDPL.",
+      "segments": [
+        {
+          "start_sec": 0.0,
+          "end_sec": 7.4,
+          "text": "مرحباً، أحتاج مراجعة الفاتورة رقم INV-2026-0841 بمبلغ 4600 ريال سعودي"
+        },
+        {
+          "start_sec": 7.4,
+          "end_sec": 14.6,
+          "text": "والتأكد من تفعيل عزل البيانات وفق PDPL."
+        }
+      ]
+    }
+  }
+}

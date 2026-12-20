@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `160` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `161` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -39,7 +39,7 @@
 
 ---
 
-## 01. [هندسة الذكاء الاصطناعي — AI Engineering](tracks/01-ai-engineering/README.md) (`20` محطة)
+## 01. [هندسة الذكاء الاصطناعي — AI Engineering](tracks/01-ai-engineering/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. أنظمة الذكاء الاصطناعي ودورة حياتها — AI systems & lifecycle](tracks/01-ai-engineering/level-1-beginner/01-ai-systems-and-lifecycle/README.md)
@@ -60,6 +60,7 @@
 ### المستوى المتقدم (Advanced)
 - [ ] [10. الاسترجاع المتقدم وإعادة الترتيب — Advanced retrieval & reranking](tracks/01-ai-engineering/level-3-advanced/10-advanced-retrieval-and-reranking/README.md)
 - [ ] [11. التكامل متعدد الوسائط — Multimodal integrations](tracks/01-ai-engineering/level-3-advanced/11-multimodal-integrations/README.md)
+- [ ] [11b. هندسة السياق وأنماط النوافذ الطويلة — Context engineering & long-context patterns](tracks/01-ai-engineering/level-3-advanced/11b-context-engineering-and-long-context-patterns/README.md)
 - [ ] [12. توجيه النماذج والتخزين المؤقت — Model routing and caching](tracks/01-ai-engineering/level-3-advanced/12-model-routing-and-caching/README.md)
 - [ ] [13. حقن الأوامر والتحكم بالوصول — Prompt injection and access control](tracks/01-ai-engineering/level-3-advanced/13-prompt-injection-and-access-control/README.md)
 - [ ] [14. التتبع والمراقبة اللحظية للأنظمة — Tracing and observability](tracks/01-ai-engineering/level-3-advanced/14-tracing-and-observability/README.md)
