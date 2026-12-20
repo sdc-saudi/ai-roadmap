@@ -1,40 +1,35 @@
-# الواجب الخفيف — `Production evaluation and incident response` | التقييم الإنتاجي والاستجابة للحوادث
+# الواجب العملي — التقييم الإنتاجي والاستجابة للحوادث (`Production Evaluation & Incident Response`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** إضافة كاشف جديد لتوقف الامتناع (ظهور هلوسة على أسئلة خارج النطاق) وتحويل الحادث لاختبار تراجع دائم.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/incident_monitor_and_runbook.py`](examples/incident_monitor_and_runbook.py) وتفحّص كيف أطلق تنبيهات `SEV1` و`SEV2` وولّد `REG-INC-2`.
-2. **الخطوة 2:** أضف حقلاً منطقياً `citation_valid: bool = True` إلى `ProdEvent`، وأنشئ تنبيهاً من مستوى `SEV1` باسم `BROKEN_CITATIONS` إذا ظهرت أي حالة `citation_valid=False` داخل النافذة.
-3. **الخطوة 3:** ولّد حالة `REG-...` لطلب يحتوي على استشهاد مكسور وتحقق من وجودها في المخرجات.
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المحترف (`Professional`)
+> **الهدف:** تحليل آثار تتبع `OpenTelemetry GenAI` الإنتاجية، وحساب مئينيات `TTFT/E2E p95` ومعدلات الامتناع وفشل الاستشهاد والأمان، وإطلاق التراجع التلقائي (`Rollback`) وتصدير حالات تراجع منقّحة تماماً من `PII` والأسرار.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Tasks`)
 
-- [ ] النافذة السليمة تعيد قائمة تنبيهات فارغة `[]`.
-- [ ] ظهور `citation_valid=False` يرفع فوراً تنبيه `SEV1` مع إجراء التخفيف الموصى به.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/incident_monitor_and_runbook.py
-  ```
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. داخل `evaluate_window`:
-   ```python
-   if any(not e.citation_valid for e in events):
-       alerts.append(Alert("SEV1", "BROKEN_CITATIONS", "Invalid citation emitted", "Enable strict citation guard."))
+1. **الخطوة 1 — تشغيل مراقب الحوادث على آثار `OpenTelemetry GenAI`:**
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 python3 examples/incident_monitor_and_runbook.py
+   ```
+   راقب الفرق بين النافذة السليمة (`prompt_v2.3` -> `OK`) والنافذة المتدهورة (`prompt_v2.4-canary` -> `SEV1` + تراجع تلقائي `should_rollback=True`).
+2. **الخطوة 2 — استكشاف دفتر Colab وإكمال تمرين `# TODO`:**
+   افتح [`notebook.ipynb`](notebook.ipynb) ونفّذ خلايا إصدار نطاقات `opentelemetry-sdk` الحية وتحليل التراجع، ثم أكمل دالة التمرين `classify_custom_window_and_export(...)` التي تجمع تنبيهات نافذة مخصّصة وتُرجع قائمة الحالات المنقّحة.
+3. **الخطوة 3 — اختبار حجب الأسرار وبيانات `PDPL` عند التصدير:**
+   تأكد أن تصدير حالات التراجع عبر `export_sanitized_regression_cases()` يزيل جميع المفاتيح ذات الشرطات (`sk-...`، `sk-proj-...`، `sk-ant-...`، `ghp_...`، `hf_...`، `Bearer ...`) والبيانات السعودية (`+9665...`، `05...`، `SA...`، الهوية الوطنية، والبريد الإلكتروني) دون بقاء أي تسريب.
+4. **الخطوة 4 — اجتياز بوابة اختبارات إثبات البناء (`pytest`):**
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_incident_response_checkpoint.py
    ```
 
-</details>
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] النافذة السليمة (`healthy_baseline`) تعيد `overall_severity == "OK"` و`alerts == []` و`should_rollback == False`.
+- [ ] النافذة المتدهورة (`incident_canary_v2_4`) تطلق تنبيهات `SEV1` و`SEV2` وتفعّل التراجع إلى `prompt_v2.3 / gpt-4.1-mini`.
+- [ ] كل حالة مصدرة إلى `.jsonl` تخلو بنسبة `100%` من الأسرار وبيانات `PDPL`.
+- [ ] نجاح جميع اختبارات [`tests/test_incident_response_checkpoint.py`](tests/test_incident_response_checkpoint.py) دون أخطاء.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة 19](README.md)

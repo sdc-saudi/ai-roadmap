@@ -27,9 +27,9 @@ MIN_CACHEABLE_CONFIDENCE = 0.80
 VOLATILE_TERMS_RE = re.compile(r"\b(now|today|live|current\s+price|الآن|الان|اليوم|سعر\s+الصرف)\b", re.I)
 PII_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("pii_email", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-    ("pii_saudi_phone", re.compile(r"(?<!\d)(?:\+966|00966|0)5\d{8}(?!\d)")),
+    ("pii_saudi_phone", re.compile(r"(?<![A-Za-z0-9_])(?:\+966|00966|0)5\d{8}(?![A-Za-z0-9_])")),
     ("pii_saudi_iban", re.compile(r"\bSA\d{2}[A-Z0-9]{20}\b")),
-    ("pii_national_id", re.compile(r"(?<!\d)[12]\d{9}(?!\d)")),
+    ("pii_national_id", re.compile(r"(?<![A-Za-z0-9_])[12]\d{9}(?![A-Za-z0-9_])")),
     ("secret_key", re.compile(r"\bsk[-_](?:proj-|ant-|live-)?[A-Za-z0-9_-]{8,}\b")),
 )
 

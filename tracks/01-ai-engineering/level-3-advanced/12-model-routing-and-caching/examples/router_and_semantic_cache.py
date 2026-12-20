@@ -375,8 +375,8 @@ class GatewayMetrics(BaseModel):
 # ---------------------------------------------------------------------------
 
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-_SAUDI_OR_INTL_PHONE_RE = re.compile(r"(?:\+9665\d{8}|(?<!\d)05\d{8}(?!\d)|\+\d{10,14})")
-_SAUDI_ID_RE = re.compile(r"(?<!\d)[12]\d{9}(?!\d)")
+_SAUDI_OR_INTL_PHONE_RE = re.compile(r"(?:\+9665\d{8}|(?<![A-Za-z0-9_])05\d{8}(?![A-Za-z0-9_])|\+\d{10,14})")
+_SAUDI_ID_RE = re.compile(r"(?<![A-Za-z0-9_])[12]\d{9}(?![A-Za-z0-9_])")
 _CREDIT_CARD_RE = re.compile(r"(?<!\d)(?:\d{4}[-\s]?){3}\d{4}(?!\d)")
 
 VOLATILE_QUERY_TERMS: frozenset[str] = frozenset(

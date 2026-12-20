@@ -1,0 +1,85 @@
+name: Production AI Service CI — Eval, Red-Team & Container Smoke
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prod-ai-capstone-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-secrets:
+    name: Lint, Contract Hygiene & Secret Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Run Ruff static analysis
+        run: uv run ruff check starter tests
+
+      - name: Verify Dockerfile, .dockerignore & CI YAML contracts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: "starter"
+        run: uv run python -m prod_ai_pkg.cli --check-contracts
+
+  eval-and-redteam-gate:
+    name: Golden Eval, ACL Isolation & Red-Team Gate
+    runs-on: ubuntu-24.04
+    needs: [lint-and-secrets]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Run Golden + Red-Team ASGI Evaluation Gate
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: "starter"
+        run: uv run python -m prod_ai_pkg.cli --eval
+
+      - name: Run full Capstone pytest suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run pytest -v tests/test_capstone.py
+
+  docker-build-smoke:
+    name: Multi-Stage uv Docker Build & Health Probe
+    runs-on: ubuntu-24.04
+    needs: [eval-and-redteam-gate]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build hardened non-root container image
+        run: docker build -f starter/Dockerfile -t sdc-prod-ai-service:ci starter/
+
+      - name: Smoke test /health, /ready, and /v1/ops/status
+        run: |
+          docker run -d --name sdc-prod-smoke -p 18080:8000 sdc-prod-ai-service:ci
+          trap "docker rm -f sdc-prod-smoke" EXIT
+          python3 -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:18080/health', timeout=5).status == 200"
+          python3 -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:18080/ready', timeout=5).status == 200"
+          python3 -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:18080/v1/ops/status', timeout=5).status == 200"

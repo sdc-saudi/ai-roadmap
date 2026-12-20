@@ -801,46 +801,62 @@ tracks:
       slug: 18-governance-and-cost-optimization
       title_en: Governance and cost optimization
       title_ar: الحوكمة وتحسين التكلفة
-      skills: [AI FinOps, TCO modeling, spend caps, PDPL & NIST AI RMF]
+      skills: [AI Systems TCO modeling, prompt caching & Batch 50% economics, reasoning-token multipliers & vector infra TCO, tenant spend-cap circuit-breakers & SDAIA PDPL / NIST AI RMF]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-4-professional/17-reliability-and-load-testing]
-      required_libraries: []
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
-      - title: Pydantic v2 — Validation Docs
-        url: https://pydantic.dev/docs/validation/latest/get-started/
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: OpenAI API — Batch API Guide (50% Cost Discount)
+        url: https://developers.openai.com/api/docs/guides/batch
+      - title: OpenAI API — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: Claude Docs — Batch Processing
+        url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     - number: 19
       slug: 19-production-evaluation-and-incident-response
       title_en: Production evaluation and incident response
       title_ar: التقييم الإنتاجي والاستجابة للحوادث
-      skills: [online evaluation, drift alerts, SEV incident runbooks, regression capture]
+      skills: [OpenTelemetry GenAI JSONL trace monitoring, exact numpy TTFT/E2E p95 & online eval alerts, SEV1/SEV2 classification & deterministic prompt/model rollback, PDPL/secret-sanitized incident-to-regression exporter]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/01-ai-engineering/level-4-professional/18-governance-and-cost-optimization]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
-      - title: Google SRE Book — Managing Incidents & Blameless Postmortems
+      - title: Google SRE Book — Managing Incidents
         url: https://sre.google/sre-book/managing-incidents/
+      - title: Google SRE Book — Postmortem Culture
+        url: https://sre.google/sre-book/postmortem-culture/
+      - title: OpenTelemetry — GenAI Metrics & Semantic Conventions
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/
       - title: Evidently AI — LLM Evaluation Guide
         url: https://www.evidentlyai.com/llm-guide/llm-evaluation
+      - title: Langfuse — Open-Source LLM Observability & Tracing Docs
+        url: https://langfuse.com/docs
     project:
       slug: project-production-ai-service-monitoring
       title_en: Production-ready AI service with monitoring
       title_ar: خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة
-      skills: [containerized AI service, load testing, CI/CD eval gates, SRE runbooks]
-      estimated_minutes: 1500
-      quality_tier: 3
+      skills: [multi-stage uv Docker & PyYAML CI gates, hybrid Qdrant ACL + Arabic BM25 + RRF RAG, dual RPM/TPM tiktoken & 503 load shedding, FinOps spend-caps + OpenTelemetry GenAI + SEV1 rollback]
+      estimated_minutes: 1440
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, qdrant-client, rank-bm25, tiktoken, opentelemetry-sdk, httpx, respx, numpy, pyyaml]
       status: ready
     certification:
       name: Microsoft AI-300 (MLOps & GenAIOps Engineer) or Cloud Professional

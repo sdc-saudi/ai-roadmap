@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import gc
 import json
 import os
 import time
@@ -585,6 +586,8 @@ async def compare_cache_profiles(
     app_cached = create_streaming_app()
     app_bust = create_streaming_app()
 
+    # Clear prior cyclic garbage so a Gen-2 GC pause does not skew sub-millisecond p95 benchmarks.
+    gc.collect()
     cached_rep = await run_sse_load_test(
         app=app_cached,
         total_requests=total_requests,
@@ -592,6 +595,7 @@ async def compare_cache_profiles(
         max_tokens=max_tokens,
         cache_bust_ratio=0.0,
     )
+    gc.collect()
     bust_rep = await run_sse_load_test(
         app=app_bust,
         total_requests=total_requests,

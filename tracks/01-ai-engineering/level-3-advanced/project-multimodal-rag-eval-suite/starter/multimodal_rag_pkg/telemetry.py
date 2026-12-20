@@ -20,8 +20,8 @@ REDACTION_RULES: tuple[tuple[str, re.Pattern[str], str], ...] = (
     ("secret_bearer", re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._\-]{12,}\b"), "Bearer [SECRET_REDACTED]"),
     ("pii_saudi_iban", re.compile(r"\bSA\d{2}[A-Z0-9]{20}\b"), "[IBAN_REDACTED]"),
     ("pii_email", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[EMAIL_REDACTED]"),
-    ("pii_saudi_phone", re.compile(r"(?<!\d)(?:\+966|00966|0)5\d{8}(?!\d)"), "[PHONE_REDACTED]"),
-    ("pii_saudi_national_id", re.compile(r"(?<!\d)[12]\d{9}(?!\d)"), "[NATIONAL_ID_REDACTED]"),
+    ("pii_saudi_phone", re.compile(r"(?<![A-Za-z0-9_])(?:\+966|00966|0)5\d{8}(?![A-Za-z0-9_])"), "[PHONE_REDACTED]"),
+    ("pii_saudi_national_id", re.compile(r"(?<![A-Za-z0-9_])[12]\d{9}(?![A-Za-z0-9_])"), "[NATIONAL_ID_REDACTED]"),
 )
 
 
