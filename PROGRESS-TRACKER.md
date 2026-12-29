@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `165` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `164` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -282,11 +282,10 @@
 - [ ] [20. منتج تحليلي متكامل — End-to-end analytics product](tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage](tracks/07-data-science-analytics/level-4-professional/project-executive-analytics-dashboard-lineage/README.md)
 
-## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`20` محطة)
+## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`19` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] [01. أساسيات لينكس وسطر الأوامر للنشر — Linux and CLI for deployment](tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/README.md)
-- [ ] [02. بيئات بايثون وتحزيم الحزم — Python environments and packaging](tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/README.md)
+- [ ] [01. إشارات لينكس وتغليف uv وحزم بايثون — Linux signals and uv packaging](tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging/README.md)
 - [ ] [03. تقديم النماذج عبر REST و FastAPI — REST serving and FastAPI](tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi/README.md)
 - [ ] [04. أساسيات الحاويات Docker — Docker fundamentals](tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/README.md)
 - [ ] [05. الاختبارات وقابلية التكرار — Testing and reproducibility](tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility/README.md)

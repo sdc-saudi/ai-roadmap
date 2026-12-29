@@ -248,9 +248,9 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Elzero Web School** | [Mastering Python — سلسلة تعلّم بايثون الكاملة](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) | عربي | `01`، `02` |
+| **Elzero Web School** | [Mastering Python — سلسلة تعلّم بايثون الكاملة](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) | عربي | `01` |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | EN | `01` |
-| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `02`، `05`، `06`، `07`، `08`، `09`، `11`، `12`، `20` |
+| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `01`، `05`، `06`، `07`، `08`، `09`، `11`، `12`، `20` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `03` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `03` |
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `04` |

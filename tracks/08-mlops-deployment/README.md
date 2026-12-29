@@ -10,7 +10,7 @@
 | البند | التفاصيل |
 | :--- | :--- |
 | **المتطلب المسبق (قبل البدء)** | `Python + Git + Linux + APIs` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
-| **إجمالي المحطات** | `20` محطة عبر `4` مستويات |
+| **إجمالي المحطات** | `19` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
 | **حالة المسار** | ✅ متاح بالكامل |
 | **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
@@ -21,7 +21,7 @@
 
 ```mermaid
 flowchart LR
-    PRE["قبل البدء: Python + Git + Linux + APIs"] --> L1["المستوى 1: المستوى المبتدئ (5 محطات + مشروع)"]
+    PRE["قبل البدء: Python + Git + Linux + APIs"] --> L1["المستوى 1: المستوى المبتدئ (4 محطات + مشروع)"]
     L1 --> L2["المستوى 2: المستوى المتوسط (5 محطات + مشروع)"]
     L2 --> L3["المستوى 3: المستوى المتقدم (5 محطات + مشروع)"]
     L3 --> L4["المستوى 4: المستوى المحترف (5 محطات + مشروع)"]
@@ -34,10 +34,9 @@ flowchart LR
 
 | # | المحطة | الصيغة | المدة | المصادر التعليمية | Colab | الحالة |
 | :-: | :--- | :--- | :-: | :--- | :-: | :---: |
-| 01 | [أساسيات لينكس وسطر الأوامر للنشر — **Linux and CLI for deployment**](level-1-beginner/01-linux-and-cli-for-deployment/README.md) | Colab Notebook | 105د | [MIT — The Missing Semester: Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/) · [Made With ML — Production ML Systems](https://madewithml.com/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/notebook.ipynb) | 🔧 قيد الترقية (T3) |
-| 02 | [بيئات بايثون وتحزيم الحزم — **Python environments and packaging**](level-1-beginner/02-python-environments-and-packaging/README.md) | Colab Notebook | 105د | [Python Packaging User Guide — Packaging Python Projects](https://packaging.python.org/en/latest/tutorials/packaging-projects/) · [uv — Modern Python Environment & Packaging Docs](https://docs.astral.sh/uv/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/notebook.ipynb) | 🔧 قيد الترقية (T2) |
-| 03 | [تقديم النماذج عبر REST و FastAPI — **REST serving and FastAPI**](level-1-beginner/03-rest-serving-and-fastapi/README.md) | Colab Notebook | 165د | [FastAPI Official Documentation — First Steps & Request Body](https://fastapi.tiangolo.com/tutorial/first-steps/) · [FastAPI Official Tutorial](https://fastapi.tiangolo.com/tutorial/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi/notebook.ipynb) | 🔧 قيد الترقية (T3) |
-| 04 | [أساسيات الحاويات Docker — **Docker fundamentals**](level-1-beginner/04-docker-fundamentals/README.md) | Colab Notebook | 165د | [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) · [Docker Learn — Official Container Guides](https://docs.docker.com/learn/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/notebook.ipynb) | 🔧 قيد الترقية (T3) |
+| 01 | [إشارات لينكس وتغليف uv وحزم بايثون — **Linux signals and uv packaging**](level-1-beginner/01-linux-signals-and-uv-packaging/README.md) | Hands-on Lab | 120د | [MIT — The Missing Semester: Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/) · [uv — Modern Python Environment & Packaging Docs](https://docs.astral.sh/uv/) · [PEP 440 — Version Identification and Dependency Specification](https://peps.python.org/pep-0440/) · [PEP 735 — Dependency Groups in pyproject.toml](https://peps.python.org/pep-0735/) | Lab | ✅ Verified Lab (T1) |
+| 03 | [تقديم النماذج عبر REST و FastAPI — **REST serving and FastAPI**](level-1-beginner/03-rest-serving-and-fastapi/README.md) | Colab Notebook | 150د | [FastAPI Official Documentation — Lifespan Events](https://fastapi.tiangolo.com/advanced/events/) · [ONNX Runtime — Python API Documentation](https://onnxruntime.ai/docs/api/python/api_summary.html) · [sklearn-onnx (skl2onnx) Documentation](https://onnx.ai/sklearn-onnx/) · [Prometheus Python Client Documentation](https://prometheus.github.io/client_python/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi/notebook.ipynb) | ✅ Verified Lab (T1) |
+| 04 | [أساسيات الحاويات Docker — **Docker fundamentals**](level-1-beginner/04-docker-fundamentals/README.md) | Hands-on Lab | 150د | [Docker Docs — Best Practices for Writing Dockerfiles](https://docs.docker.com/build/building/best-practices/) · [Docker Docs — Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/) · [uv Guides — Using uv in Docker](https://docs.astral.sh/uv/guides/integration/docker/) | Lab | ✅ Verified Lab (T1) |
 | 05 | [الاختبارات وقابلية التكرار — **Testing and reproducibility**](level-1-beginner/05-testing-and-reproducibility/README.md) | Colab Notebook | 135د | [Google Research — The ML Test Score Rubric](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/) · [Made With ML — Testing & Reproducibility](https://madewithml.com/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility/notebook.ipynb) | 🔧 قيد الترقية (T2) |
 
 > 🏁 **مشروع المستوى المبتدئ:** [واجهة برمجة لنموذج داخل حاوية Docker — **Dockerized model API**](level-1-beginner/project-dockerized-model-api/README.md) (`8س` · ⚠️ قيد الإصلاح (T4))  

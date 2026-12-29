@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "algorithm": "sha256",
+  "files": {
+    "pyproject.toml": "0048e24965a16379d3ab54bb9fdbfe58f450325b3568e2411e15b898fad15c7f",
+    "service_entry.py": "cb10210b9e507eb095e7514f75d4fc861ff79269aa7d3d46f6b562fc58e60f26"
+  }
+}

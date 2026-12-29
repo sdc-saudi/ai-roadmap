@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import subprocess
 import sys
@@ -76,6 +77,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run offline pytest suites across quality_tier=1 units.")
     parser.add_argument("--track", default=None, help="Optional track slug filter (e.g. 01-ai-engineering).")
     parser.add_argument("--unit", default=None, help="Optional unit path substring filter.")
+    parser.add_argument("--no-xdist", action="store_true", help="Disable pytest-xdist parallel execution.")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -100,7 +102,11 @@ def main() -> int:
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.setdefault("SDC_OFFLINE_MODE", "1")
-    cmd = [sys.executable, "-m", "pytest", "-q", *rel_dirs]
+    env.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
+    cmd = [sys.executable, "-m", "pytest", "-q"]
+    if not args.no_xdist and importlib.util.find_spec("xdist") is not None:
+        cmd.extend(["-n", "auto"])
+    cmd.extend(rel_dirs)
     proc = subprocess.run(cmd, check=False, cwd=root, env=env)
     return proc.returncode
 
