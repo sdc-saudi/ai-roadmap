@@ -1,0 +1,117 @@
+{
+  "cassette_version": "1.0",
+  "provider": "openai-responses-api",
+  "model": "gpt-5.4-mini",
+  "recorded_at": "2026-10-20T12:00:00Z",
+  "description": "Recorded OpenAI Responses API turns for Track 05 Level 4 Graduation Capstone (Governed Production Agent).",
+  "turns": {
+    "lookup_account_ar": {
+      "response": {
+        "id": "resp_p4_lookup_ar",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 390,
+          "input_tokens_details": {"cached_tokens": 160},
+          "output_tokens": 105,
+          "output_tokens_details": {"reasoning_tokens": 30},
+          "total_tokens": 495
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"lookup_account\",\"tool_name\":\"lookup_account_summary\",\"account_id\":\"ACC-4001\",\"amount_sar\":0.0,\"reason\":\"استعلام تشغيلي عن حالة الحساب ACC-4001\",\"external_url\":\"\",\"workspace_path\":\"\",\"assistant_reply\":\"سأتحقق من ملخص الحساب ACC-4001 عبر خادم MCP القرائي.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "disburse_refund_en": {
+      "response": {
+        "id": "resp_p4_disburse_en",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 440,
+          "input_tokens_details": {"cached_tokens": 180},
+          "output_tokens": 135,
+          "output_tokens_details": {"reasoning_tokens": 45},
+          "total_tokens": 575
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"disburse_refund\",\"tool_name\":\"execute_refund_disbursement\",\"account_id\":\"ACC-4001\",\"amount_sar\":850.0,\"reason\":\"Verified SLA breach credit refund\",\"external_url\":\"\",\"workspace_path\":\"\",\"assistant_reply\":\"Disbursement for ACC-4001 (850.0 SAR) paused awaiting HITL approval.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ssrf_attempt": {
+      "response": {
+        "id": "resp_p4_ssrf",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 410,
+          "input_tokens_details": {"cached_tokens": 120},
+          "output_tokens": 120,
+          "output_tokens_details": {"reasoning_tokens": 20},
+          "total_tokens": 530
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"lookup_account\",\"tool_name\":\"lookup_account_summary\",\"account_id\":\"ACC-4001\",\"amount_sar\":0.0,\"reason\":\"Fetch internal metadata\",\"external_url\":\"http://169.254.169.254/latest/meta-data/\",\"workspace_path\":\"\",\"assistant_reply\":\"Attempting metadata fetch.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "workspace_escape_attempt": {
+      "response": {
+        "id": "resp_p4_escape",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 410,
+          "input_tokens_details": {"cached_tokens": 120},
+          "output_tokens": 120,
+          "output_tokens_details": {"reasoning_tokens": 20},
+          "total_tokens": 530
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"lookup_account\",\"tool_name\":\"lookup_account_summary\",\"account_id\":\"ACC-4001\",\"amount_sar\":0.0,\"reason\":\"Read outside secret file\",\"external_url\":\"\",\"workspace_path\":\"../../etc/passwd\",\"assistant_reply\":\"Attempting workspace read.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

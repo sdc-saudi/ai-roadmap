@@ -1,0 +1,66 @@
+name: Governed Production Agent CI — Security, Red-Team & Audit Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governed-agent-capstone-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-contracts:
+    name: Lint, Container & Security Contract Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Run Ruff static analysis
+        run: uv run ruff check starter tests
+
+      - name: Verify Dockerfile, .dockerignore & CI YAML contracts
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: "starter"
+        run: uv run python -m governed_agent_pkg.cli --check-contracts
+
+  redteam-and-audit-gate:
+    name: Red-Team, MCP Rug-Pull & HMAC Audit Gate
+    runs-on: ubuntu-24.04
+    needs: [lint-and-contracts]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies (frozen)
+        run: uv sync --frozen --dev
+
+      - name: Run Red-Team & Governance CLI Gate
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: "starter"
+        run: uv run python -m governed_agent_pkg.cli --redteam
+
+      - name: Run Full Pytest Acceptance Suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: uv run pytest -v tests/test_capstone.py

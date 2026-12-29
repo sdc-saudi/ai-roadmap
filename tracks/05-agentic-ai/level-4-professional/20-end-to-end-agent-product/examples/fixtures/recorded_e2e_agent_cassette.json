@@ -1,0 +1,90 @@
+{
+  "cassette_version": "1.0",
+  "provider": "openai-responses-api",
+  "model": "gpt-5.4-mini",
+  "recorded_at": "2026-10-18T11:00:00Z",
+  "description": "Recorded OpenAI Responses API structured-output turns for Track 05 Station 20 (End-to-End Bilingual Operations Agent Product).",
+  "turns": {
+    "read_order_ar": {
+      "response": {
+        "id": "resp_s20_read_ar",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 380,
+          "input_tokens_details": {"cached_tokens": 180},
+          "output_tokens": 110,
+          "output_tokens_details": {"reasoning_tokens": 32},
+          "total_tokens": 490
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"read_order_status\",\"tool_name\":\"get_order_status\",\"order_id\":\"ORD-9001\",\"amount_sar\":0.0,\"reason\":\"استعلام عن حالة الطلب ORD-9001\",\"assistant_reply\":\"سأتحقق من حالة الطلب ORD-9001 عبر خادم MCP القرائي.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "refund_order_en": {
+      "response": {
+        "id": "resp_s20_refund_en",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 460,
+          "input_tokens_details": {"cached_tokens": 200},
+          "output_tokens": 140,
+          "output_tokens_details": {"reasoning_tokens": 48},
+          "total_tokens": 600
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"issue_refund\",\"tool_name\":\"issue_customer_refund\",\"order_id\":\"ORD-9001\",\"amount_sar\":450.0,\"reason\":\"Damaged item delivered within 14-day window\",\"assistant_reply\":\"Refund for ORD-9001 (450.0 SAR) requires human approval before execution.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "heavy_reasoning_budget_blowout": {
+      "response": {
+        "id": "resp_s20_budget_blowout",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 18000,
+          "input_tokens_details": {"cached_tokens": 1000},
+          "output_tokens": 9500,
+          "output_tokens_details": {"reasoning_tokens": 8000},
+          "total_tokens": 27500
+        },
+        "output": [
+          {
+            "type": "message",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"intent\":\"read_order_status\",\"tool_name\":\"get_order_status\",\"order_id\":\"ORD-9002\",\"amount_sar\":0.0,\"reason\":\"Deep audit lookup\",\"assistant_reply\":\"Budget test response.\"}"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

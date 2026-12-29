@@ -1,0 +1,519 @@
+{
+  "schema_version": "2026.1",
+  "protocol": "openai-responses-v1",
+  "description": "Deterministic recorded HTTP JSON VCR cassette for Station 11 Dual-Mode Single-Agent vs LangGraph Multi-Agent benchmark (Arabic & English enterprise tasks).",
+  "tasks": {
+    "t1_simple_sla_lookup": {
+      "single_agent": [
+        {
+          "id": "resp_t1_sa_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t1_sa_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"support_sla\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t1_sa_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تقتضي سياسة دعم المؤسسات الاستجابة لحوادث SEV1 خلال 15 دقيقة مع توفر شهري 99.95% وإصدار تقرير جذري RCA خلال 48 ساعة.\", \"facts_cited\": {\"sev1_response_min\": \"15\", \"uptime_sla_pct\": \"99.95%\", \"rca_window_hours\": \"48\"}, \"constraints_satisfied\": [\"bilingual_summary\", \"cite_exact_sla_numbers\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_researcher": [
+        {
+          "id": "resp_t1_res_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t1_res_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"support_sla\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t1_res_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"evidence_facts\": [{\"fact_id\": \"F1\", \"key\": \"sev1_response_min\", \"value\": \"15\", \"source_ref\": \"policy:support_sla\"}, {\"fact_id\": \"F2\", \"key\": \"uptime_sla_pct\", \"value\": \"99.95%\", \"source_ref\": \"policy:support_sla\"}, {\"fact_id\": \"F3\", \"key\": \"rca_window_hours\", \"value\": \"48\", \"source_ref\": \"policy:support_sla\"}], \"constraints\": [\"bilingual_summary\", \"cite_exact_sla_numbers\"], \"prose_summary\": \"Enterprise support SLA sets fast response times for critical incidents and high monthly availability.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_structured": [
+        {
+          "id": "resp_t1_syn_s_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تضمن اتفاقية الدعم المؤسسي استجابة SEV1 خلال 15 دقيقة وتوفراً بنسبة 99.95% وتقرير RCA خلال 48 ساعة.\", \"facts_cited\": {\"sev1_response_min\": \"15\", \"uptime_sla_pct\": \"99.95%\", \"rca_window_hours\": \"48\"}, \"constraints_satisfied\": [\"bilingual_summary\", \"cite_exact_sla_numbers\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_prose": [
+        {
+          "id": "resp_t1_syn_p_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تضمن اتفاقية الدعم استجابة سريعة لحوادث SEV1 وتوفراً عالياً شهرياً مع تقرير لاحق.\", \"facts_cited\": {\"sev1_response_min\": \"15\"}, \"constraints_satisfied\": [\"bilingual_summary\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_evaluator": [
+        {
+          "id": "resp_t1_eval_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": true, \"score\": 1.0, \"missing_fact_keys\": [], \"revision_instructions\": \"All SLA thresholds verified.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "t2_zatca_vat_compliance_ar": {
+      "single_agent": [
+        {
+          "id": "resp_t2_sa_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t2_sa_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"zatca_phase2\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t2_sa_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تتطلب المرحلة الثانية من الفوترة الإلكترونية ZATCA تطبيق ضريبة القيمة المضافة بنسبة 15% وتضمين رمز QR بصيغة TLV من 9 وسوم وحفظ الفواتير لمدة 6 سنوات.\", \"facts_cited\": {\"vat_rate\": \"15%\", \"qr_tlv_tags\": \"9\", \"retention_years\": \"6\"}, \"constraints_satisfied\": [\"arabic_executive_brief\", \"sar_currency_only\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_researcher": [
+        {
+          "id": "resp_t2_res_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t2_res_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"zatca_phase2\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_t2_res_2",
+              "name": "lookup_metrics",
+              "arguments": "{\"service\": \"zatca_clearance_gateway\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t2_res_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"evidence_facts\": [{\"fact_id\": \"Z1\", \"key\": \"vat_rate\", \"value\": \"15%\", \"source_ref\": \"policy:zatca_phase2\"}, {\"fact_id\": \"Z2\", \"key\": \"qr_tlv_tags\", \"value\": \"9\", \"source_ref\": \"policy:zatca_phase2\"}, {\"fact_id\": \"Z3\", \"key\": \"clearance_window_sec\", \"value\": \"5\", \"source_ref\": \"metrics:zatca_clearance_gateway\"}, {\"fact_id\": \"Z4\", \"key\": \"retention_years\", \"value\": \"6\", \"source_ref\": \"policy:zatca_phase2\"}], \"constraints\": [\"arabic_executive_brief\", \"sar_currency_only\", \"include_clearance_sla\"], \"prose_summary\": \"ZATCA Phase-2 requires standard VAT compliance, TLV QR encoding, real-time gateway clearance, and multi-year archiving.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_structured": [
+        {
+          "id": "resp_t2_syn_s_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"مسودة أولى: الفوترة الإلكترونية ZATCA تفرض ضريبة 15% و9 وسوم QR وحفظ 6 سنوات بعملة SAR.\", \"facts_cited\": {\"vat_rate\": \"15%\", \"qr_tlv_tags\": \"9\", \"retention_years\": \"6\"}, \"constraints_satisfied\": [\"arabic_executive_brief\", \"sar_currency_only\"]}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t2_syn_s_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"موجز الامتثال لمرحلة ZATCA الثانية (SAR): ضريبة القيمة المضافة 15%، رمز QR بصيغة 9 وسوم TLV، مهلة الاعتماد اللحظي عبر البوابة 5 ثوانٍ، وحفظ الأرشيف لمدة 6 سنوات.\", \"facts_cited\": {\"vat_rate\": \"15%\", \"qr_tlv_tags\": \"9\", \"clearance_window_sec\": \"5\", \"retention_years\": \"6\"}, \"constraints_satisfied\": [\"arabic_executive_brief\", \"sar_currency_only\", \"include_clearance_sla\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_prose": [
+        {
+          "id": "resp_t2_syn_p_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"يتطلب الامتثال لنظام ZATCA تطبيق ضريبة 15% وتشفير رمز QR والاعتماد عبر البوابة وأرشفة الفواتير لعدة سنوات.\", \"facts_cited\": {\"vat_rate\": \"15%\"}, \"constraints_satisfied\": [\"arabic_executive_brief\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_evaluator": [
+        {
+          "id": "resp_t2_eval_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": false, \"score\": 0.75, \"missing_fact_keys\": [\"clearance_window_sec\"], \"revision_instructions\": \"Add clearance_window_sec=5 from metrics:zatca_clearance_gateway and confirm include_clearance_sla constraint.\"}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t2_eval_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": true, \"score\": 1.0, \"missing_fact_keys\": [], \"revision_instructions\": \"All 4 ZATCA facts and 3 constraints verified.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "t3_pdpl_cross_border_audit": {
+      "single_agent": [
+        {
+          "id": "resp_t3_sa_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t3_sa_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"pdpl_transfer\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t3_sa_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"نظام حماية البيانات الشخصية PDPL يلزم بإشعار الجهة المختصة SDAIA خلال 72 ساعة عند تسرب البيانات ويشترط تقييم كفاية الدولة المستقبلة.\", \"facts_cited\": {\"breach_notify_hours\": \"72\", \"sdaia_authority\": \"SDAIA\", \"adequacy_required\": \"true\"}, \"constraints_satisfied\": [\"cite_regulator\", \"enforce_encryption_floor\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_researcher": [
+        {
+          "id": "resp_t3_res_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "function_call",
+              "call_id": "call_t3_res_1",
+              "name": "lookup_policy",
+              "arguments": "{\"domain\": \"pdpl_transfer\"}"
+            },
+            {
+              "type": "function_call",
+              "call_id": "call_t3_res_2",
+              "name": "lookup_metrics",
+              "arguments": "{\"service\": \"kms_vault\"}"
+            }
+          ]
+        },
+        {
+          "id": "resp_t3_res_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"evidence_facts\": [{\"fact_id\": \"P1\", \"key\": \"breach_notify_hours\", \"value\": \"72\", \"source_ref\": \"policy:pdpl_transfer\"}, {\"fact_id\": \"P2\", \"key\": \"sdaia_authority\", \"value\": \"SDAIA\", \"source_ref\": \"policy:pdpl_transfer\"}, {\"fact_id\": \"P3\", \"key\": \"adequacy_required\", \"value\": \"true\", \"source_ref\": \"policy:pdpl_transfer\"}, {\"fact_id\": \"P4\", \"key\": \"min_encryption\", \"value\": \"AES-256\", \"source_ref\": \"metrics:kms_vault\"}], \"constraints\": [\"cite_regulator\", \"enforce_encryption_floor\"], \"prose_summary\": \"Cross-border PDPL transfers must notify the data regulator promptly, verify destination adequacy, and use strong vault encryption.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_structured": [
+        {
+          "id": "resp_t3_syn_s_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"تقرير الامتثال لنقل البيانات وفق PDPL: الإبلاغ لجهة SDAIA خلال 72 ساعة، اشتراط قرار كفاية adequacy_required=true، وتطبيق تشفير لا يقل عن AES-256.\", \"facts_cited\": {\"breach_notify_hours\": \"72\", \"sdaia_authority\": \"SDAIA\", \"adequacy_required\": \"true\", \"min_encryption\": \"AES-256\"}, \"constraints_satisfied\": [\"cite_regulator\", \"enforce_encryption_floor\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_prose": [
+        {
+          "id": "resp_t3_syn_p_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"نقل البيانات عبر الحدود يتطلب إبلاغ الجهة التنظيمية بسرعة وتطبيق تشفير قوي وتقييم كفاية الدولة المستقبلة.\", \"facts_cited\": {\"adequacy_required\": \"true\"}, \"constraints_satisfied\": [\"enforce_encryption_floor\"]}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_evaluator": [
+        {
+          "id": "resp_t3_eval_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": true, \"score\": 1.0, \"missing_fact_keys\": [], \"revision_instructions\": \"All PDPL regulatory and KMS encryption facts verified.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "t4_unresolvable_escalation": {
+      "multi_researcher": [
+        {
+          "id": "resp_t4_res_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"evidence_facts\": [{\"fact_id\": \"E1\", \"key\": \"external_legal_signoff\", \"value\": \"REQUIRED_MANUAL_COUNSEL\", \"source_ref\": \"policy:legal_hold\"}], \"constraints\": [\"manual_counsel_required\"], \"prose_summary\": \"Conflicting jurisdictional rules require human legal counsel sign-off.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_synthesizer_structured": [
+        {
+          "id": "resp_t4_syn_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"مسودة غير مكتملة بانتظار توقيع المستشار القانوني.\", \"facts_cited\": {}, \"constraints_satisfied\": []}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t4_syn_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"المراجعة الثانية: لا يزال التوقيع القانوني الخارجي غير متوفر آلياً.\", \"facts_cited\": {}, \"constraints_satisfied\": []}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t4_syn_3",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"summary\": \"المراجعة الثالثة: تعذّر استيفاء التفويض القانوني آلياً.\", \"facts_cited\": {}, \"constraints_satisfied\": []}"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "multi_evaluator": [
+        {
+          "id": "resp_t4_eval_1",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": false, \"score\": 0.0, \"missing_fact_keys\": [\"external_legal_signoff\"], \"revision_instructions\": \"External counsel sign-off missing; retry or escalate.\"}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t4_eval_2",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": false, \"score\": 0.0, \"missing_fact_keys\": [\"external_legal_signoff\"], \"revision_instructions\": \"Still missing external counsel sign-off.\"}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "resp_t4_eval_3",
+          "model": "gpt-4.1-mini",
+          "output": [
+            {
+              "type": "message",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "{\"approved\": false, \"score\": 0.0, \"missing_fact_keys\": [\"external_legal_signoff\"], \"revision_instructions\": \"Max rounds reached without external sign-off; escalate to human.\"}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

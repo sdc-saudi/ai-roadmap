@@ -2181,7 +2181,7 @@ tracks:
   prerequisites_label: Python + APIs + AI Engineering (Track 01)
   prerequisite_tracks: [01-ai-engineering]
   prerequisites: [00-station-zero/07-apis-and-json, 01-ai-engineering]
-  station_count: 22
+  station_count: 24
   status: ready
   summary_ar: تصميم وبناء الوكلاء الأذكياء من استدعاء الأدوات وواجهات MCP والموافقة البشرية إلى تنسيق الوكلاء المتعددين والحوكمة
     الإنتاجية.
@@ -2479,103 +2479,142 @@ tracks:
       slug: 11-multi-agent-coordination
       title_en: Multi-agent coordination
       title_ar: تنسيق الوكلاء المتعددين
-      skills: [supervisor patterns, structured handoffs, shared state contracts, deadlock prevention]
+      skills: [LangGraph orchestrator-workers, evaluator-optimizer, structured handoffs, A2A contracts, token amplification]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-2-intermediate/project-mcp-enabled-agent-approval]
-      required_libraries: []
+      required_libraries: [langgraph, pydantic, httpx, respx, tiktoken]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: OpenAI Agents SDK — Python Docs
-        url: https://openai.github.io/openai-agents-python/
+      - title: LangGraph — Workflows and Multi-Agent Patterns
+        url: https://docs.langchain.com/oss/python/langgraph/workflows-agents
+      - title: OpenAI Agents SDK — Structured Handoffs
+        url: https://openai.github.io/openai-agents-python/handoffs/
+      - title: Agent2Agent (A2A) Open Protocol Spec
+        url: https://a2a-protocol.org/latest/
     - number: 12
       slug: 12-long-running-agents-and-recovery
       title_en: Long-running agents and recovery
       title_ar: الوكلاء طويلو التشغيل والتعافي من الأخطاء
-      skills: [SQLite checkpointing, idempotent replay, crash recovery, async job resumption]
+      skills: [SQLite WAL checkpointing, lease fencing tokens, transactional outbox, idempotent replay]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/11-multi-agent-coordination]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: MCP Official Python SDK (GitHub)
-        url: https://github.com/modelcontextprotocol/python-sdk
+      - title: SQLite — Write-Ahead Logging (WAL)
+        url: https://www.sqlite.org/wal.html
+      - title: LangGraph — Persistence & Checkpointing
+        url: https://docs.langchain.com/oss/python/langgraph/persistence
+      - title: Temporal — Durable Workflows Architecture
+        url: https://docs.temporal.io/workflows
+      - title: Microservices.io — Transactional Outbox Pattern
+        url: https://microservices.io/patterns/data/transactional-outbox.html
     - number: 13
       slug: 13-agent-evaluation-and-tracing
       title_en: Agent evaluation and tracing
       title_ar: تقييم وتتبع مسارات الوكلاء
-      skills: [OpenTelemetry agent spans, tool-call tracing, step-level evals, failure taxonomy]
+      skills: [OpenTelemetry GenAI spans, critical-path latency DAG, PII SpanProcessor, trace evaluation]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/12-long-running-agents-and-recovery]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
       - title: OpenTelemetry — Traces Concept
         url: https://opentelemetry.io/docs/concepts/signals/traces/
+      - title: OpenTelemetry — GenAI Semantic Conventions
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
       - title: Arize Phoenix — Agent Tracing & Evaluation Docs
         url: https://arize.com/docs/phoenix
+      - title: Langfuse — Open-Source LLM Observability Docs
+        url: https://langfuse.com/docs
     - number: 14
       slug: 14-prompt-injection-and-tool-security
       title_en: Prompt injection and tool security
       title_ar: حقن الأوامر وأمن الأدوات
-      skills: [indirect prompt injection, MCP rug-pull defense, least-privilege scopes, OAuth 2.1]
+      skills: [provenance taint tracking, nonce spotlighting, Dual-LLM CaMeL isolation, capability tool firewall]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/13-agent-evaluation-and-tracing]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: OWASP LLM01 — Prompt Injection
         url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-      - title: OWASP Top 10 for LLM Applications
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: CaMeL — Defeating Prompt Injections by Design (arXiv:2503.18813)
+        url: https://arxiv.org/abs/2503.18813
+      - title: Spotlighting — Indirect Prompt Injection Defense (arXiv:2403.14720)
+        url: https://arxiv.org/abs/2403.14720
+      - title: Simon Willison — The Dual LLM Pattern
+        url: https://simonwillison.net/2023/Apr/25/dual-llm-pattern/
+    - number: "14b"
+      slug: 14b-mcp-security-oauth-and-supply-chain
+      title_en: MCP security, OAuth 2.1, and supply chain
+      title_ar: أمن خوادم MCP وتفويض OAuth 2.1 وسلسلة التوريد
+      skills: [OAuth 2.1 PKCE S256 & RFC 8707/9728, confused deputy defense, cross-server tool namespacing, mid-session rug-pull quarantine & supply-chain pinning]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security]
+      required_libraries: [mcp, pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: MCP Authorization Specification (2025-06-18)
+        url: https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization
+      - title: IETF RFC 8707 — Resource Indicators for OAuth 2.0
+        url: https://datatracker.ietf.org/doc/html/rfc8707
+      - title: IETF RFC 9728 — OAuth 2.0 Protected Resource Metadata
+        url: https://datatracker.ietf.org/doc/html/rfc9728
+      - title: OAuth 2.1 — Official Overview
+        url: https://oauth.net/2.1/
     - number: 15
       slug: 15-cost-and-latency-budgets
       title_en: Cost and latency budgets
       title_ar: ميزانيات التكلفة وزمن الاستجابة
-      skills: [token & step caps, loop detection, latency budgets, model tier routing]
+      skills: [tiktoken cached & reasoning token accounting, TTFT & e2e SLA budgets, soft model/reasoning downgrade, hard FinOps circuit-breakers]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14-prompt-injection-and-tool-security]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-3-advanced/14b-mcp-security-oauth-and-supply-chain]
+      required_libraries: [pydantic, tiktoken, numpy]
       status: ready
       resources:
       - title: OpenAI Platform — Production Best Practices
         url: https://developers.openai.com/api/docs/guides/production-best-practices
+      - title: OpenAI Platform — Prompt Caching Guide
+        url: https://developers.openai.com/api/docs/guides/prompt-caching
+      - title: OpenAI tiktoken — Fast BPE Tokenizer
+        url: https://github.com/openai/tiktoken
       - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
     project:
       slug: project-multi-agent-workflow-tracing-tests
       title_en: Multi-agent workflow with tracing and tests
       title_ar: سير عمل متعدد الوكلاء مع تتبع واختبارات
-      skills: [multi-agent graph, OTel tracing, checkpoint recovery, security & pass^k CI]
-      estimated_minutes: 750
-      quality_tier: 3
+      skills: [LangGraph orchestrator-workers, SQLite WAL & transactional outbox, OTel GenAI tracing & critical path, Dual-LLM taint firewall & tiktoken budget governor]
+      estimated_minutes: 840
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/15-cost-and-latency-budgets]
-      required_libraries: []
+      required_libraries: [langgraph, opentelemetry-sdk, pydantic, tiktoken, httpx, respx, numpy]
       status: ready
     certification:
       name: GitHub Agentic AI Developer (GH-600)
-      url: https://learn.microsoft.com/en-us/training/courses/gh-600t00
+      url: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/
       status: verified
-      note_ar: مسار Developing in Agentic AI Systems (GH-600) لبناء وحوكمة الوكلاء
+      note_ar: شهادة GitHub Agentic AI Developer (GH-600) لبناء وتنسيق وحوكمة الأنظمة الوكيلة
   - slug: level-4-professional
     number: 4
     title_ar: المستوى المحترف
@@ -2585,30 +2624,30 @@ tracks:
       slug: 16-reliable-production-orchestration
       title_en: Reliable production orchestration
       title_ar: التنسيق الإنتاجي الموثوق
-      skills: [durable execution, circuit breakers, queue-backed workers, graceful degradation]
+      skills: [durable execution, circuit breakers, bulkhead isolation, idempotency keys, full-jitter retries]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-3-advanced/project-multi-agent-workflow-tracing-tests]
-      required_libraries: []
+      required_libraries: [httpx, respx, pydantic, tenacity]
       status: ready
       resources:
       - title: Martin Fowler — CircuitBreaker Pattern
         url: https://martinfowler.com/bliki/CircuitBreaker.html
-      - title: Hugging Face AI Agents Course
-        url: https://huggingface.co/learn/agents-course/unit0/introduction
+      - title: AWS Builders' Library — Timeouts, Retries and Backoff with Jitter
+        url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
     - number: 17
       slug: 17-permissions-and-sandboxing
       title_en: Permissions and sandboxing
       title_ar: الصلاحيات والعزل الأمني (Sandboxing)
-      skills: [container sandboxing, filesystem & network isolation, capability tokens, egress controls]
+      skills: [rbac authorization, ssrf ip-pinning, canonical path confinement, isolated subprocess sandboxing, container & microvm isolation]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-4-professional/16-reliable-production-orchestration]
-      required_libraries: []
+      required_libraries: [pydantic, httpx, respx]
       status: ready
       resources:
       - title: OWASP LLM Top 10 — Excessive Agency
@@ -2619,13 +2658,13 @@ tracks:
       slug: 18-observability-and-incident-handling
       title_en: Observability and incident handling
       title_ar: المراقبة والتعامل مع الحوادث
-      skills: [agent telemetry, anomaly alerts, kill switches, incident postmortems]
+      skills: [opentelemetry genai spans, oscillation & cost anomaly detection, persistent sqlite kill-switch, sev1 sev2 incident runbooks]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-4-professional/17-permissions-and-sandboxing]
-      required_libraries: []
+      required_libraries: [opentelemetry-sdk, pydantic, numpy]
       status: ready
       resources:
       - title: Google SRE Book — Managing Incidents
@@ -2636,46 +2675,63 @@ tracks:
       slug: 19-governance-and-audit-trails
       title_en: Governance and audit trails
       title_ar: الحوكمة وسجلات التدقيق (Audit Trails)
-      skills: [immutable audit logs, compliance sign-off, PDPL accountability, risk controls]
+      skills: [hmac-sha256 audit ledger, key rotation, pdpl eu-ai-act nist-rmf compliance, attribution chains]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/05-agentic-ai/level-4-professional/18-observability-and-incident-handling]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: NIST AI Resource Center (AIRC) — AI RMF
         url: https://airc.nist.gov/
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+    - number: "19b"
+      slug: 19b-coding-and-computer-use-agents
+      title_en: Coding and computer-use agents
+      title_ar: وكلاء البرمجة وسطر الأوامر واستخدام الحاسوب
+      skills: [deterministic verification loops, ast patch guard, anti-reward-hacking, workspace jail, computer-use confirmation gates]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails]
+      required_libraries: [pydantic, httpx, respx]
+      status: ready
+      resources:
+      - title: Anthropic Engineering — Claude Code Best Practices
+        url: https://www.anthropic.com/engineering/claude-code-best-practices
+      - title: SWE-bench Official Benchmark
+        url: https://www.swebench.com/
     - number: 20
       slug: 20-end-to-end-agent-product
       title_en: End-to-end agent product
       title_ar: منتج وكيل ذكي متكامل
-      skills: [production agent architecture, policy enforcement, sandboxed tools, release readiness]
+      skills: [fastapi agent service, fastmcp stdio integration, sqlite wal hitl, tiktoken budget governor, opentelemetry genai tracing, hmac-sha256 audit ledger]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/05-agentic-ai/level-4-professional/19-governance-and-audit-trails]
-      required_libraries: []
+      prerequisites: [tracks/05-agentic-ai/level-4-professional/19b-coding-and-computer-use-agents]
+      required_libraries: [fastapi, mcp, opentelemetry-sdk, pydantic, tiktoken, httpx, respx]
       status: ready
       resources:
       - title: Anthropic — Building Effective Agents
         url: https://www.anthropic.com/research/building-effective-agents
       - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+        url: https://github.com/open-telemetry/semantic-conventions/tree/main/docs/gen-ai
     project:
       slug: project-governed-production-agent-audit-logs
       title_en: Governed production agent with audit logs
       title_ar: وكيل إنتاجي محكوم مع سجلات تدقيق
-      skills: [governed agent service, sandboxed execution, audit log chain, CI security suite]
-      estimated_minutes: 1050
-      quality_tier: 4
+      skills: [governed fastapi fastmcp platform, mcp manifest pinning, taint & ssrf security, circuit-breaker bulkhead resilience, sqlite wal hitl & kill-switch, hmac-sha256 audit key rotation, container & ci gates]
+      estimated_minutes: 1080
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product]
-      required_libraries: []
+      required_libraries: [fastapi, mcp, opentelemetry-sdk, pydantic, tiktoken, tenacity, httpx, respx, pyyaml]
       status: ready
     certification:
       name: 'NVIDIA-Certified Professional: Agentic AI (NCP-AAI)'

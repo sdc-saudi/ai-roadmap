@@ -1,0 +1,28 @@
+# Version control & virtual environments
+.git
+.gitignore
+.venv
+venv
+
+# Local secrets & runtime state (never bake into image layers)
+.env
+.env.*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.jsonl
+
+# Python bytecode & tool caches
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# Non-runtime docs, tests & CI specs
+tests
+*.ipynb
+_forensic_audit
+README.md
+agent-prod-ci.reference.yml
