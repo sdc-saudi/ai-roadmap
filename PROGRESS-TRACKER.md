@@ -78,7 +78,7 @@
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow](tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow/README.md)
-- [ ] [02. تقسيم البيانات ومنع تسرب البيانات — Dataset splits and leakage](tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/README.md)
+- [ ] [02. تقسيم البيانات ومنع تسرّب البيانات — Dataset splits and leakage](tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/README.md)
 - [ ] [03. المعالجة المسبقة وهندسة الخصائص — Preprocessing & feature engineering](tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering/README.md)
 - [ ] [04. الانحدار والتصنيف — Regression and classification](tracks/02-machine-learning/level-1-beginner/04-regression-and-classification/README.md)
 - [ ] [05. مقاييس التقييم وخطوط الأساس — Metrics and baselines](tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/README.md)

@@ -20,8 +20,8 @@
 | **Codezilla** | [مقدمة شاملة في البرمجة ولغة بايثون](https://www.youtube.com/watch?v=XhQsG1YRvOg) | محطة صفر `02` | مدخل تطبيقي مبسط لمفاهيم البرمجة بلغة Python |
 | **Data Science بالعربي** | [شرح Power BI وبناء لوحات الأعمال](https://www.youtube.com/watch?v=VycnrG3iweY) | المسار `07` (`01`، `06`، `20`) | تصميم مؤشرات ولوحات تقارير الأعمال في Power BI |
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | المسار `01` (`16`) · المسار `06` (`18`) · المسار `08` (`04`) | بناء صور Docker وتغليف تطبيقات الإنتاج بالعربية |
-| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | محطة صفر `05` · المسار `02` (`03`) | الفرق بين البرمجة التقليدية وتعلّم الآلة والخصائص |
-| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | محطة صفر `05` · المسار `02` (`01`) | تمهيد شامل لمفاهيم الذكاء الاصطناعي وتطوره |
+| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | محطة صفر `05` | الفرق بين البرمجة التقليدية وتعلّم الآلة والخصائص |
+| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | محطة صفر `05` | تمهيد شامل لمفاهيم الذكاء الاصطناعي وتطوره |
 | **أحمد الدسوقي** | [استيراد البيانات وبناء تقارير Power BI وPower Query](https://www.youtube.com/watch?v=LuUU5SiB2XU) | المسار `07` (`06`) | استيراد البيانات وتصميم لوحات التقارير التفاعلية |
 | **د. محمد الدسوقي** | [عملي أساسيات قواعد البيانات وأوامر SQL](https://www.youtube.com/watch?v=A54KSeCfHjM) | محطة صفر `09` · المسار `07` (`02`، `14`) | أوامر DDL والاستعلامات والربط العلائقي عملياً |
 
@@ -93,10 +93,12 @@
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
 | **freeCodeCamp.org** | [Machine Learning for Everybody (Full Course)](https://www.youtube.com/watch?v=i_LwzRVP7bg) | EN | `01`، `04` |
-| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | عربي | `01` |
+| **StatQuest** | [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) | EN | `01` |
+| **freeCodeCamp.org** | [Machine Learning with Python and Scikit-Learn (Full Course)](https://www.youtube.com/watch?v=hDKCxebp88A) | EN | `01` |
 | **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `12`، `15`، `16`، `18`، `19`، `20` |
 | **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07`، `19` |
-| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | عربي | `03` |
+| **freeCodeCamp.org** | [Scikit-learn Crash Course (Machine Learning Library for Python)](https://www.youtube.com/watch?v=0B5eIE_1vpU) | EN | `03` |
+| **Data School** | [How do I encode categorical features using scikit-learn?](https://www.youtube.com/watch?v=irHhDMbw3xo) | EN | `03` |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | EN | `03` |
 | **StatQuest** | [Linear Regression, Clearly Explained](https://www.youtube.com/watch?v=7ArmBVF2dCs) | EN | `04` |
 | **StatQuest** | [Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) | EN | `04` |
