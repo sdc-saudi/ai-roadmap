@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -1009,36 +1009,67 @@ tracks:
       slug: 06-tree-ensembles-and-boosting
       title_en: Tree ensembles and boosting
       title_ar: نماذج الأشجار والتعزيز (Boosting)
-      skills: [decision trees, Random Forest, gradient boosting, LightGBM & CatBoost]
+      skills: [2nd-order Taylor/Newton GBDT math, vectorized Newton leaf weight & split gain, Random Forest Bagging vs Boosting curves, LightGBM early stopping]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/project-predictive-model-leakage-safe-split]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
+      - title: XGBoost Documentation — Introduction to Boosted Trees
+        url: https://xgboost.readthedocs.io/en/stable/tutorials/model.html
+      - title: LightGBM Documentation — Features & Leaf-wise Architecture
+        url: https://lightgbm.readthedocs.io/en/stable/Features.html
       - title: scikit-learn — Ensemble Methods
         url: https://scikit-learn.org/stable/modules/ensemble.html
       - title: ISLP — An Introduction to Statistical Learning (Python)
         url: https://www.statlearning.com/
+    - number: "06b"
+      slug: 06b-modern-tabular-ml-gbdt-and-foundation-models
+      title_en: "Modern tabular ML: GBDTs & foundation models"
+      title_ar: تعلّم الآلة الجدولي الحديث (GBDT والنماذج التأسيسية)
+      skills: [LightGBM Fisher native categorical splits, MNAR native NaN branch routing, monotone_constraints zero-violation audit, TabPFN v2 & TabICL regime policy]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: LightGBM Documentation — Advanced Topics (Optimal Categorical Split & Monotonic Constraints)
+        url: https://lightgbm.readthedocs.io/en/stable/Advanced-Topics.html
+      - title: scikit-learn — Monotonic Constraints in HistGradientBoosting
+        url: https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
+      - title: Nature (2025) — TabPFN v2 Tabular Foundation Model
+        url: https://www.nature.com/articles/s41586-024-08328-6
+      - title: Prior Labs — TabPFN Official Repository
+        url: https://github.com/PriorLabs/TabPFN
+      - title: arXiv (2025) — TabICL In-Context Learning on Large Tabular Data
+        url: https://arxiv.org/abs/2502.05564
     - number: 7
       slug: 07-hyperparameter-tuning-and-cv
       title_en: Hyperparameter tuning and CV
       title_ar: ضبط المعاملات الفائقة والتحقق المتقاطع
-      skills: [nested cross-validation, Bayesian HPO, Optuna pruning, overfitting control]
+      skills: [Nested CV & winner's-curse optimism audit, Grid/Random/HalvingRandomSearchCV, Optuna TPESampler & MedianPruner, multi-objective Pareto front HPO]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06b-modern-tabular-ml-gbdt-and-foundation-models]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, optuna, matplotlib, pydantic]
       status: ready
       resources:
       - title: scikit-learn — Tuning the Hyper-parameters of an Estimator
         url: https://scikit-learn.org/stable/modules/grid_search.html
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: scikit-learn — Nested versus Non-Nested Cross-Validation
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
+      - title: Optuna Tutorial — Efficient Optimization Algorithms (TPE & Pruning)
+        url: https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/003_efficient_optimization_algorithms.html
+      - title: Optuna Recipe — Multi-Objective Optimization (Pareto Front)
+        url: https://optuna.readthedocs.io/en/stable/tutorial/20_recipes/002_multi_objective.html
     - number: 8
       slug: 08-unsupervised-learning
       title_en: Unsupervised learning
