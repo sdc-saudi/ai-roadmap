@@ -3763,33 +3763,41 @@ tracks:
       skills: [DVC data versioning, safetensors serialization, content hashing, immutable snapshots]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking]
-      required_libraries: []
+      required_libraries: [safetensors, numpy, pydantic, pyyaml]
       status: ready
       resources:
-      - title: DVC Official Docs — Versioning Data and Models
-        url: https://doc.dvc.org/example-scenarios/versioning-data-and-models
       - title: DVC Official Docs — Get Started
         url: https://doc.dvc.org/start
+      - title: DVC Official Docs — .dvc Files Structure
+        url: https://doc.dvc.org/user-guide/project-structure/dvc-files
+      - title: Hugging Face — safetensors Documentation
+        url: https://huggingface.co/docs/safetensors/index
+      - title: Hugging Face Hub — Download & Commit Revision Pinning
+        url: https://huggingface.co/docs/huggingface_hub/guides/download
     - number: 8
       slug: 08-cicd-for-ml
       title_en: CI/CD for ML
       title_ar: التكامل والتسليم المستمر لتعلّم الآلة
       skills: [GitHub Actions, automated test & lint gates, model eval CI, container build checks]
-      format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
+      format: hands_on_lab
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, httpx, pyyaml, numpy]
       status: ready
       resources:
       - title: GitHub Actions Docs — Understanding GitHub Actions
         url: https://docs.github.com/en/actions/get-started/understand-github-actions
-      - title: Made With ML — MLOps Course (GitHub)
-        url: https://github.com/GokuMohandas/mlops-course
+      - title: GitHub Actions Docs — Security Hardening with OpenID Connect (OIDC)
+        url: https://docs.github.com/en/actions/concepts/security/openid-connect
+      - title: uv Guides — Using uv in GitHub Actions
+        url: https://docs.astral.sh/uv/guides/integration/github/
+      - title: Trivy Official Docs — Getting Started & SBOM
+        url: https://trivy.dev/latest/docs/getting-started/
     - number: 9
       slug: 09-model-registry-and-pipelines
       title_en: Model registry and pipelines
@@ -3797,16 +3805,20 @@ tracks:
       skills: [MLflow aliases, challenger/champion promotion, automated validation pipelines, rollback hooks]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml]
-      required_libraries: []
+      required_libraries: [mlflow-skinny, sqlalchemy, alembic, scikit-learn, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
+      - title: MLflow Official Docs — ML Model Registry & Aliases
+        url: https://mlflow.org/docs/latest/ml/model-registry/
       - title: Google Cloud Architecture — MLOps Continuous Delivery Pipelines
         url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
-      - title: MLflow Official Docs — ML Model Registry
-        url: https://mlflow.org/docs/latest/ml/model-registry/
+      - title: MLflow Python API — MlflowClient Reference
+        url: https://mlflow.org/docs/latest/api_reference/python_api/mlflow.client.html
+      - title: MLflow Official Docs — Model Signatures & Input Examples
+        url: https://mlflow.org/docs/latest/ml/model/signatures/
     - number: 10
       slug: 10-cloud-deployment-basics
       title_en: Cloud deployment basics
