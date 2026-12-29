@@ -946,15 +946,19 @@ tracks:
       slug: 04-regression-and-classification
       title_en: Regression and classification
       title_ar: الانحدار والتصنيف
-      skills: [linear regression, logistic regression, gradient descent, L1/L2 regularization]
+      skills: [Ridge/Lasso/ElasticNet, Softmax LogisticRegression, regularized GD gradcheck, residual heteroscedasticity]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
+      - title: scikit-learn — Linear Models User Guide
+        url: https://scikit-learn.org/stable/modules/linear_model.html
+      - title: scikit-learn — Lasso Path Visualization Example
+        url: https://scikit-learn.org/stable/auto_examples/linear_model/plot_lasso_lars.html
       - title: Google ML Crash Course — Linear & Logistic Regression
         url: https://developers.google.com/machine-learning/crash-course/linear-regression
       - title: ISLP — An Introduction to Statistical Learning (Python)
@@ -963,33 +967,37 @@ tracks:
       slug: 05-metrics-and-baselines
       title_en: Metrics and baselines
       title_ar: مقاييس التقييم وخطوط الأساس
-      skills: [ROC-AUC & PR-AUC, log loss, confusion matrices, baseline benchmarking]
+      skills: [PR-AUC & ROC-AUC, LogLoss & Brier, MCC & confusion matrix, Dummy baselines, cost-matrix threshold tuning]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/04-regression-and-classification]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Metrics and Scoring
+      - title: scikit-learn — Metrics and Scoring User Guide
         url: https://scikit-learn.org/stable/modules/model_evaluation.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — Cost-Sensitive Learning & Threshold Tuning Example
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
+      - title: scikit-learn — TunedThresholdClassifierCV Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TunedThresholdClassifierCV.html
+      - title: scikit-learn — DummyClassifier Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
     project:
       slug: project-predictive-model-leakage-safe-split
       title_en: Predictive model with leakage-safe split
       title_ar: نموذج تنبؤي بتقسيم آمن من التسرب
-      skills: [leakage-safe Pipeline, group/temporal CV, baseline comparison, pytest data checks]
+      skills: [PredictionPointContract, StratifiedGroupKFold & purged embargo CV, cross-fitted TargetEncoder Pipeline, cost-matrix evaluation]
       estimated_minutes: 480
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, pydantic]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
-      url: https://skillsbuild.org/
+      url: https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals
       status: verified
       note_ar: مسار وشارات رقمية مجانية معتمدة من IBM لتأسيس مهارات الذكاء الاصطناعي
   - slug: level-2-intermediate

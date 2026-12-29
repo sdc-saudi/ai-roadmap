@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-leakage-safe-predictive-model"
+version = "1.0.0"
+description = "Track 02 Level 1 Capstone: Leakage-Safe Tabular Churn Prediction Package with PredictionPointContract, Purged/Embargoed Temporal & Group Splits, Cross-Fitted TargetEncoder, and Cost-Matrix Threshold Optimization."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn>=1.5,<2",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["leakage_safe_pkg*"]

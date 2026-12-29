@@ -102,6 +102,7 @@
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | EN | `03` |
 | **StatQuest** | [Linear Regression, Clearly Explained](https://www.youtube.com/watch?v=7ArmBVF2dCs) | EN | `04` |
 | **StatQuest** | [Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) | EN | `04` |
+| **StatQuest** | [Regularization Part 2: Lasso (L1) Regression](https://www.youtube.com/watch?v=NGf0voTMlcs) | EN | `04` |
 | **StatQuest** | [ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) | EN | `05`، `09` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `05`، `09` |
 | **StatQuest** | [Gradient Boost Part 1](https://www.youtube.com/watch?v=3CC4N4z3GJc) | EN | `06` |
