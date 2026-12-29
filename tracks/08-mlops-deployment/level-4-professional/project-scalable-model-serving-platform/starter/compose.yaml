@@ -1,0 +1,85 @@
+name: sdc-l4-ml-platform
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sdc-l4-platform:1.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+      PLATFORM_WORK_DIR: "/tmp/platform_state"
+      MLFLOW_TRACKING_URI: "http://mlflow:5000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2).status == 200 else 1)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    networks:
+      - platform_net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.1
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --default-artifact-root
+      - /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2).status == 200 else 1)"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+    networks:
+      - platform_net
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus-rules.yaml:/etc/prometheus/rules/prometheus-rules.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9090/-/healthy"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+    networks:
+      - platform_net
+
+  grafana:
+    image: grafana/grafana:11.3.1
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "admin"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana-dashboard.json:/var/lib/grafana/dashboards/platform-dashboard.json:ro
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+    networks:
+      - platform_net
+
+networks:
+  platform_net:
+    driver: bridge

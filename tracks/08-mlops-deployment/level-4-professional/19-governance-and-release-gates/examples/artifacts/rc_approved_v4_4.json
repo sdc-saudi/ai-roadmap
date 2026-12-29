@@ -1,0 +1,39 @@
+{
+  "release_version": "fraud-v4.4-rc1",
+  "evaluation": {
+    "prod_f1": 0.915,
+    "candidate_f1": 0.927,
+    "prod_roc_auc": 0.962,
+    "candidate_roc_auc": 0.971,
+    "golden_sample_count": 3200
+  },
+  "supply_chain": {
+    "artifact_format": "safetensors",
+    "computed_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "manifest_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "slsa_level": 3,
+    "provenance_signed": true
+  },
+  "security_sbom": {
+    "sbom_format": "CycloneDX",
+    "all_deps_pinned": true,
+    "vulnerabilities": [],
+    "vex_waivers": []
+  },
+  "drift_fairness": {
+    "baseline_psi": 0.031,
+    "ks_statistic": 0.044,
+    "max_subgroup_tpr_gap": 0.019,
+    "evaluated_subgroups": ["region_central", "region_west", "region_east"]
+  },
+  "model_card": {
+    "owner": "Payments Risk ML Team",
+    "intended_use": "Real-time payment fraud scoring for SAR card-not-present transactions",
+    "out_of_scope_limits": "Not validated for corporate wire transfers or automated account closure without human review",
+    "pdpl_lawful_basis": "Legitimate interest and SAMA fraud prevention mandate",
+    "data_residency_region": "me-central-1",
+    "rollback_target_version": "fraud-v4.1",
+    "eu_ai_act_risk_tier": "high_risk",
+    "cab_signoff_recorded": true
+  }
+}

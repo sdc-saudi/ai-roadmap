@@ -1,0 +1,64 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: sdc-l4-platform-slo-burn-rules
+  namespace: ml-platform
+  labels:
+    app: sdc-l4-platform
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: sdc-l4.slo.recording
+      interval: 30s
+      rules:
+        - record: slo:ml_platform_error_ratio:rate5m
+          expr: >
+            sum(rate(ml_platform_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(ml_platform_requests_total[5m])), 1e-9)
+        - record: slo:ml_platform_error_ratio:rate30m
+          expr: >
+            sum(rate(ml_platform_requests_total{status=~"5.."}[30m]))
+            /
+            clamp_min(sum(rate(ml_platform_requests_total[30m])), 1e-9)
+        - record: slo:ml_platform_error_ratio:rate1h
+          expr: >
+            sum(rate(ml_platform_requests_total{status=~"5.."}[1h]))
+            /
+            clamp_min(sum(rate(ml_platform_requests_total[1h])), 1e-9)
+        - record: slo:ml_platform_error_ratio:rate6h
+          expr: >
+            sum(rate(ml_platform_requests_total{status=~"5.."}[6h]))
+            /
+            clamp_min(sum(rate(ml_platform_requests_total[6h])), 1e-9)
+    - name: sdc-l4.slo.alerts
+      interval: 30s
+      rules:
+        - alert: PlatformErrorBudgetFastBurn
+          expr: >
+            (
+              slo:ml_platform_error_ratio:rate1h > (14.4 * 0.001)
+              and
+              slo:ml_platform_error_ratio:rate5m > (14.4 * 0.001)
+            )
+          for: 2m
+          labels:
+            severity: page
+            slo_target: "0.999"
+          annotations:
+            summary: "Fast error-budget burn (14.4x over 1h and 5m) on L4 ML & LLM Platform"
+            runbook_url: "https://sre.google/workbook/alerting-on-slos/"
+        - alert: PlatformErrorBudgetSlowBurn
+          expr: >
+            (
+              slo:ml_platform_error_ratio:rate6h > (6.0 * 0.001)
+              and
+              slo:ml_platform_error_ratio:rate30m > (6.0 * 0.001)
+            )
+          for: 15m
+          labels:
+            severity: ticket
+            slo_target: "0.999"
+          annotations:
+            summary: "Sustained error-budget burn (6.0x over 6h and 30m) on L4 ML & LLM Platform"
+            runbook_url: "https://sre.google/workbook/alerting-on-slos/"

@@ -1,45 +1,53 @@
-# الواجب الخفيف — `Monitoring and drift detection` | المراقبة وكشف انحراف البيانات والنماذج
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | المراقبة وكشف انحراف البيانات والنماذج (`Monitoring & Drift Detection`)
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المتقدم (`Advanced`)  
-> **الهدف:** تقليل الإنذارات الكاذبة (`Alert Fatigue`) بإضافة قاعدة تصفية النوافذ المتتالية ومقارنة شدة الانحراف عبر عدة ميزات.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/drift_monitoring_engine.py`](examples/drift_monitoring_engine.py) وافحص قيم `PSI` و`KS` في النافذة المستقرة والنافذة المنحرفة.
-2. **الخطوة 2:** أنشئ دالة `sustained_drift_alert(window_severities, required_consecutive=2)` لا تطلق `"PAGE_ONCALL"` إلا إذا تكررت حالة `"CRITICAL"` في نافذتين متتاليتين على الأقل.
-3. **الخطوة 3:** أضف فحص حجم العينة الأدنى داخل `DriftMonitor.evaluate` بحيث يرجع `"INSUFFICIENT_DATA"` إذا قلّ عدد عينات الإنتاج عن `50` نقطة.
-4. **الخطوة 4:** اختبر الدالتين على سلسلة حالات `["HEALTHY", "CRITICAL", "HEALTHY"]` (لا يوجد إنذار مستمر) ثم `["HEALTHY", "CRITICAL", "CRITICAL"]` (إنذار مستمر).
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المتقدم (`Advanced`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** بناء والتحقق من محرك مراقبة انحراف متعدد الإشارات يجمع بين `PSI` و`scipy.stats.ks_2samp` و`jensenshannon` و`wasserstein_distance` و`chi2_contingency` وإزاحة مركز التضمينات، مع فصل صريح بين ضوضاء المدخلات غير الضارة وانحراف المفاهيم تحت تأخر التسميات الفعلية وتصدير مقاييس `Prometheus` عبر `CollectorRegistry` معزول.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] تجاهل النبضة الشاذة المفردة (`Single Spike`) دون إزعاج فريق التشغيل.
-- [ ] رفض حساب `PSI` على نوافذ صغيرة جداً (`< 50` عينة) لتجنب التشتت الإحصائي.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/drift_monitoring_engine.py
-  ```
+يُعدّ هذا الواجب مكتملاً عند اجتياز جميع المعايير التالية آلياً في [`tests/test_drift_monitoring_checkpoint.py`](tests/test_drift_monitoring_checkpoint.py):
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف حساب **تباعد جنسن-شانون (`Jensen-Shannon Divergence`)** بجانب `PSI` وقارن حساسية المقياسين عند ارتفاع الضوضاء.
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **مقاييس التوزيعات العددية الآمنة مع التكرار** | `PSI == 0.0` و`KS == (0.0, 1.0)` للتوزيعات المتطابقة أو الثابتة | التحقق من `compute_psi` و`compute_ks_test` و`compute_js_and_wasserstein` |
+| **مراقبة السمات الفئوية والتضمينات** | كشف الفئات الجديدة (`Unseen Categories`) وإزاحة مركز التضمينات `> 0.90` للمتجهات المتعامدة | التحقق من `compute_categorical_chi2` و`compute_embedding_centroid_shift` |
+| **كبح ضوضاء المدخلات غير السببية** | تصنيف `ui_banner_jitter` ضمن `HARMLESS_COVARIATE_NOISE` وشدة `HEALTHY` | التأكد من `recommended_action == "LOG_NOISE_SUPPRESS_RETRAIN"` رغم ارتفاع `PSI >= 0.25` |
+| **كشف انحراف المفاهيم تحت تأخر التسميات الفعلية** | تأكيد `CONCEPT_DRIFT_CONFIRMED` عند هبوط `F1` (`> 0.20`) حتى مع ثبات المدخلات | التحقق من فصل `PROXY_DRIFT_PENDING_LABELS` عن `CONCEPT_DRIFT_CONFIRMED` |
+| **حراسة العينة الصغيرة وتكرار النوافذ** | إرجاع `INSUFFICIENT_DATA` لأقل من `50` عينة وكبح النبضة الحرجة المفردة | التحقق من `MultiSignalDriftMonitor.evaluate` و`sustained_drift_gate` |
+| **تصدير `Prometheus` المعزول** | وجود جميع المقاييس الثمانية (`ml_feature_psi` إلى `ml_concept_drift_f1_drop`) | قراءة مخرجات `DriftPrometheusExporter.scrape_text()` من `CollectorRegistry` معزول |
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## المهام التطبيقية المطلوبة (35 دقيقة)
 
-1. لتتبع التكرار المتتالي: احتفظ بعداد `streak = streak + 1 if sev == "CRITICAL" else 0` وأطلق الإنذار إذا بلغ `streak >= required_consecutive`.
-2. العيّنات الصغيرة (`< 50`) تجعل سلال التوزيع العشرية تضم أقل من `5` عينات مما يضخّم `PSI` بشكل مضلل.
+### المهمة 1 — مراجعة المقاييس الإحصائية ومعالجة القيم المتكررة (10 دقائق)
+تصفح دوال `_bin_proportions()` و`compute_psi()` و`compute_ks_test()` و`compute_categorical_chi2()` في [`examples/drift_monitoring_engine.py`](examples/drift_monitoring_engine.py) وافحص كيف تمنع الحماية ضد التكرار انهيار فئات التوزيع (`Bins`).
 
-</details>
+### المهمة 2 — مقارنة السيناريوهات الأربعة وفحص مخرجات `Prometheus` (10 دقائق)
+شغّل [`examples/drift_monitoring_engine.py`](examples/drift_monitoring_engine.py) وقارن بين تشخيص `HARMLESS_COVARIATE_NOISE` وتشخيص `CONCEPT_DRIFT_CONFIRMED`.
+
+### المهمة 3 — تحدي المتعلّم التفاعلي داخل الدفتر (15 دقيقة)
+افتح [`notebook.ipynb`](notebook.ipynb) وأكمل خلية التحدي `# TODO` (`sliding_window_drift_triage_challenge`):
+1. شغّل `MultiSignalDriftMonitor.evaluate()` على سلسلة من `3` نوافذ إنتاجية متتابعة (نافذة سليمة، ثم نافذتان متعاقبتان من انحراف التنبؤات أو انحراف المفاهيم).
+2. مرّر قائمة شدة النوافذ إلى `sustained_drift_gate(..., required_consecutive=2)` وأرجع قاموساً يضم قرار الاستدعاء (`PAGE_ONCALL` مقابل `SUPPRESS_NOISE`) وأعلى `PSI` مُسجّل وقراءة مقياس `ml_prediction_psi` من `scrape_text()`.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## أوامر التحقق النهائي
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 examples/drift_monitoring_engine.py
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_drift_monitoring_checkpoint.py
+```
+
+---
+
+## قائمة التحقق الذاتي قبل الانتقال للمحطة 13
+
+- [ ] التمييز بدقة بين انحراف مدخلات غير ضار (`Harmless Covariate Noise`) وانحراف المفاهيم المؤكد بالتسميات الفعلية المتأخرة (`Concept Drift`).
+- [ ] التحقق من استخدام `CollectorRegistry` معزول وحارس الحد الأدنى للعينة (`50` صفاً) وكبح النبضة المفردة.
+- [ ] اجتياز جميع `14` اختباراً في [`tests/test_drift_monitoring_checkpoint.py`](tests/test_drift_monitoring_checkpoint.py) وإكمال تحدي `# TODO` في [`notebook.ipynb`](notebook.ipynb).
+
+[العودة إلى صفحة المحطة](README.md)

@@ -1,0 +1,58 @@
+{
+  "uid": "sdc-t08-l4-platform",
+  "title": "SDC Track 08 L4 — ML & LLM Serving Platform SLOs",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "tags": ["mlops", "slo", "drift", "llmops"],
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Inference Latency p95 (ms)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(ml_platform_inference_latency_ms_bucket[5m])) by (le, variant))",
+          "legendFormat": "{{variant}} p95"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Error Budget Burn Rate (1h vs 5m)",
+      "targets": [
+        {
+          "expr": "slo:ml_platform_error_ratio:rate1h / 0.001",
+          "legendFormat": "1h burn rate"
+        },
+        {
+          "expr": "slo:ml_platform_error_ratio:rate5m / 0.001",
+          "legendFormat": "5m burn rate"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "Feature Drift PSI",
+      "targets": [
+        {
+          "expr": "ml_platform_feature_drift_psi",
+          "legendFormat": "{{feature}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "LLM Token Throughput (tokens/s)",
+      "targets": [
+        {
+          "expr": "sum(rate(ml_platform_llm_tokens_total[1m])) by (direction)",
+          "legendFormat": "{{direction}} tokens/s"
+        }
+      ]
+    }
+  ]
+}

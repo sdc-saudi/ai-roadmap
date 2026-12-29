@@ -250,7 +250,7 @@
 | :--- | :--- | :-: | :--- |
 | **Elzero Web School** | [Mastering Python — سلسلة تعلّم بايثون الكاملة](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) | عربي | `01` |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | EN | `01` |
-| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `01`، `05`، `06`، `07`، `08`، `09`، `11`، `12`، `20` |
+| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `01`، `05`، `06`، `07`، `08`، `09`، `11`، `12` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `03` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `03` |
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `04` |
@@ -258,15 +258,27 @@
 | **Programming with Mosh** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) | EN | `04` |
 | **freeCodeCamp.org** | [Pytest Tutorial: How to Test Python Code](https://www.youtube.com/watch?v=cHYq1MRoyI0) | EN | `05` |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | EN | `05`، `08`، `09` |
-| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06`، `12`، `13` |
+| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06` |
 | **Elzero Web School** | [Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) | عربي | `07` |
-| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `10b`، `11`، `16`، `17` |
+| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `10b`، `16`، `17` |
+| **Prefect** | [PAL 101: Prefect Basics — Write Workflows You Can Schedule and Monitor](https://www.youtube.com/watch?v=sZaHczwu74k) | EN | `11` |
+| **Dagster** | [Dagster Data Orchestration 10 min Walkthrough](https://www.youtube.com/watch?v=L5kTxCM-tOk) | EN | `11` |
+| **Evidently AI** | [What Is ML Monitoring and Observability?](https://www.youtube.com/watch?v=Wfphz6TUikM) | EN | `12` |
+| **BugBytes** | [DuckDB and SQL for Data Analysis and Processing](https://www.youtube.com/watch?v=HJGiMTLcpDs) | EN | `13` |
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | EN | `13` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `14`، `19` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `14`، `19` |
+| **HashiCorp** | [Using OIDC With HashiCorp Vault and GitHub Actions](https://www.youtube.com/watch?v=lsWOx9bzAwY) | EN | `14` |
+| **TechWorld with Nana** | [HashiCorp Vault Tutorial for Beginners: What, Why and How](https://www.youtube.com/watch?v=klyAhaklGNU) | EN | `14` |
+| **Ankit Wahane** | [Pickle vs SafeTensors vs GGUF: Secure & Efficient Model Saving Explained](https://www.youtube.com/watch?v=UUchaTGU7ZQ) | EN | `14b` |
+| **OpenSSF** | [From Cosign to an Ecosystem: The Evolution of Sigstore](https://www.youtube.com/watch?v=hsHeZRFj5jc) | EN | `14b` |
+| **IBM Technology** | [What is Responsible AI? A Guide to AI Governance](https://www.youtube.com/watch?v=yh-3WU1FKrk) | EN | `19` |
+| **Smart Universe** | [The AI Governance Toolbox: EU AI Act, NIST AI RMF, ISO 42001](https://www.youtube.com/watch?v=2LVUjFeudxU) | EN | `19` |
+| **Easy AI** | [How vLLM Works: KV Cache, PagedAttention and Continuous Batching Explained](https://www.youtube.com/watch?v=s9Wjz7v-z0g) | EN | `15a` |
+| **NeuralCanvas** | [KV Cache & PagedAttention Explained \| Why ChatGPT Is So Fast](https://www.youtube.com/watch?v=Rq8G89IcX84) | EN | `15a` |
+| **Agenta AI** | [LLM Observability with OpenTelemetry - Ultimate Guide](https://www.youtube.com/watch?v=crEyMDJ4Bp0) | EN | `15` |
+| **Arize AI** | [How to Set Up LLM Tracing in Minutes with OpenTelemetry](https://www.youtube.com/watch?v=GRuItd_7raY) | EN | `15` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `15`، `18` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `15` |
-| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `16`، `17`، `20` |
+| **CNCF** | [KEDA with Prometheus: Scaling Your Kubernetes Application with Custom Metrics](https://www.youtube.com/watch?v=NyaffVfRzLo) | EN | `16` |
+| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `17` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `18` |
 
 ---

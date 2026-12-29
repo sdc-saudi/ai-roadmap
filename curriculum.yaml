@@ -3620,7 +3620,7 @@ tracks:
   prerequisite_tracks: []
   prerequisites: [00-station-zero/01-development-environments, 00-station-zero/02-python, 00-station-zero/03-git-and-github,
     00-station-zero/07-apis-and-json]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI وDocker وCI/CD ومراقبة الانحراف وعمليات
     LLMOps.
@@ -3886,97 +3886,169 @@ tracks:
       slug: 11-orchestration-and-scheduled-retraining
       title_en: Orchestration and scheduled retraining
       title_ar: التنسيق وإعادة التدريب المجدول
-      skills: [Prefect 3 flows, scheduled retraining, retries & caching, backfill safety]
+      skills: [Asset-centric retraining DAGs, Prefect 3 & Dagster mapping, DuckDB partition backfill & Pandera quarantine, MLflow 3.x @challenger/@champion promotion, bounded retries & VirtualClock SLA]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: local_docker
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/project-cicd-model-deployment]
-      required_libraries: []
+      required_libraries: [duckdb, pandera, scikit-learn, mlflow-skinny, sqlalchemy, alembic, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Apache Airflow Documentation — DAGs & TaskFlow
-        url: https://airflow.apache.org/docs/
-      - title: Made With ML — MLOps Course (GitHub)
-        url: https://github.com/GokuMohandas/mlops-course
+      - title: Prefect 3 Official Docs — Getting Started
+        url: https://www.prefect.io/docs/v3/get-started
+      - title: Dagster Official Docs — Software-Defined Assets
+        url: https://dagster.io/docs/guides/build/assets
+      - title: Pandera Official Docs — DataFrame Schemas
+        url: https://pandera.readthedocs.io/en/stable/dataframe_schemas.html
+      - title: Apache Airflow Docs — Core Concepts & DAGs
+        url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html
     - number: 12
       slug: 12-monitoring-and-drift-detection
       title_en: Monitoring and drift detection
       title_ar: المراقبة وكشف انحراف البيانات والنماذج (Drift)
-      skills: [PSI & KS drift tests, Evidently reports, label-delay proxies, alert thresholds]
+      skills: [10-quantile PSI & tie-safe scipy KS, Jensen-Shannon & Wasserstein distances, Chi-squared & embedding centroid shift, delayed-label concept drift vs covariate noise, isolated Prometheus CollectorRegistry]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 4
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/11-orchestration-and-scheduled-retraining]
-      required_libraries: []
+      required_libraries: [scipy, numpy, pandas, pydantic, prometheus-client]
       status: ready
       resources:
       - title: Evidently AI — Data & Prediction Drift Guide
         url: https://www.evidentlyai.com/ml-in-production/data-drift
-      - title: Evidently AI — Data & Model Drift Documentation
+      - title: Evidently AI — Documentation Overview
         url: https://docs.evidentlyai.com/introduction
+      - title: SciPy Docs — scipy.stats.ks_2samp
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+      - title: SciPy Docs — scipy.stats.wasserstein_distance
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html
     - number: 13
       slug: 13-feature-stores-overview
       title_en: Feature stores overview
       title_ar: مدخل إلى مخازن الخصائص (Feature Stores)
-      skills: [offline vs online features, point-in-time ASOF joins, training-serving skew, feature contracts]
+      skills: [DuckDB ASOF JOIN point-in-time correctness, quantitative future leakage proof, indexed SQLite online store & TTL guards, offline/online training-serving parity, DuckDB vs Feast vs Tecton decision matrix]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/12-monitoring-and-drift-detection]
-      required_libraries: []
+      required_libraries: [duckdb, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Tecton — What Is a Feature Store?
-        url: https://www.databricks.com/blog/what-is-a-feature-store
+      - title: DuckDB Official Docs — FROM Clause & ASOF Joins
+        url: https://duckdb.org/docs/stable/sql/query_syntax/from
       - title: Feast Official Docs — Open-Source Feature Store
         url: https://docs.feast.dev/
+      - title: Feast Official Docs — Point-in-Time Joins Concept
+        url: https://docs.feast.dev/getting-started/concepts/point-in-time-joins
+      - title: SQLite Official Docs — Query Planning & Indexes
+        url: https://www.sqlite.org/queryplanner.html
     - number: 14
       slug: 14-security-and-secrets-management
       title_en: Security and secrets management
-      title_ar: الأمن وإدارة الأسرار والمفاتيح
-      skills: [secret scanning, OIDC workload identity, safetensors vs pickle RCE, dependency auditing]
+      title_ar: الأمن وإدارة الأسرار وهويات التشغيل
+      skills: [structure-aware recursive log & Saudi PDPL PII scrubbing, keyless OIDC JWT claim verification, zero-downtime dual-key secret rotation, compromise revocation without entropy mangling]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 4
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/13-feature-stores-overview]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: OWASP — Secrets Management Cheat Sheet
         url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-      - title: OWASP Top 10 for LLM Applications
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: GitHub Actions Docs — Security Hardening with OpenID Connect (OIDC)
+        url: https://docs.github.com/en/actions/concepts/security/openid-connect
+      - title: HashiCorp Vault Official Documentation
+        url: https://developer.hashicorp.com/vault/docs
+      - title: SDAIA — Saudi Personal Data Protection Law (PDPL)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+    - number: "14b"
+      slug: 14b-ai-supply-chain-and-model-security
+      title_en: AI supply chain and model security
+      title_ar: أمن سلسلة إمداد الذكاء الاصطناعي والنماذج
+      skills: [static pickletools.genops RCE scanning vs safetensors O(1) header audit, CycloneDX SBOM & Trivy CVE gate with VEX expiry, Sigstore/Cosign SLSA provenance verification, Kubernetes egress NetworkPolicy auditing]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management]
+      required_libraries: [safetensors, numpy, pydantic, pyyaml]
+      status: ready
+      resources:
+      - title: Hugging Face Official Docs — Safetensors
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: CycloneDX Official Specification Overview
+        url: https://cyclonedx.org/specification/overview/
+      - title: Sigstore Official Docs — Cosign Signing Overview
+        url: https://docs.sigstore.dev/cosign/signing/overview/
+      - title: SLSA Official Specification — Security Levels
+        url: https://slsa.dev/spec/v1.0/levels
+      - title: Trivy Official Documentation
+        url: https://trivy.dev/docs/latest/
+      - title: Kubernetes Official Docs — Network Policies
+        url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    - number: "15a"
+      slug: 15a-llm-inference-engines-and-serving
+      title_en: LLM inference engines and serving
+      title_ar: محركات استدلال النماذج اللغوية وتقديمها (vLLM وSGLang)
+      skills: [PagedAttention KV-cache & SHA-256 Automatic Prefix Caching, iteration-level continuous batching & chunked prefill, exact VRAM/KV-cache capacity planning (MHA/GQA & BF16/FP8/INT4), OpenAI-compatible FastAPI SSE TTFT/ITL benchmarking]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14b-ai-supply-chain-and-model-security]
+      required_libraries: [fastapi, pydantic, httpx, numpy]
+      status: ready
+      resources:
+      - title: vLLM Official Documentation
+        url: https://docs.vllm.ai/en/latest/
+      - title: vLLM Design Docs — PagedAttention
+        url: https://docs.vllm.ai/en/latest/design/paged_attention/
+      - title: vLLM Features — Automatic Prefix Caching (APC)
+        url: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+      - title: SGLang Official Documentation
+        url: https://docs.sglang.io/
+      - title: Kwon et al. (SOSP 2023) — PagedAttention Paper
+        url: https://arxiv.org/abs/2309.06180
+      - title: Zhong et al. (OSDI 2024) — DistServe PD Disaggregation
+        url: https://arxiv.org/abs/2401.08671
     - number: 15
       slug: 15-llmops-and-inference-observability
       title_en: LLMOps and inference observability
       title_ar: عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال
-      skills: [OpenTelemetry GenAI, TTFT & ITL metrics, token/cost telemetry, Prometheus metrics]
+      skills: [OpenTelemetry SDK gen_ai.* parent-child tracing, hex-safe Saudi PDPL & secret RedactingSpanProcessor, async FastAPI SSE TTFT/ITL/queue/prefix-cache telemetry, isolated Prometheus CollectorRegistry & per-tenant cost attribution]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/15a-llm-inference-engines-and-serving]
+      required_libraries: [fastapi, opentelemetry-sdk, prometheus-client, pydantic, httpx, numpy]
       status: ready
       resources:
       - title: OpenTelemetry — Observability Primer (Traces & Metrics)
         url: https://opentelemetry.io/docs/concepts/observability-primer/
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
+      - title: OpenTelemetry — Semantic Conventions for Generative AI
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: OpenTelemetry Python SDK — Instrumentation Docs
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
+      - title: Prometheus Python Client Documentation
+        url: https://prometheus.github.io/client_python/
+      - title: vLLM Design Docs — Production Prometheus Metrics
+        url: https://docs.vllm.ai/en/latest/design/metrics/
     project:
       slug: project-monitoring-and-drift-alerts
       title_en: Monitoring and drift alerts
       title_ar: نظام مراقبة وتنبيهات انحراف النماذج
-      skills: [drift detection service, Prometheus/OTel metrics, alerting rules, retraining trigger]
+      skills: [multi-signal KS/PSI/JS/Chi2 drift & SQLite TTL monitoring, FastAPI lifespan service & isolated Prometheus /metrics, scrubbed JSONL/webhook alert deduplication, automated Pandera->sklearn->ONNX->MLflow 3.x retraining]
       estimated_minutes: 600
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/15-llmops-and-inference-observability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scipy, pandera, scikit-learn, onnxruntime, skl2onnx, mlflow-skinny, sqlalchemy, alembic, prometheus-client, httpx, pandas, numpy, pyyaml]
       status: ready
     certification:
       name: Microsoft AI-300 / Databricks Certified ML Associate
@@ -3992,97 +4064,104 @@ tracks:
       slug: 16-scalable-serving-and-autoscaling
       title_en: Scalable serving and autoscaling
       title_ar: التقديم القابل للتوسع والتوسع التلقائي
-      skills: [HPA & KEDA scaling, dynamic batching, vLLM/ONNX concurrency, queue backpressure]
+      skills: [GPU 15-60s cold-start & concurrency/KV-queue autoscaling, CPU% vs KV-queue scaling proof & stabilization windows, FastAPI bounded-queue 503 + Retry-After load shedding, PyYAML Kubernetes HPA v2 & KEDA ScaledObject auditing]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: local_docker
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/project-monitoring-and-drift-alerts]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, pyyaml, numpy]
       status: ready
       resources:
       - title: Kubernetes — Horizontal Pod Autoscaling (HPA)
         url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
-      - title: Kubernetes Official Docs — Learn Kubernetes Basics
-        url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
+      - title: KEDA Official Docs — Scaling Deployments & ScaledObject
+        url: https://keda.sh/docs/latest/concepts/scaling-deployments/
+      - title: KEDA Official Docs — Prometheus Scaler
+        url: https://keda.sh/docs/latest/scalers/prometheus/
+      - title: Google SRE Book — Handling Overload
+        url: https://sre.google/sre-book/handling-overload/
+      - title: Locust Official Documentation
+        url: https://docs.locust.io/en/stable/
     - number: 17
       slug: 17-reliability-and-disaster-recovery
       title_en: Reliability and disaster recovery
       title_ar: الاعتمادية والتعافي من الكوارث
-      skills: [SLIs/SLOs & burn rates, Prometheus alert rules, canary & blue-green rollouts, DR runbooks]
+      skills: [Google SRE paired multi-window burn rates, PrometheusRule YAML & Pydantic audit, VirtualClock multi-region circuit breaker, SQLite online backup & SHA-256 DR drill]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 4
-      colab_runtime: local_docker
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/16-scalable-serving-and-autoscaling]
-      required_libraries: []
+      required_libraries: [pyyaml, pydantic, numpy]
       status: ready
       resources:
+      - title: Google SRE Workbook — Alerting on SLOs (Multi-Window, Multi-Burn-Rate)
+        url: https://sre.google/workbook/alerting-on-slos/
       - title: Google SRE Book — Embracing Risk & Error Budgets
         url: https://sre.google/sre-book/embracing-risk/
-      - title: Google Cloud Architecture — AI & ML Reliability
-        url: https://docs.cloud.google.com/architecture/ai-ml
+      - title: Prometheus Operator Docs — PrometheusRule (monitoring.coreos.com/v1)
+        url: https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.PrometheusRule
+      - title: Python Official Docs — sqlite3.Connection.backup()
+        url: https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup
+      - title: AWS Well-Architected — Reliability Pillar
+        url: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     - number: 18
       slug: 18-cost-and-performance-optimization
       title_en: Cost and performance optimization
       title_ar: تحسين التكلفة والأداء
-      skills: [GPU utilization & FinOps, quantization trade-offs, right-sizing, load benchmarking]
+      skills: [ONNX Runtime FP32 vs INT8 dynamic quantization, GPU Roofline prefill vs decode analysis, hybrid Spot & On-Demand FinOps, KV prefix caching & Pareto frontier]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: t4_gpu
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/17-reliability-and-disaster-recovery]
-      required_libraries: []
+      required_libraries: [scikit-learn, onnxruntime, skl2onnx, numpy, pydantic]
       status: ready
       resources:
-      - title: Google Cloud Architecture Center — AI & ML Architecture Guides
-        url: https://docs.cloud.google.com/architecture/ai-ml
+      - title: ONNX Runtime Official Docs — Quantization
+        url: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: NVIDIA Deep Learning Performance Guide — GPU Architecture & Roofline
+        url: https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html
+      - title: FinOps Foundation — Cloud & AI Unit Economics
+        url: https://www.finops.org/
       - title: Google Cloud Architecture — MLOps Pipelines & Optimization
         url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
     - number: 19
       slug: 19-governance-and-release-gates
       title_en: Governance and release gates
       title_ar: الحوكمة وبوابات الإطلاق الإنتاجي
-      skills: [policy-as-code gates, Saudi PDPL & EU AI Act, change approval, model inventory]
+      skills: [Policy-as-Code release gate CLI (exit 0/1/2), Saudi SDAIA PDPL data residency, EU AI Act & ISO/IEC 42001 & NIST AI RMF, Model Card schema & VEX expiry]
       format: case_study_worksheet
-      estimated_minutes: 135
-      quality_tier: 3
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/18-cost-and-performance-optimization]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية (PDPL)
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: European Commission — EU AI Act Regulatory Framework
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
       - title: NIST — AI Risk Management Framework (AI RMF)
         url: https://www.nist.gov/itl/ai-risk-management-framework
-      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
-        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
-    - number: 20
-      slug: 20-production-ml-platform-project
-      title_en: Production ML platform project
-      title_ar: مشروع منصة تعلّم آلي إنتاجية متكاملة
-      skills: [multi-service compose stack, registry-to-serving flow, observability stack, release gate CI]
-      format: colab_notebook
-      estimated_minutes: 300
-      quality_tier: 3
-      colab_runtime: local_docker
-      prerequisites: [tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: 'Google Cloud — MLOps: Continuous Delivery and Automation Pipelines'
-        url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
-      - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+      - title: Hugging Face Docs — Model Cards
+        url: https://huggingface.co/docs/hub/en/model-cards
+      - title: Google Research — The ML Test Score
+        url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
     project:
       slug: project-scalable-model-serving-platform
       title_en: Scalable model serving platform
       title_ar: منصة قابلة للتوسع لتقديم النماذج
-      skills: [full MLOps platform, CI/CD + drift alerts, SLO burn-rate rules, governance sign-off]
+      skills: [FastAPI ONNX & SSE LLM platform, safetensors & MLflow 3.x aliases, sticky Canary/Shadow auto-rollback, Prometheus + OTel gen_ai + PDPL scrubbing, multi-service Docker Compose & release gates]
       estimated_minutes: 1200
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
-      prerequisites: [tracks/08-mlops-deployment/level-4-professional/20-production-ml-platform-project]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates]
+      required_libraries: [fastapi, pydantic, httpx, scikit-learn, onnxruntime, skl2onnx, safetensors, mlflow-skinny, prometheus-client, opentelemetry-sdk, scipy, pyyaml, numpy]
       status: ready
     certification:
       name: Google Cloud Professional Machine Learning Engineer
