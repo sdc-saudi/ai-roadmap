@@ -1,0 +1,114 @@
+name: Level 2 Capstone — ML CD, Registry Promotion & Canary Rollout
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ml-cd-capstone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-tests:
+    name: Lint (ruff) & Isolated Pytest Suite
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install uv with cache
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.6.6"
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+      - name: Sync dependencies
+        run: uv sync
+      - name: Run Ruff checks
+        run: uv run ruff check .
+      - name: Run Capstone pytest suite
+        run: uv run pytest -v --no-header
+
+  registry-promotion-gate:
+    name: MLflow 3.x @challenger vs @champion Golden Promotion Gate
+    needs: lint-and-tests
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install uv with cache
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.6.6"
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync
+      - name: Run end-to-end training, ONNX parity, and alias promotion pipeline
+        run: uv run python deploy_pipeline.py
+
+  container-smoke-and-trivy:
+    name: Build Multi-Stage Container, Live HTTP Smoke & Trivy SBOM
+    needs: registry-promotion-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build multi-stage serving container
+        run: |
+          DOCKER_BUILDKIT=1 docker build \
+            -t ml-cd-router:${{ github.sha }} \
+            -f Dockerfile .
+      - name: Run live /readyz and /v1/predict container smoke test
+        run: |
+          docker run -d --rm --name ml-cd-smoke -p 8000:8000 ml-cd-router:${{ github.sha }}
+          trap 'docker stop ml-cd-smoke || true' EXIT
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8000/readyz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/readyz
+          curl -fsS -X POST http://127.0.0.1:8000/v1/predict \
+            -H "Content-Type: application/json" \
+            -d '{"request_id":"smoke-1","record":{"debt_ratio":0.45,"late_payments":1.0,"income_norm":2.2,"credit_utilization":0.35}}'
+      - name: Scan container image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ml-cd-router:${{ github.sha }}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+      - name: Export CycloneDX SBOM
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ml-cd-router:${{ github.sha }}
+          format: cyclonedx
+          output: sbom-cyclonedx.json
+
+  oidc-canary-deploy:
+    name: Keyless OIDC Canary Deployment to Production
+    if: github.ref == 'refs/heads/main'
+    needs: container-smoke-and-trivy
+    environment: production
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Authenticate via keyless OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_DEPLOY_ROLE_ARN }}
+          aws-region: me-central-1
+      - name: Validate Kubernetes Canary manifest before apply
+        run: |
+          python3 -c "import yaml, pathlib; docs = list(yaml.safe_load_all(pathlib.Path('k8s-canary.yaml').read_text())); assert len(docs) == 4"

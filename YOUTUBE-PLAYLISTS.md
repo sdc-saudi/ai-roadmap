@@ -260,13 +260,13 @@
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | EN | `05`، `08`، `09` |
 | **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06`، `12`، `13` |
 | **Elzero Web School** | [Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) | عربي | `07` |
-| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `11`، `16`، `17` |
+| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `10b`، `11`، `16`، `17` |
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | EN | `13` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `14`، `19` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `14`، `19` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `15`، `18` |
 | **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `15` |
-| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `16`، `17`، `20` |
+| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `16`، `17`، `20` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `18` |
 
 ---

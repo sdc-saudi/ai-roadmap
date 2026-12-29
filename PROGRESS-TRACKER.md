@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `164` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `165` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -282,7 +282,7 @@
 - [ ] [20. منتج تحليلي متكامل — End-to-end analytics product](tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage](tracks/07-data-science-analytics/level-4-professional/project-executive-analytics-dashboard-lineage/README.md)
 
-## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`19` محطة)
+## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. إشارات لينكس وتغليف uv وحزم بايثون — Linux signals and uv packaging](tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging/README.md)
@@ -297,6 +297,7 @@
 - [ ] [08. التكامل والتسليم المستمر لتعلّم الآلة — CI/CD for ML](tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/README.md)
 - [ ] [09. سجل النماذج وخطوط التشغيل (Pipelines) — Model registry and pipelines](tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines/README.md)
 - [ ] [10. أساسيات النشر السحابي — Cloud deployment basics](tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/README.md)
+- [ ] [10b. البنية كشيفرة وKubernetes لتعلّم الآلة — IaC and Kubernetes for ML](tracks/08-mlops-deployment/level-2-intermediate/10b-iac-and-kubernetes-for-ml/README.md)
 - [ ] [🏁 **مشروع المستوى:** نشر آلي للنموذج عبر CI/CD — CI/CD model deployment](tracks/08-mlops-deployment/level-2-intermediate/project-cicd-model-deployment/README.md)
 
 ### المستوى المتقدم (Advanced)

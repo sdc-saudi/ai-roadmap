@@ -10,7 +10,7 @@
 | البند | التفاصيل |
 | :--- | :--- |
 | **المتطلب المسبق (قبل البدء)** | `Python + Git + Linux + APIs` *(راجع [محطة صفر](../../00-station-zero/README.md) عند الحاجة)* |
-| **إجمالي المحطات** | `19` محطة عبر `4` مستويات |
+| **إجمالي المحطات** | `20` محطة عبر `4` مستويات |
 | **مشاريع المستويات** | `4` مشاريع تطبيقية (مشروع في نهاية كل مستوى) |
 | **حالة المسار** | ✅ متاح بالكامل |
 | **نسخة الخريطة** | [تحميل الخريطة بصيغة PDF](../../docs/SDC_AI_Roadmaps_WideRoad_Final.pdf) |
@@ -22,7 +22,7 @@
 ```mermaid
 flowchart LR
     PRE["قبل البدء: Python + Git + Linux + APIs"] --> L1["المستوى 1: المستوى المبتدئ (4 محطات + مشروع)"]
-    L1 --> L2["المستوى 2: المستوى المتوسط (5 محطات + مشروع)"]
+    L1 --> L2["المستوى 2: المستوى المتوسط (6 محطات + مشروع)"]
     L2 --> L3["المستوى 3: المستوى المتقدم (5 محطات + مشروع)"]
     L3 --> L4["المستوى 4: المستوى المحترف (5 محطات + مشروع)"]
     L4 --> NEXT["المسارات التالية"]
@@ -52,9 +52,10 @@ flowchart LR
 | 07 | [إدارة إصدارات البيانات والنماذج — **Data and model versioning**](level-2-intermediate/07-data-and-model-versioning/README.md) | Colab Notebook | 135د | [DVC Official Docs — Get Started](https://doc.dvc.org/start) · [DVC Official Docs — .dvc Files Structure](https://doc.dvc.org/user-guide/project-structure/dvc-files) · [Hugging Face — safetensors Documentation](https://huggingface.co/docs/safetensors/index) · [Hugging Face Hub — Download & Commit Revision Pinning](https://huggingface.co/docs/huggingface_hub/guides/download) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning/notebook.ipynb) | ✅ Verified Lab (T1) |
 | 08 | [التكامل والتسليم المستمر لتعلّم الآلة — **CI/CD for ML**](level-2-intermediate/08-cicd-for-ml/README.md) | Hands-on Lab | 150د | [GitHub Actions Docs — Understanding GitHub Actions](https://docs.github.com/en/actions/get-started/understand-github-actions) · [GitHub Actions Docs — Security Hardening with OpenID Connect (OIDC)](https://docs.github.com/en/actions/concepts/security/openid-connect) · [uv Guides — Using uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/) · [Trivy Official Docs — Getting Started & SBOM](https://trivy.dev/latest/docs/getting-started/) | Lab | ✅ Verified Lab (T1) |
 | 09 | [سجل النماذج وخطوط التشغيل (Pipelines) — **Model registry and pipelines**](level-2-intermediate/09-model-registry-and-pipelines/README.md) | Colab Notebook | 135د | [MLflow Official Docs — ML Model Registry & Aliases](https://mlflow.org/docs/latest/ml/model-registry/) · [Google Cloud Architecture — MLOps Continuous Delivery Pipelines](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning) · [MLflow Python API — MlflowClient Reference](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.client.html) · [MLflow Official Docs — Model Signatures & Input Examples](https://mlflow.org/docs/latest/ml/model/signatures/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines/notebook.ipynb) | ✅ Verified Lab (T1) |
-| 10 | [أساسيات النشر السحابي — **Cloud deployment basics**](level-2-intermediate/10-cloud-deployment-basics/README.md) | Colab Notebook | 210د | [Kubernetes Docs — Deployments & Rolling Updates](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes Official Docs — Learn Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/notebook.ipynb) | 🔧 قيد الترقية (T3) |
+| 10 | [أساسيات النشر السحابي — **Cloud deployment basics**](level-2-intermediate/10-cloud-deployment-basics/README.md) | Colab Notebook | 150د | [Kubernetes Docs — Deployments & Rolling Updates](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes Docs — Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Google Cloud Docs — What Is Cloud Run](https://cloud.google.com/run/docs/overview/what-is-cloud-run) · [Argo Rollouts — Progressive Delivery for Kubernetes](https://argoproj.github.io/rollouts/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/notebook.ipynb) | ✅ Verified Lab (T1) |
+| 10b | [البنية كشيفرة وKubernetes لتعلّم الآلة — **IaC and Kubernetes for ML**](level-2-intermediate/10b-iac-and-kubernetes-for-ml/README.md) | Hands-on Lab | 150د | [Kubernetes Docs — Schedule GPUs (nvidia.com/gpu)](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/) · [Kubernetes Docs — Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) · [Kubernetes Docs — Pod Disruption Budgets (PDB)](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) · [OpenTofu Official Docs — Configuration Language (HCL)](https://opentofu.org/docs/language/) | Lab | ✅ Verified Lab (T1) |
 
-> 🏁 **مشروع المستوى المتوسط:** [نشر آلي للنموذج عبر CI/CD — **CI/CD model deployment**](level-2-intermediate/project-cicd-model-deployment/README.md) (`10س` · 🔧 قيد الترقية (T3))  
+> 🏁 **مشروع المستوى المتوسط:** [نشر آلي للنموذج عبر CI/CD — **CI/CD model deployment**](level-2-intermediate/project-cicd-model-deployment/README.md) (`10س` · ✅ Verified Lab (T1))  
 > 🎓 **الشهادة المقترحة:** [AWS Certified Cloud Practitioner (Cloud Fundamentals)](https://aws.amazon.com/certification/certified-cloud-practitioner/) (✅ موثّقة)
 
 ---
