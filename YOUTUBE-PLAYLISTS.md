@@ -256,6 +256,7 @@
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `04` |
 | **freeCodeCamp.org** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | EN | `04`، `10` |
 | **Programming with Mosh** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) | EN | `04` |
+| **freeCodeCamp.org** | [Pytest Tutorial: How to Test Python Code](https://www.youtube.com/watch?v=cHYq1MRoyI0) | EN | `05` |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | EN | `05`، `08`، `09` |
 | **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06`، `12`، `13` |
 | **Elzero Web School** | [Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) | عربي | `07` |

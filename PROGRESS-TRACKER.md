@@ -292,7 +292,7 @@
 - [ ] [🏁 **مشروع المستوى:** واجهة برمجة لنموذج داخل حاوية Docker — Dockerized model API](tracks/08-mlops-deployment/level-1-beginner/project-dockerized-model-api/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] [06. تتبع التجارب البرمجية — Experiment tracking](tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking/README.md)
+- [ ] [06. تتبع تجارب التعلم الآلي — Experiment tracking](tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking/README.md)
 - [ ] [07. إدارة إصدارات البيانات والنماذج — Data and model versioning](tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning/README.md)
 - [ ] [08. التكامل والتسليم المستمر لتعلّم الآلة — CI/CD for ML](tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/README.md)
 - [ ] [09. سجل النماذج وخطوط التشغيل (Pipelines) — Model registry and pipelines](tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines/README.md)

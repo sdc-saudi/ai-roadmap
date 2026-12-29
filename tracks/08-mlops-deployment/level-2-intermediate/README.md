@@ -14,7 +14,7 @@
 
 | # | المحطة | الصيغة | التطبيق العملي |
 | :-: | :--- | :--- | :--- |
-| **06** | [تتبع التجارب البرمجية — **Experiment tracking**](06-experiment-tracking/README.md) | Colab Notebook | [`experiment_tracker.py`](06-experiment-tracking/examples/experiment_tracker.py) |
+| **06** | [تتبع تجارب التعلم الآلي — **Experiment tracking**](06-experiment-tracking/README.md) | Colab Notebook | [`experiment_tracker.py`](06-experiment-tracking/examples/experiment_tracker.py) |
 | **07** | [إدارة إصدارات البيانات والنماذج — **Data and model versioning**](07-data-and-model-versioning/README.md) | Colab Notebook | [`content_version_store.py`](07-data-and-model-versioning/examples/content_version_store.py) |
 | **08** | [التكامل والتسليم المستمر لتعلّم الآلة — **CI/CD for ML**](08-cicd-for-ml/README.md) | Colab Notebook | [`ml_ci_runner.py`](08-cicd-for-ml/examples/ml_ci_runner.py) |
 | **09** | [سجل النماذج وخطوط التشغيل (Pipelines) — **Model registry and pipelines**](09-model-registry-and-pipelines/README.md) | Colab Notebook | [`model_registry_fsm.py`](09-model-registry-and-pipelines/examples/model_registry_fsm.py) |

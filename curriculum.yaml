@@ -3700,26 +3700,30 @@ tracks:
       skills: [pytest ML tests, Pandera data validation, deterministic fixtures, contract testing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals]
-      required_libraries: []
+      required_libraries: [pandera, scikit-learn, pandas, numpy, pydantic, onnxruntime, skl2onnx]
       status: ready
       resources:
+      - title: Pandera Official Documentation — DataFrame Schema Validation
+        url: https://pandera.readthedocs.io/en/stable/
+      - title: PyTorch Notes — Reproducibility (CPU vs. CUDA & cuDNN)
+        url: https://pytorch.org/docs/stable/notes/randomness.html
       - title: Google Research — The ML Test Score Rubric
         url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
-      - title: Made With ML — Testing & Reproducibility
-        url: https://madewithml.com/
+      - title: Made With ML — Testing ML Systems
+        url: https://madewithml.com/courses/mlops/testing/
     project:
       slug: project-dockerized-model-api
       title_en: Dockerized model API
       title_ar: واجهة برمجة لنموذج داخل حاوية Docker
       skills: [FastAPI + ONNX API, buildable Dockerfile, pytest & schema checks, healthcheck probes]
       estimated_minutes: 480
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, pandera, pandas, prometheus-client, httpx, numpy, pyyaml]
       status: ready
     certification:
       name: GitHub Foundations (GH-900)
@@ -3734,20 +3738,24 @@ tracks:
     - number: 6
       slug: 06-experiment-tracking
       title_en: Experiment tracking
-      title_ar: تتبع التجارب البرمجية
+      title_ar: تتبع تجارب التعلم الآلي
       skills: [MLflow 3 tracking, metrics & parameter logging, artifact storage, run comparison]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/project-dockerized-model-api]
-      required_libraries: []
+      required_libraries: [mlflow-skinny, sqlalchemy, alembic, scikit-learn, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Python Docs — `sqlite3` DB-API 2.0 Interface
-        url: https://docs.python.org/3/library/sqlite3.html
       - title: MLflow Official Docs — ML Experiment Tracking
         url: https://mlflow.org/docs/latest/ml/tracking/
+      - title: MLflow Official Docs — Model Signatures & Input Examples
+        url: https://mlflow.org/docs/latest/ml/model/signatures/
+      - title: SQLAlchemy 2.0 Official Documentation
+        url: https://docs.sqlalchemy.org/en/20/
+      - title: Alembic Official Documentation
+        url: https://alembic.sqlalchemy.org/en/latest/
     - number: 7
       slug: 07-data-and-model-versioning
       title_en: Data and model versioning

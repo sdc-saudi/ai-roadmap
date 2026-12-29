@@ -11,7 +11,7 @@
 | **المسار** | النشر وعمليات التعلّم الآلي (`MLOps & AI Deployment`) |
 | **المستوى** | المستوى المتوسط (`Intermediate`) |
 | **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 06 — تتبع التجارب البرمجية](../06-experiment-tracking/README.md) |
+| **المتطلب السابق** | [المحطة 06 — تتبع تجارب التعلم الآلي](../06-experiment-tracking/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/content_version_store.py`](examples/content_version_store.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
