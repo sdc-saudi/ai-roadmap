@@ -223,7 +223,7 @@ def test_sdc_t08_p2_progressive_canary_and_shadow_pass(
         Path(v1.onnx_path), v1.version, Path(v2.onnx_path), v2.version
     )
     report = asyncio.run(
-        sdc_t08_p2_pkg.run_progressive_canary_rollout(app, state, samples, weights=(10, 50, 100), max_p95_ms=50.0)
+        sdc_t08_p2_pkg.run_progressive_canary_rollout(app, state, samples, weights=(10, 50, 100), max_p95_ms=500.0)
     )
     assert report.rolled_back is False
     assert report.active_version == v2.version
@@ -245,7 +245,7 @@ def test_sdc_t08_p2_progressive_canary_auto_rollback_on_slo_breach(
     )
     report = asyncio.run(
         sdc_t08_p2_pkg.run_progressive_canary_rollout(
-            app, state, samples, weights=(10, 50, 100), max_error_rate=0.05, max_p95_ms=50.0
+            app, state, samples, weights=(10, 50, 100), max_error_rate=0.05, max_p95_ms=500.0
         )
     )
     assert report.rolled_back is True

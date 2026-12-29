@@ -1074,63 +1074,77 @@ tracks:
       slug: 08-unsupervised-learning
       title_en: Unsupervised learning
       title_ar: التعلّم غير الخاضع للإشراف
-      skills: [k-means++, HDBSCAN, PCA & SVD, cluster validation]
+      skills: [StandardScaler & SVD PCA reconstruction, K-Means++ vs GaussianMixture (BIC/AIC), HDBSCAN & DBSCAN density/noise clustering, Silhouette/Davies-Bouldin/ARI validation]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Clustering
+      - title: scikit-learn — Clustering User Guide
         url: https://scikit-learn.org/stable/modules/clustering.html
+      - title: scikit-learn — Gaussian Mixture Models
+        url: https://scikit-learn.org/stable/modules/mixture.html
+      - title: scikit-learn — HDBSCAN Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html
+      - title: scikit-learn — Principal Component Analysis (PCA)
+        url: https://scikit-learn.org/stable/modules/decomposition.html#pca
       - title: ISLP — An Introduction to Statistical Learning (Python)
         url: https://www.statlearning.com/
     - number: 9
       slug: 09-imbalanced-data-and-calibration
       title_en: Imbalanced data and calibration
       title_ar: البيانات غير المتوازنة ومعايرة الاحتمالات
-      skills: [class imbalance, threshold optimization, probability calibration, Brier score & ECE]
+      skills: [~2% rare-event fraud modeling, prior-shift log-odds distortion audit, CalibratedClassifierCV (Platt vs Isotonic) & Brier decomposition/ECE, leak-free TunedThresholdClassifierCV cost optimization]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/08-unsupervised-learning]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Probability Calibration
+      - title: scikit-learn — Probability Calibration User Guide
         url: https://scikit-learn.org/stable/modules/calibration.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — TunedThresholdClassifierCV Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TunedThresholdClassifierCV.html
+      - title: scikit-learn — Cost-Sensitive Learning & Threshold Tuning
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
     - number: 10
       slug: 10-explainability-and-error-analysis
       title_en: Explainability and error analysis
       title_ar: قابلية التفسير وتحليل الأخطاء
-      skills: [SHAP values, permutation importance, slice error analysis, model diagnostics]
+      skills: [exact TreeSHAP & additivity verification, permutation importance collinearity dilution audit, PDP & ICE heterogeneous effects, automated subgroup error slicing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, shap, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Christoph Molnar — Interpretable Machine Learning
-        url: https://christophm.github.io/interpretable-ml-book/
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: SHAP Official Documentation — Introduction to Shapley Values
+        url: https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html
+      - title: SHAP Official Reference — TreeExplainer
+        url: https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html
+      - title: scikit-learn — Permutation Feature Importance
+        url: https://scikit-learn.org/stable/modules/permutation_importance.html
+      - title: scikit-learn — Partial Dependence & ICE Plots
+        url: https://scikit-learn.org/stable/modules/partial_dependence.html
+      - title: Christoph Molnar — Interpretable Machine Learning (SHAP Chapter)
+        url: https://christophm.github.io/interpretable-ml-book/shap.html
     project:
       slug: project-benchmark-3-models-tuning
       title_en: Benchmark 3 models with tuning
       title_ar: مقارنة معيارية لثلاثة نماذج مع الضبط
-      skills: [multi-model benchmark, Optuna tuning, probability calibration, SHAP error analysis]
+      skills: [leak-free StratifiedGroupKFold 3-model benchmark, Optuna TPESampler & MedianPruner LightGBM HPO, CalibratedClassifierCV & TunedThresholdClassifierCV, exact TreeSHAP & Pydantic v2 subgroup error report]
       estimated_minutes: 720
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, optuna, shap, pydantic]
       status: ready
     certification:
       name: AWS Certified AI Practitioner (AIF-C01)

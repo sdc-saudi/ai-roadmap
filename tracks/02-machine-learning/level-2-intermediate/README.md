@@ -6,7 +6,7 @@
 
 > **المسار:** تعلّم الآلة (`Machine Learning`) · **المحطات:** `06` و`06b` و`07` – `10` (`6` محطات) · **المشروع الختامي:** [`project-benchmark-3-models-tuning`](project-benchmark-3-models-tuning/README.md)
 
-ينتقل هذا المستوى إلى النماذج الجدولية الحديثة وضبطها المنهجي: مجمّعات الأشجار والتعزيز التدرجي من الدرجة الثانية (`Exact Newton GBDT & Random Forest`)، المحركات الجدولية الحديثة والنماذج التأسيسية (`LightGBM` الأصيل والقيود الرتيبة و`TabPFN v2 / TabICL`)، التحقق المتقاطع المتداخل وضبط `Optuna` متعدد الأهداف (`Nested CV & Pareto HPO`)، التعلّم غير الخاضع للإشراف (`K-Means++ & PCA`)، معالجة اختلال الفئات ومعايرة الاحتمالات (`Calibration & Brier`)، وأدوات التفسير وتحليل الأخطاء حسب الشرائح (`Slice Error Analysis`).
+ينتقل هذا المستوى إلى النماذج الجدولية الحديثة وضبطها المنهجي: مجمّعات الأشجار والتعزيز التدرجي من الدرجة الثانية (`Exact Newton GBDT & Random Forest`)، المحركات الجدولية الحديثة والنماذج التأسيسية (`LightGBM` الأصيل والقيود الرتيبة و`TabPFN v2 / TabICL`)، التحقق المتقاطع المتداخل وضبط `Optuna` متعدد الأهداف (`Nested CV & Pareto HPO`)، التعلّم غير الخاضع للإشراف (`SVD PCA` و`K-Means++` ضد `GMM` و`HDBSCAN/DBSCAN`)، معالجة اختلال الفئات ومعايرة الاحتمالات (`CalibratedClassifierCV` و`Brier Decomposition` و`TunedThresholdClassifierCV`)، وأدوات التفسير وتحليل الأخطاء (`Exact TreeSHAP` و`PDP/ICE` وتحليل الشرائح).
 
 ---
 
@@ -20,7 +20,7 @@
 | **08** | [التعلّم غير الخاضع للإشراف — **Unsupervised learning**](08-unsupervised-learning/README.md) | Colab Notebook | [`kmeans_pca_clustering.py`](08-unsupervised-learning/examples/kmeans_pca_clustering.py) |
 | **09** | [البيانات غير المتوازنة ومعايرة الاحتمالات — **Imbalanced data and calibration**](09-imbalanced-data-and-calibration/README.md) | Colab Notebook | [`imbalanced_calibration.py`](09-imbalanced-data-and-calibration/examples/imbalanced_calibration.py) |
 | **10** | [قابلية التفسير وتحليل الأخطاء — **Explainability and error analysis**](10-explainability-and-error-analysis/README.md) | Colab Notebook | [`explainability_error_analysis.py`](10-explainability-and-error-analysis/examples/explainability_error_analysis.py) |
-| **المشروع** | [**مشروع المستوى: مقارنة معيارية لثلاثة نماذج مع الضبط — Benchmark 3 models with tuning**](project-benchmark-3-models-tuning/README.md) | Capstone Project | [`starter/benchmark_suite.py`](project-benchmark-3-models-tuning/starter/benchmark_suite.py) |
+| **المشروع** | [**مشروع المستوى: مقارنة معيارية لثلاثة نماذج مع الضبط — Benchmark 3 models with tuning**](project-benchmark-3-models-tuning/README.md) | Capstone Project | [`starter/benchmark_pkg/run_benchmark.py`](project-benchmark-3-models-tuning/starter/benchmark_pkg/run_benchmark.py) |
 
 ---
 

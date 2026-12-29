@@ -1,36 +1,51 @@
-# الواجب الخفيف — `Imbalanced data and calibration` | البيانات غير المتوازنة ومعايرة الاحتمالات
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | البيانات غير المتوازنة ومعايرة الاحتمالات
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المستوى المتوسط (`Intermediate`)  
-> **الهدف:** طباعة جدول شرائح الموثوقية (`Reliability Diagram Table`) ومقارنة العتبة المثلى عند رفع تكلفة `FN` إلى `20`.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/imbalanced_calibration.py`](examples/imbalanced_calibration.py) ولاحظ تحسّن `Brier` و`ECE` بعد المعايرة.
-2. **الخطوة 2:** أضف دالة `reliability_bins(y_true, probs, n_bins=5)` تطبع لكل شريحة عدد العينات، متوسط الثقة المتوقعة، والنسبة الحقيقية للإيجابيات.
-3. **الخطوة 3:** استدعِ `optimal_cost_threshold(..., cost_fp=1.0, cost_fn=20.0)` وتحقّق من انخفاض العتبة المختارة لالتقاط المزيد من الحالات الإيجابية.
+> **المدة المقترحة:** 25 دقيقة · **المستوى:** المتوسط (`Level 2: Intermediate`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** تشخيص تشوّه اللوغ-أودز في إعادة المعاينة على بيانات احتيال بنسبة `~2%` (`4,000` صف)، وإعادة معايرة الاحتمالات عبر `CalibratedClassifierCV` (`Platt` ضد `Isotonic`) مع تفكيك `Brier` و`ECE`، وضبط عتبة التكلفة عبر `TunedThresholdClassifierCV` دون تسرّب للاختبار المقفل، واجتياز حزمة `pytest` بنسبة `100%`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] ينخفض الفرق بين متوسط الثقة والنسبة الحقيقية داخل كل شريحة بعد معايرة `Platt`.
-- [ ] تكون العتبة الجديدة عند `cost_fn=20` أصغر من أو تساوي العتبة عند `cost_fn=8`.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/imbalanced_calibration.py
-  ```
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع العتبات التالية آلياً في [`tests/test_imbalanced_calibration_checkpoint.py`](tests/test_imbalanced_calibration_checkpoint.py):
 
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. أعد استخدام منطق التقسيم في `expected_calibration_error` لبناء صفوف الجدول لكل شريحة `[lo, hi)`.
-
-</details>
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **تطابق نسبة الاختلال وتشوّه اللوغ-أودز** | `N = 4,000` + نسبة إيجابية `1.5% – 2.6%` + إزاحة تجريبية `> +1.5` | تطابق النسبة `~2%` في جميع الشرائح وإثبات تشوّه احتمالات `SMOTE` و`class_weight` |
+| **متطابقة تفكيك `Brier` (`Murphy`)** | `murphy_identity_error < 1e-12` لجميع النماذج | تطابق $\text{Brier}_{\text{binned}} = \text{Reliability} - \text{Resolution} + \text{Uncertainty}$ |
+| **إصلاح المعايرة على الاختبار المقفل** | `Platt Brier < Weighted & SMOTE` + `Platt ECE < 0.025` | إثبات انخفاض خطأ المعايرة ومطابقة متوسط الاحتمالات للنسبة الحقيقية `~2%` |
+| **ضبط عتبة التكلفة دون تسرّب** | `tuned_cv_threshold < 0.30` + خفض التكلفة `> 20%` على `Locked Test` | تشغيل `TunedThresholdClassifierCV` على `Train+Val` فقط وخفض تكلفة الاختبار المقفل |
+| **الرسوم التشخيصية `--out` ونظافة المجلد** | ملف PNG صالح (`\x89PNG`) + `0` ملفات متروكة | رسم مخططات الموثوقية ومنحنى التكلفة دون تلويث مجلد المحطة |
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## المهام التطبيقية المطلوبة (25 دقيقة)
+
+### المهمة 1 — تحليل إزاحة اللوغ-أودز وتفكيك `Brier` (10 دقائق)
+افحص [`examples/imbalanced_calibration.py`](examples/imbalanced_calibration.py) وتأكد من فهمك العملي لما يلي:
+1. لماذا يقفز متوسط الاحتمالات المتنبأ بها في نموذج `SMOTE (50/50)` و`class_weight="balanced"` بعيداً عن النسبة الفعلية `~2%`؟
+2. كيف يضمن `TunedThresholdClassifierCV` فصل اختيار العتبة عن الاختبار المقفل (`Locked Test`) مقارنةً بضبط العتبة على نفس شريحة التقييم؟
+
+### المهمة 2 — إكمال تحدي المتعلّم (`# TODO`) في الدفتر (10 دقائق)
+افتح [`notebook.ipynb`](notebook.ipynb) وانتقل إلى **القسم 3 (تحدي المتعلّم غير المحلول)** وأكمل دالة `compute_ece_and_bayes_threshold(y_true, y_prob, cost_fp, cost_fn, n_bins=10)`:
+1. احسب `ECE` عبر `n_bins` شريحة متساوية العرض في المجال `[0, 1]`.
+2. احسب عتبة بايز النظرية المثلى $\tau_{\text{Bayes}} = \frac{C_{FP}}{C_{FP} + C_{FN}}$.
+3. أرجع قاموساً يحوي `ece` و`bayes_threshold` و`expected_cost_at_bayes`.
+
+### المهمة 3 — تشغيل بوابة `pytest` وخيار التصدير `--out` (5 دقائق)
+نفّذ الأمرين التاليين من داخل مجلد المحطة وتأكد من النجاح الكامل:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 examples/imbalanced_calibration.py --out /tmp/sdc_t02_s09.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -v tests/test_imbalanced_calibration_checkpoint.py
+```
+
+---
+
+## قائمة التحقق الذاتي قبل الانتقال
+
+- [ ] تفسير سبب تدمير `SMOTE` و`class_weight="balanced"` لمعايرة الاحتمالات وتطبيق `CalibratedClassifierCV`.
+- [ ] حساب تفكيك `Brier` (`Reliability - Resolution + Uncertainty`) و`ECE` وضبط العتبة عبر `TunedThresholdClassifierCV` دون تسرّب.
+- [ ] إكمال تحدي المتعلّم `# TODO` في [`notebook.ipynb`](notebook.ipynb) واجتياز [`tests/test_imbalanced_calibration_checkpoint.py`](tests/test_imbalanced_calibration_checkpoint.py) بنسبة `100%`، ثم الانتقال إلى [**المحطة 10 — قابلية التفسير وتحليل الأخطاء**](../10-explainability-and-error-analysis/README.md).
+
+[العودة إلى صفحة المحطة](README.md)

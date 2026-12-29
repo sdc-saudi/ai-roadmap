@@ -110,7 +110,9 @@
 | **StatQuest** | [Decision and Classification Trees](https://www.youtube.com/watch?v=_L39rN6gz7Y) | EN | `06`، `13` |
 | **StatQuest** | [XGBoost Part 2: Classification](https://www.youtube.com/watch?v=8b1JEDvenQU) | EN | `06b` |
 | **StatQuest** | [Bias and Variance Tradeoff](https://www.youtube.com/watch?v=EuBBz3bI-aA) | EN | `07`، `10` |
-| **StatQuest** | [XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) | EN | `07`، `10` |
+| **StatQuest** | [XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) | EN | `07` |
+| **IBM Technology** | [What is Explainable AI?](https://www.youtube.com/watch?v=jFHPEQi55Ko) | EN | `10` |
+| **A Data Odyssey** | [SHAP values for beginners \| What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) | EN | `10` |
 | **StatQuest** | [K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) | EN | `08`، `13` |
 | **StatQuest** | [Principal Component Analysis (PCA)](https://www.youtube.com/watch?v=FgakZw6K1QQ) | EN | `08` |
 | **freeCodeCamp.org** | [Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) | EN | `11` |
