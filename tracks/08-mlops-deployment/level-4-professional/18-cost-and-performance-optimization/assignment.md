@@ -1,45 +1,46 @@
-# الواجب الخفيف — `Cost and performance optimization` | تحسين التكلفة والأداء
+# واجب إثبات البناء — المحطة 18: تحسين التكلفة والأداء (`Cost & Performance Optimization`)
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** حساب التوفير الشهري المتوقع عند خدمة `200` مليون تنبؤ شهرياً وإضافة مرشّح ذاكرة معالج الرسوميات (`GPU VRAM Limit`).
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/finops_inference_optimizer.py`](examples/finops_inference_optimizer.py) وسجّل فرق `$/1M` بين `GPU-FP16-OnDemand-b1` و`GPU-INT8-Spot-b8`.
-2. **الخطوة 2:** أضف حقلاً جديداً `vram_gb: float` إلى `ServingProfile` (مثلاً `16.0` لصيغة `FP16` و`8.5` لصيغة `INT8`) وأضف قيد `max_vram_gb: float = 12.0` داخل `find_pareto_frontier` لاستبعاد النماذج التي تتطلب بطاقة أكبر.
-3. **الخطوة 3:** أنشئ دالة `monthly_savings_usd(baseline_profile, chosen_profile, monthly_predictions=200_000_000)` لحساب الوفر الشهري بالدولار ونسبة الخفض المئوية.
-4. **الخطوة 4:** اختبر الدالة على التحول من `GPU-FP16-OnDemand-b1` إلى `GPU-INT8-Spot-b8`.
+> **المدة المقترحة:** 40 دقيقة · **المستوى:** المحترف (`Professional`)
+> **الهدف:** قياس الوفر المالي الشهري الحقيقي بالانتقال من `FP16 On-Demand` إلى `INT8 + Hybrid Spot + Prefix Caching` والتحقق من سلامة تكميم `ONNX Runtime` وحدود `VRAM` و`Roofline`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المهام المطلوبة (`Proof-of-Build Tasks`)
 
-- [ ] استبعاد الإعدادات المتجاوزة لسقف ذاكرة البطاقة `max_vram_gb=12.0`.
-- [ ] حساب نسبة توفير واضحة تتجاوز `85%` في الفاتورة الشهرية مع استيفاء هدف مستوى الخدمة (`SLO`).
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/finops_inference_optimizer.py
-  ```
+### المهمة 1 — تشغيل اختبار التكميم الفعلي وبوابة الاختبارات المرجعية
+1. شغّل [`examples/finops_inference_optimizer.py`](examples/finops_inference_optimizer.py) وراجع الأرقام المقاسة فعلياً: حجم ملف `FP32` مقابل `INT8`، وفارق `ROC-AUC` و`Brier Score`، ونتيجة `Roofline` لمرحلتي `Prefill` و`Decode`.
+2. شغّل حزمة الاختبارات المرجعية وتأكد من نجاح جميع الاختبارات (`8` اختبارات):
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_cost_perf_checkpoint.py
+   ```
 
----
+### المهمة 2 — التحقق من أثر `Prefix Caching` وحد `VRAM`
+1. قارن في `ServingOption` تكلفة المليون رمز (`cost_per_1m_tokens_usd`) وزمن `p95` عندما تتغير نسبة `prefix_cache_hit_ratio` من `0.0` إلى `0.80` عند `prompt_tokens=2048`.
+2. جرّب إضافة نموذج `32B` بدقة `FP16` على بطاقة `24GB` (`NVIDIA-L4-24GB`) وتأكد من رفضه تلقائياً عبر `vram_fits=False` داخل `find_pareto_frontier()`.
 
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف مزيج نشر هجين (`70% Spot + 30% On-Demand`) واحسب تكلفته الموزونة بدلاً من الاعتماد الكامل على `Spot`.
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. الوفر الشهري: `(baseline.cost_per_1m_predictions - chosen.cost_per_1m_predictions) * (monthly_predictions / 1_000_000.0)`.
-2. يتضاعف استيعاب بطاقة `12GB` بسهولة عند التكميم إلى `INT8`.
-
-</details>
+### المهمة 3 — إكمال تحدي حاسبة الوفر الشهري وبوابة التكميم في [`notebook.ipynb`](notebook.ipynb)
+أكمل الدالة `plan_monthly_finops_migration(...)` في خلية `# TODO` داخل [`notebook.ipynb`](notebook.ipynb) بحيث:
+1. تستدعي `find_pareto_frontier()` على كتالوج الخيارات المعطى مع `max_p95_ms` و`min_roc_auc`.
+2. تحسب التكلفة الشهرية بالدولار لخيار الأساس (`baseline_name`) مقارنةً بأرخص خيار مؤهل على حد باريتو (`recommended_lowest_cost`) لعدد طلبات شهري `monthly_requests`.
+3. تتحقق من نجاح بوابة تكميم `ONNX Runtime` (`onnx_report.quality_gate_passed`).
+4. ترجع `{"approved": bool, "chosen_config": str | None, "baseline_monthly_usd": float, "optimized_monthly_usd": float, "monthly_savings_usd": float, "savings_pct": float}`.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] تحقيق خفض فعلي في حجم ملف `ONNX` يتجاوز `50%` مع الحفاظ على فارق `ROC-AUC <= 0.015` و`Brier <= 0.015`.
+- [ ] إثبات أن مرحلة `Prefill` تقع في نطاق `compute_bound` بينما تقع `Decode` في نطاق `memory_bandwidth_bound`.
+- [ ] إثبات أن خطة `Spot` الهجينة تحافظ على نفس `requests_per_second` للبطاقة وتحقق التوفير عبر التكلفة الساعية الموزونة فقط.
+- [ ] استبعاد الإعدادات المخالفة لجودة `ROC-AUC` أو لسقف ذاكرة `VRAM` من حد باريتو.
+- [ ] اجتياز `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_cost_perf_checkpoint.py` بنسبة `100%`.
+
+---
+
+## تحدٍ إضافي اختياري (`Stretch Goal` — 10 دقائق)
+
+- قارن التكميم إلى `QuantType.QInt8` مقابل `QuantType.QUInt8` داخل `run_onnx_quantization_benchmark()` وسجّل الفرق في الحجم وزمن `p95` و`max_abs_prob_diff`.
+
+---
+
+[العودة إلى صفحة المحطة 18](README.md)

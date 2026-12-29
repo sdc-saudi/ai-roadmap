@@ -1,45 +1,41 @@
-# الواجب الخفيف — `Governance and release gates` | الحوكمة وبوابات الإطلاق الإنتاجي
+# واجب إثبات البناء — المحطة 19: الحوكمة وبوابات الإطلاق الإنتاجي (`Governance & Release Gates`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** استكمال ورقة العمل [`worksheet.md`](worksheet.md) وتوسيع المدقق ببوابة سادسة للتحقق من توثيق البطاقة النموذجية (`Model Card`) والبيانات المرجعية.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/release_gate_auditor.py`](examples/release_gate_auditor.py) وعبّئ جميع الخانات والتحليلات في [`worksheet.md`](worksheet.md).
-2. **الخطوة 2:** أضف حقلاً جديداً `model_card_signed: bool = False` إلى `ReleaseCandidate` وأضف بوابة `"model_card_governance"` في `audit_release_candidate` تتحقق من `rc.model_card_signed is True`.
-3. **الخطوة 3:** أنشئ مرشحاً جديداً `fraud-v4.4-rc1` يستوفي البوابات الخمس الأولى لكنه يفتقد `model_card_signed=True`، وتأكد من إيقافه بحالة `"BLOCKED"`.
-4. **الخطوة 4:** تأكد من مرور `fraud-v4.3-rc2` بعد تمرير `model_card_signed=True`.
+> **المدة المقترحة:** 25 دقيقة · **المستوى:** المحترف (`Professional`)
+> **الهدف:** استكمال دراسة الحالة الفارغة في [`worksheet.md`](worksheet.md) وتجربة سلوك أداة `Policy-as-Code` عبر رموز الخروج `0` و`1` و`2` والتحقق من اكتمال **بطاقة النموذج** وصلاحية إعفاءات `VEX`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المهام المطلوبة (`Proof-of-Build Tasks`)
 
-- [ ] استكمال جميع الحقول التحليلية وجدول القرار في [`worksheet.md`](worksheet.md).
-- [ ] منع الترقية عند غياب توقيع البطاقة النموذجية (`model_card_governance`).
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/release_gate_auditor.py
-  ```
+### المهمة 1 — تشغيل أداة `Policy-as-Code` وتعبئة ورقة العمل
+1. شغّل [`examples/release_gate_auditor.py`](examples/release_gate_auditor.py) على الحزم الثلاث في `examples/artifacts/` وسجّل جميع النتائج وبصمات التدقيق في [`worksheet.md`](worksheet.md).
+2. شغّل حزمة الاختبارات المرجعية وتأكد من نجاح جميع الاختبارات (`8` اختبارات):
+   ```bash
+   PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_release_gate_checkpoint.py
+   ```
 
----
+### المهمة 2 — اختبار انتهاء صلاحية إعفاء `VEX` وتغيير التاريخ المرجعي (`--as-of`)
+1. شغّل الأداة على `examples/artifacts/rc_cab_review_v4_3.json` بتاريخ `--as-of 2026-10-15` وتأكد من رمز الخروج `2` (`MANUAL_CAB_REQUIRED`).
+2. انسخ الحزمة إلى مسار مؤقت وغيّر تاريخ `expires_on` إلى تاريخ سابق (`2026-08-01`) مع شدة `CRITICAL` ثم أعد تشغيل الأداة وتأكد من تحوّل القرار فوراً إلى `BLOCK` برمز خروج `1`.
 
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف تصدير سجل القرار الموقّع بصيغة سطر `JSON` جاهز للإلحاق بملف تدقيق غير قابل للتعديل (`Append-Only Audit Trail`).
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. أضف `"model_card_governance": rc.model_card_signed` داخل قاموس `gate_results`.
-2. حافظ على ثبات ترتيب الحقول في `json.dumps(..., sort_keys=True)` لضمان حتمية بصمة `audit_digest`.
-
-</details>
+### المهمة 3 — توسيع سياسة بطاقة النموذج (`Model Card`)
+1. افحص مخطط `ModelCardArtifact` في [`examples/release_gate_auditor.py`](examples/release_gate_auditor.py) وأضف حقلاً اختيارياً جديداً يوثّق رابط تقرير تقييم الأثر لحماية البيانات (`dpia_reference_url`) للأنظمة عالية المخاطر، واختبر رفض أي إصدار عالي المخاطر يفتقده.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] استكمال جميع الجداول وخانات الاختيار وسجل قرار `CAB` في [`worksheet.md`](worksheet.md).
+- [ ] التحقق من رموز الخروج الثلاثة الحتمية (`0` للاعتماد، `1` للحظر، `2` للتصعيد إلى `CAB`).
+- [ ] التحقق من كشف انتهاء إعفاء `VEX` وحظر `pickle` والمنطقة غير المطابقة لإقامة بيانات `PDPL`.
+- [ ] اجتياز `PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_release_gate_checkpoint.py` بنسبة `100%`.
+
+---
+
+## تحدٍ إضافي اختياري (`Stretch Goal` — 10 دقائق)
+
+- أضف خيار `--audit-log <path.jsonl>` إلى `release_gate_auditor.py` لإلحاق كل قرار موقّع بصيغة سطر `JSON` واحد في سجل تدقيق غير قابل للتعديل (`Append-Only Audit Log`).
+
+---
+
+[العودة إلى صفحة المحطة 19](README.md)

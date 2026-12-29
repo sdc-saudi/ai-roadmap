@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `166` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -282,7 +282,7 @@
 - [ ] [20. منتج تحليلي متكامل — End-to-end analytics product](tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage](tracks/07-data-science-analytics/level-4-professional/project-executive-analytics-dashboard-lineage/README.md)
 
-## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`22` محطة)
+## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. إشارات لينكس وتغليف uv وحزم بايثون — Linux signals and uv packaging](tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging/README.md)
@@ -315,5 +315,4 @@
 - [ ] [17. الاعتمادية والتعافي من الكوارث — Reliability and disaster recovery](tracks/08-mlops-deployment/level-4-professional/17-reliability-and-disaster-recovery/README.md)
 - [ ] [18. تحسين التكلفة والأداء — Cost and performance optimization](tracks/08-mlops-deployment/level-4-professional/18-cost-and-performance-optimization/README.md)
 - [ ] [19. الحوكمة وبوابات الإطلاق الإنتاجي — Governance and release gates](tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates/README.md)
-- [ ] [20. مشروع منصة تعلّم آلي إنتاجية متكاملة — Production ML platform project](tracks/08-mlops-deployment/level-4-professional/20-production-ml-platform-project/README.md)
 - [ ] [🏁 **مشروع المستوى:** منصة قابلة للتوسع لتقديم النماذج — Scalable model serving platform](tracks/08-mlops-deployment/level-4-professional/project-scalable-model-serving-platform/README.md)

@@ -1,139 +1,156 @@
 #!/usr/bin/env python3
-"""Level 4 Capstone Starter: Scalable Model Serving Platform (Gates, HPA, DR & FinOps)."""
+"""Level 4 Graduation Capstone CLI: Offline smoke runner & YAML/Grafana ops verifier."""
 
 from __future__ import annotations
 
-import math
-from dataclasses import dataclass, field
+import asyncio
+import json
+import os
+import tempfile
+from pathlib import Path
+from typing import Any
+
+os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
+
+import httpx
+import numpy as np
+import yaml
+from platform_pkg.app import create_platform_app
+
+STARTER_DIR = Path(__file__).resolve().parent
 
 
-@dataclass(frozen=True)
-class ReleaseSpec:
-    version: str
-    prod_f1: float
-    cand_f1: float
-    baseline_psi: float
-    security_clean: bool
-    rollback_ready: bool
-    hourly_cost_usd: float
-    expected_rps_per_replica: float
-    p95_estimate_ms: float
-    budget_cap_per_1m: float = 1.20
+def audit_ops_manifests(starter_dir: Path = STARTER_DIR) -> dict[str, Any]:
+    """Validate compose.yaml, monitoring/prometheus-rules.yaml, and monitoring/grafana-dashboard.json."""
+    violations: list[str] = []
 
-    @property
-    def cost_per_1m_usd(self) -> float:
-        return round((self.hourly_cost_usd / (self.expected_rps_per_replica * 3600.0)) * 1_000_000.0, 4)
+    compose_path = starter_dir / "compose.yaml"
+    compose_doc = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+    services = compose_doc.get("services", {}) if isinstance(compose_doc, dict) else {}
+    required_services = {"api", "mlflow", "prometheus", "grafana"}
+    missing_services = sorted(required_services - set(services.keys()))
+    if missing_services:
+        violations.append(f"compose_missing_services:{missing_services}")
+    for svc_name, svc_cfg in services.items():
+        img = str(svc_cfg.get("image", ""))
+        if img.endswith(":latest"):
+            violations.append(f"compose_latest_tag_banned:{svc_name}")
+
+    rules_path = starter_dir / "monitoring" / "prometheus-rules.yaml"
+    rules_doc = yaml.safe_load(rules_path.read_text(encoding="utf-8"))
+    if not isinstance(rules_doc, dict) or rules_doc.get("apiVersion") != "monitoring.coreos.com/v1":
+        violations.append("prometheus_rules_invalid_api_version")
+    if not isinstance(rules_doc, dict) or rules_doc.get("kind") != "PrometheusRule":
+        violations.append("prometheus_rules_invalid_kind")
+    alert_exprs = [
+        str(rule.get("expr", ""))
+        for grp in (rules_doc.get("spec", {}).get("groups", []) if isinstance(rules_doc, dict) else [])
+        for rule in grp.get("rules", [])
+        if "alert" in rule
+    ]
+    if len(alert_exprs) < 2 or not all(" and " in " ".join(e.lower().split()) for e in alert_exprs):
+        violations.append("prometheus_rules_missing_paired_burn_windows")
+
+    dash_path = starter_dir / "monitoring" / "grafana-dashboard.json"
+    dash_doc = json.loads(dash_path.read_text(encoding="utf-8"))
+    panels = dash_doc.get("panels", []) if isinstance(dash_doc, dict) else []
+    if len(panels) < 4:
+        violations.append("grafana_dashboard_requires_at_least_4_panels")
+
+    return {
+        "passed": len(violations) == 0,
+        "services": sorted(services.keys()),
+        "alert_count": len(alert_exprs),
+        "grafana_panels": len(panels),
+        "violations": violations,
+    }
 
 
-@dataclass
-class ScalableServingPlatform:
-    """Integrated serving platform combining release gates, HPA scaling, failover & canary rollback."""
+async def run_platform_smoke_demo(work_dir: Path) -> dict[str, Any]:
+    """Exercise /readyz, /v1/predict, /v1/chat/completions (SSE), /v1/drift/evaluate, /v1/release/gate, and /metrics."""
+    app = create_platform_app(work_dir=work_dir, canary_pct=25)
+    async with app.router.lifespan_context(app):
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://platform.local") as client:
+            ready = (await client.get("/readyz")).json()
+            pred = (
+                await client.post(
+                    "/v1/predict",
+                    json={
+                        "request_id": "req-smoke-01",
+                        "user_id": "usr-ksa-101",
+                        "features": [72.0, 0.28, 11.0, 0.0],
+                        "note": "Customer phone +966512345678 key sk-proj-secret12345678",
+                    },
+                )
+            ).json()
 
-    min_replicas: int = 2
-    max_replicas: int = 12
-    target_util: float = 0.70
-    replica_rps_cap: float = 55.0
-    replicas: int = 2
-    active_version: str = "model-v1.0"
-    canary_version: str | None = None
-    canary_pct: int = 0
-    cooldown: int = 0
-    audit_trail: list[dict[str, object]] = field(default_factory=list)
+            sse_resp = await client.post(
+                "/v1/chat/completions",
+                json={
+                    "model": "qwen3-8b-instruct-fp8",
+                    "messages": [{"role": "user", "content": "Check status for ID 1098765432"}],
+                    "max_tokens": 6,
+                    "stream": True,
+                },
+            )
+            sse_lines = [ln for ln in sse_resp.text.splitlines() if ln.startswith("data: ")]
 
-    def submit_release(self, spec: ReleaseSpec) -> dict[str, object]:
-        gates = {
-            "accuracy": spec.cand_f1 >= (spec.prod_f1 - 0.005),
-            "drift_baseline": spec.baseline_psi <= 0.10,
-            "security": spec.security_clean,
-            "rollback_drill": spec.rollback_ready,
-            "finops_budget": spec.cost_per_1m_usd <= spec.budget_cap_per_1m,
-        }
-        blockers = [k for k, ok in gates.items() if not ok]
-        approved = len(blockers) == 0
-        if approved:
-            self.canary_version = spec.version
-            self.canary_pct = 10
-        entry = {
-            "version": spec.version,
-            "decision": "APPROVED" if approved else "BLOCKED",
-            "blockers": blockers,
-            "cost_per_1m_usd": spec.cost_per_1m_usd,
-        }
-        self.audit_trail.append(entry)
-        return entry
+            rng = np.random.default_rng(7)
+            drift = (
+                await client.post(
+                    "/v1/drift/evaluate",
+                    json={
+                        "feature_name": "debt_ratio",
+                        "reference_values": rng.normal(0.35, 0.08, size=120).tolist(),
+                        "production_values": rng.normal(0.62, 0.12, size=120).tolist(),
+                    },
+                )
+            ).json()
 
-    def autoscale_step(self, rps: int) -> dict[str, object]:
-        util = rps / max(1.0, self.replicas * self.replica_rps_cap)
-        desired = max(self.min_replicas, min(self.max_replicas, math.ceil(self.replicas * (util / self.target_util))))
-        action = "HOLD"
-        if desired > self.replicas:
-            self.replicas = desired
-            self.cooldown = 2
-            action = "SCALE_UP"
-        elif desired < self.replicas:
-            if self.cooldown == 0:
-                self.replicas = desired
-                self.cooldown = 2
-                action = "SCALE_DOWN"
-            else:
-                self.cooldown -= 1
-                action = "COOLDOWN_HOLD"
-        elif self.cooldown > 0:
-            self.cooldown -= 1
+            gate = (
+                await client.post(
+                    "/v1/release/gate",
+                    json={
+                        "candidate_version": ready["challenger_version"],
+                        "prod_f1": 0.90,
+                        "candidate_f1": 0.92,
+                        "critical_cves": 0,
+                        "baseline_psi": 0.04,
+                        "ks_statistic": 0.05,
+                        "pdpl_region": "me-central-1",
+                        "rollback_target_version": ready["champion_version"],
+                        "promote_if_approved": True,
+                    },
+                )
+            ).json()
 
-        post_util = round(rps / (self.replicas * self.replica_rps_cap), 3)
-        p95_ms = round(38.0 + max(0.0, (post_util - 0.72) * 200.0), 2)
-        return {"rps": rps, "action": action, "replicas": self.replicas, "util": post_util, "p95_ms": p95_ms}
+            metrics_text = (await client.get("/metrics")).text
+            spans = app.state.telemetry.exported_spans()
 
-    def check_resilience_and_canary(
-        self,
-        primary_healthy: bool,
-        secondary_rto_s: float,
-        canary_err_rate: float,
-    ) -> dict[str, object]:
-        active_region = "me-central-1" if primary_healthy else "eu-west-1"
-        failover_ok = True if primary_healthy else (secondary_rto_s <= 30.0)
-        rolled_back = False
-        if self.canary_version and canary_err_rate > 0.02:
-            self.canary_pct = 0
-            self.canary_version = None
-            rolled_back = True
-        return {
-            "active_region": active_region,
-            "failover_sla_met": failover_ok,
-            "canary_rolled_back": rolled_back,
-            "canary_pct": self.canary_pct,
-            "serving_version": self.active_version,
-        }
+    return {
+        "ready": ready,
+        "predict": pred,
+        "sse_chunk_count": len(sse_lines),
+        "drift": drift,
+        "gate": gate,
+        "has_prometheus_metrics": "ml_platform_requests_total" in metrics_text,
+        "span_count": len(spans),
+    }
 
 
 def main() -> int:
-    platform = ScalableServingPlatform()
-
-    blocked_rc = ReleaseSpec("model-v2.0-rc1", 0.91, 0.92, 0.04, False, True, 0.39, 170.0, 52.0)
-    approved_rc = ReleaseSpec("model-v2.0-rc2", 0.91, 0.925, 0.03, True, True, 0.39, 170.0, 52.0)
-
-    r_block = platform.submit_release(blocked_rc)
-    r_ok = platform.submit_release(approved_rc)
-    print("Blocked RC:", r_block)
-    print("Approved RC:", r_ok)
-
-    scale_trace = [platform.autoscale_step(rps) for rps in (70, 180, 340, 140, 80, 70)]
-    print("Autoscale Peak Replicas:", max(int(s["replicas"]) for s in scale_trace), "| Final:", scale_trace[-1]["replicas"])
-
-    resilience = platform.check_resilience_and_canary(
-        primary_healthy=False,
-        secondary_rto_s=18.0,
-        canary_err_rate=0.035,
-    )
-    print("Resilience & Rollback Check:", resilience)
-
-    assert r_block["decision"] == "BLOCKED" and r_block["blockers"] == ["security"]
-    assert r_ok["decision"] == "APPROVED" and r_ok["cost_per_1m_usd"] < 1.20
-    assert all(float(s["p95_ms"]) <= 160.0 for s in scale_trace)
-    assert resilience["active_region"] == "eu-west-1" and resilience["failover_sla_met"] is True
-    assert resilience["canary_rolled_back"] is True and resilience["canary_pct"] == 0
-    print("Level 4 Capstone starter checks passed!")
+    ops = audit_ops_manifests()
+    with tempfile.TemporaryDirectory(prefix="sdc_t08_l4_smoke_") as tmp:
+        smoke = asyncio.run(run_platform_smoke_demo(Path(tmp)))
+    print("Ops Manifests Audit:", ops)
+    print("Platform Smoke Demo:", {k: v for k, v in smoke.items() if k != "ready"})
+    assert ops["passed"] is True
+    assert smoke["gate"]["decision"] == "APPROVE"
+    assert smoke["gate"]["promoted_to_champion"] is True
+    assert smoke["has_prometheus_metrics"] is True
+    assert smoke["sse_chunk_count"] >= 2
+    print("Level 4 Graduation Capstone platform checks passed!")
     return 0
 
 

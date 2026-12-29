@@ -3620,7 +3620,7 @@ tracks:
   prerequisite_tracks: []
   prerequisites: [00-station-zero/01-development-environments, 00-station-zero/02-python, 00-station-zero/03-git-and-github,
     00-station-zero/07-apis-and-json]
-  station_count: 22
+  station_count: 21
   status: ready
   summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI وDocker وCI/CD ومراقبة الانحراف وعمليات
     LLMOps.
@@ -4087,80 +4087,81 @@ tracks:
       slug: 17-reliability-and-disaster-recovery
       title_en: Reliability and disaster recovery
       title_ar: الاعتمادية والتعافي من الكوارث
-      skills: [SLIs/SLOs & burn rates, Prometheus alert rules, canary & blue-green rollouts, DR runbooks]
+      skills: [Google SRE paired multi-window burn rates, PrometheusRule YAML & Pydantic audit, VirtualClock multi-region circuit breaker, SQLite online backup & SHA-256 DR drill]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 4
-      colab_runtime: local_docker
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/16-scalable-serving-and-autoscaling]
-      required_libraries: []
+      required_libraries: [pyyaml, pydantic, numpy]
       status: ready
       resources:
+      - title: Google SRE Workbook — Alerting on SLOs (Multi-Window, Multi-Burn-Rate)
+        url: https://sre.google/workbook/alerting-on-slos/
       - title: Google SRE Book — Embracing Risk & Error Budgets
         url: https://sre.google/sre-book/embracing-risk/
-      - title: Google Cloud Architecture — AI & ML Reliability
-        url: https://docs.cloud.google.com/architecture/ai-ml
+      - title: Prometheus Operator Docs — PrometheusRule (monitoring.coreos.com/v1)
+        url: https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.PrometheusRule
+      - title: Python Official Docs — sqlite3.Connection.backup()
+        url: https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup
+      - title: AWS Well-Architected — Reliability Pillar
+        url: https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html
     - number: 18
       slug: 18-cost-and-performance-optimization
       title_en: Cost and performance optimization
       title_ar: تحسين التكلفة والأداء
-      skills: [GPU utilization & FinOps, quantization trade-offs, right-sizing, load benchmarking]
+      skills: [ONNX Runtime FP32 vs INT8 dynamic quantization, GPU Roofline prefill vs decode analysis, hybrid Spot & On-Demand FinOps, KV prefix caching & Pareto frontier]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: t4_gpu
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/17-reliability-and-disaster-recovery]
-      required_libraries: []
+      required_libraries: [scikit-learn, onnxruntime, skl2onnx, numpy, pydantic]
       status: ready
       resources:
-      - title: Google Cloud Architecture Center — AI & ML Architecture Guides
-        url: https://docs.cloud.google.com/architecture/ai-ml
+      - title: ONNX Runtime Official Docs — Quantization
+        url: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: NVIDIA Deep Learning Performance Guide — GPU Architecture & Roofline
+        url: https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html
+      - title: FinOps Foundation — Cloud & AI Unit Economics
+        url: https://www.finops.org/
       - title: Google Cloud Architecture — MLOps Pipelines & Optimization
         url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
     - number: 19
       slug: 19-governance-and-release-gates
       title_en: Governance and release gates
       title_ar: الحوكمة وبوابات الإطلاق الإنتاجي
-      skills: [policy-as-code gates, Saudi PDPL & EU AI Act, change approval, model inventory]
+      skills: [Policy-as-Code release gate CLI (exit 0/1/2), Saudi SDAIA PDPL data residency, EU AI Act & ISO/IEC 42001 & NIST AI RMF, Model Card schema & VEX expiry]
       format: case_study_worksheet
-      estimated_minutes: 135
-      quality_tier: 3
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-4-professional/18-cost-and-performance-optimization]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية (PDPL)
+        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: European Commission — EU AI Act Regulatory Framework
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
       - title: NIST — AI Risk Management Framework (AI RMF)
         url: https://www.nist.gov/itl/ai-risk-management-framework
-      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
-        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
-    - number: 20
-      slug: 20-production-ml-platform-project
-      title_en: Production ML platform project
-      title_ar: مشروع منصة تعلّم آلي إنتاجية متكاملة
-      skills: [multi-service compose stack, registry-to-serving flow, observability stack, release gate CI]
-      format: colab_notebook
-      estimated_minutes: 300
-      quality_tier: 3
-      colab_runtime: local_docker
-      prerequisites: [tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: 'Google Cloud — MLOps: Continuous Delivery and Automation Pipelines'
-        url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
-      - title: OpenTelemetry — GenAI Semantic Conventions
-        url: https://github.com/open-telemetry/semantic-conventions-genai
+      - title: Hugging Face Docs — Model Cards
+        url: https://huggingface.co/docs/hub/en/model-cards
+      - title: Google Research — The ML Test Score
+        url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
     project:
       slug: project-scalable-model-serving-platform
       title_en: Scalable model serving platform
       title_ar: منصة قابلة للتوسع لتقديم النماذج
-      skills: [full MLOps platform, CI/CD + drift alerts, SLO burn-rate rules, governance sign-off]
+      skills: [FastAPI ONNX & SSE LLM platform, safetensors & MLflow 3.x aliases, sticky Canary/Shadow auto-rollback, Prometheus + OTel gen_ai + PDPL scrubbing, multi-service Docker Compose & release gates]
       estimated_minutes: 1200
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
-      prerequisites: [tracks/08-mlops-deployment/level-4-professional/20-production-ml-platform-project]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-4-professional/19-governance-and-release-gates]
+      required_libraries: [fastapi, pydantic, httpx, scikit-learn, onnxruntime, skl2onnx, safetensors, mlflow-skinny, prometheus-client, opentelemetry-sdk, scipy, pyyaml, numpy]
       status: ready
     certification:
       name: Google Cloud Professional Machine Learning Engineer

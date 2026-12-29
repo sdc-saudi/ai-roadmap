@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import warnings
 from pathlib import Path
 
 os.environ.setdefault("MLFLOW_DISABLE_AGENT_HINT", "1")
@@ -15,13 +16,16 @@ import onnxruntime as ort
 import pandas as pd
 from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
-from skl2onnx import convert_sklearn
-from skl2onnx.common.data_types import FloatTensorType
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sqlalchemy import create_engine, text
+
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore", UserWarning)
+    from skl2onnx import convert_sklearn
+    from skl2onnx.common.data_types import FloatTensorType
 
 from .schemas import FEATURE_COLUMNS, TARGET_COLUMN, RetrainTriggerResponse, validate_batch_dataframe
 
