@@ -53,6 +53,7 @@ PYPI_TO_IMPORT: dict[str, str] = {
     "dbt-duckdb": "dbt",
     "python-dotenv": "dotenv",
     "pytest-asyncio": "pytest_asyncio",
+    "mlflow-skinny": "mlflow",
 }
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")

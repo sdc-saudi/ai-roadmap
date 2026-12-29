@@ -1,0 +1,13 @@
+# Exclude VCS metadata, virtualenvs, Python bytecode, secrets, and local artifacts from build context
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+artifacts/
+*.log

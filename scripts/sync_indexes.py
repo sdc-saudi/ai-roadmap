@@ -286,7 +286,7 @@ def render_track_readme(data: dict[str, Any], track: dict[str, Any], track_map: 
                 colab_cell = (
                     colab_badge(colab_base, f"tracks/{track_slug}/{level_slug}/{st_slug}/notebook.ipynb")
                     if st["format"] == "colab_notebook"
-                    else "Worksheet"
+                    else ("Lab" if st["format"] == "hands_on_lab" else "Worksheet")
                 )
             else:
                 title_cell = f"{st['title_ar']} — **{st['title_en']}**"

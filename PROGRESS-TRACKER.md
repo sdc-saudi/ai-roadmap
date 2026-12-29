@@ -285,19 +285,19 @@
 ## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
-- [ ] [01. أساسيات لينكس وسطر الأوامر للنشر — Linux and CLI for deployment](tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment/README.md)
-- [ ] [02. بيئات بايثون وتحزيم الحزم — Python environments and packaging](tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging/README.md)
+- [ ] [01. إشارات لينكس وتغليف uv وحزم بايثون — Linux signals and uv packaging](tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging/README.md)
 - [ ] [03. تقديم النماذج عبر REST و FastAPI — REST serving and FastAPI](tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi/README.md)
 - [ ] [04. أساسيات الحاويات Docker — Docker fundamentals](tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals/README.md)
 - [ ] [05. الاختبارات وقابلية التكرار — Testing and reproducibility](tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility/README.md)
 - [ ] [🏁 **مشروع المستوى:** واجهة برمجة لنموذج داخل حاوية Docker — Dockerized model API](tracks/08-mlops-deployment/level-1-beginner/project-dockerized-model-api/README.md)
 
 ### المستوى المتوسط (Intermediate)
-- [ ] [06. تتبع التجارب البرمجية — Experiment tracking](tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking/README.md)
+- [ ] [06. تتبع تجارب التعلم الآلي — Experiment tracking](tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking/README.md)
 - [ ] [07. إدارة إصدارات البيانات والنماذج — Data and model versioning](tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning/README.md)
 - [ ] [08. التكامل والتسليم المستمر لتعلّم الآلة — CI/CD for ML](tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml/README.md)
 - [ ] [09. سجل النماذج وخطوط التشغيل (Pipelines) — Model registry and pipelines](tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines/README.md)
 - [ ] [10. أساسيات النشر السحابي — Cloud deployment basics](tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics/README.md)
+- [ ] [10b. البنية كشيفرة وKubernetes لتعلّم الآلة — IaC and Kubernetes for ML](tracks/08-mlops-deployment/level-2-intermediate/10b-iac-and-kubernetes-for-ml/README.md)
 - [ ] [🏁 **مشروع المستوى:** نشر آلي للنموذج عبر CI/CD — CI/CD model deployment](tracks/08-mlops-deployment/level-2-intermediate/project-cicd-model-deployment/README.md)
 
 ### المستوى المتقدم (Advanced)

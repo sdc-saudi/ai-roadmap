@@ -1,124 +1,93 @@
 #!/usr/bin/env python3
-"""Starter capstone for Level 1: Dockerized Model API (env, SHA-256 artifact, REST router, Dockerfile audit)."""
+"""Thin production entrypoint for Uvicorn (`uvicorn model_api:app`) and in-process capstone verification."""
 
 from __future__ import annotations
 
-import hashlib
+import asyncio
 import json
-import math
-import re
-from dataclasses import dataclass
+import os
+import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
-SECRET_RE = re.compile(r"(API_KEY|SECRET|PASSWORD|TOKEN)\s*=\s*\S+", re.IGNORECASE)
+import httpx
+
+STARTER_DIR = Path(__file__).resolve().parent
+if str(STARTER_DIR) not in sys.path:
+    sys.path.insert(0, str(STARTER_DIR))
+
+from model_api_pkg.app import audit_container_bundle, create_model_api_app  # noqa: E402
+from model_api_pkg.training import train_and_export_onnx  # noqa: E402
+
+app = create_model_api_app(os.environ.get("MODEL_MANIFEST_PATH"))
 
 
-@dataclass(frozen=True)
-class ModelArtifact:
-    version: str
-    weights: tuple[float, float, float, float]
-    bias: float
-
-    def canonical_sha256(self) -> str:
-        payload = json.dumps(
-            {"version": self.version, "weights": list(self.weights), "bias": self.bias},
-            sort_keys=True,
-        ).encode("utf-8")
-        return hashlib.sha256(payload).hexdigest()
-
-    def predict(self, features: tuple[float, float, float, float]) -> dict[str, Any]:
-        z = sum(w * x for w, x in zip(self.weights, features)) + self.bias
-        score = round(1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z)))), 4)
-        return {"model_version": self.version, "risk_score": score, "label": "high" if score >= 0.5 else "low"}
-
-
-class ModelAPIService:
-    """In-memory REST serving router with readiness gate and schema validation."""
-
-    def __init__(self, expected_sha256: str) -> None:
-        self.expected_sha256 = expected_sha256
-        self.artifact: ModelArtifact | None = None
-
-    def load_artifact(self, artifact: ModelArtifact) -> None:
-        actual = artifact.canonical_sha256()
-        if actual != self.expected_sha256:
-            raise ValueError(f"Model checksum mismatch: expected {self.expected_sha256[:12]}, got {actual[:12]}")
-        self.artifact = artifact
-
-    def request(self, method: str, path: str, body: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
-        if method == "GET" and path == "/health":
-            return 200, {"status": "alive"}
-        if method == "GET" and path == "/ready":
-            if self.artifact is None:
-                return 503, {"status": "not_ready", "reason": "artifact_not_loaded"}
-            return 200, {"status": "ready", "version": self.artifact.version}
-        if method == "POST" and path == "/predict":
-            if self.artifact is None:
-                return 503, {"detail": "Service not ready"}
-            payload = body or {}
-            req_id = payload.get("request_id")
-            feats = payload.get("features")
-            if not isinstance(req_id, str) or not req_id.strip():
-                return 422, {"detail": "request_id must be a non-empty string"}
-            if not isinstance(feats, list) or len(feats) != 4:
-                return 422, {"detail": "features must be a list of 4 finite floats"}
-            clean: list[float] = []
-            for val in feats:
-                if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
-                    return 422, {"detail": f"Invalid numeric feature: {val!r}"}
-                clean.append(float(val))
-            out = self.artifact.predict((clean[0], clean[1], clean[2], clean[3]))
-            out["request_id"] = req_id.strip()
-            return 200, out
-        return 404, {"detail": "Not found"}
-
-
-def audit_dockerfile(dockerfile_text: str) -> list[str]:
-    issues: list[str] = []
-    lines = [ln.strip() for ln in dockerfile_text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-    froms = [ln for ln in lines if ln.upper().startswith("FROM ")]
-    if not froms or any(":latest" in ln.lower() or ":" not in ln.split()[1] for ln in froms):
-        issues.append("Base image tag must be pinned.")
-    if not (any(" AS " in ln.upper() for ln in froms) and any("--from=" in ln.lower() for ln in lines)):
-        issues.append("Multi-stage build required.")
-    if not any(ln.upper().startswith("USER ") and "root" not in ln.lower() for ln in lines):
-        issues.append("Non-root USER required.")
-    if not any(ln.upper().startswith("HEALTHCHECK ") for ln in lines):
-        issues.append("HEALTHCHECK required.")
-    if any(SECRET_RE.search(ln) for ln in lines):
-        issues.append("Hardcoded secret detected.")
-    return issues
+async def run_inprocess_verification(manifest_path: Path) -> dict[str, Any]:
+    """Verify `/healthz`, `/readyz`, `/v1/predict`, and `/metrics` in-process via `httpx.ASGITransport`."""
+    serving_app = create_model_api_app(manifest_path)
+    async with serving_app.router.lifespan_context(serving_app):
+        transport = httpx.ASGITransport(app=serving_app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://capstone-local") as client:
+            health = await client.get("/healthz")
+            ready = await client.get("/readyz")
+            pred = await client.post(
+                "/v1/predict",
+                json={
+                    "request_id": "cap-check-01",
+                    "instances": [
+                        {
+                            "debt_ratio": 1.15,
+                            "late_payments": 7.0,
+                            "income_norm": -1.2,
+                            "credit_utilization": 0.92,
+                            "region": "riyadh-1",
+                        },
+                        {
+                            "debt_ratio": 0.12,
+                            "late_payments": 0.0,
+                            "income_norm": 1.6,
+                            "credit_utilization": 0.15,
+                            "region": "jeddah-1",
+                        },
+                    ],
+                },
+            )
+            prom = await client.get("/metrics")
+            return {
+                "health_status": health.status_code,
+                "ready_status": ready.status_code,
+                "ready_body": ready.json(),
+                "predict_status": pred.status_code,
+                "predict_body": pred.json(),
+                "metrics_status": prom.status_code,
+                "metrics_has_counter": "capstone_api_requests_total" in prom.text,
+            }
 
 
 def main() -> int:
-    artifact = ModelArtifact(version="v1.0.0", weights=(0.45, 0.90, 0.25, -0.10), bias=-1.2)
-    digest = artifact.canonical_sha256()
+    with tempfile.TemporaryDirectory(prefix="sdc_t08_p1_run_") as tmp:
+        _, manifest_path, manifest, parity = train_and_export_onnx(Path(tmp) / "artifacts")
+        api_out = asyncio.run(run_inprocess_verification(manifest_path))
 
-    service = ModelAPIService(expected_sha256=digest)
-    assert service.request("GET", "/health")[0] == 200
-    assert service.request("GET", "/ready")[0] == 503
+    bundle_audit = audit_container_bundle(STARTER_DIR)
+    print(f"Model version      : {manifest.model_version} (eval_acc={manifest.eval_accuracy})")
+    print(f"ONNX SHA-256       : {manifest.sha256[:16]}... | parity_diff={parity.max_abs_diff:.2e}")
+    print(
+        f"HTTP endpoints     : /healthz={api_out['health_status']} | "
+        f"/readyz={api_out['ready_status']} | /v1/predict={api_out['predict_status']} | "
+        f"/metrics={api_out['metrics_status']}"
+    )
+    print("Predict response   :", json.dumps(api_out["predict_body"]["predictions"]))
+    print(f"Container audit ok : {bundle_audit.ok}")
 
-    service.load_artifact(artifact)
-    assert service.request("GET", "/ready")[0] == 200
-
-    # Valid + Invalid schema + Behavioral directional check
-    c_ok, b_ok = service.request("POST", "/predict", {"request_id": "cap-01", "features": [1.0, 2.0, 0.5, 0.0]})
-    c_bad, _ = service.request("POST", "/predict", {"request_id": "cap-02", "features": [1.0, float("nan"), 0.5, 0.0]})
-    _, low = service.request("POST", "/predict", {"request_id": "dir-1", "features": [0.5, 0.2, 0.2, 0.0]})
-    _, high = service.request("POST", "/predict", {"request_id": "dir-2", "features": [0.5, 2.5, 0.2, 0.0]})
-    assert c_ok == 200 and b_ok["label"] == "high"
-    assert c_bad == 422
-    assert high["risk_score"] > low["risk_score"]
-
-    df_path = Path(__file__).resolve().parent / "Dockerfile.reference"
-    df_issues = audit_dockerfile(df_path.read_text(encoding="utf-8"))
-    assert df_issues == [], f"Unexpected Dockerfile issues: {df_issues}"
-
-    print("Artifact SHA-256 :", digest[:24])
-    print("Predict Output   :", b_ok)
-    print("Dockerfile Audit : PASSED (0 issues)")
-    print("\nLevel 1 Capstone (Dockerized Model API) starter checks passed!")
+    assert parity.allclose and parity.label_agreement == 1.0
+    assert api_out["health_status"] == 200
+    assert api_out["ready_status"] == 200
+    assert api_out["predict_status"] == 200
+    assert api_out["metrics_has_counter"] is True
+    assert bundle_audit.ok is True
+    print("\nLevel 1 Capstone (Dockerized Model API) verification passed!")
     return 0
 
 

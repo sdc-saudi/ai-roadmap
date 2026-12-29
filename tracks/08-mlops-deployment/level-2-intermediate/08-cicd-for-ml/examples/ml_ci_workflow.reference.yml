@@ -1,4 +1,4 @@
-name: ML Model CI/CD Gate
+name: ML Model CI/CD Quality, Container Smoke & OIDC Pipeline
 
 on:
   pull_request:
@@ -9,33 +9,106 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ml-cicd-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  code-and-schema-checks:
+  lint-and-unit-tests:
+    name: Code Quality (ruff) & Unit Tests (pytest)
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Install uv with dependency cache
+        uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
-      - name: Run static checks and schema unit tests
-        run: python3 -W error examples/ml_ci_runner.py
+          version: "0.6.6"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Sync locked environment
+        run: uv sync --frozen
+      - name: Run Ruff static analysis
+        run: uv run ruff check .
+      - name: Run parallel unit & contract test suite
+        run: uv run pytest -n auto --no-header
 
-  eval-regression-gate:
-    needs: code-and-schema-checks
+  model-eval-gate:
+    name: Champion vs Challenger Golden Regression & Latency Gate
+    needs: lint-and-unit-tests
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Compare challenger metrics against production champion
-        run: python3 -W error examples/ml_ci_runner.py
+      - name: Install uv with dependency cache
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.6.6"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Sync locked environment
+        run: uv sync --frozen
+      - name: Evaluate Challenger ONNX vs Production Champion on Golden Dataset
+        run: uv run python examples/ml_ci_runner.py --mode eval
 
-  staging-smoke-deploy:
+  container-build-and-smoke:
+    name: Multi-Stage Container Build, Live HTTP Smoke Probe & Trivy SBOM
+    needs: model-eval-gate
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build multi-stage serving container image
+        run: |
+          DOCKER_BUILDKIT=1 docker build \
+            -t ml-risk-api:${{ github.sha }} \
+            -f Dockerfile .
+      - name: Start container and run live HTTP /readyz and /v1/predict smoke probes
+        run: |
+          docker run -d --rm --name ml-smoke -p 8000:8000 ml-risk-api:${{ github.sha }}
+          trap 'docker stop ml-smoke || true' EXIT
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8000/readyz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/readyz
+          curl -fsS -X POST http://127.0.0.1:8000/v1/predict \
+            -H "Content-Type: application/json" \
+            -d '{"features": [0.45, 2.0, 0.25, 0.55]}'
+      - name: Scan image vulnerabilities with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ml-risk-api:${{ github.sha }}
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+      - name: Generate CycloneDX SBOM via Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ml-risk-api:${{ github.sha }}
+          format: cyclonedx
+          output: sbom-cyclonedx.json
+
+  oidc-publish-staging:
+    name: Keyless OIDC Publish to Staging Registry
     if: github.ref == 'refs/heads/main'
-    needs: eval-regression-gate
+    needs: container-build-and-smoke
     environment: staging
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
     steps:
-      - name: Run container smoke test
-        run: echo "Smoke check passed; ready for Model Registry promotion"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Authenticate to cloud registry via keyless OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_OIDC_DEPLOY_ROLE_ARN }}
+          aws-region: me-central-1
+      - name: Run final post-gate verification summary
+        run: uv run python examples/ml_ci_runner.py --mode workflow

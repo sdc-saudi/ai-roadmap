@@ -3632,74 +3632,67 @@ tracks:
     title_en: Beginner
     stations:
     - number: 1
-      slug: 01-linux-and-cli-for-deployment
-      title_en: Linux and CLI for deployment
-      title_ar: أساسيات لينكس وسطر الأوامر للنشر
-      skills: [Linux process & signals, shell scripting, systemd/env config, networking diagnostics]
-      format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 3
-      colab_runtime: local_docker
+      slug: 01-linux-signals-and-uv-packaging
+      title_en: Linux signals and uv packaging
+      title_ar: إشارات لينكس وتغليف uv وحزم بايثون
+      skills: [POSIX SIGTERM graceful drain, Linux OS & socket diagnostics, uv & PEP 735 dependency groups, PEP 440 & SHA-256 lockfiles]
+      format: hands_on_lab
+      estimated_minutes: 120
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [00-station-zero/01-development-environments, 00-station-zero/02-python, 00-station-zero/03-git-and-github,
         00-station-zero/07-apis-and-json]
-      required_libraries: []
+      required_libraries: [pydantic, packaging]
       status: ready
       resources:
       - title: 'MIT — The Missing Semester: Shell Tools and Scripting'
         url: https://missing.csail.mit.edu/2020/shell-tools/
-      - title: Made With ML — Production ML Systems
-        url: https://madewithml.com/
-    - number: 2
-      slug: 02-python-environments-and-packaging
-      title_en: Python environments and packaging
-      title_ar: بيئات بايثون وتحزيم الحزم
-      skills: [uv & pyproject.toml, deterministic lockfiles, src-layout packaging, CLI entrypoints]
-      format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
-      colab_runtime: cpu
-      prerequisites: [tracks/08-mlops-deployment/level-1-beginner/01-linux-and-cli-for-deployment]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: Python Packaging User Guide — Packaging Python Projects
-        url: https://packaging.python.org/en/latest/tutorials/packaging-projects/
       - title: uv — Modern Python Environment & Packaging Docs
         url: https://docs.astral.sh/uv/
+      - title: PEP 440 — Version Identification and Dependency Specification
+        url: https://peps.python.org/pep-0440/
+      - title: PEP 735 — Dependency Groups in pyproject.toml
+        url: https://peps.python.org/pep-0735/
     - number: 3
       slug: 03-rest-serving-and-fastapi
       title_en: REST serving and FastAPI
       title_ar: تقديم النماذج عبر REST و FastAPI
-      skills: [FastAPI inference API, Pydantic v2 contracts, lifespan model loading, health & readiness probes]
+      skills: [FastAPI inference API, Pydantic v2 contracts, ONNX Runtime & skl2onnx, lifespan SHA-256 & Prometheus metrics]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/08-mlops-deployment/level-1-beginner/02-python-environments-and-packaging]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging]
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, prometheus-client, httpx, numpy]
       status: ready
       resources:
-      - title: FastAPI Official Documentation — First Steps & Request Body
-        url: https://fastapi.tiangolo.com/tutorial/first-steps/
-      - title: FastAPI Official Tutorial
-        url: https://fastapi.tiangolo.com/tutorial/
+      - title: FastAPI Official Documentation — Lifespan Events
+        url: https://fastapi.tiangolo.com/advanced/events/
+      - title: ONNX Runtime — Python API Documentation
+        url: https://onnxruntime.ai/docs/api/python/api_summary.html
+      - title: sklearn-onnx (skl2onnx) Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: Prometheus Python Client Documentation
+        url: https://prometheus.github.io/client_python/
     - number: 4
       slug: 04-docker-fundamentals
       title_en: Docker fundamentals
       title_ar: أساسيات الحاويات Docker
-      skills: [multi-stage Dockerfiles, non-root images, layer caching, real HTTP healthchecks]
-      format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
+      skills: [multi-stage uv Dockerfiles, glibc slim vs alpine musl, non-root UID & exec SIGTERM, real HTTP healthchecks]
+      format: hands_on_lab
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/03-rest-serving-and-fastapi]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx]
       status: ready
       resources:
       - title: Docker Docs — Best Practices for Writing Dockerfiles
         url: https://docs.docker.com/build/building/best-practices/
-      - title: Docker Learn — Official Container Guides
-        url: https://docs.docker.com/learn/
+      - title: Docker Docs — Multi-stage Builds
+        url: https://docs.docker.com/build/building/multi-stage/
+      - title: uv Guides — Using uv in Docker
+        url: https://docs.astral.sh/uv/guides/integration/docker/
     - number: 5
       slug: 05-testing-and-reproducibility
       title_en: Testing and reproducibility
@@ -3707,26 +3700,30 @@ tracks:
       skills: [pytest ML tests, Pandera data validation, deterministic fixtures, contract testing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/04-docker-fundamentals]
-      required_libraries: []
+      required_libraries: [pandera, scikit-learn, pandas, numpy, pydantic, onnxruntime, skl2onnx]
       status: ready
       resources:
+      - title: Pandera Official Documentation — DataFrame Schema Validation
+        url: https://pandera.readthedocs.io/en/stable/
+      - title: PyTorch Notes — Reproducibility (CPU vs. CUDA & cuDNN)
+        url: https://pytorch.org/docs/stable/notes/randomness.html
       - title: Google Research — The ML Test Score Rubric
         url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
-      - title: Made With ML — Testing & Reproducibility
-        url: https://madewithml.com/
+      - title: Made With ML — Testing ML Systems
+        url: https://madewithml.com/courses/mlops/testing/
     project:
       slug: project-dockerized-model-api
       title_en: Dockerized model API
       title_ar: واجهة برمجة لنموذج داخل حاوية Docker
       skills: [FastAPI + ONNX API, buildable Dockerfile, pytest & schema checks, healthcheck probes]
       estimated_minutes: 480
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/05-testing-and-reproducibility]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, pandera, pandas, prometheus-client, httpx, numpy, pyyaml]
       status: ready
     certification:
       name: GitHub Foundations (GH-900)
@@ -3741,20 +3738,24 @@ tracks:
     - number: 6
       slug: 06-experiment-tracking
       title_en: Experiment tracking
-      title_ar: تتبع التجارب البرمجية
+      title_ar: تتبع تجارب التعلم الآلي
       skills: [MLflow 3 tracking, metrics & parameter logging, artifact storage, run comparison]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-1-beginner/project-dockerized-model-api]
-      required_libraries: []
+      required_libraries: [mlflow-skinny, sqlalchemy, alembic, scikit-learn, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Python Docs — `sqlite3` DB-API 2.0 Interface
-        url: https://docs.python.org/3/library/sqlite3.html
       - title: MLflow Official Docs — ML Experiment Tracking
         url: https://mlflow.org/docs/latest/ml/tracking/
+      - title: MLflow Official Docs — Model Signatures & Input Examples
+        url: https://mlflow.org/docs/latest/ml/model/signatures/
+      - title: SQLAlchemy 2.0 Official Documentation
+        url: https://docs.sqlalchemy.org/en/20/
+      - title: Alembic Official Documentation
+        url: https://alembic.sqlalchemy.org/en/latest/
     - number: 7
       slug: 07-data-and-model-versioning
       title_en: Data and model versioning
@@ -3762,33 +3763,41 @@ tracks:
       skills: [DVC data versioning, safetensors serialization, content hashing, immutable snapshots]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/06-experiment-tracking]
-      required_libraries: []
+      required_libraries: [safetensors, numpy, pydantic, pyyaml]
       status: ready
       resources:
-      - title: DVC Official Docs — Versioning Data and Models
-        url: https://doc.dvc.org/example-scenarios/versioning-data-and-models
       - title: DVC Official Docs — Get Started
         url: https://doc.dvc.org/start
+      - title: DVC Official Docs — .dvc Files Structure
+        url: https://doc.dvc.org/user-guide/project-structure/dvc-files
+      - title: Hugging Face — safetensors Documentation
+        url: https://huggingface.co/docs/safetensors/index
+      - title: Hugging Face Hub — Download & Commit Revision Pinning
+        url: https://huggingface.co/docs/huggingface_hub/guides/download
     - number: 8
       slug: 08-cicd-for-ml
       title_en: CI/CD for ML
       title_ar: التكامل والتسليم المستمر لتعلّم الآلة
       skills: [GitHub Actions, automated test & lint gates, model eval CI, container build checks]
-      format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
+      format: hands_on_lab
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/07-data-and-model-versioning]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, httpx, pyyaml, numpy]
       status: ready
       resources:
       - title: GitHub Actions Docs — Understanding GitHub Actions
         url: https://docs.github.com/en/actions/get-started/understand-github-actions
-      - title: Made With ML — MLOps Course (GitHub)
-        url: https://github.com/GokuMohandas/mlops-course
+      - title: GitHub Actions Docs — Security Hardening with OpenID Connect (OIDC)
+        url: https://docs.github.com/en/actions/concepts/security/openid-connect
+      - title: uv Guides — Using uv in GitHub Actions
+        url: https://docs.astral.sh/uv/guides/integration/github/
+      - title: Trivy Official Docs — Getting Started & SBOM
+        url: https://trivy.dev/latest/docs/getting-started/
     - number: 9
       slug: 09-model-registry-and-pipelines
       title_en: Model registry and pipelines
@@ -3796,43 +3805,72 @@ tracks:
       skills: [MLflow aliases, challenger/champion promotion, automated validation pipelines, rollback hooks]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/08-cicd-for-ml]
-      required_libraries: []
+      required_libraries: [mlflow-skinny, sqlalchemy, alembic, scikit-learn, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
+      - title: MLflow Official Docs — ML Model Registry & Aliases
+        url: https://mlflow.org/docs/latest/ml/model-registry/
       - title: Google Cloud Architecture — MLOps Continuous Delivery Pipelines
         url: https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning
-      - title: MLflow Official Docs — ML Model Registry
-        url: https://mlflow.org/docs/latest/ml/model-registry/
+      - title: MLflow Python API — MlflowClient Reference
+        url: https://mlflow.org/docs/latest/api_reference/python_api/mlflow.client.html
+      - title: MLflow Official Docs — Model Signatures & Input Examples
+        url: https://mlflow.org/docs/latest/ml/model/signatures/
     - number: 10
       slug: 10-cloud-deployment-basics
       title_en: Cloud deployment basics
       title_ar: أساسيات النشر السحابي
-      skills: [Kubernetes manifests, Deployments & Services, resource limits & probes, secrets injection]
+      skills: [FastAPI ASGI progressive delivery, Blue/Green & Rolling zero-drop drain, Shadow & weighted Canary SLO rollback, per-revision Prometheus metrics]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: local_docker
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/09-model-registry-and-pipelines]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, numpy, prometheus-client]
       status: ready
       resources:
       - title: Kubernetes Docs — Deployments & Rolling Updates
         url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-      - title: Kubernetes Official Docs — Learn Kubernetes Basics
-        url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
+      - title: Kubernetes Docs — Liveness, Readiness and Startup Probes
+        url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+      - title: Google Cloud Docs — What Is Cloud Run
+        url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+      - title: Argo Rollouts — Progressive Delivery for Kubernetes
+        url: https://argoproj.github.io/rollouts/
+    - number: "10b"
+      slug: 10b-iac-and-kubernetes-for-ml
+      title_en: IaC and Kubernetes for ML
+      title_ar: البنية كشيفرة وKubernetes لتعلّم الآلة
+      skills: [Kubernetes GPU Deployments & PDB/HPA, /dev/shm & hardened SecurityContext, OpenTofu HCL encrypted buckets & OIDC, programmatic K8s/IaC policy auditing]
+      format: hands_on_lab
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: local_docker
+      prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics]
+      required_libraries: [pyyaml, pydantic]
+      status: ready
+      resources:
+      - title: Kubernetes Docs — Schedule GPUs (nvidia.com/gpu)
+        url: https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/
+      - title: Kubernetes Docs — Taints and Tolerations
+        url: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+      - title: Kubernetes Docs — Pod Disruption Budgets (PDB)
+        url: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
+      - title: OpenTofu Official Docs — Configuration Language (HCL)
+        url: https://opentofu.org/docs/language/
     project:
       slug: project-cicd-model-deployment
       title_en: CI/CD model deployment
       title_ar: نشر آلي للنموذج عبر CI/CD
-      skills: [MLflow alias promotion, GitHub Actions CI/CD, containerized serving, automated smoke tests]
+      skills: [MLflow 3.x @champion/@challenger/@rollback, Pandera + ONNX golden promotion gate, FastAPI Shadow & Canary SLO router, multi-stage uv Docker & GitHub OIDC/K8s]
       estimated_minutes: 600
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
-      prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/10-cloud-deployment-basics]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/10b-iac-and-kubernetes-for-ml]
+      required_libraries: [fastapi, pydantic, scikit-learn, onnxruntime, skl2onnx, mlflow-skinny, sqlalchemy, alembic, pandera, pandas, prometheus-client, httpx, numpy, pyyaml]
       status: ready
     certification:
       name: AWS Certified Cloud Practitioner (Cloud Fundamentals)
