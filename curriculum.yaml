@@ -3620,7 +3620,7 @@ tracks:
   prerequisite_tracks: []
   prerequisites: [00-station-zero/01-development-environments, 00-station-zero/02-python, 00-station-zero/03-git-and-github,
     00-station-zero/07-apis-and-json]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI وDocker وCI/CD ومراقبة الانحراف وعمليات
     LLMOps.
@@ -3948,20 +3948,49 @@ tracks:
     - number: 14
       slug: 14-security-and-secrets-management
       title_en: Security and secrets management
-      title_ar: الأمن وإدارة الأسرار والمفاتيح
-      skills: [secret scanning, OIDC workload identity, safetensors vs pickle RCE, dependency auditing]
+      title_ar: الأمن وإدارة الأسرار وهويات التشغيل
+      skills: [structure-aware recursive log & Saudi PDPL PII scrubbing, keyless OIDC JWT claim verification, zero-downtime dual-key secret rotation, compromise revocation without entropy mangling]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 4
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/13-feature-stores-overview]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: OWASP — Secrets Management Cheat Sheet
         url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-      - title: OWASP Top 10 for LLM Applications
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: GitHub Actions Docs — Security Hardening with OpenID Connect (OIDC)
+        url: https://docs.github.com/en/actions/concepts/security/openid-connect
+      - title: HashiCorp Vault Official Documentation
+        url: https://developer.hashicorp.com/vault/docs
+      - title: SDAIA — Saudi Personal Data Protection Law (PDPL)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+    - number: "14b"
+      slug: 14b-ai-supply-chain-and-model-security
+      title_en: AI supply chain and model security
+      title_ar: أمن سلسلة إمداد الذكاء الاصطناعي والنماذج
+      skills: [static pickletools.genops RCE scanning vs safetensors O(1) header audit, CycloneDX SBOM & Trivy CVE gate with VEX expiry, Sigstore/Cosign SLSA provenance verification, Kubernetes egress NetworkPolicy auditing]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management]
+      required_libraries: [safetensors, numpy, pydantic, pyyaml]
+      status: ready
+      resources:
+      - title: Hugging Face Official Docs — Safetensors
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: CycloneDX Official Specification Overview
+        url: https://cyclonedx.org/specification/overview/
+      - title: Sigstore Official Docs — Cosign Signing Overview
+        url: https://docs.sigstore.dev/cosign/signing/overview/
+      - title: SLSA Official Specification — Security Levels
+        url: https://slsa.dev/spec/v1.0/levels
+      - title: Trivy Official Documentation
+        url: https://trivy.dev/docs/latest/
+      - title: Kubernetes Official Docs — Network Policies
+        url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
     - number: 15
       slug: 15-llmops-and-inference-observability
       title_en: LLMOps and inference observability
@@ -3971,7 +4000,7 @@ tracks:
       estimated_minutes: 210
       quality_tier: 3
       colab_runtime: cpu
-      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management]
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14b-ai-supply-chain-and-model-security]
       required_libraries: []
       status: ready
       resources:
@@ -3983,12 +4012,12 @@ tracks:
       slug: project-monitoring-and-drift-alerts
       title_en: Monitoring and drift alerts
       title_ar: نظام مراقبة وتنبيهات انحراف النماذج
-      skills: [drift detection service, Prometheus/OTel metrics, alerting rules, retraining trigger]
+      skills: [multi-signal KS/PSI/JS/Chi2 drift & SQLite TTL monitoring, FastAPI lifespan service & isolated Prometheus /metrics, scrubbed JSONL/webhook alert deduplication, automated Pandera->sklearn->ONNX->MLflow 3.x retraining]
       estimated_minutes: 600
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/15-llmops-and-inference-observability]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, scipy, pandera, scikit-learn, onnxruntime, skl2onnx, mlflow-skinny, sqlalchemy, alembic, prometheus-client, httpx, pandas, numpy, pyyaml]
       status: ready
     certification:
       name: Microsoft AI-300 / Databricks Certified ML Associate

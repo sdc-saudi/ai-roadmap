@@ -266,8 +266,12 @@
 | **Evidently AI** | [What Is ML Monitoring and Observability?](https://www.youtube.com/watch?v=Wfphz6TUikM) | EN | `12` |
 | **BugBytes** | [DuckDB and SQL for Data Analysis and Processing](https://www.youtube.com/watch?v=HJGiMTLcpDs) | EN | `13` |
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | EN | `13` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `14`، `19` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `14`، `19` |
+| **HashiCorp** | [Using OIDC With HashiCorp Vault and GitHub Actions](https://www.youtube.com/watch?v=lsWOx9bzAwY) | EN | `14` |
+| **TechWorld with Nana** | [HashiCorp Vault Tutorial for Beginners: What, Why and How](https://www.youtube.com/watch?v=klyAhaklGNU) | EN | `14` |
+| **Ankit Wahane** | [Pickle vs SafeTensors vs GGUF: Secure & Efficient Model Saving Explained](https://www.youtube.com/watch?v=UUchaTGU7ZQ) | EN | `14b` |
+| **OpenSSF** | [From Cosign to an Ecosystem: The Evolution of Sigstore](https://www.youtube.com/watch?v=hsHeZRFj5jc) | EN | `14b` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `19` |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `15`، `18` |
 | **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `15` |
 | **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `16`، `17`، `20` |

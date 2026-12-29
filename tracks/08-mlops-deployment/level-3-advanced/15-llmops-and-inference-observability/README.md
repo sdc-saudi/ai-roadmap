@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../14-security-and-secrets-management/README.md) · [🗺️ فهرس المسار](../../README.md) · [📚 المستوى المتقدم](../README.md) · [المحطة التالية ➡️](../../level-4-professional/16-scalable-serving-and-autoscaling/README.md)
+[⬅️ المحطة السابقة](../14b-ai-supply-chain-and-model-security/README.md) · [🗺️ فهرس المسار](../../README.md) · [📚 المستوى المتقدم](../README.md) · [المحطة التالية ➡️](../../level-4-professional/16-scalable-serving-and-autoscaling/README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | **المسار** | النشر وعمليات التعلّم الآلي (`MLOps & AI Deployment`) |
 | **المستوى** | المستوى المتقدم (`Advanced`) |
 | **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 14 — الأمن وإدارة الأسرار والمفاتيح](../14-security-and-secrets-management/README.md) |
+| **المتطلب السابق** | [المحطة 14b — أمن سلسلة إمداد الذكاء الاصطناعي والنماذج](../14b-ai-supply-chain-and-model-security/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/llmops_telemetry_engine.py`](examples/llmops_telemetry_engine.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
@@ -109,4 +109,4 @@ flowchart LR
 
 ---
 
-[⬅️ المحطة السابقة](../14-security-and-secrets-management/README.md) · [🗺️ فهرس المسار](../../README.md) · [📚 المستوى المتقدم](../README.md) · [المحطة التالية ➡️](../../level-4-professional/16-scalable-serving-and-autoscaling/README.md)
+[⬅️ المحطة السابقة](../14b-ai-supply-chain-and-model-security/README.md) · [🗺️ فهرس المسار](../../README.md) · [📚 المستوى المتقدم](../README.md) · [المحطة التالية ➡️](../../level-4-professional/16-scalable-serving-and-autoscaling/README.md)
