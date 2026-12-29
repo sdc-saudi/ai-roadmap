@@ -1,45 +1,52 @@
-# الواجب الخفيف — `Feature stores overview` | مدخل إلى مخازن الخصائص (Feature Stores)
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | مدخل إلى مخازن الخصائص (`Feature Stores Overview`)
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المتقدم (`Advanced`)  
-> **الهدف:** إضافة فحص التكافؤ (`Parity Check`) بين المخزن غير المتصل والمتصل، وإرجاع قيمة افتراضية آمنة عند انتهاء مدة الصلاحية (`TTL`).
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/sqlite_feature_store.py`](examples/sqlite_feature_store.py) وتأكد من أن `point_in_time_join` عند `label_ts=300` يرجع `150.0` وليس القيمة المستقبلية `980.0`.
-2. **الخطوة 2:** أضف دالة `verify_parity(entity_id, feature_name, eval_ts)` تقارن القيمة العائدة من `point_in_time_join` عند `eval_ts` مع قيمة `online_feature_values`، وترجع `True` عند التطابق.
-3. **الخطوة 3:** حدّث `get_online_features` لتقبل معاملاً اختيارياً `fallback_defaults: dict[str, float]` تُستبدل به أي قيمة متقادمة (`stale=True`) مع وسم `"used_fallback": True`.
-4. **الخطوة 4:** اختبر السيناريو عند `now_ts=1200` وتأكد من تفعيل القيمة الافتراضية الآمنة للخاصية `spend_7d`.
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المتقدم (`Advanced`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** بناء والتحقق من مخزن خصائص مزدوج (`DuckDB ASOF JOIN` للمسار غير المتصل + `SQLite` مفهرس بالفهرس `idx_online_entity_feature_ts` للمسار المتصل) يثبت كمياً منع تسرب المستقبل، ويفرض حراس `TTL` والقيم الافتراضية الآمنة، ويلتقط انحراف التدريب عن الإنتاج (`Training-Serving Skew`).
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] استعلام `As-Of` يعزل أي أحداث مستقبلية (`event_ts > label_ts`).
-- [ ] تفعيل القيم الافتراضية عند تجاوز `TTL` دون تمرير قيم متقادمة للنموذج.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/sqlite_feature_store.py
-  ```
+يُعدّ هذا الواجب مكتملاً عند اجتياز جميع المعايير التالية آلياً في [`tests/test_feature_store_checkpoint.py`](tests/test_feature_store_checkpoint.py):
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف حساب نسبة الخصائص المتقادمة (`staleness_rate`) عبر دفعة استعلامات وأصدر تنبيهاً إذا تجاوزت `5%`.
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **صحة الربط الزمني `DuckDB ASOF JOIN`** | `asof_leaky_rows == 0` مقابل `naive_leaky_rows == 2` | الإثبات الكمي عبر `quantify_future_leakage()` أن `U-101` يرى `150.0` عند `t=300` لا `980.0` |
+| **فهرسة المخزن المتصل والتحقق من خطة الاستعلام** | استخدام `idx_online_entity_feature_ts` وعدم وجود `SCAN` | فحص `PRAGMA index_list` ومخرجات `EXPLAIN QUERY PLAN` في `SQLite` |
+| **حراس مدة الصلاحية `TTL` والقيم الافتراضية** | كشف التقادم وانحراف الساعة (`age < 0`) وتفعيل `used_fallback=True` | التحقق من `get_online_features()` في حالات الطزاجة والتقادم والكيان المفقود |
+| **تدقيق تكافؤ التدريب والتقديم (`Parity Audit`)** | `passed == True` عند التزامن وكشف `value_transform_skew` و`missing_side` | مقارنة مخرجات `DuckDB ASOF` بقيم `SQLite` الحية عبر `audit_training_serving_parity()` |
+| **معالجة الأحداث غير المرتبة زمنياً (`Out-of-Order`)** | جلب القيمة الصحيحة للأحداث الواردة بغير ترتيب زمني وإرجاع `NaN` قبل أول حدث | اختبار استيعاب أحداث غير مرتبة والتقطيع عند `up_to_ts` |
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## المهام التطبيقية المطلوبة (35 دقيقة)
 
-1. في `verify_parity`: استعلم عن السجل الأحدث في `offline_feature_history` حتى `eval_ts` وقارنه بقيمة `online_feature_values` عندما يكون `online.event_ts <= eval_ts`.
-2. عند استخدام `fallback_defaults`، أبقِ الحقل `"stale": True` في السجل لتعلم المراقبة بتوقف خط التحديث.
+### المهمة 1 — مقارنة `ASOF LEFT JOIN` بالربط الساذج في `DuckDB` (10 دقائق)
+افحص دالتي `build_point_in_time_training_set_asof()` و`quantify_future_leakage()` في [`examples/sqlite_feature_store.py`](examples/sqlite_feature_store.py) وتأمل حجم التشويه الرقمي الناتج عن الربط الساذج.
 
-</details>
+### المهمة 2 — تدقيق الفهرس المركب واختبار انحراف الوحدات (10 دقائق)
+شغّل [`examples/sqlite_feature_store.py`](examples/sqlite_feature_store.py) وافحص مخرجات `EXPLAIN QUERY PLAN` وتقرير `Parity Skewed` بعد حقن تحويل وحدات خاطئ في المسار المتصل.
+
+### المهمة 3 — تحدي المتعلّم التفاعلي داخل الدفتر (15 دقيقة)
+افتح [`notebook.ipynb`](notebook.ipynb) وأكمل خلية التحدي `# TODO` (`batch_staleness_slo_and_parity_challenge`):
+1. أنشئ مخزن `DualFeatureStore` داخل `tempfile.TemporaryDirectory()` وسجّل `3` كيانات وخاصيتين، ثم موضع القيم إلى المخزن المتصل.
+2. نفّذ استعلاماً دُفعياً للكيانات الثلاثة عند زمن متأخر لحساب نسبة التقادم (`staleness_rate`)، واطبع تنبيهاً إذا تجاوزت `5%`، مع تشغيل `audit_training_serving_parity()` وتأكيد التطابق التام (`passed=True`).
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## أوامر التحقق النهائي
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 examples/sqlite_feature_store.py
+PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_feature_store_checkpoint.py
+```
+
+---
+
+## قائمة التحقق الذاتي قبل الانتقال للمحطة 14
+
+- [ ] استيعاب الفرق بين `DuckDB + Parquet` وبين نشر مخزن خصائص مستقل مثل `Feast` أو `Tecton`.
+- [ ] التحقق من منع تسرب المستقبل عبر `ASOF LEFT JOIN` وضمان الفهرس المركب `idx_online_entity_feature_ts` في `SQLite`.
+- [ ] اجتياز جميع `14` اختباراً في [`tests/test_feature_store_checkpoint.py`](tests/test_feature_store_checkpoint.py) وإكمال تحدي `# TODO` في [`notebook.ipynb`](notebook.ipynb).
+
+[العودة إلى صفحة المحطة](README.md)

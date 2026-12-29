@@ -258,9 +258,13 @@
 | **Programming with Mosh** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=pTFZFxd4hOI) | EN | `04` |
 | **freeCodeCamp.org** | [Pytest Tutorial: How to Test Python Code](https://www.youtube.com/watch?v=cHYq1MRoyI0) | EN | `05` |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | EN | `05`، `08`، `09` |
-| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06`، `12`، `13` |
+| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `06` |
 | **Elzero Web School** | [Learn Git and GitHub — سلسلة Git وGitHub الكاملة (20 درساً)](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) | عربي | `07` |
-| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `10b`، `11`، `16`، `17` |
+| **freeCodeCamp.org** | [Kubernetes Course for Beginners](https://www.youtube.com/watch?v=d6WC5n9G_sM) | EN | `10`، `10b`، `16`، `17` |
+| **Prefect** | [PAL 101: Prefect Basics — Write Workflows You Can Schedule and Monitor](https://www.youtube.com/watch?v=sZaHczwu74k) | EN | `11` |
+| **Dagster** | [Dagster Data Orchestration 10 min Walkthrough](https://www.youtube.com/watch?v=L5kTxCM-tOk) | EN | `11` |
+| **Evidently AI** | [What Is ML Monitoring and Observability?](https://www.youtube.com/watch?v=Wfphz6TUikM) | EN | `12` |
+| **BugBytes** | [DuckDB and SQL for Data Analysis and Processing](https://www.youtube.com/watch?v=HJGiMTLcpDs) | EN | `13` |
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | EN | `13` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `14`، `19` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `14`، `19` |

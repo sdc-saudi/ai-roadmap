@@ -3886,53 +3886,65 @@ tracks:
       slug: 11-orchestration-and-scheduled-retraining
       title_en: Orchestration and scheduled retraining
       title_ar: التنسيق وإعادة التدريب المجدول
-      skills: [Prefect 3 flows, scheduled retraining, retries & caching, backfill safety]
+      skills: [Asset-centric retraining DAGs, Prefect 3 & Dagster mapping, DuckDB partition backfill & Pandera quarantine, MLflow 3.x @challenger/@champion promotion, bounded retries & VirtualClock SLA]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: local_docker
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-2-intermediate/project-cicd-model-deployment]
-      required_libraries: []
+      required_libraries: [duckdb, pandera, scikit-learn, mlflow-skinny, sqlalchemy, alembic, onnxruntime, skl2onnx, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Apache Airflow Documentation — DAGs & TaskFlow
-        url: https://airflow.apache.org/docs/
-      - title: Made With ML — MLOps Course (GitHub)
-        url: https://github.com/GokuMohandas/mlops-course
+      - title: Prefect 3 Official Docs — Getting Started
+        url: https://www.prefect.io/docs/v3/get-started
+      - title: Dagster Official Docs — Software-Defined Assets
+        url: https://dagster.io/docs/guides/build/assets
+      - title: Pandera Official Docs — DataFrame Schemas
+        url: https://pandera.readthedocs.io/en/stable/dataframe_schemas.html
+      - title: Apache Airflow Docs — Core Concepts & DAGs
+        url: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html
     - number: 12
       slug: 12-monitoring-and-drift-detection
       title_en: Monitoring and drift detection
       title_ar: المراقبة وكشف انحراف البيانات والنماذج (Drift)
-      skills: [PSI & KS drift tests, Evidently reports, label-delay proxies, alert thresholds]
+      skills: [10-quantile PSI & tie-safe scipy KS, Jensen-Shannon & Wasserstein distances, Chi-squared & embedding centroid shift, delayed-label concept drift vs covariate noise, isolated Prometheus CollectorRegistry]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 4
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/11-orchestration-and-scheduled-retraining]
-      required_libraries: []
+      required_libraries: [scipy, numpy, pandas, pydantic, prometheus-client]
       status: ready
       resources:
       - title: Evidently AI — Data & Prediction Drift Guide
         url: https://www.evidentlyai.com/ml-in-production/data-drift
-      - title: Evidently AI — Data & Model Drift Documentation
+      - title: Evidently AI — Documentation Overview
         url: https://docs.evidentlyai.com/introduction
+      - title: SciPy Docs — scipy.stats.ks_2samp
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+      - title: SciPy Docs — scipy.stats.wasserstein_distance
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html
     - number: 13
       slug: 13-feature-stores-overview
       title_en: Feature stores overview
       title_ar: مدخل إلى مخازن الخصائص (Feature Stores)
-      skills: [offline vs online features, point-in-time ASOF joins, training-serving skew, feature contracts]
+      skills: [DuckDB ASOF JOIN point-in-time correctness, quantitative future leakage proof, indexed SQLite online store & TTL guards, offline/online training-serving parity, DuckDB vs Feast vs Tecton decision matrix]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/12-monitoring-and-drift-detection]
-      required_libraries: []
+      required_libraries: [duckdb, pandas, numpy, pydantic]
       status: ready
       resources:
-      - title: Tecton — What Is a Feature Store?
-        url: https://www.databricks.com/blog/what-is-a-feature-store
+      - title: DuckDB Official Docs — FROM Clause & ASOF Joins
+        url: https://duckdb.org/docs/stable/sql/query_syntax/from
       - title: Feast Official Docs — Open-Source Feature Store
         url: https://docs.feast.dev/
+      - title: Feast Official Docs — Point-in-Time Joins Concept
+        url: https://docs.feast.dev/getting-started/concepts/point-in-time-joins
+      - title: SQLite Official Docs — Query Planning & Indexes
+        url: https://www.sqlite.org/queryplanner.html
     - number: 14
       slug: 14-security-and-secrets-management
       title_en: Security and secrets management
