@@ -1,4 +1,4 @@
-[المحطة السابقة: الأمن وإدارة الأسرار وهويات التشغيل](../14-security-and-secrets-management/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: عمليات النماذج اللغوية ومراقبة الاستدلال](../15-llmops-and-inference-observability/README.md)
+[المحطة السابقة: الأمن وإدارة الأسرار وهويات التشغيل](../14-security-and-secrets-management/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: محركات استدلال النماذج اللغوية وتقديمها (vLLM وSGLang)](../15a-llm-inference-engines-and-serving/README.md)
 
 # المحطة 14b — أمن سلسلة إمداد الذكاء الاصطناعي والنماذج (`AI Supply Chain & Model Security`)
 
@@ -116,4 +116,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_supply_chain_checkpoint.py
 - [Ankit Wahane — Pickle vs SafeTensors vs GGUF: Secure & Efficient Model Saving Explained](https://www.youtube.com/watch?v=UUchaTGU7ZQ) *(EN)* — مقارنة تطبيقية بين ثغرات `pickle` وأمان `safetensors`.
 - [OpenSSF — From Cosign to an Ecosystem: The Evolution of Sigstore](https://www.youtube.com/watch?v=hsHeZRFj5jc) *(EN)* — شرح معماري لتوقيع المخرجات والتحقق من سلسلة الإمداد عبر `Sigstore` و`Cosign`.
 
-[المحطة السابقة: الأمن وإدارة الأسرار وهويات التشغيل](../14-security-and-secrets-management/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: عمليات النماذج اللغوية ومراقبة الاستدلال](../15-llmops-and-inference-observability/README.md)
+[المحطة السابقة: الأمن وإدارة الأسرار وهويات التشغيل](../14-security-and-secrets-management/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: محركات استدلال النماذج اللغوية وتقديمها (vLLM وSGLang)](../15a-llm-inference-engines-and-serving/README.md)

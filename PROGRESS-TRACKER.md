@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `166` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -282,7 +282,7 @@
 - [ ] [20. منتج تحليلي متكامل — End-to-end analytics product](tracks/07-data-science-analytics/level-4-professional/20-end-to-end-analytics-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** لوحة تحليلات تنفيذية مع تتبع مصدر البيانات — Executive analytics dashboard with lineage](tracks/07-data-science-analytics/level-4-professional/project-executive-analytics-dashboard-lineage/README.md)
 
-## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`21` محطة)
+## 08. [النشر وعمليات التعلّم الآلي — MLOps & AI Deployment](tracks/08-mlops-deployment/README.md) (`22` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. إشارات لينكس وتغليف uv وحزم بايثون — Linux signals and uv packaging](tracks/08-mlops-deployment/level-1-beginner/01-linux-signals-and-uv-packaging/README.md)
@@ -306,6 +306,7 @@
 - [ ] [13. مدخل إلى مخازن الخصائص (Feature Stores) — Feature stores overview](tracks/08-mlops-deployment/level-3-advanced/13-feature-stores-overview/README.md)
 - [ ] [14. الأمن وإدارة الأسرار وهويات التشغيل — Security and secrets management](tracks/08-mlops-deployment/level-3-advanced/14-security-and-secrets-management/README.md)
 - [ ] [14b. أمن سلسلة إمداد الذكاء الاصطناعي والنماذج — AI supply chain and model security](tracks/08-mlops-deployment/level-3-advanced/14b-ai-supply-chain-and-model-security/README.md)
+- [ ] [15a. محركات استدلال النماذج اللغوية وتقديمها (vLLM وSGLang) — LLM inference engines and serving](tracks/08-mlops-deployment/level-3-advanced/15a-llm-inference-engines-and-serving/README.md)
 - [ ] [15. عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال — LLMOps and inference observability](tracks/08-mlops-deployment/level-3-advanced/15-llmops-and-inference-observability/README.md)
 - [ ] [🏁 **مشروع المستوى:** نظام مراقبة وتنبيهات انحراف النماذج — Monitoring and drift alerts](tracks/08-mlops-deployment/level-3-advanced/project-monitoring-and-drift-alerts/README.md)
 

@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Tracks-8-0B2E26?style=for-the-badge" alt="8 Tracks" />
-  <img src="https://img.shields.io/badge/Stations-179-145A46?style=for-the-badge" alt="179 Stations" />
+  <img src="https://img.shields.io/badge/Stations-180-145A46?style=for-the-badge" alt="180 Stations" />
   <img src="https://img.shields.io/badge/Projects-32-B8F27C?style=for-the-badge&labelColor=0B2E26" alt="32 Projects" />
   <img src="https://img.shields.io/badge/Colab-Ready-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Google Colab Ready" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--SA%204.0-2E7D32?style=for-the-badge" alt="License" />
@@ -62,7 +62,7 @@ flowchart TD
     Q2 -- "النماذج اللغوية وLoRA" --> T4["04 اللغة والذكاء التوليدي (20 محطة)"]
     Q2 -- "الشبكات العصبية العميقة" --> T3["03 التعلّم العميق (20 محطة)"]
     Q2 -- "الصور والفيديو" --> T6["06 الرؤية الحاسوبية (20 محطة)"]
-    Q2 -- "الإنتاج والنشر MLOps" --> T8["08 النشر وعمليات التعلّم الآلي (21 محطة)"]
+    Q2 -- "الإنتاج والنشر MLOps" --> T8["08 النشر وعمليات التعلّم الآلي (22 محطة)"]
 ```
 
 > 👉 للحصول على خطة المذاكرة، طريقة تشغيل دفاتر Colab، وحل الواجبات والمشاريع: طالع [**دليل البدء (`START-HERE.md`)**](START-HERE.md).
@@ -94,7 +94,7 @@ flowchart TD
 | **05** | [**الوكلاء الأذكياء**](tracks/05-agentic-ai/README.md) | Agentic AI | `Python + APIs + AI Engineering (Track 01)` | 24 | 4 | ✅ متاح |
 | **06** | [**الرؤية الحاسوبية**](tracks/06-computer-vision/README.md) | Computer Vision | `Python + Linear Algebra & Calculus (11–12) + Deep Learning (Track 03)` | 20 | 4 | ✅ متاح |
 | **07** | [**علم البيانات والتحليل**](tracks/07-data-science-analytics/README.md) | Data Science & Analytics | `Python + SQL + NumPy/Viz + Probability & Stats (13)` | 20 | 4 | ✅ متاح |
-| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + APIs` | 21 | 4 | ✅ متاح |
+| **08** | [**النشر وعمليات التعلّم الآلي**](tracks/08-mlops-deployment/README.md) | MLOps & AI Deployment | `Python + Git + Linux + APIs` | 22 | 4 | ✅ متاح |
 
 ---
 
@@ -112,7 +112,7 @@ flowchart TD
 ## الوثائق والملفات المرجعية
 
 - [`START-HERE.md`](START-HERE.md) — دليل البدء: أسلوب الدراسة، تشغيل Colab، وحل الواجبات والمشاريع.
-- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (13 وحدة + 166 محطة + 32 مشروعاً).
+- [`PROGRESS-TRACKER.md`](PROGRESS-TRACKER.md) — متتبع التقدم الشخصي (13 وحدة + 167 محطة + 32 مشروعاً).
 - [`CERTIFICATIONS.md`](CERTIFICATIONS.md) — دليل الشهادات المقترحة (32 شهادة) حسب المسار والمستوى.
 - [`YOUTUBE-PLAYLISTS.md`](YOUTUBE-PLAYLISTS.md) — مكتبة الشروحات المرئية العربية والإنجليزية الموثّقة على YouTube.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — دليل المساهمة في إثراء المحتوى والأمثلة ومعايير الجودة.

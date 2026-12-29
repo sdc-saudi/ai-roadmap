@@ -3620,7 +3620,7 @@ tracks:
   prerequisite_tracks: []
   prerequisites: [00-station-zero/01-development-environments, 00-station-zero/02-python, 00-station-zero/03-git-and-github,
     00-station-zero/07-apis-and-json]
-  station_count: 21
+  station_count: 22
   status: ready
   summary_ar: تحويل النماذج من دفاتر التجارب إلى منصات إنتاج موثوقة باستخدام FastAPI وDocker وCI/CD ومراقبة الانحراف وعمليات
     LLMOps.
@@ -3991,23 +3991,54 @@ tracks:
         url: https://trivy.dev/docs/latest/
       - title: Kubernetes Official Docs — Network Policies
         url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+    - number: "15a"
+      slug: 15a-llm-inference-engines-and-serving
+      title_en: LLM inference engines and serving
+      title_ar: محركات استدلال النماذج اللغوية وتقديمها (vLLM وSGLang)
+      skills: [PagedAttention KV-cache & SHA-256 Automatic Prefix Caching, iteration-level continuous batching & chunked prefill, exact VRAM/KV-cache capacity planning (MHA/GQA & BF16/FP8/INT4), OpenAI-compatible FastAPI SSE TTFT/ITL benchmarking]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14b-ai-supply-chain-and-model-security]
+      required_libraries: [fastapi, pydantic, httpx, numpy]
+      status: ready
+      resources:
+      - title: vLLM Official Documentation
+        url: https://docs.vllm.ai/en/latest/
+      - title: vLLM Design Docs — PagedAttention
+        url: https://docs.vllm.ai/en/latest/design/paged_attention/
+      - title: vLLM Features — Automatic Prefix Caching (APC)
+        url: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+      - title: SGLang Official Documentation
+        url: https://docs.sglang.io/
+      - title: Kwon et al. (SOSP 2023) — PagedAttention Paper
+        url: https://arxiv.org/abs/2309.06180
+      - title: Zhong et al. (OSDI 2024) — DistServe PD Disaggregation
+        url: https://arxiv.org/abs/2401.08671
     - number: 15
       slug: 15-llmops-and-inference-observability
       title_en: LLMOps and inference observability
       title_ar: عمليات النماذج اللغوية (LLMOps) ومراقبة الاستدلال
-      skills: [OpenTelemetry GenAI, TTFT & ITL metrics, token/cost telemetry, Prometheus metrics]
+      skills: [OpenTelemetry SDK gen_ai.* parent-child tracing, hex-safe Saudi PDPL & secret RedactingSpanProcessor, async FastAPI SSE TTFT/ITL/queue/prefix-cache telemetry, isolated Prometheus CollectorRegistry & per-tenant cost attribution]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/14b-ai-supply-chain-and-model-security]
-      required_libraries: []
+      prerequisites: [tracks/08-mlops-deployment/level-3-advanced/15a-llm-inference-engines-and-serving]
+      required_libraries: [fastapi, opentelemetry-sdk, prometheus-client, pydantic, httpx, numpy]
       status: ready
       resources:
       - title: OpenTelemetry — Observability Primer (Traces & Metrics)
         url: https://opentelemetry.io/docs/concepts/observability-primer/
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
+      - title: OpenTelemetry — Semantic Conventions for Generative AI
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: OpenTelemetry Python SDK — Instrumentation Docs
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
+      - title: Prometheus Python Client Documentation
+        url: https://prometheus.github.io/client_python/
+      - title: vLLM Design Docs — Production Prometheus Metrics
+        url: https://docs.vllm.ai/en/latest/design/metrics/
     project:
       slug: project-monitoring-and-drift-alerts
       title_en: Monitoring and drift alerts
@@ -4033,19 +4064,25 @@ tracks:
       slug: 16-scalable-serving-and-autoscaling
       title_en: Scalable serving and autoscaling
       title_ar: التقديم القابل للتوسع والتوسع التلقائي
-      skills: [HPA & KEDA scaling, dynamic batching, vLLM/ONNX concurrency, queue backpressure]
+      skills: [GPU 15-60s cold-start & concurrency/KV-queue autoscaling, CPU% vs KV-queue scaling proof & stabilization windows, FastAPI bounded-queue 503 + Retry-After load shedding, PyYAML Kubernetes HPA v2 & KEDA ScaledObject auditing]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: local_docker
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
       prerequisites: [tracks/08-mlops-deployment/level-3-advanced/project-monitoring-and-drift-alerts]
-      required_libraries: []
+      required_libraries: [fastapi, pydantic, httpx, pyyaml, numpy]
       status: ready
       resources:
       - title: Kubernetes — Horizontal Pod Autoscaling (HPA)
         url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
-      - title: Kubernetes Official Docs — Learn Kubernetes Basics
-        url: https://kubernetes.io/docs/tutorials/kubernetes-basics/
+      - title: KEDA Official Docs — Scaling Deployments & ScaledObject
+        url: https://keda.sh/docs/latest/concepts/scaling-deployments/
+      - title: KEDA Official Docs — Prometheus Scaler
+        url: https://keda.sh/docs/latest/scalers/prometheus/
+      - title: Google SRE Book — Handling Overload
+        url: https://sre.google/sre-book/handling-overload/
+      - title: Locust Official Documentation
+        url: https://docs.locust.io/en/stable/
     - number: 17
       slug: 17-reliability-and-disaster-recovery
       title_en: Reliability and disaster recovery

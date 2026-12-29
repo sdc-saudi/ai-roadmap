@@ -272,9 +272,13 @@
 | **OpenSSF** | [From Cosign to an Ecosystem: The Evolution of Sigstore](https://www.youtube.com/watch?v=hsHeZRFj5jc) | EN | `14b` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `19` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
+| **Easy AI** | [How vLLM Works: KV Cache, PagedAttention and Continuous Batching Explained](https://www.youtube.com/watch?v=s9Wjz7v-z0g) | EN | `15a` |
+| **NeuralCanvas** | [KV Cache & PagedAttention Explained \| Why ChatGPT Is So Fast](https://www.youtube.com/watch?v=Rq8G89IcX84) | EN | `15a` |
+| **Agenta AI** | [LLM Observability with OpenTelemetry - Ultimate Guide](https://www.youtube.com/watch?v=crEyMDJ4Bp0) | EN | `15` |
+| **Arize AI** | [How to Set Up LLM Tracing in Minutes with OpenTelemetry](https://www.youtube.com/watch?v=GRuItd_7raY) | EN | `15` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `15`، `18` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `15` |
-| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `16`، `17`، `20` |
+| **CNCF** | [KEDA with Prometheus: Scaling Your Kubernetes Application with Custom Metrics](https://www.youtube.com/watch?v=NyaffVfRzLo) | EN | `16` |
+| **freeCodeCamp.org** | [Certified Kubernetes Administrator (CKA) Prep](https://www.youtube.com/watch?v=Fr9GqFwl6NM) | EN | `10b`، `17`، `20` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `18` |
 
 ---
