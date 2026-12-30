@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -74,7 +74,7 @@
 - [ ] [19. التقييم الإنتاجي والاستجابة للحوادث — Production evaluation and incident response](tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — Production-ready AI service with monitoring](tracks/01-ai-engineering/level-4-professional/project-production-ai-service-monitoring/README.md)
 
-## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`22` محطة)
+## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow](tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow/README.md)
@@ -103,7 +103,6 @@
 - [ ] [🏁 **مشروع المستوى:** مشروع معياري للتنبؤ أو التوصية — Forecasting or recommendation benchmark](tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] [16. تتبع التجارب وقابلية التكرار — Experiment tracking and reproducibility](tracks/02-machine-learning/level-4-professional/16-experiment-tracking-and-reproducibility/README.md)
 - [ ] [17. التدريب الفعّال وخطوط المعالجة — Efficient training and pipelines](tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines/README.md)
 - [ ] [18. حوكمة النماذج والتدقيق — Model governance and audit](tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit/README.md)
 - [ ] [19. التحقق من النماذج في بيئة الإنتاج — Production model validation](tracks/02-machine-learning/level-4-professional/19-production-model-validation/README.md)

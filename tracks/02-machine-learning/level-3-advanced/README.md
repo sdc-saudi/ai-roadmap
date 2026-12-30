@@ -20,7 +20,7 @@
 | **13** | [كشف الشذوذ — **Anomaly detection**](13-anomaly-detection/README.md) | Colab Notebook | [`anomaly_detectors.py`](13-anomaly-detection/examples/anomaly_detectors.py) |
 | **14** | [مدخل إلى الاستدلال السببي — **Causal inference overview**](14-causal-inference-overview/README.md) | Colab Notebook | [`causal_ml_dml_uplift.py`](14-causal-inference-overview/examples/causal_ml_dml_uplift.py) |
 | **15** | [المتانة والعدالة في النماذج — **Robustness and fairness**](15-robustness-and-fairness/README.md) | Colab Notebook | [`robustness_and_fairness.py`](15-robustness-and-fairness/examples/robustness_and_fairness.py) |
-| **المشروع** | [**مشروع المستوى: مشروع معياري للتنبؤ أو التوصية — Forecasting or recommendation benchmark**](project-forecasting-or-recommendation-benchmark/README.md) | Capstone Project | [`starter/benchmark_ts_rec.py`](project-forecasting-or-recommendation-benchmark/starter/benchmark_ts_rec.py) |
+| **المشروع** | [**مشروع المستوى: مشروع معياري للتنبؤ أو التوصية — Forecasting or recommendation benchmark**](project-forecasting-or-recommendation-benchmark/README.md) | Capstone Project | [`starter/l3_benchmark_pkg/run_l3_benchmark.py`](project-forecasting-or-recommendation-benchmark/starter/l3_benchmark_pkg/run_l3_benchmark.py) |
 
 ---
 

@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 22
+  station_count: 21
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -1288,13 +1288,24 @@ tracks:
       slug: project-forecasting-or-recommendation-benchmark
       title_en: Forecasting or recommendation benchmark
       title_ar: مشروع معياري للتنبؤ أو التوصية
-      skills: [temporal/ranking eval, multi-baseline benchmark, reproducible splits, error reporting]
+      skills: [multi-series Global LightGBM & shift(horizon) causal features, true Hyndman MASE & sMAPE rolling-origin CV, MAPIE v1 Conformalized Quantile Regression (CQR), two-stage Sparse Item-CF + Implicit ALS + LGBMRanker with cold-start fallback, Pydantic v2 L3BenchmarkReport]
       estimated_minutes: 840
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/15-robustness-and-fairness]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, mapie, pydantic]
       status: ready
+      resources:
+      - title: AWS Certified Machine Learning Engineer – Associate (MLA-C01)
+        url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+      - title: "Forecasting: Principles and Practice (FPP3) — Evaluating Forecast Accuracy"
+        url: https://otexts.com/fpp3/accuracy.html
+      - title: MAPIE Official Documentation — Conformal Prediction
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: LightGBM API Reference — LGBMRanker
+        url: https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.LGBMRanker.html
+      - title: SciPy Reference — Sparse Matrices
+        url: https://docs.scipy.org/doc/scipy/reference/sparse.html
     certification:
       name: AWS Certified Machine Learning Engineer – Associate (MLA-C01)
       url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
@@ -1305,57 +1316,52 @@ tracks:
     title_ar: المستوى المحترف
     title_en: Professional
     stations:
-    - number: 16
-      slug: 16-experiment-tracking-and-reproducibility
-      title_en: Experiment tracking and reproducibility
-      title_ar: تتبع التجارب وقابلية التكرار
-      skills: [experiment tracking, MLflow runs, seed determinism, artifact lineage]
-      format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
-      colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: scikit-learn — Controlling Randomness
-        url: https://scikit-learn.org/stable/common_pitfalls.html#randomness
-      - title: MLflow Official Docs — ML Experiment Tracking
-        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 17
       slug: 17-efficient-training-and-pipelines
       title_en: Efficient training and pipelines
       title_ar: التدريب الفعّال وخطوط المعالجة
-      skills: [Polars pipelines, ONNX export, inference latency, memory profiling]
+      skills: [Polars LazyFrame high-throughput ETL vs eager pandas, all-null-safe sklearn ColumnTransformer & LightGBM comparison, skl2onnx export & onnxruntime zero train-serving skew (<1e-5), vectorized batch vs single-row throughput scaling, offline SHA-256 & isolated SQLite MLflow 3.x provenance]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/16-experiment-tracking-and-reproducibility]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark]
+      required_libraries: [polars, numpy, pandas, scikit-learn, lightgbm, skl2onnx, onnxruntime, mlflow-skinny, matplotlib, pydantic]
       status: ready
       resources:
+      - title: Polars User Guide — Lazy API & Query Optimization
+        url: https://docs.pola.rs/user-guide/lazy/
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: ONNX Runtime — Python Inference Guide
+        url: https://onnxruntime.ai/docs/get-started/with-python.html
       - title: scikit-learn — Pipelines and Composite Estimators
         url: https://scikit-learn.org/stable/modules/compose.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 18
       slug: 18-model-governance-and-audit
       title_en: Model governance and audit
       title_ar: حوكمة النماذج والتدقيق
-      skills: [model risk governance, model cards, audit trails, PDPL compliance]
+      skills: [Pydantic v2 CLI JSON release auditor (exit codes 0/1/2), 5-gate release policy (golden/slice floor + Fairlearn EOD/DPD + calibration/conformal), Saudi SDAIA PDPL PII/proxy schema & KSA data-residency scanner, NIST AI RMF Model Cards & rollback CAB governance]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: NIST — AI Risk Management Framework (AI RMF 1.0)
         url: https://www.nist.gov/itl/ai-risk-management-framework
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+      - title: Mitchell et al. — Model Cards for Model Reporting (arXiv:1810.03993)
+        url: https://arxiv.org/abs/1810.03993
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     - number: 19
       slug: 19-production-model-validation
       title_en: Production model validation

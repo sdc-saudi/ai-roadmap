@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -52,7 +52,7 @@
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
 | **freeCodeCamp.org** | [Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) | محطة صفر `03`، `04` | الفروع والدمج وتوثيق المستودعات |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | محطة صفر `07` · المسار `01` (`02`، `05`) · المسار `04` (`08`) · المسار `05` (`02`، `03`) · المسار `08` (`03`) | طلبات HTTP وتصميم REST APIs وJSON |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `02` (`18`) · المسار `04` (`18`، `19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `04` (`18`، `19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | محطة صفر `03` · المسار `08` (`05`، `08`، `09`) | تحديثات GitHub وسير عمل التكامل المستمر |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | محطة صفر `08`، `10` · المسار `02` (`03`) · المسار `07` (`03`، `04`) | تحليل البيانات باستخدام NumPy وPandas وMatplotlib |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | محطة صفر `01` · المسار `08` (`01`) | نظام Linux وإدارة الطرفية والعمليات |
@@ -95,7 +95,7 @@
 | **freeCodeCamp.org** | [Machine Learning for Everybody (Full Course)](https://www.youtube.com/watch?v=i_LwzRVP7bg) | EN | `01`، `04` |
 | **StatQuest** | [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) | EN | `01` |
 | **freeCodeCamp.org** | [Machine Learning with Python and Scikit-Learn (Full Course)](https://www.youtube.com/watch?v=hDKCxebp88A) | EN | `01` |
-| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `16`، `18`، `19`، `20` |
+| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `19`، `20` |
 | **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07`، `19` |
 | **freeCodeCamp.org** | [Scikit-learn Crash Course (Machine Learning Library for Python)](https://www.youtube.com/watch?v=0B5eIE_1vpU) | EN | `03` |
 | **Data School** | [How do I encode categorical features using scikit-learn?](https://www.youtube.com/watch?v=irHhDMbw3xo) | EN | `03` |
@@ -127,9 +127,12 @@
 | **Microsoft Research** | [Demo: Enabling End-to-End Causal Inference at Scale (DoWhy + EconML)](https://www.youtube.com/watch?v=7z7jUF4Clok) | EN | `14` |
 | **A Data Odyssey** | [Definitions of Fairness in Machine Learning \| Equal Opportunity, Equalized Odds & Disparate Impact](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
 | **Microsoft Developer** | [Building Fairer AI Systems with Fairlearn \| AI Show](https://www.youtube.com/watch?v=ZpvEY5BaZ8w) | EN | `15` |
-| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `16`، `17`، `20` |
-| **StatQuest** | [XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) | EN | `06b`، `17` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `18` |
+| **NeuralNine** | [Polars Crash Course - Modern Data Frames in Python](https://www.youtube.com/watch?v=OlsRyy-au0E) | EN | `17` |
+| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
+| **Smart Universe** | [The AI Governance Toolbox: EU AI Act, NIST AI RMF, ISO 42001 \| AI Governance M1 Part 4](https://www.youtube.com/watch?v=2LVUjFeudxU) | EN | `18` |
+| **IBM Technology** | [Mastering AI Risk: NIST's Risk Management Framework Explained](https://www.youtube.com/watch?v=0oeD2Wf25wY) | EN | `18` |
+| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `20` |
+| **StatQuest** | [XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) | EN | `06b` |
 
 ### المسار `03` — [التعلّم العميق (`Deep Learning`)](tracks/03-deep-learning/README.md)
 
