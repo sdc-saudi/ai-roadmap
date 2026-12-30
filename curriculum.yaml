@@ -1731,51 +1731,75 @@ tracks:
       slug: 11-generative-architectures
       title_en: Generative architectures
       title_ar: المعماريات التوليدية
-      skills: [VAEs, diffusion & flow matching, noise schedules, sampling trade-offs]
+      skills: [PyTorch VAE & reparameterization autograd, Posterior Collapse vs KL-Warmup + Free-Bits, Rectified Flow / Flow Matching Euler ODE, DDPM linear vs cosine noise schedules]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/project-transfer-learn-cnn-or-transformer]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Kingma & Welling — Auto-Encoding Variational Bayes (VAE)
         url: https://arxiv.org/abs/1312.6114
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)
+        url: https://arxiv.org/abs/2006.11239
+      - title: Nichol & Dhariwal — Improved Denoising Diffusion Probabilistic Models
+        url: https://arxiv.org/abs/2102.09672
+      - title: Lipman et al. — Flow Matching for Generative Modeling
+        url: https://arxiv.org/abs/2210.02747
+      - title: 'Liu et al. — Flow Straight and Fast: Rectified Flow'
+        url: https://arxiv.org/abs/2209.03003
+      - title: Lilian Weng — What are Diffusion Models?
+        url: https://lilianweng.github.io/posts/2021-07-11-diffusion-models/
     - number: 12
       slug: 12-representation-and-contrastive-learning
       title_en: Representation and contrastive learning
       title_ar: تعلّم التمثيلات والتعلّم التبايني
-      skills: [InfoNCE loss, CLIP/SigLIP alignment, self-supervised representations, embedding collapse]
+      skills: [True Symmetric InfoNCE / NT-Xent, SigLIP pairwise sigmoid loss, SVD effective-rank collapse audit, Frozen Linear Probe vs random encoder & DINOv2/I-JEPA framing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/11-generative-architectures]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: 'Chen et al. — SimCLR: Contrastive Learning of Visual Representations'
+      - title: 'Chen et al. — SimCLR: A Simple Framework for Contrastive Learning'
         url: https://arxiv.org/abs/2002.05709
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
+      - title: 'Radford et al. — CLIP: Learning Transferable Visual Models'
+        url: https://arxiv.org/abs/2103.00020
+      - title: 'Zhai et al. — SigLIP: Sigmoid Loss for Language Image Pre-Training'
+        url: https://arxiv.org/abs/2303.15343
+      - title: Wang & Isola — Alignment and Uniformity in Contrastive Learning
+        url: https://arxiv.org/abs/2005.10242
+      - title: 'Oquab et al. — DINOv2: Learning Robust Visual Features without Supervision'
+        url: https://arxiv.org/abs/2304.07193
+      - title: 'Assran et al. — I-JEPA: Joint-Embedding Predictive Architecture'
+        url: https://arxiv.org/abs/2301.08243
     - number: 13
       slug: 13-distributed-and-mixed-precision-training
       title_en: Distributed and mixed precision training
       title_ar: التدريب الموزع والدقة المختلطة
-      skills: [BF16/FP16 AMP, gradient accumulation, DDP, memory optimization]
+      skills: [IEEE-754 FP16 normal/subnormal vs BF16 tensor audit, PyTorch BF16 autocast & GradScaler backoff, exact K-step gradient accumulation parity vs BatchNorm caveat, DDP/ZeRO/FSDP2 VRAM & Ring All-Reduce analyzer]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — Automatic Mixed Precision (AMP)
         url: https://docs.pytorch.org/docs/stable/amp.html
+      - title: PyTorch Tutorials — Getting Started with Distributed Data Parallel (DDP)
+        url: https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html
+      - title: PyTorch Documentation — FSDP2 (fully_shard)
+        url: https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html
+      - title: PyTorch Tutorials — Getting Started with FSDP
+        url: https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html
+      - title: 'Rajbhandari et al. — ZeRO: Memory Optimizations Toward Training Trillion Parameter Models'
+        url: https://arxiv.org/abs/1910.02054
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
     - number: 14

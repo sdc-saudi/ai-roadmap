@@ -1,4 +1,4 @@
-[🏠 الرئيسية](../../../README.md) · [🗺️ فهرس المسار](../README.md) · [⬅️ المستوى المتوسط](../level-2-intermediate/README.md) · [المستوى التالي ➡️](../level-4-professional/README.md)
+[الرئيسية](../../../README.md) · [فهرس المسار](../README.md) · [المستوى المتوسط](../level-2-intermediate/README.md) · [المستوى التالي](../level-4-professional/README.md)
 
 ---
 
@@ -6,7 +6,7 @@
 
 > **المسار:** التعلّم العميق (`Deep Learning`) · **المحطات:** `11` – `15` · **المشروع الختامي:** [`project-fine-tune-benchmark-advanced-model`](project-fine-tune-benchmark-advanced-model/README.md)
 
-يتعمق هذا المستوى في البنى والأساليب المتقدمة للتعلّم العميق الحديث: المعماريات التوليدية (`VAE` والانتشار `Diffusion`)، تعلّم التمثيلات والتعلّم التبايني (`InfoNCE`)، التدريب الموزع والدقة المختلطة (`AMP/BF16` و`DDP`)، استراتيجيات الضبط الدقيق الفعّال للمعاملات (`LoRA / QLoRA`)، ومنهجية تشخيص أخطاء التدريب وقابلية التفسير عبر خرائط الأهمية.
+يتعمق هذا المستوى في البنى والأساليب المتقدمة للتعلّم العميق الحديث باستخدام `PyTorch 2.x`: المعماريات التوليدية (`VAE` وتشخيص انهيار التوزيع اللاحق مقابل `KL-Warmup + Free-Bits` ومطابقة التدفق المستقيم `Rectified Flow` وجداول `DDPM`)، وتعلّم التمثيلات والتعلّم التبايني (`Symmetric InfoNCE` و`SigLIP` وتدقيق انهيار التمثيل عبر الرتبة الفعالة `SVD` والمسبار الخطي المجمّد مع تأطير `DINOv2` و`I-JEPA`)، والتدريب الموزع والدقة المختلطة (حدود `IEEE-754` الحقيقية بين `FP16` و`BF16` وتشغيل `torch.amp.autocast` وآلة `GradScaler` وتكافؤ تراكم التدرجات وتحليل ذاكرة `DDP` و`ZeRO-1/2/3 (FSDP2)`)، واستراتيجيات الضبط الدقيق الفعّال للمعاملات (`LoRA / QLoRA`)، ومنهجية تشخيص أخطاء التدريب وقابلية التفسير العميقة.
 
 ---
 
@@ -19,8 +19,8 @@
 | **13** | [التدريب الموزع والدقة المختلطة — **Distributed and mixed precision training**](13-distributed-and-mixed-precision-training/README.md) | Colab Notebook | [`mixed_precision_ddp_sim.py`](13-distributed-and-mixed-precision-training/examples/mixed_precision_ddp_sim.py) |
 | **14** | [استراتيجيات الضبط الدقيق (Fine-Tuning) — **Fine-tuning strategies**](14-fine-tuning-strategies/README.md) | Colab Notebook | [`lora_adapter_finetune.py`](14-fine-tuning-strategies/examples/lora_adapter_finetune.py) |
 | **15** | [تشخيص الأخطاء وقابلية التفسير العميقة — **Debugging and interpretability**](15-debugging-and-interpretability/README.md) | Colab Notebook | [`dl_diagnostics_and_saliency.py`](15-debugging-and-interpretability/examples/dl_diagnostics_and_saliency.py) |
-| **🏁** | [**مشروع المستوى: ضبط دقيق ومقارنة معيارية لنموذج متقدم — Fine-tune and benchmark advanced model**](project-fine-tune-benchmark-advanced-model/README.md) | Capstone Project | [`starter/finetune_benchmark.py`](project-fine-tune-benchmark-advanced-model/starter/finetune_benchmark.py) |
+| **مشروع** | [**مشروع المستوى: ضبط دقيق ومقارنة معيارية لنموذج متقدم — Fine-tune and benchmark advanced model**](project-fine-tune-benchmark-advanced-model/README.md) | Capstone Project | [`starter/finetune_benchmark.py`](project-fine-tune-benchmark-advanced-model/starter/finetune_benchmark.py) |
 
 ---
 
-[🗺️ العودة إلى فهرس المسار](../README.md) · [ابدأ بالمحطة 11 ➡️](11-generative-architectures/README.md)
+[العودة إلى فهرس المسار](../README.md) · [ابدأ بالمحطة 11](11-generative-architectures/README.md)
