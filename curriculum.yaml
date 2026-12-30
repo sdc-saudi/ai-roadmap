@@ -1900,53 +1900,79 @@ tracks:
       slug: 16-architecture-selection-and-benchmarking
       title_en: Architecture selection and benchmarking
       title_ar: اختيار المعمارية والقياس المعياري
-      skills: [PyTorch profiler, FLOPs vs memory bandwidth, latency benchmarking, architecture trade-offs]
+      skills: [Sparse MoE Top-k router & Switch load-balancing loss, exact Transformer activation RAM (B*H*S^2 + SwiGLU), Roofline arithmetic intensity analysis, torch.profiler & torch._dynamo.explain graph-break auditing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/project-fine-tune-benchmark-advanced-model]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — PyTorch Profiler Recipe
         url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+      - title: PyTorch Documentation — torch.compiler FAQ & Graph Breaks
+        url: https://docs.pytorch.org/docs/stable/torch.compiler_faq.html
+      - title: Fedus, Zoph & Shazeer — Switch Transformers (MoE)
+        url: https://arxiv.org/abs/2101.03961
+      - title: Jiang et al. — Mixtral of Experts
+        url: https://arxiv.org/abs/2401.04088
+      - title: JAX Scaling Book — Roofline Performance Model
+        url: https://jax-ml.github.io/scaling-book/roofline/
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
     - number: 17
       slug: 17-efficient-inference-and-compression
       title_en: Efficient inference and compression
       title_ar: الاستدلال الفعّال وضغط النماذج
-      skills: [INT8/INT4 quantization, torchao, pruning, torch.compile]
+      skills: [Per-tensor vs per-channel INT8 & blockwise NF4/FP8 outlier quantization, Quantization-Aware Training (QAT) with STE, unstructured mask vs physical structured channel pruning, portable torch.onnx.export (onnxscript) & ONNX Runtime parity, GQA/FP8 KV-Cache sizing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/16-architecture-selection-and-benchmarking]
-      required_libraries: []
+      required_libraries: [torch, onnxruntime, onnxscript, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch torchao — Quantization & Compression Documentation
+        url: https://docs.pytorch.org/ao/stable/index.html
       - title: PyTorch Tutorials — Pruning Tutorial
         url: https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html
-      - title: PyTorch torchao — Quantization & Compression Docs
-        url: https://docs.pytorch.org/ao/stable/index.html
+      - title: PyTorch Tutorials — Export a Model to ONNX (onnxscript)
+        url: https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html
+      - title: ONNX Runtime — Official Inference Engine Documentation
+        url: https://onnxruntime.ai/docs/
+      - title: Xiao et al. — SmoothQuant
+        url: https://arxiv.org/abs/2211.10438
+      - title: Lin et al. — AWQ (Activation-Aware Weight Quantization)
+        url: https://arxiv.org/abs/2306.00978
+      - title: Ainslie et al. — GQA (Grouped-Query Attention)
+        url: https://arxiv.org/abs/2305.13245
     - number: 18
       slug: 18-training-at-scale
       title_en: Training at scale
       title_ar: التدريب على نطاق واسع
-      skills: [FSDP2, activation checkpointing, scaling laws, throughput MFU]
+      skills: [Non-reentrant activation checkpointing gradient parity, binary GiB 3D parallelism (FSDP2/TP/PP 1F1B bubble), modern NVLink Ring AllReduce scaling efficiency, Chinchilla vs inference-optimal over-training TCO & test-time compute]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/17-efficient-inference-and-compression]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch Documentation — torch.utils.checkpoint
+        url: https://docs.pytorch.org/docs/stable/checkpoint.html
+      - title: PyTorch Tutorials — Getting Started with FSDP
+        url: https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html
       - title: Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)
         url: https://arxiv.org/abs/2203.15556
-      - title: Stanford CS336 — Language Modeling from Scratch
-        url: https://cs336.stanford.edu/
+      - title: Rajbhandari et al. — ZeRO Memory Optimizations
+        url: https://arxiv.org/abs/1910.02054
+      - title: Snell et al. — Scaling LLM Test-Time Compute Optimally
+        url: https://arxiv.org/abs/2408.03314
+      - title: JAX Scaling Book — 3D Parallelism for Transformer Training
+        url: https://jax-ml.github.io/scaling-book/training/
     - number: 19
       slug: 19-safety-and-model-cards
       title_en: Safety and model cards

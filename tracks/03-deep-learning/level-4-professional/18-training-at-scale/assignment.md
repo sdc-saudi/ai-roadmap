@@ -1,45 +1,51 @@
-# الواجب الخفيف — `Training at scale` | التدريب على نطاق واسع
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | التدريب على نطاق واسع (`Checkpointing` و`FSDP2 / 3D Parallel` و`Scaling Laws`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المستوى المحترف (`Professional`)  
-> **الهدف:** حساب نقطة التحول الحسابية التي يصبح فيها التواصل (`Communication`) عنق الزجاجة وإعداد خطة عنقود تدريب لنموذج `13B`.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/scale_allreduce_chinchilla.py`](examples/scale_allreduce_chinchilla.py) وراجع قراءات `ZeRO` و`Ring AllReduce` و`Chinchilla`.
-2. **الخطوة 2:** استخدم `zero_memory_per_gpu_gb` لتحديد أقل مرحلة `ZeRO` تسمح بتدريب نموذج `13B` على `8` بطاقات بسعة `40 GB` لكل بطاقة (مع ترك `10 GB` للتفعيلات).
-3. **الخطوة 3:** أضف دالة `scaling_efficiency(compute_ms, comm_ms)` تحسب `compute_ms / (compute_ms + comm_ms)` وقارن الكفاءة مع `NVLink` مقابل `100GbE` عندما يكون `compute_ms = 250ms`.
-4. **الخطوة 4:** احسب ميزانية العمليات الحسابية (`FLOPs`) المطلوبة لتدريب نموذج `3B` وفق نسبة `Chinchilla` (`20` رمز لكل معامل).
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المحترف (`Level 4: Professional`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** إثبات التطابق التام لتدرجات `torch.utils.checkpoint.checkpoint(..., use_reentrant=False)` (`< 1e-5`)، وحساب خطط الذاكرة بالغيغابايت الثنائي (`2^30`) لنموذجي `7B` و`70B` أمام `H100/B200`، وتقييم كفاءة `Ring AllReduce` على وصلات `NVLink` الحديثة، وإثبات توفير `Iso-Loss TCO` عبر الإفراط المدروس في التدريب، ثم اجتياز حزمة `pytest` بنسبة `100%`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] تتوافق مرحلة `ZeRO` المختارة مع قيد `<= 30 GB/GPU` للأوزان وحالات المحسن.
-- [ ] تظهر كفاءة التوسع أعلى من `80%` على `NVLink` وتهبط بوضوح على شبكة `100GbE` البطئية.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/scale_allreduce_chinchilla.py
-  ```
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع العتبات التالية آلياً في [`tests/test_training_at_scale_checkpoint.py`](tests/test_training_at_scale_checkpoint.py):
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف حساب زمن التدريب التقديري بالأيام على عنقود من `64` بطاقة `H100` (بمتوسط فعلي `400 TFLOPs/GPU`).
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **تطابق تدرجات `Activation Checkpointing`** | `max_grad_abs_diff < 1e-5` + خفض ذاكرة `> 20x` عند `L=80` | صحة `use_reentrant=False` ومقايضة `~1.333x` حوسبة مقابل ذاكرة $O(1)$ |
+| **التوازي ثلاثي الأبعاد بوحدة `GiB`** | تناقص صارم `DDP > ZeRO-1 > ZeRO-2 > FSDP2` + فقاعة `1F1B = 3/19` | الدقة الثنائية ($2^{30}$) والتحقق أمام `H100 (80 GiB)` و`B200 (192 GiB)` |
+| **كفاءة وصلات `NVLink` الحديثة** | `B200 >= 85%` و`H100 >= 75%` مقابل هبوط `100GbE` دون `15%` | أثر عرض النطاق البيني على `Ring AllReduce` وتفادي عنق الزجاجة في الشبكة البطيئة |
+| **قوانين التوسع (`Iso-Loss TCO`)** | توفير `>= 35%` من التكلفة الإجمالية (`6ND + 2ND_inf`) عند `D/N > 20` | التفريق العملي بين الأمثل للتدريب (`Chinchilla`) والأمثل للخدمة (`Over-Training`) |
+| **الرسوم التشخيصية `--out`** | ملف `PNG` صالح (`\x89PNG`) | تصدير اللوحة ثلاثية المحاور (`Checkpointing` + `70B VRAM` + `TCO`) |
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## المهام التطبيقية المطلوبة (35 دقيقة)
 
-1. تحقق من الأرقام: `13B` معامل يستهلك في `ZeRO-0` نحو `193.7 GB/GPU` وفي `ZeRO-2` نحو `32 GB/GPU` وفي `ZeRO-3` نحو `24.2 GB/GPU`.
-2. معادلة الميزانية: `C = 6 * (3e9) * (60e9) = 1.08e21 FLOPs`.
+### المهمة 1 — مراجعة `Checkpointing` و`3D Parallelism` و`TCO` (10 دقائق)
+افحص [`examples/scale_allreduce_chinchilla.py`](examples/scale_allreduce_chinchilla.py) وأجب عملياً عما يلي:
+1. لماذا لا تكفي بطاقة `H100 (80 GiB)` لتدريب نموذج `7B` بأسلوب `DDP (ZeRO-0)` رغم أن أوزان النموذج في `BF16` لا تتجاوز `~13 GiB`؟
+2. كيف يتغير موضع الحد الأدنى في منحنى `Iso-Loss TCO` إذا ارتفع حجم الاستدلال المتوقع من `1T` رمز إلى `50T` رمز؟
 
-</details>
+### المهمة 2 — إكمال تحدي المتعلّم (`# TODO`) في الدفتر (15 دقيقة)
+افتح [`notebook.ipynb`](notebook.ipynb) وانتقل إلى **القسم 3 (تحدي المتعلّم غير المحلول)** وأكمل دالة `evaluate_cluster_plan(params_b, num_gpus, compute_ms, unidirectional_gb_s)`:
+1. احسب ذاكرة كل بطاقة بوحدة `GiB` الثنائية ($2^{30}$ بايت) في `FSDP2` (`16 * params_b * 1e9 / (num_gpus * 2^30)`).
+2. احسب زمن `Ring AllReduce` لتدرجات `BF16` بوحدة الملي ثانية، ثم احسب كفاءة التوسع $\eta = T_{\text{compute}} / (T_{\text{compute}} + T_{\text{comm}})$.
+3. أعد قاموساً يحوي `state_gib_per_gpu` و`allreduce_ms` و`scaling_efficiency` و`fits_h100_80gib` وتأكد من تفوق `H100 NVLink` على شبكة `100GbE` البطيئة.
+
+### المهمة 3 — تشغيل بوابة `pytest` وخيار التصدير `--out` (10 دقائق)
+نفّذ الأمرين التاليين من داخل مجلد المحطة وتأكد من النجاح الكامل:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 python3 examples/scale_allreduce_chinchilla.py --out /tmp/sdc_t03_s18.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 pytest -v tests/test_training_at_scale_checkpoint.py
+```
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## قائمة التحقق الذاتي قبل الانتقال
+
+- [ ] التحقق من تطابق تدرجات `torch.utils.checkpoint.checkpoint(..., use_reentrant=False)`.
+- [ ] مقارنة خطط الذاكرة الثنائية `GiB` بين `DDP` و`FSDP2` و`3D Parallelism` وكفاءة `NVLink` مقابل الشبكة البطيئة.
+- [ ] إكمال تحدي المتعلّم `# TODO` في [`notebook.ipynb`](notebook.ipynb) واجتياز [`tests/test_training_at_scale_checkpoint.py`](tests/test_training_at_scale_checkpoint.py) بنسبة `100%`، ثم الانتقال إلى [**المحطة 19: السلامة وبطاقات النماذج**](../19-safety-and-model-cards/README.md).
+
+[العودة إلى صفحة المحطة](README.md)

@@ -141,7 +141,7 @@
 | :--- | :--- | :-: | :--- |
 | **Andrej Karpathy** | [Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) | EN | `01`، `04`، `05` |
 | **3Blue1Brown** | [But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) | EN | `01` |
-| **PyTorch Foundation** | [torch.compile: The Missing Manual](https://www.youtube.com/watch?v=rew5CSUaIXg) | EN | `01b` |
+| **PyTorch Foundation** | [torch.compile: The Missing Manual](https://www.youtube.com/watch?v=rew5CSUaIXg) | EN | `01b`، `16` |
 | **The Augmented** | [PyTorch Dataloading Explained (Made Simple)](https://www.youtube.com/watch?v=Jo8lCFLMpCQ) | EN | `01b` |
 | **3Blue1Brown** | [Neural Networks & Transformers (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) | EN | `02` |
 | **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `02`، `05`، `06`، `10`، `13` |
@@ -156,7 +156,7 @@
 | **3Blue1Brown** | [But What Is a Convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) | EN | `07` |
 | **StatQuest** | [Recurrent Neural Networks (RNNs)](https://www.youtube.com/watch?v=AsNTP8Kwu80) | EN | `08` |
 | **Andrej Karpathy** | [Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) | EN | `08` |
-| **Umar Jamil** | [Attention Is All You Need (Math & Code)](https://www.youtube.com/watch?v=bCz4OMemCcA) | EN | `09`، `16`، `18` |
+| **Umar Jamil** | [Attention Is All You Need (Math & Code)](https://www.youtube.com/watch?v=bCz4OMemCcA) | EN | `09`، `16` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `09` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `09` |
 | **Deepia** | [Variational Autoencoders \| Generative AI Animated](https://www.youtube.com/watch?v=qJeaCHQ1k2w) | EN | `11` |
@@ -165,8 +165,8 @@
 | **Deepia** | [Contrastive Learning with SimCLR \| Deep Learning Animated](https://www.youtube.com/watch?v=UqJauYELn6c) | EN | `12` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `12` |
 | **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `12` |
-| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `13`، `17` |
-| **PyTorch Foundation** | [Distributed Data Parallel in PyTorch Tutorial Series](https://www.youtube.com/playlist?list=PL_lsbAsL_o2CSuhUhJIiW0IkdT5C2wGWj) | EN | `13` |
+| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `13`، `17`، `18` |
+| **PyTorch Foundation** | [Distributed Data Parallel in PyTorch Tutorial Series](https://www.youtube.com/playlist?list=PL_lsbAsL_o2CSuhUhJIiW0IkdT5C2wGWj) | EN | `13`، `18` |
 | **Umar Jamil** | [LoRA: Low-Rank Adaptation of Large Language Models (Math & PyTorch from Scratch)](https://www.youtube.com/watch?v=PXWYUTMt-AU) | EN | `14` |
 | **Coursesteach** | [LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) | EN | `14` |
 | **IBM Technology** | [RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) | EN | `14` |
@@ -177,6 +177,7 @@
 | **PyTorch Foundation** | [Model Understanding with Captum](https://www.youtube.com/watch?v=Am2EF9CLu-g) | EN | `15` |
 | **Papers Are Wonderful** | [A Window Into LLMs: Sparse Autoencoders Explained](https://www.youtube.com/watch?v=TKozVZoXAYs) | EN | `15` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
+| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
 | **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `18` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `19` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `19` |
@@ -211,6 +212,7 @@
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16`، `17`، `20` |
 | **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
+| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `18`، `19` |
 
 ### المسار `05` — [الوكلاء الأذكياء (`Agentic AI`)](tracks/05-agentic-ai/README.md)
