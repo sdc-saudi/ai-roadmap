@@ -1501,67 +1501,81 @@ tracks:
       slug: 03-losses-and-optimizers
       title_en: Losses and optimizers
       title_ar: دوال الخسارة والمحسّنات
-      skills: [cross-entropy loss, AdamW, learning rate schedules, gradient clipping]
+      skills: [LogSumExp cross-entropy, decoupled AdamW vs L2, warmup-cosine LR, gradient clipping]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — torch.optim
         url: https://docs.pytorch.org/docs/stable/optim.html
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: PyTorch Documentation — torch.optim.AdamW
+        url: https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html
+      - title: PyTorch Documentation — torch.nn.CrossEntropyLoss
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
+      - title: PyTorch Documentation — SequentialLR
+        url: https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.SequentialLR.html
+      - title: Loshchilov & Hutter — Decoupled Weight Decay Regularization (AdamW)
+        url: https://arxiv.org/abs/1711.05101
     - number: 4
       slug: 04-backpropagation-implementation
       title_en: Backpropagation implementation
       title_ar: بناء الانتشار العكسي برمجياً
-      skills: [chain rule, reverse-mode autodiff, numerical gradcheck, vanishing gradients]
+      skills: [batched matrix-calculus backprop, SiLU/GELU Jacobians, custom autograd.Function, float64 gradcheck]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/12-calculus-and-optimization, tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Stanford CS231n — Backpropagation & Intuitions
         url: https://cs231n.github.io/optimization-2/
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: PyTorch Documentation — Extending PyTorch (torch.autograd.Function)
+        url: https://docs.pytorch.org/docs/stable/notes/extending.html
+      - title: PyTorch Documentation — torch.autograd.gradcheck
+        url: https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html
+      - title: PyTorch Documentation — Autograd Mechanics
+        url: https://docs.pytorch.org/docs/stable/autograd.html
     - number: 5
       slug: 05-training-loops
       title_en: Training loops
       title_ar: حلقات التدريب في PyTorch
-      skills: [DataLoader, train/eval loops, checkpointing, early stopping]
+      skills: [PyTorch Dataset/DataLoader, canonical 5-step train/eval contract, overfit-one-batch gate, SafeTensors early stopping]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/04-backpropagation-implementation]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — Optimizing Model Parameters
         url: https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: PyTorch Tutorials — Datasets & DataLoaders
+        url: https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html
+      - title: Hugging Face SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: Andrej Karpathy — A Recipe for Training Neural Networks
+        url: https://karpathy.github.io/2019/04/25/recipe/
     project:
       slug: project-train-compare-basic-neural-nets
       title_en: Train and compare basic neural nets
       title_ar: تدريب ومقارنة شبكات عصبية أساسية
-      skills: [PyTorch training pipeline, architecture ablations, loss curves, reproducible checkpoints]
+      skills: [PyTorch training pipeline, leakage-free architecture ablations, Pre-Norm ResidualSiLUMLP, SafeTensors + SHA-256 checkpoints]
       estimated_minutes: 600
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/05-training-loops]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, pydantic]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
-      url: https://skillsbuild.org/
+      url: https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals
       status: verified
       note_ar: شارة تأسيسية مجانية في الذكاء الاصطناعي وتعلّم الآلة
   - slug: level-2-intermediate
