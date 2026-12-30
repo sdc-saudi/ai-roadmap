@@ -1221,53 +1221,69 @@ tracks:
       slug: 13-anomaly-detection
       title_en: Anomaly detection
       title_ar: كشف الشذوذ
-      skills: [Isolation Forest, unsupervised scoring, precision-recall under rare events, alert thresholds]
+      skills: [strict normal-only novelty split (train/val/test), IsolationForest LOF(novelty=True) & EllipticEnvelope, LightGBM contextual residual OOF-MAD detector, PR-AUC Precision@K & val-calibrated FPR alert budget]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/12-recommender-systems]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
       - title: scikit-learn — Novelty and Outlier Detection
         url: https://scikit-learn.org/stable/modules/outlier_detection.html
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: scikit-learn API — IsolationForest
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
+      - title: NIST Engineering Statistics Handbook — Outlier Detection
+        url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+      - title: LightGBM API — LGBMRegressor
+        url: https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMRegressor.html
     - number: 14
       slug: 14-causal-inference-overview
       title_en: Causal inference overview
       title_ar: مدخل إلى الاستدلال السببي
-      skills: [confounding bias, propensity scores, uplift modeling, CATE estimation]
+      skills: [propensity overlap positivity Kish ESS & AIPW bootstrap 95% CI, cross-fitted Double/Debiased ML (DML) via LightGBM, heterogeneous CATE/Uplift (T/X/R-Learner) & Qini AUUC, DoWhy/EconML-style placebo & random-common-cause refutations]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/02-machine-learning/level-3-advanced/13-anomaly-detection]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Brady Neal — Introduction to Causal Inference
-        url: https://www.bradyneal.com/causal-inference-course
       - title: Python Causality Handbook — Matheus Facure
         url: https://matheusfacure.github.io/python-causality-handbook/landing-page.html
+      - title: Brady Neal — Introduction to Causal Inference
+        url: https://www.bradyneal.com/causal-inference-course
+      - title: DoWhy Documentation (PyWhy)
+        url: https://www.pywhy.org/dowhy/v0.11.1/
+      - title: Microsoft EconML Documentation
+        url: https://econml.azurewebsites.net/
+      - title: "Chernozhukov et al. — Double/Debiased Machine Learning for Treatment and Structural Parameters"
+        url: https://arxiv.org/abs/1608.00060
     - number: 15
       slug: 15-robustness-and-fairness
       title_en: Robustness and fairness
       title_ar: المتانة والعدالة في النماذج
-      skills: [subgroup fairness, demographic parity, distribution shift, adversarial slices]
+      skills: [Fairlearn MetricFrame DPD/EOD & Kleinberg-Chouldechova trade-off, zero-leakage ThresholdOptimizer (train/cal/locked test), proxy-feature bias audit (LGBMClassifier vs LogisticRegression), robustness stress suite (noise covariate shift & 15%/30% missingness)]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/14-causal-inference-overview]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, fairlearn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Fairlearn Documentation — Fairness Metrics & Mitigations
+      - title: Fairlearn User Guide — Fairness Metrics & Mitigations
         url: https://fairlearn.org/main/user_guide/index.html
+      - title: Fairlearn API — ThresholdOptimizer
+        url: https://fairlearn.org/main/api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html
       - title: Interpretable Machine Learning — Christoph Molnar
         url: https://christophm.github.io/interpretable-ml-book/
+      - title: "Kleinberg, Mullainathan & Raghavan — Inherent Trade-Offs in the Fair Determination of Risk Scores"
+        url: https://arxiv.org/abs/1609.05807
+      - title: "Chouldechova — Fair Prediction with Disparate Impact"
+        url: https://arxiv.org/abs/1703.00056
     project:
       slug: project-forecasting-or-recommendation-benchmark
       title_en: Forecasting or recommendation benchmark
