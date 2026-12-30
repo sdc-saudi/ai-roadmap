@@ -1587,53 +1587,73 @@ tracks:
       slug: 06-regularization-and-normalization
       title_en: Regularization and normalization
       title_ar: التنظيم والتطبيع (Regularization & Normalization)
-      skills: [LayerNorm & RMSNorm, BatchNorm, dropout, weight decay]
+      skills: [12-layer Pre-Norm RMSNorm signal propagation, ManualRMSNorm vs torch.nn.RMSNorm, BatchNorm1d failure modes, Dropout + decoupled AdamW]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/project-train-compare-basic-neural-nets]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Ioffe & Szegedy — Batch Normalization Paper
+      - title: PyTorch Documentation — torch.nn.RMSNorm
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html
+      - title: PyTorch Documentation — torch.nn.LayerNorm
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html
+      - title: PyTorch Documentation — torch.nn.BatchNorm1d
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html
+      - title: Zhang & Sennrich — Root Mean Square Layer Normalization (RMSNorm)
+        url: https://arxiv.org/abs/1910.07467
+      - title: Xiong et al. — On Layer Normalization in the Transformer Architecture (Pre-LN vs Post-LN)
+        url: https://arxiv.org/abs/2002.04745
+      - title: Ioffe & Szegedy — Batch Normalization
         url: https://arxiv.org/abs/1502.03167
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
     - number: 7
       slug: 07-cnn-architectures
       title_en: CNN architectures
       title_ar: معماريات الشبكات الالتفافية (CNNs)
-      skills: [2D convolutions, residual connections, ConvNeXt/ResNet, receptive fields]
+      skills: [analytical & autograd receptive fields, Depthwise-Separable Conv2d MACs, ResNetPreActBlock, ConvNeXtBlock & translation equivariance]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/06-regularization-and-normalization]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch Documentation — torch.nn.Conv2d
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html
       - title: Stanford CS231n — Convolutional Neural Networks
         url: https://cs231n.github.io/convolutional-networks/
-      - title: Stanford CS231n — CNNs & Visual Recognition
-        url: https://cs231n.stanford.edu/
+      - title: He et al. — Deep Residual Learning for Image Recognition (ResNet)
+        url: https://arxiv.org/abs/1512.03385
+      - title: Liu et al. — A ConvNet for the 2020s (ConvNeXt)
+        url: https://arxiv.org/abs/2201.03545
+      - title: Howard et al. — MobileNets (Depthwise Separable Convolutions)
+        url: https://arxiv.org/abs/1704.04861
     - number: 8
       slug: 08-sequence-models
       title_en: Sequence models
       title_ar: نماذج التسلسلات الزمنية والنصية
-      skills: [RNNs & GRUs, sequence padding, state-space intuition, gradient stability]
+      skills: [masked DataLoader collate_fn & ignore_index=-100, pack_padded_sequence invariance, BPTT RNN/GRU/LSTM gradient flow, Selective SSM bridge]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/07-cnn-architectures]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Christopher Olah — Understanding LSTM & GRU Networks
+      - title: PyTorch Documentation — Recurrent Layers (RNN/GRU/LSTM)
+        url: https://docs.pytorch.org/docs/stable/nn.html#recurrent-layers
+      - title: PyTorch Documentation — pack_padded_sequence
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.rnn.pack_padded_sequence.html
+      - title: Christopher Olah — Understanding LSTM Networks
         url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
+      - title: Cho et al. — Learning Phrase Representations using RNN Encoder-Decoder (GRU)
+        url: https://arxiv.org/abs/1406.1078
+      - title: 'Gu & Dao — Mamba: Linear-Time Sequence Modeling with Selective State Spaces'
+        url: https://arxiv.org/abs/2312.00752
     - number: 9
       slug: 09-attention-and-transformers
       title_en: Attention and Transformers
