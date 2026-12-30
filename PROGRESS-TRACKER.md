@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `166` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -108,10 +108,11 @@
 - [ ] [20. دراسة حالة شاملة لتعلّم الآلة — End-to-end ML case study](tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/README.md)
 - [ ] [🏁 **مشروع المستوى:** حزمة تحقق قابلة للتكرار للنماذج — Reproducible model validation package](tracks/02-machine-learning/level-4-professional/project-reproducible-model-validation-package/README.md)
 
-## 03. [التعلّم العميق — Deep Learning](tracks/03-deep-learning/README.md) (`20` محطة)
+## 03. [التعلّم العميق — Deep Learning](tracks/03-deep-learning/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. الموترات والتفاضل التلقائي — Tensors and autodiff](tracks/03-deep-learning/level-1-beginner/01-tensors-and-autodiff/README.md)
+- [ ] [01b. أساسيات PyTorch 2.x وتدفقات GPU — PyTorch 2.x foundations & GPU workflows](tracks/03-deep-learning/level-1-beginner/01b-pytorch-2x-foundations-and-gpu-workflows/README.md)
 - [ ] [02. أساسيات الشبكات العصبية — Neural network fundamentals](tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals/README.md)
 - [ ] [03. دوال الخسارة والمحسّنات — Losses and optimizers](tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers/README.md)
 - [ ] [04. بناء الانتشار العكسي برمجياً — Backpropagation implementation](tracks/03-deep-learning/level-1-beginner/04-backpropagation-implementation/README.md)
