@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 21
+  station_count: 20
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -1362,51 +1362,59 @@ tracks:
         url: https://arxiv.org/abs/1810.03993
       - title: Pydantic v2 — Official Documentation
         url: https://docs.pydantic.dev/latest/
-    - number: 19
-      slug: 19-production-model-validation
-      title_en: Production model validation
-      title_ar: التحقق من النماذج في بيئة الإنتاج
-      skills: [shadow deployment, slice validation gates, schema checks, rollback criteria]
-      format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 3
-      colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: Evidently AI — Data Drift & ML Monitoring Guide
-        url: https://www.evidentlyai.com/ml-in-production/data-drift
-      - title: Evidently AI — Drift & Production Validation Docs
-        url: https://docs.evidentlyai.com/introduction
     - number: 20
       slug: 20-end-to-end-ml-case-study
       title_en: End-to-end ML case study
       title_ar: دراسة حالة شاملة لتعلّم الآلة
-      skills: [end-to-end ML design, business trade-offs, validation architecture, monitoring plan]
+      skills: [entity-disjoint temporal B2B churn pipeline, "@champion LogReg vs @challenger LightGBM paired bootstrap CI", CalibratedClassifierCV + MAPIE v1 SplitConformalClassifier, exact TreeSHAP additivity & worst-slice error audit, Fairlearn MetricFrame EOD/DPD & 10-quantile PSI + KS shadow gate + isolated MLflow 3.x SQLite]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/19-production-model-validation]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit]
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, shap, fairlearn, mapie, mlflow-skinny, matplotlib, pydantic]
       status: ready
       resources:
       - title: Google — Rules of Machine Learning (End-to-End Best Practices)
         url: https://developers.google.com/machine-learning/guides/rules-of-ml
       - title: Made With ML — Production ML Systems Guide
         url: https://madewithml.com/
+      - title: Evidently AI — Data Drift & ML Monitoring Guide
+        url: https://www.evidentlyai.com/ml-in-production/data-drift
+      - title: scikit-learn — Probability Calibration Guide
+        url: https://scikit-learn.org/stable/modules/calibration.html
+      - title: Fairlearn — Assessment & MetricFrame User Guide
+        url: https://fairlearn.org/main/user_guide/assessment/index.html
+      - title: MAPIE Official Documentation — Conformal Prediction
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     project:
       slug: project-reproducible-model-validation-package
       title_en: Reproducible model validation package
       title_ar: حزمة تحقق قابلة للتكرار للنماذج
-      skills: [packaged ML pipeline, automated validation gates, ONNX serving, audit report]
-      estimated_minutes: 1200
-      quality_tier: 4
+      skills: [installable pyproject.toml PEP 735 CLI release gate (sdc-validate-model), full-dataset streaming SHA-256 & Polars schema/null integrity, skl2onnx export & onnxruntime zero-skew parity (<1e-5), calibration ECE/Brier + Fairlearn MetricFrame EOD/DPD + 10-quantile PSI & KS drift gates, HMAC-SHA256 signed Pydantic v2 JSON validation report]
+      estimated_minutes: 1080
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study]
-      required_libraries: []
+      required_libraries: [polars, numpy, pandas, scipy, scikit-learn, lightgbm, skl2onnx, onnxruntime, fairlearn, pydantic]
       status: ready
+      resources:
+      - title: Google Cloud Professional Machine Learning Engineer
+        url: https://cloud.google.com/learn/certification/machine-learning-engineer
+      - title: Polars User Guide — Lazy API & Query Optimization
+        url: https://docs.pola.rs/user-guide/lazy/
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: ONNX Runtime — Python Inference Guide
+        url: https://onnxruntime.ai/docs/get-started/with-python.html
+      - title: Fairlearn — Assessment & MetricFrame User Guide
+        url: https://fairlearn.org/main/user_guide/assessment/index.html
+      - title: SciPy Reference — scipy.stats.ks_2samp
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     certification:
       name: Google Cloud Professional Machine Learning Engineer
       url: https://cloud.google.com/learn/certification/machine-learning-engineer

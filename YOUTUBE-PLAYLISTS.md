@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`179` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -95,8 +95,8 @@
 | **freeCodeCamp.org** | [Machine Learning for Everybody (Full Course)](https://www.youtube.com/watch?v=i_LwzRVP7bg) | EN | `01`، `04` |
 | **StatQuest** | [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) | EN | `01` |
 | **freeCodeCamp.org** | [Machine Learning with Python and Scikit-Learn (Full Course)](https://www.youtube.com/watch?v=hDKCxebp88A) | EN | `01` |
-| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `19`، `20` |
-| **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07`، `19` |
+| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `20` |
+| **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07` |
 | **freeCodeCamp.org** | [Scikit-learn Crash Course (Machine Learning Library for Python)](https://www.youtube.com/watch?v=0B5eIE_1vpU) | EN | `03` |
 | **Data School** | [How do I encode categorical features using scikit-learn?](https://www.youtube.com/watch?v=irHhDMbw3xo) | EN | `03` |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | EN | `03` |
@@ -132,6 +132,7 @@
 | **Smart Universe** | [The AI Governance Toolbox: EU AI Act, NIST AI RMF, ISO 42001 \| AI Governance M1 Part 4](https://www.youtube.com/watch?v=2LVUjFeudxU) | EN | `18` |
 | **IBM Technology** | [Mastering AI Risk: NIST's Risk Management Framework Explained](https://www.youtube.com/watch?v=0oeD2Wf25wY) | EN | `18` |
 | **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `20` |
+| **Evidently AI** | [What Is ML Monitoring and Observability?](https://www.youtube.com/watch?v=Wfphz6TUikM) | EN | `20` |
 | **StatQuest** | [XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) | EN | `06b` |
 
 ### المسار `03` — [التعلّم العميق (`Deep Learning`)](tracks/03-deep-learning/README.md)

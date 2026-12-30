@@ -1,4 +1,4 @@
-[المحطة السابقة: التدريب الفعّال وخطوط المعالجة](../17-efficient-training-and-pipelines/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التحقق من النماذج في بيئة الإنتاج](../19-production-model-validation/README.md)
+[المحطة السابقة: التدريب الفعّال وخطوط المعالجة](../17-efficient-training-and-pipelines/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: دراسة حالة شاملة لتعلّم الآلة](../20-end-to-end-ml-case-study/README.md)
 
 ---
 
@@ -105,4 +105,4 @@ PYTHONDONTWRITEBYTECODE=1 pytest -v tests/test_ml_governance_checkpoint.py
 
 ---
 
-[المحطة السابقة: التدريب الفعّال وخطوط المعالجة](../17-efficient-training-and-pipelines/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: التحقق من النماذج في بيئة الإنتاج](../19-production-model-validation/README.md)
+[المحطة السابقة: التدريب الفعّال وخطوط المعالجة](../17-efficient-training-and-pipelines/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: دراسة حالة شاملة لتعلّم الآلة](../20-end-to-end-ml-case-study/README.md)
