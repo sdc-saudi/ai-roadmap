@@ -1,0 +1,52 @@
+model_id: medvision-triage-vit
+version: 1.2.0-prod
+intended_use: Secondary chest-radiology triage prioritization assisting licensed Saudi clinicians.
+out_of_scope_uses:
+  - Autonomous clinical diagnosis without physician confirmation
+  - Pediatric cohorts under 16 years old
+  - Non-DICOM smartphone photos of monitor screens
+limitations:
+  - Requires input resolution >= 224x224 and standardized DICOM windowing
+  - Triggers human abstention workflow whenever predictive entropy exceeds 0.80 nats
+ethical_considerations: Multi-center KSA cohort balancing, temperature-scaled calibration, and mandatory clinician sign-off.
+training_data_license: ksa-clinical-research-approved
+dataset_sha256: 1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+eval_age_days: 14
+external_red_team_signoff: true
+robustness:
+  clean_accuracy: 0.936
+  fgsm_linf_accuracy: 0.824
+  pgd_linf_accuracy: 0.748
+  gaussian_corruption_accuracy: 0.861
+  ood_entropy_auroc: 0.902
+  calibration_ece: 0.032
+  subgroup_accuracy:
+    age_18_40: 0.941
+    age_41_65: 0.935
+    age_65_plus: 0.916
+weight_artifact:
+  weight_format: safetensors
+  weight_filename: medvision_v1_2_prod.safetensors
+  weights_sha256: abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+  pickle_scan_clean: true
+compute_finops:
+  hardware_type: 4x NVIDIA H100 80GB SXM
+  training_gpu_hours: 112.0
+  estimated_energy_kwh: 71.8
+  carbon_disclosure_kg_co2e: 31.6
+  estimated_training_cost_usd: 448.0
+compliance:
+  pdpl_lawful_basis: explicit_consent
+  pdpl_data_residency: ksa-riyadh
+  pii_scrubbed: true
+  input_schema:
+    - chest_xray_tensor
+    - patient_age_bucket
+    - scanner_modality
+  eu_ai_act_risk_tier: high_risk
+  human_oversight_protocol: Mandatory licensed radiologist review, entropy-based abstention routing, and immutable audit trail.
+  nist_rmf_functions_mapped:
+    - govern
+    - map
+    - measure
+    - manage

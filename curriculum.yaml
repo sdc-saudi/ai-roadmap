@@ -1977,50 +1977,66 @@ tracks:
       slug: 19-safety-and-model-cards
       title_en: Safety and model cards
       title_ar: السلامة وبطاقات النماذج (Model Cards)
-      skills: [DL safety evaluation, model cards, capability limits, responsible release]
+      skills: [PyTorch FGSM/PGD L-infinity robustness & OOD entropy AUROC, calibration ECE & subgroup parity gates, SafeTensors zero-pickle SHA-256 weight verification, YAML/JSON ModelCard CLI auditor (0/1/2) for SDAIA PDPL / EU AI Act / NIST AI RMF]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/18-training-at-scale]
-      required_libraries: []
+      required_libraries: [torch, safetensors, pyyaml, numpy, pydantic]
       status: ready
       resources:
       - title: Mitchell et al. — Model Cards for Model Reporting
         url: https://arxiv.org/abs/1810.03993
-      - title: Interpretable Machine Learning — Christoph Molnar
-        url: https://christophm.github.io/interpretable-ml-book/
+      - title: Goodfellow et al. — Explaining and Harnessing Adversarial Examples (FGSM)
+        url: https://arxiv.org/abs/1412.6572
+      - title: Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)
+        url: https://arxiv.org/abs/1706.06083
+      - title: PyTorch Tutorials — Adversarial Example Generation (FGSM)
+        url: https://docs.pytorch.org/tutorials/beginner/fgsm_tutorial.html
+      - title: Hugging Face — SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/index
+      - title: Hugging Face — Model Cards Guide
+        url: https://huggingface.co/docs/hub/model-cards
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
     - number: 20
       slug: 20-reproducible-research-project
       title_en: Reproducible research project
       title_ar: مشروع بحثي قابل لإعادة الإنتاج
-      skills: [multi-seed ablations, statistical significance, experiment logging, research reproducibility]
+      skills: [PyTorch deterministic execution & bitwise repeat verification, 5-seed controlled Pre-Norm RMSNorm + Cosine Warmup ablations, exact Student-t 95% CI (df=n-1) vs z=1.96 error analysis, paired Student-t test (ttest_rel) & Cohen's d_z manifest export]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/19-safety-and-model-cards]
-      required_libraries: []
+      required_libraries: [torch, scipy, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — Reproducibility Notes
         url: https://docs.pytorch.org/docs/stable/notes/randomness.html
       - title: Pineau / NeurIPS — ML Reproducibility Checklist
         url: https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf
+      - title: Pineau et al. — Improving Reproducibility in Machine Learning Research
+        url: https://arxiv.org/abs/2003.12206
+      - title: SciPy Documentation — scipy.stats.ttest_rel
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html
     project:
       slug: project-optimize-document-scalable-dl-pipeline
       title_en: Optimize and document scalable DL pipeline
       title_ar: تحسين وتوثيق خط تعلّم عميق قابل للتوسع
-      skills: [profiled DL pipeline, quantization/compression, multi-seed eval, model card]
+      skills: [installable PyTorch RMSNorm+SwiGLU BF16 + Grad Accumulation package, LoRA merge (< 1e-5) + per-channel INT8 + SafeTensors & ONNX Runtime parity (< 1e-4), streaming SHA-256 tail-tamper detection & Student-t multi-seed eval, reachable subgroup disparity + FGSM/ECE + SDAIA PDPL CLI release gate]
       estimated_minutes: 1500
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/20-reproducible-research-project]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, scipy, pyyaml, numpy, pydantic]
       status: ready
     certification:
       name: Advanced Portfolio + Specialized DL Certification
-      url: https://www.nvidia.com/en-us/learn/certification/
+      url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/
       status: portfolio_recommended
       note_ar: يوصى بمعرض أعمال تطبيقي قوي مع اختيار شهادة NVIDIA أو سحابية حسب التخصص
 - number: 4

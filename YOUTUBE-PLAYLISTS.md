@@ -179,10 +179,12 @@
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
 | **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
 | **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `18` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `19` |
-| **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `19` |
-| **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `20` |
-| **Andrej Karpathy** | [Let's Build GPT: From Scratch, in Code](https://www.youtube.com/watch?v=kCc8FmEb1nY) | EN | `20` |
+| **Stanford University School of Engineering** | [Lecture 16: Adversarial Examples and Adversarial Training](https://www.youtube.com/watch?v=CIfsB_EYsVI) | EN | `19` |
+| **Smart Universe** | [The AI Governance Toolbox: EU AI Act, NIST AI RMF, ISO 42001](https://www.youtube.com/watch?v=2LVUjFeudxU) | EN | `19` |
+| **Ankit Wahane** | [Pickle vs SafeTensors vs GGUF: Secure & Efficient Model Saving Explained](https://www.youtube.com/watch?v=UUchaTGU7ZQ) | EN | `19` |
+| **StatQuest with Josh Starmer** | [Confidence Intervals, Clearly Explained!!!](https://www.youtube.com/watch?v=TqOeMYtOc1w) | EN | `20` |
+| **StatQuest with Josh Starmer** | [p-values: What they are and how to interpret them](https://www.youtube.com/watch?v=vemZtEM63GY) | EN | `20` |
+| **StatQuest with Josh Starmer** | [Using Linear Models for t-tests and ANOVA, Clearly Explained!!!](https://www.youtube.com/watch?v=NF5_btOaCig) | EN | `20` |
 
 ### المسار `04` — [اللغة والذكاء التوليدي (`NLP & Generative AI`)](tracks/04-nlp-generative-ai/README.md)
 

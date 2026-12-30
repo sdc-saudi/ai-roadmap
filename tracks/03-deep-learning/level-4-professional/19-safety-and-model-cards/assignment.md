@@ -1,45 +1,48 @@
-# الواجب الخفيف — `Safety and model cards` | السلامة وبطاقات النماذج (Model Cards)
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | سلامة التعلّم العميق وبطاقات النماذج (`FGSM / PGD` و`SafeTensors` و`PDPL`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المستوى المحترف (`Professional`)  
-> **الهدف:** إضافة فحص حداثة التقييم (`eval_date` عمرها `<= 180` يوماً) وبناء بطاقة نموذج عربية/إنجليزية متوافقة لنظام تصنيف نصوص واجتياز المدقق.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/model_card_auditor.py`](examples/model_card_auditor.py) وسجّل النتائج في [`worksheet.md`](worksheet.md).
-2. **الخطوة 2:** أضف حقل `max_eval_age_days` أو دالة `check_card_freshness(eval_age_days, max_days=180)` ترفض البطاقات التي لم يُحدّث تقييمها منذ أكثر من 6 أشهر.
-3. **الخطوة 3:** أنشئ قاموساً جديداً `arabic_nlp_card` لنموذج تصنيف شكاوى عملاء يضم جميع الحقول الثمانية المطلوبة وفجوة لغوية `<= 0.03` و`red_team_pass_rate >= 0.96`.
-4. **الخطوة 4:** مرّر البطاقة الجديدة إلى `audit_model_card` وتأكد من صدور القرار `APPROVED` واكتمال `100.0%`.
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المحترف (`Level 4: Professional`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** تشغيل مقيّم المتانة التنافسية (`FGSM` و`PGD` و`OOD AUROC` و`ECE`) وتدقيق حزم `ModelCard` بصيغة `YAML / JSON` عبر البوابات الخمس (`SafeTensors` و`SDAIA / PDPL` و`EU AI Act` و`NIST AI RMF`)، وتعبئة ورقة العمل غير المحلولة [`worksheet.md`](worksheet.md)، ثم اجتياز حزمة `pytest` بنسبة `100%`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] تستكمل ورقة [`worksheet.md`](worksheet.md) جميع النتائج التحليلية والمبرر التنفيذي.
-- [ ] تجتاز `arabic_nlp_card` التدقيق بحالة `APPROVED` بينما تفشل فوراً إذا زيدت الفجوة بين الشرائح إلى `0.08`.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/model_card_auditor.py
-  ```
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع العتبات التالية آلياً في [`tests/test_dl_safety_model_cards_checkpoint.py`](tests/test_dl_safety_model_cards_checkpoint.py):
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف تصديراً لتقرير التدقيق إلى صيغة `Markdown` جاهزة لإرفاقها تلقائياً في `Pull Request`.
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **مقيّم `PyTorch` الحقيقي (`FGSM / PGD`)** | تطابق معيار $L_\infty \le \epsilon + 10^{-5}$ وهبوط الدقة التنافسية مع تفوق `PGD` شدةً على `FGSM` | تنفيذ تدرجات المدخلات الفعلية لا أرقام محاكاة عشوائية |
+| **كشف `OOD` والمعايرة و`SafeTensors`** | `ood_entropy_auroc > 0.70` + `calibration_ece < 0.20` + تطابق تحميل `SafeTensors == 0.0` | صحة معادلات الإنتروبيا $H(p)$ و`ECE` وحفظ الأوزان الآمن |
+| **حظر أوزان `pickle` (`.pt / .pkl`)** | رفض فوري (`exit_code == 1`) ورمز مانع `G3_PICKLE_OR_NON_SAFETENSORS_FILE` | منع ثغرات التنفيذ التعسفي عند تحميل النماذج في خطوط الإنتاج |
+| **رموز خروج الطرفية الثلاثة (`0 / 1 / 2`)** | `v1.0 -> 1 (REJECTED)` و`v1.1 -> 2 (CONDITIONAL)` و`v1.2 -> 0 (APPROVED)` | حتمية قرار بوابة الإطلاق وقابليتها للربط المباشر بمسارات `CI/CD` |
+| **الامتثال التنظيمي ونظافة ورقة العمل** | فحص `SDAIA / PDPL` و`EU AI Act` و`NIST AI RMF` + خلو `worksheet.md` من الحلول المسبقة وعدم وجود `notebook.ipynb` | الالتزام التام بصيغة `case_study_worksheet` ومعايير الحوكمة |
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## المهام التطبيقية المطلوبة (35 دقيقة)
 
-1. راجع أسماء المفاتيح في `REQUIRED_CARD_SECTIONS` وتأكد من عدم ترك أي قيمة فارغة.
-2. احسب `max_subgroup_gap` بطرح `min(vals)` من `max(vals)` على قيم الفئات.
+### المهمة 1 — تشغيل مقيّم المتانة التنافسية والمعايرة في `PyTorch` (10 دقائق)
+شغّل [`examples/model_card_auditor.py`](examples/model_card_auditor.py) بخيار `--run-eval` وسجّل القيم الفعلية في القسم 2 من [`worksheet.md`](worksheet.md)، مع تفسير سبب تفوق هجوم `PGD` متعدد الخطوات على `FGSM` في إسقاط دقة النموذج.
 
-</details>
+### المهمة 2 — تدقيق الحزم الثلاث واستكمال ورقة العمل غير المحلولة (15 دقيقة)
+نفّذ مدقّق الطرفية على الملفات الثلاثة داخل `examples/artifacts/`:
+1. استخرج جميع رموز الموانع (`G1..G5`) في `dl_release_v1_0_rejected.yaml` بما فيها حظر ملف `.pt` ومخالفات `SDAIA / PDPL`.
+2. فسّر لماذا تُصدر الحزمة `dl_release_v1_1_conditional.json` رمز الخروج `2` (`CONDITIONAL`) رغم اجتياز جميع الموانع الصارمة، ومتى تنتقل إلى `0` (`APPROVED`) كما في `dl_release_v1_2_approved.yaml`.
+3. أكمل جميع الجداول الفارغة وخانات التوقيع في [`worksheet.md`](worksheet.md).
+
+### المهمة 3 — التحقق الآلي عبر `pytest` (10 دقائق)
+نفّذ الأمر التالي من داخل مجلد المحطة وتأكد من اجتياز جميع الاختبارات بنسبة `100%`:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 pytest -v tests/test_dl_safety_model_cards_checkpoint.py
+```
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## قائمة التحقق الذاتي قبل الانتقال
+
+- [ ] تشغيل مقيّم `FGSM / PGD / Gaussian / OOD / ECE` وفحص بصمة `SafeTensors` بنجاح.
+- [ ] التحقق من رموز الخروج `0` و`1` و`2` على حزم `YAML / JSON` الثلاث.
+- [ ] استكمال [`worksheet.md`](worksheet.md) واجتياز [`tests/test_dl_safety_model_cards_checkpoint.py`](tests/test_dl_safety_model_cards_checkpoint.py) بنسبة `100%`، ثم الانتقال إلى [**المحطة 20: مشروع بحثي قابل لإعادة الإنتاج**](../20-reproducible-research-project/README.md).
+
+[العودة إلى صفحة المحطة 19](README.md)

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-scalable-dl-pkg"
+version = "1.0.0"
+description = "Track 03 Level 4 Capstone: End-to-End Scalable Pre-Norm RMSNorm+SwiGLU PyTorch Pipeline with BF16 Autocast + Grad Accumulation, LoRA Merge, Per-Channel INT8, SafeTensors, ONNX Runtime Parity, Student-t Multi-Seed Eval, and Reachable Subgroup/FGSM/ECE/PDPL Release Gates."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "safetensors>=0.4,<1",
+    "onnxruntime>=1.19,<2",
+    "onnxscript>=0.1,<1",
+    "scipy>=1.13,<2",
+    "pyyaml>=6.0,<7",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+]
+
+[project.scripts]
+sdc-dl-release = "scalable_dl_pkg.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scalable_dl_pkg*"]
