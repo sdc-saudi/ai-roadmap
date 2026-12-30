@@ -1427,7 +1427,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Machine Learning (Track 02)
   prerequisite_tracks: [02-machine-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 02-machine-learning]
-  station_count: 21
+  station_count: 22
   status: ready
   summary_ar: فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers)
     والتدريب الموزع والاستدلال الفعّال.
@@ -1806,50 +1806,89 @@ tracks:
       slug: 14-fine-tuning-strategies
       title_en: Fine-tuning strategies
       title_ar: استراتيجيات الضبط الدقيق (Fine-Tuning)
-      skills: [LoRA adapters, parameter-efficient tuning, knowledge distillation, catastrophic forgetting]
+      skills: [PyTorch LoRALinear & zero-overhead merge, DoRA weight magnitude/direction decomposition, QLoRA 4-bit NF4 + AdamW VRAM accounting, SafeTensors adapter-only checkpointing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: 'Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models'
         url: https://arxiv.org/abs/2106.09685
+      - title: 'Dettmers et al. — QLoRA: Efficient Finetuning of Quantized LLMs'
+        url: https://arxiv.org/abs/2305.14314
+      - title: 'Liu et al. — DoRA: Weight-Decomposed Low-Rank Adaptation'
+        url: https://arxiv.org/abs/2402.09353
       - title: Hugging Face PEFT — LoRA Conceptual Guide
         url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
+      - title: Hugging Face — PEFT Documentation
+        url: https://huggingface.co/docs/peft/index
+    - number: "14b"
+      slug: 14b-post-training-alignment-and-distillation
+      title_en: Post-training alignment and distillation
+      title_ar: محاذاة ما بعد التدريب والتقطير
+      skills: [SFT prompt-token masking (-100), DPO exact loss & implicit reward margin, GRPO critic-free group advantages & Schulman k3 KL, temperature-scaled logit & feature knowledge distillation]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites: [tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies]
+      required_libraries: [torch, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: 'Rafailov et al. — Direct Preference Optimization (DPO): Your Language Model is Secretly a Reward Model'
+        url: https://arxiv.org/abs/2305.18290
+      - title: 'Shao et al. — DeepSeekMath: Pushing the Limits of Mathematical Reasoning (GRPO)'
+        url: https://arxiv.org/abs/2402.03300
+      - title: Hinton, Vinyals & Dean — Distilling the Knowledge in a Neural Network
+        url: https://arxiv.org/abs/1503.02531
+      - title: Hugging Face TRL — Documentation Overview
+        url: https://huggingface.co/docs/trl/index
+      - title: Hugging Face TRL — DPO Trainer
+        url: https://huggingface.co/docs/trl/main/en/dpo_trainer
+      - title: Hugging Face TRL — GRPO Trainer
+        url: https://huggingface.co/docs/trl/main/en/grpo_trainer
     - number: 15
       slug: 15-debugging-and-interpretability
       title_en: Debugging and interpretability
       title_ar: تشخيص الأخطاء وقابلية التفسير العميقة
-      skills: [activation diagnostics, gradient norms, Integrated Gradients, feature attribution]
+      skills: [Overfit-One-Batch gate, PyTorch forward & full-backward pathology hooks, Integrated Gradients & Completeness Axiom, overcomplete Sparse Autoencoder (SAE) mechanistic interpretability]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies]
-      required_libraries: []
+      prerequisites: [tracks/03-deep-learning/level-3-advanced/14b-post-training-alignment-and-distillation]
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Andrej Karpathy — A Recipe for Training Neural Networks
         url: https://karpathy.github.io/2019/04/25/recipe/
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Sundararajan, Taly & Yan — Axiomatic Attribution for Deep Networks (Integrated Gradients)
+        url: https://arxiv.org/abs/1703.01365
+      - title: Adebayo et al. — Sanity Checks for Saliency Maps
+        url: https://arxiv.org/abs/1810.03292
+      - title: 'Anthropic — Towards Monosemanticity: Sparse Autoencoders (SAEs)'
+        url: https://transformer-circuits.pub/2023/monosemantic-features
+      - title: Captum — Model Interpretability for PyTorch
+        url: https://captum.ai/docs/introduction
+      - title: PyTorch Documentation — Module Forward & Backward Hooks
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html
     project:
       slug: project-fine-tune-benchmark-advanced-model
       title_en: Fine-tune and benchmark advanced model
       title_ar: ضبط دقيق ومقارنة معيارية لنموذج متقدم
-      skills: [AMP/LoRA fine-tuning, interpretability audit, latency vs accuracy, reproducible eval]
+      skills: [Pre-Norm RMSNorm+SwiGLU PyTorch backbone, Full-FT vs LoRA vs DoRA merge parity, Teacher-to-Student Knowledge Distillation, AdamW/QLoRA VRAM & SafeTensors SHA-256 checkpointing]
       estimated_minutes: 1020
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, pydantic]
       status: ready
     certification:
       name: NVIDIA-Certified Associate (NCA)
-      url: https://www.nvidia.com/en-us/learn/certification/
+      url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
       status: verified
       note_ar: شهادة تأسيسية-متوسطة ضمن مسار NVIDIA Certification Program
   - slug: level-4-professional

@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -108,7 +108,7 @@
 - [ ] [20. دراسة حالة شاملة لتعلّم الآلة — End-to-end ML case study](tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study/README.md)
 - [ ] [🏁 **مشروع المستوى:** حزمة تحقق قابلة للتكرار للنماذج — Reproducible model validation package](tracks/02-machine-learning/level-4-professional/project-reproducible-model-validation-package/README.md)
 
-## 03. [التعلّم العميق — Deep Learning](tracks/03-deep-learning/README.md) (`21` محطة)
+## 03. [التعلّم العميق — Deep Learning](tracks/03-deep-learning/README.md) (`22` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. الموترات والتفاضل التلقائي — Tensors and autodiff](tracks/03-deep-learning/level-1-beginner/01-tensors-and-autodiff/README.md)
@@ -132,6 +132,7 @@
 - [ ] [12. تعلّم التمثيلات والتعلّم التبايني — Representation and contrastive learning](tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning/README.md)
 - [ ] [13. التدريب الموزع والدقة المختلطة — Distributed and mixed precision training](tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training/README.md)
 - [ ] [14. استراتيجيات الضبط الدقيق (Fine-Tuning) — Fine-tuning strategies](tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies/README.md)
+- [ ] [14b. محاذاة ما بعد التدريب والتقطير — Post-training alignment and distillation](tracks/03-deep-learning/level-3-advanced/14b-post-training-alignment-and-distillation/README.md)
 - [ ] [15. تشخيص الأخطاء وقابلية التفسير العميقة — Debugging and interpretability](tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability/README.md)
 - [ ] [🏁 **مشروع المستوى:** ضبط دقيق ومقارنة معيارية لنموذج متقدم — Fine-tune and benchmark advanced model](tracks/03-deep-learning/level-3-advanced/project-fine-tune-benchmark-advanced-model/README.md)
 

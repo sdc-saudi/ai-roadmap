@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -139,7 +139,7 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Andrej Karpathy** | [Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) | EN | `01`، `04`، `05`، `15` |
+| **Andrej Karpathy** | [Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) | EN | `01`، `04`، `05` |
 | **3Blue1Brown** | [But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) | EN | `01` |
 | **PyTorch Foundation** | [torch.compile: The Missing Manual](https://www.youtube.com/watch?v=rew5CSUaIXg) | EN | `01b` |
 | **The Augmented** | [PyTorch Dataloading Explained (Made Simple)](https://www.youtube.com/watch?v=Jo8lCFLMpCQ) | EN | `01b` |
@@ -167,9 +167,15 @@
 | **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `12` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `13`، `17` |
 | **PyTorch Foundation** | [Distributed Data Parallel in PyTorch Tutorial Series](https://www.youtube.com/playlist?list=PL_lsbAsL_o2CSuhUhJIiW0IkdT5C2wGWj) | EN | `13` |
+| **Umar Jamil** | [LoRA: Low-Rank Adaptation of Large Language Models (Math & PyTorch from Scratch)](https://www.youtube.com/watch?v=PXWYUTMt-AU) | EN | `14` |
 | **Coursesteach** | [LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) | EN | `14` |
 | **IBM Technology** | [RAG vs Fine-Tuning vs Prompt Engineering](https://www.youtube.com/watch?v=zYGDpG-pTho) | EN | `14` |
-| **3Blue1Brown** | [How Might LLMs Store Facts (Ch. 7)](https://www.youtube.com/watch?v=9-Jl0dxWQs8) | EN | `15` |
+| **Umar Jamil** | [Direct Preference Optimization (DPO) Explained: Bradley-Terry Model, Log Probabilities & Math](https://www.youtube.com/watch?v=hvGa5Mba4c8) | EN | `14b` |
+| **StatQuest with Josh Starmer** | [Reinforcement Learning with GRPO, Clearly Explained](https://www.youtube.com/watch?v=4XqexiQSx_Y) | EN | `14b` |
+| **Julia Turc** | [Knowledge Distillation: How LLMs Train Each Other](https://www.youtube.com/watch?v=jrJKRYAdh7I) | EN | `14b` |
+| **Andrej Karpathy** | [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) | EN | `15` |
+| **PyTorch Foundation** | [Model Understanding with Captum](https://www.youtube.com/watch?v=Am2EF9CLu-g) | EN | `15` |
+| **Papers Are Wonderful** | [A Window Into LLMs: Sparse Autoencoders Explained](https://www.youtube.com/watch?v=TKozVZoXAYs) | EN | `15` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
 | **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `18` |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `19` |
