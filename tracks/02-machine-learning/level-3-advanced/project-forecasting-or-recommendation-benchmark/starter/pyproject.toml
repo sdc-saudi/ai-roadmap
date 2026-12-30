@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-forecasting-or-recommendation-benchmark"
+version = "1.0.0"
+description = "Track 02 Level 3 Capstone: Dual Forecasting (Global LightGBM + Hyndman MASE + MAPIE v1 CQR) and Two-Stage Recommender (Sparse Item-CF + Implicit ALS + LGBMRanker + Cold-Start Fallback) Benchmark Package."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.13,<2",
+    "scikit-learn>=1.5,<2",
+    "lightgbm>=4.5,<5",
+    "mapie>=1.0,<2",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["l3_benchmark_pkg*"]

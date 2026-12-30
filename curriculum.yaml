@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 21
+  station_count: 20
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -1156,102 +1156,156 @@ tracks:
     title_ar: المستوى المتقدم
     title_en: Advanced
     stations:
+    - number: "10b"
+      slug: 10b-uncertainty-and-conformal-prediction
+      title_en: Uncertainty quantification & conformal prediction
+      title_ar: تقدير عدم اليقين والتنبؤ التوافقي
+      skills: [finite-sample exchangeability & conformal quantile, Split Conformal vs CQR (LightGBM + MAPIE v1), multiclass LAC/APS adaptive prediction sets, Mondrian group-conditional coverage restoration]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning, tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, mapie, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: MAPIE Official Documentation (v1)
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: Angelopoulos & Bates — A Gentle Introduction to Conformal Prediction
+        url: https://arxiv.org/abs/2107.07511
+      - title: Romano, Patterson & Candès — Conformalized Quantile Regression (CQR)
+        url: https://arxiv.org/abs/1905.03222
     - number: 11
       slug: 11-time-series-and-forecasting
       title_en: Time series and forecasting
       title_ar: السلاسل الزمنية والتنبؤ
-      skills: [walk-forward validation, lag & rolling features, seasonality, MASE & sMAPE]
+      skills: [true Hyndman MASE & Pinball quantile loss, expanding rolling-origin backtesting, strictly causal shift(horizon) feature engineering & zero-leakage audit, Global LightGBM multi-series & probabilistic forecasting]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-3-advanced/10b-uncertainty-and-conformal-prediction]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — TimeSeriesSplit
+      - title: "Hyndman & Athanasopoulos — Forecasting: Principles and Practice (FPP3 — Accuracy & MASE)"
+        url: https://otexts.com/fpp3/accuracy.html
+      - title: Nixtla mlforecast — End-to-End Global ML Forecasting Walkthrough
+        url: https://nixtlaverse.nixtla.io/mlforecast/docs/getting-started/end_to_end_walkthrough.html
+      - title: scikit-learn — TimeSeriesSplit Reference
         url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
-      - title: ISLP — An Introduction to Statistical Learning (Python)
-        url: https://www.statlearning.com/
+      - title: "Ansari et al. — Chronos: Learning the Language of Time Series"
+        url: https://arxiv.org/abs/2403.07815
     - number: 12
       slug: 12-recommender-systems
       title_en: Recommender systems
       title_ar: أنظمة التوصية
-      skills: [candidate generation, two-stage ranking, matrix factorization, NDCG@K & cold-start]
+      skills: [two-stage candidate retrieval & LGBMRanker lambdarank, Sparse Item-Item Cosine CF & Implicit ALS weighted MF, strict per-user temporal holdout & cold-start fallback, Recall@K/NDCG@K & Catalog Coverage/Gini popularity-bias audit]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Google ML Crash Course — Recommendation Systems
-        url: https://developers.google.com/machine-learning/recommendation
-      - title: Dive into Deep Learning — Recommender Systems
-        url: https://d2l.ai/
+      - title: Google for Developers — Recommendation Systems Overview & Candidate Generation
+        url: https://developers.google.com/machine-learning/recommendation/overview/candidate-generation
+      - title: LightGBM Official Reference — LGBMRanker (lambdarank)
+        url: https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMRanker.html
+      - title: Dive into Deep Learning — Recommender Systems Introduction
+        url: https://d2l.ai/chapter_recommender-systems/recsys-intro.html
+      - title: SciPy Documentation — Sparse Matrices (scipy.sparse)
+        url: https://docs.scipy.org/doc/scipy/reference/sparse.html
     - number: 13
       slug: 13-anomaly-detection
       title_en: Anomaly detection
       title_ar: كشف الشذوذ
-      skills: [Isolation Forest, unsupervised scoring, precision-recall under rare events, alert thresholds]
+      skills: [strict normal-only novelty split (train/val/test), IsolationForest LOF(novelty=True) & EllipticEnvelope, LightGBM contextual residual OOF-MAD detector, PR-AUC Precision@K & val-calibrated FPR alert budget]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/12-recommender-systems]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
       - title: scikit-learn — Novelty and Outlier Detection
         url: https://scikit-learn.org/stable/modules/outlier_detection.html
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: scikit-learn API — IsolationForest
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
+      - title: NIST Engineering Statistics Handbook — Outlier Detection
+        url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+      - title: LightGBM API — LGBMRegressor
+        url: https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMRegressor.html
     - number: 14
       slug: 14-causal-inference-overview
       title_en: Causal inference overview
       title_ar: مدخل إلى الاستدلال السببي
-      skills: [confounding bias, propensity scores, uplift modeling, CATE estimation]
+      skills: [propensity overlap positivity Kish ESS & AIPW bootstrap 95% CI, cross-fitted Double/Debiased ML (DML) via LightGBM, heterogeneous CATE/Uplift (T/X/R-Learner) & Qini AUUC, DoWhy/EconML-style placebo & random-common-cause refutations]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/02-machine-learning/level-3-advanced/13-anomaly-detection]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Brady Neal — Introduction to Causal Inference
-        url: https://www.bradyneal.com/causal-inference-course
       - title: Python Causality Handbook — Matheus Facure
         url: https://matheusfacure.github.io/python-causality-handbook/landing-page.html
+      - title: Brady Neal — Introduction to Causal Inference
+        url: https://www.bradyneal.com/causal-inference-course
+      - title: DoWhy Documentation (PyWhy)
+        url: https://www.pywhy.org/dowhy/v0.11.1/
+      - title: Microsoft EconML Documentation
+        url: https://econml.azurewebsites.net/
+      - title: "Chernozhukov et al. — Double/Debiased Machine Learning for Treatment and Structural Parameters"
+        url: https://arxiv.org/abs/1608.00060
     - number: 15
       slug: 15-robustness-and-fairness
       title_en: Robustness and fairness
       title_ar: المتانة والعدالة في النماذج
-      skills: [subgroup fairness, demographic parity, distribution shift, adversarial slices]
+      skills: [Fairlearn MetricFrame DPD/EOD & Kleinberg-Chouldechova trade-off, zero-leakage ThresholdOptimizer (train/cal/locked test), proxy-feature bias audit (LGBMClassifier vs LogisticRegression), robustness stress suite (noise covariate shift & 15%/30% missingness)]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/14-causal-inference-overview]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, fairlearn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Fairlearn Documentation — Fairness Metrics & Mitigations
+      - title: Fairlearn User Guide — Fairness Metrics & Mitigations
         url: https://fairlearn.org/main/user_guide/index.html
+      - title: Fairlearn API — ThresholdOptimizer
+        url: https://fairlearn.org/main/api_reference/generated/fairlearn.postprocessing.ThresholdOptimizer.html
       - title: Interpretable Machine Learning — Christoph Molnar
         url: https://christophm.github.io/interpretable-ml-book/
+      - title: "Kleinberg, Mullainathan & Raghavan — Inherent Trade-Offs in the Fair Determination of Risk Scores"
+        url: https://arxiv.org/abs/1609.05807
+      - title: "Chouldechova — Fair Prediction with Disparate Impact"
+        url: https://arxiv.org/abs/1703.00056
     project:
       slug: project-forecasting-or-recommendation-benchmark
       title_en: Forecasting or recommendation benchmark
       title_ar: مشروع معياري للتنبؤ أو التوصية
-      skills: [temporal/ranking eval, multi-baseline benchmark, reproducible splits, error reporting]
+      skills: [multi-series Global LightGBM & shift(horizon) causal features, true Hyndman MASE & sMAPE rolling-origin CV, MAPIE v1 Conformalized Quantile Regression (CQR), two-stage Sparse Item-CF + Implicit ALS + LGBMRanker with cold-start fallback, Pydantic v2 L3BenchmarkReport]
       estimated_minutes: 840
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/15-robustness-and-fairness]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, mapie, pydantic]
       status: ready
+      resources:
+      - title: AWS Certified Machine Learning Engineer – Associate (MLA-C01)
+        url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+      - title: "Forecasting: Principles and Practice (FPP3) — Evaluating Forecast Accuracy"
+        url: https://otexts.com/fpp3/accuracy.html
+      - title: MAPIE Official Documentation — Conformal Prediction
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: LightGBM API Reference — LGBMRanker
+        url: https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.LGBMRanker.html
+      - title: SciPy Reference — Sparse Matrices
+        url: https://docs.scipy.org/doc/scipy/reference/sparse.html
     certification:
       name: AWS Certified Machine Learning Engineer – Associate (MLA-C01)
       url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
@@ -1262,102 +1316,105 @@ tracks:
     title_ar: المستوى المحترف
     title_en: Professional
     stations:
-    - number: 16
-      slug: 16-experiment-tracking-and-reproducibility
-      title_en: Experiment tracking and reproducibility
-      title_ar: تتبع التجارب وقابلية التكرار
-      skills: [experiment tracking, MLflow runs, seed determinism, artifact lineage]
-      format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
-      colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: scikit-learn — Controlling Randomness
-        url: https://scikit-learn.org/stable/common_pitfalls.html#randomness
-      - title: MLflow Official Docs — ML Experiment Tracking
-        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 17
       slug: 17-efficient-training-and-pipelines
       title_en: Efficient training and pipelines
       title_ar: التدريب الفعّال وخطوط المعالجة
-      skills: [Polars pipelines, ONNX export, inference latency, memory profiling]
+      skills: [Polars LazyFrame high-throughput ETL vs eager pandas, all-null-safe sklearn ColumnTransformer & LightGBM comparison, skl2onnx export & onnxruntime zero train-serving skew (<1e-5), vectorized batch vs single-row throughput scaling, offline SHA-256 & isolated SQLite MLflow 3.x provenance]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/16-experiment-tracking-and-reproducibility]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-3-advanced/project-forecasting-or-recommendation-benchmark]
+      required_libraries: [polars, numpy, pandas, scikit-learn, lightgbm, skl2onnx, onnxruntime, mlflow-skinny, matplotlib, pydantic]
       status: ready
       resources:
+      - title: Polars User Guide — Lazy API & Query Optimization
+        url: https://docs.pola.rs/user-guide/lazy/
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: ONNX Runtime — Python Inference Guide
+        url: https://onnxruntime.ai/docs/get-started/with-python.html
       - title: scikit-learn — Pipelines and Composite Estimators
         url: https://scikit-learn.org/stable/modules/compose.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     - number: 18
       slug: 18-model-governance-and-audit
       title_en: Model governance and audit
       title_ar: حوكمة النماذج والتدقيق
-      skills: [model risk governance, model cards, audit trails, PDPL compliance]
+      skills: [Pydantic v2 CLI JSON release auditor (exit codes 0/1/2), 5-gate release policy (golden/slice floor + Fairlearn EOD/DPD + calibration/conformal), Saudi SDAIA PDPL PII/proxy schema & KSA data-residency scanner, NIST AI RMF Model Cards & rollback CAB governance]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-4-professional/17-efficient-training-and-pipelines]
-      required_libraries: []
+      required_libraries: [pydantic]
       status: ready
       resources:
       - title: NIST — AI Risk Management Framework (AI RMF 1.0)
         url: https://www.nist.gov/itl/ai-risk-management-framework
       - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
-    - number: 19
-      slug: 19-production-model-validation
-      title_en: Production model validation
-      title_ar: التحقق من النماذج في بيئة الإنتاج
-      skills: [shadow deployment, slice validation gates, schema checks, rollback criteria]
-      format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 3
-      colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: Evidently AI — Data Drift & ML Monitoring Guide
-        url: https://www.evidentlyai.com/ml-in-production/data-drift
-      - title: Evidently AI — Drift & Production Validation Docs
-        url: https://docs.evidentlyai.com/introduction
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+      - title: Mitchell et al. — Model Cards for Model Reporting (arXiv:1810.03993)
+        url: https://arxiv.org/abs/1810.03993
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     - number: 20
       slug: 20-end-to-end-ml-case-study
       title_en: End-to-end ML case study
       title_ar: دراسة حالة شاملة لتعلّم الآلة
-      skills: [end-to-end ML design, business trade-offs, validation architecture, monitoring plan]
+      skills: [entity-disjoint temporal B2B churn pipeline, "@champion LogReg vs @challenger LightGBM paired bootstrap CI", CalibratedClassifierCV + MAPIE v1 SplitConformalClassifier, exact TreeSHAP additivity & worst-slice error audit, Fairlearn MetricFrame EOD/DPD & 10-quantile PSI + KS shadow gate + isolated MLflow 3.x SQLite]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-4-professional/19-production-model-validation]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-4-professional/18-model-governance-and-audit]
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, shap, fairlearn, mapie, mlflow-skinny, matplotlib, pydantic]
       status: ready
       resources:
       - title: Google — Rules of Machine Learning (End-to-End Best Practices)
         url: https://developers.google.com/machine-learning/guides/rules-of-ml
       - title: Made With ML — Production ML Systems Guide
         url: https://madewithml.com/
+      - title: Evidently AI — Data Drift & ML Monitoring Guide
+        url: https://www.evidentlyai.com/ml-in-production/data-drift
+      - title: scikit-learn — Probability Calibration Guide
+        url: https://scikit-learn.org/stable/modules/calibration.html
+      - title: Fairlearn — Assessment & MetricFrame User Guide
+        url: https://fairlearn.org/main/user_guide/assessment/index.html
+      - title: MAPIE Official Documentation — Conformal Prediction
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: MLflow Official Docs — ML Experiment Tracking
+        url: https://mlflow.org/docs/latest/ml/tracking/
     project:
       slug: project-reproducible-model-validation-package
       title_en: Reproducible model validation package
       title_ar: حزمة تحقق قابلة للتكرار للنماذج
-      skills: [packaged ML pipeline, automated validation gates, ONNX serving, audit report]
-      estimated_minutes: 1200
-      quality_tier: 4
+      skills: [installable pyproject.toml PEP 735 CLI release gate (sdc-validate-model), full-dataset streaming SHA-256 & Polars schema/null integrity, skl2onnx export & onnxruntime zero-skew parity (<1e-5), calibration ECE/Brier + Fairlearn MetricFrame EOD/DPD + 10-quantile PSI & KS drift gates, HMAC-SHA256 signed Pydantic v2 JSON validation report]
+      estimated_minutes: 1080
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-4-professional/20-end-to-end-ml-case-study]
-      required_libraries: []
+      required_libraries: [polars, numpy, pandas, scipy, scikit-learn, lightgbm, skl2onnx, onnxruntime, fairlearn, pydantic]
       status: ready
+      resources:
+      - title: Google Cloud Professional Machine Learning Engineer
+        url: https://cloud.google.com/learn/certification/machine-learning-engineer
+      - title: Polars User Guide — Lazy API & Query Optimization
+        url: https://docs.pola.rs/user-guide/lazy/
+      - title: sklearn-onnx (skl2onnx) Official Documentation
+        url: https://onnx.ai/sklearn-onnx/
+      - title: ONNX Runtime — Python Inference Guide
+        url: https://onnxruntime.ai/docs/get-started/with-python.html
+      - title: Fairlearn — Assessment & MetricFrame User Guide
+        url: https://fairlearn.org/main/user_guide/assessment/index.html
+      - title: SciPy Reference — scipy.stats.ks_2samp
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html
+      - title: Pydantic v2 — Official Documentation
+        url: https://docs.pydantic.dev/latest/
     certification:
       name: Google Cloud Professional Machine Learning Engineer
       url: https://cloud.google.com/learn/certification/machine-learning-engineer

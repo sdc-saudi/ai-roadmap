@@ -1,0 +1,35 @@
+{
+  "model_name": "CreditRisk-GBDT",
+  "model_version": "v1.0-initial",
+  "risk_tier": "tier_1_high",
+  "golden_roc_auc": 0.842,
+  "golden_pr_auc": 0.618,
+  "worst_slice_name": "new_thin_file_youth",
+  "worst_slice_recall": 0.64,
+  "fairness_eod": 0.114,
+  "fairness_dpd": 0.162,
+  "calibration_ece": 0.068,
+  "conformal_coverage": 0.78,
+  "handles_saudi_personal_data": true,
+  "data_residency_region": "eu-west-1",
+  "feature_schema": [
+    "monthly_income_sar",
+    "debt_to_income_ratio",
+    "credit_history_months",
+    "national_id",
+    "saudi_iban",
+    "region_proxy"
+  ],
+  "logged_fields": [
+    "request_id",
+    "predicted_score",
+    "phone_number"
+  ],
+  "pii_redacted_in_logs": false,
+  "has_model_card": true,
+  "has_human_override": false,
+  "artifact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dataset_sha256": "a94f3c2d81e0b7719c22f4d10e8a6b5541a8d2c9e07f1234567890abcdef1234",
+  "psi_drift": 0.29,
+  "rollback_verified": false
+}

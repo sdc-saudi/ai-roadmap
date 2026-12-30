@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-reproducible-model-validation-package"
+version = "1.0.0"
+description = "Track 02 Level 4 Graduation Capstone: Installable Reproducible Model Validation & Cryptographically Signed CI Release Gate Package (Polars SHA-256 Integrity, skl2onnx/ONNX Runtime Zero-Skew Parity, Calibration ECE/Brier, Fairlearn EOD/DPD, 10-Quantile PSI + KS Drift, HMAC-SHA256 Signed Pydantic v2 Report)."
+requires-python = ">=3.11"
+dependencies = [
+    "polars>=1.0,<2",
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.13,<2",
+    "scikit-learn>=1.5,<2",
+    "lightgbm>=4.5,<5",
+    "skl2onnx>=1.17,<2",
+    "onnxruntime>=1.19,<2",
+    "fairlearn>=0.12,<1",
+    "pydantic>=2.9,<3",
+]
+
+[project.scripts]
+sdc-validate-model = "model_validation_pkg.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["model_validation_pkg*"]
