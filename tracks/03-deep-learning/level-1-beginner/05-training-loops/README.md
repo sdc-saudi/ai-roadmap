@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../04-backpropagation-implementation/README.md) · [📚 المستوى المبتدئ](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../../level-2-intermediate/06-regularization-and-normalization/README.md)
+[المحطة السابقة: بناء الانتشار العكسي برمجياً](../04-backpropagation-implementation/README.md) · [المستوى المبتدئ](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى المبتدئ](../project-train-compare-basic-neural-nets/README.md)
 
 ---
 
@@ -6,108 +6,117 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-1-beginner/05-training-loops/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | التعلّم العميق (`Deep Learning`) |
-| **المستوى** | المستوى المبتدئ (`Beginner`) |
-| **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 04 — بناء الانتشار العكسي برمجياً](../04-backpropagation-implementation/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/pytorch_style_training_loop.py`](examples/pytorch_style_training_loop.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | التعلّم العميق (`Deep Learning`) — المستوى المبتدئ (`Level 1: Beginner`) |
+| **الصيغة والبيئة** | دفتر تفاعلي (`Colab Notebook` على `CPU` مع رسوم `PNG` مدمجة) |
+| **الوقت الواقعي** | **165 دقيقة** (`30 د` عقد الخطوات الخمس ومعادلات فجوة التعميم والتوقف المبكر و`Inverted Dropout` + `55 د` بناء `Dataset/DataLoader` واختبار حفظ دفعة واحدة والتوقف المبكر الفعلي عبر `SafeTensors` + `45 د` مقارنة `Dropout + AdamW WD` وتحدي `# TODO` + `35 د` بوابة `pytest` و`--out`) |
+| **المتطلبات السابقة** | [المحطة 04 — بناء الانتشار العكسي برمجياً](../04-backpropagation-implementation/README.md) |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/pytorch_style_training_loop.py`](examples/pytorch_style_training_loop.py) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_training_loops_checkpoint.py`](tests/test_training_loops_checkpoint.py) |
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## 1. المشكلة الهندسية والقرار المعماري
 
-تُعد **حلقة التدريب (`Training Loop`)** العمود الفقري الذي يجمع البيانات والمعمارية ودالة الخسارة والمحسّن في مسار تشغيلي منضبط.  
-يتطلب بناء حلقة تدريب موثوقة في `PyTorch` إدارة خلط الدفعات المصغرة (`Mini-Batch Shuffling`)، جدولة معدل التعلّم (`Cosine Annealing with Warmup`)، قص التدرجات (`Gradient Clipping`) لمنع الانهيار، والتبديل الصارم إلى وضع التقييم مع **التوقف المبكر (`Early Stopping`)**.
+كثيراً ما تُبنى حلقات تدريب تعليمية بلا `PyTorch` فعلي، أو على بيانات خطية سهلة الانفصال، أو بتوقف مبكر يُوقِف الحلقة عند تدهور خسارة التحقق **دون أن يحفظ فعلياً أفضل نقطة فحص أو يستعيد أوزانها**، فيخرج المهندس في النهاية بأوزان الحقبة الأخيرة الأسوأ أداءً! كما ينفق المبتدئون ساعات من حسابات `GPU` قبل التحقق من أن النموذج قادر أصلاً على تقليص الخسارة على دفعة واحدة صغيرة، وهو ما يفضح أخطاء الأبعاد أو تسرب التسميات أو تجميد التدرجات خلال ثوانٍ.
+
+تبني هذه المحطة عقد حلقة تدريب `PyTorch` الإنتاجية القياسية على **بيانات حلزونية غير خطية من 3 فئات (`SpiralDataset`)** باستخدام **`Dataset` + `DataLoader` + `nn.Module` + `SafeTensors`**:
+- **عقد التدريب القياسي ذو الخطوات الخمس:** `optimizer.zero_grad(set_to_none=True)` -> التمرير الأمامي -> دالة الخسارة -> `loss.backward()` + `clip_grad_norm_` -> `optimizer.step()` + جدولة معدل التعلّم.
+- **عقد التقييم الصارم:** الفصل التام بين `model.train()` وبين `model.eval()` + `torch.inference_mode()` مع إثبات حتمية مخرجات التقييم مقابل عشوائية `Dropout` أثناء التدريب.
+- **اختبار حفظ دفعة واحدة الإلزامي (`Overfit-a-Single-Batch`):** إثبات هبوط الخسارة إلى `< 0.05` ودقة `>= 99%` على دفعة واحدة قبل إطلاق التدريب الكامل.
+- **توقف مبكر فعلي مع حفظ واستعادة عبر `SafeTensors`:** حفظ أفضل أوزان التحقق عبر `safetensors.torch.save_file` واستعادتها فعلياً عبر `load_file` والتحقق من تطابق خسارة التحقق المستعادة مع أفضل خسارة مسجلة.
+- **تجربة التعميم (`Dropout + AdamW Weight Decay`):** مقارنة فجوة التعميم (`Val Loss - Train Loss`) بين نموذج منظّم (`Dropout=0.20` و`WD=4e-2`) ونموذج غير منظّم (`0 / 0`).
+
+### التوصية الإنتاجية الافتراضية (2026) والمفاضلات
+
+| السيناريو الهندسي | التوصية الافتراضية (2026) | متى تختار البديل؟ | ما يجب تجنبه |
+| :--- | :--- | :--- | :--- |
+| **مسح التدرجات قبل كل خطوة** | **`optimizer.zero_grad(set_to_none=True)`** | احتفظ بالتراكم لعدد `K` خطوات فقط عند استخدام `Gradient Accumulation` | نسيان `zero_grad` فتتراكم التدرجات عبر الدفعات وتنفجر الخسارة |
+| **وضع التقييم والاستدلال** | **`model.eval()` داخل سياق `torch.inference_mode()`** | استخدم `torch.no_grad()` فقط إذا احتجت لاحقاً تعديل الموتر الناتج في موضع `autograd` | تقييم النموذج في وضع `train()` مما يُبقي `Dropout` نشطاً ويفسد دقة القياس |
+| **حفظ واستعادة نقاط الفحص** | **`safetensors.torch.save_file` للأوزان + ملف `JSON` للحالة والبيانات الوصفية** | استخدم `torch.save` فقط لحالة المحسّن والجدولة في استئناف التدريب الموثوق محلياً | تحميل ملفات `.pt/.pkl` غير موثوقة (`pickle RCE`) أو إيقاف التدريب دون استعادة أفضل وزن |
+| **اختبار السلامة قبل التدريب الكامل** | **تشغيل `overfit_single_batch` حتى `loss < 0.05` على `CPU` أو `GPU` مصغر** | تخطّه فقط في اختبارات إعادة تشغيل سريعة لنفس خط التدريب المثبت مسبقاً | إطلاق تدريب طويل على `GPU` قبل التحقق من قدرة الشبكة على حفظ دفعة واحدة |
+
+> **قائمة فحص قبل إطلاق أي تدريب `GPU` مكلف**
+> 1. **تحقق من خسارة البداية العشوائية:** في تصنيف متوازن من $C$ فئات يجب أن تقارب الخسارة الأولى $\ln(C)$ (مثلاً $\ln(3) \approx 1.099$)؛ أي انحراف حاد يعني خطأ في التهيئة أو تسرباً أو تطبيق `Softmax` مرتين.
+> 2. **اجتز اختبار حفظ دفعة واحدة (`Overfit 1 Batch`):** أوقف `Dropout` و`Weight Decay` وتأكد من هبوط الخسارة إلى `< 0.05` خلال عشرات الخطوات.
+> 3. **تأكّد من ثبات البذور وعزل تطبيع البيانات:** احسب متوسط وانحراف المعايرة على شريحة `Train` وحدها وطبّقهما على `Val/Test`.
+> 4. **فعّل الحفظ الآمن والاستعادة الفعلية (`SafeTensors`):** اختبر حفظ واستعادة نقطة الفحص فعلياً على عينة صغيرة وتأكد من تطابق `logits` قبل حجز ساعات `GPU`.
+> 5. **راقب معيار التدرج وفجوة التعميم:** سجّل `grad_norm` قبل القص وقارن `train_loss` و`val_loss` مبكراً لاكتشاف فرط التخصيص.
 
 ---
 
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. تجهيز تقسيم بيانات منضبط (`Train / Validation`) مع خلط عشوائي بذرة ثابتة لكل حقبة (`Epoch`).
-2. تطبيق جدولة معدل التعلّم `Cosine Warmup + Decay` لتحقيق انطلاقة هادئة واستقرار نهائي.
-3. حماية التحديثات عبر قص معيار التدرج العالمي (`Global L2 Gradient Clipping`).
-4. فصل مرحلة التقييم بوضوح وتفعيل التوقف المبكر لحفظ أفضل نقطة فحص (`Best Checkpoint`).
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### دورة حياة حلقة التدريب والانتقال بين التدريب والتقييم
+## 2. الآلية الرياضية والحدس الهندسي (`KaTeX`)
 
 ```mermaid
 flowchart TD
-    EP["Start Epoch + Shuffle Train Data"] --> MB["Mini-Batch Forward Pass"]
-    MB --> LOSS["Compute Loss + Backward"]
-    LOSS --> CLIP["Clip Global Grad Norm (<= max_norm)"]
-    CLIP --> STEP["Optimizer Step + Cosine LR Update"]
-    STEP --> VAL["Eval Mode on Validation Split"]
-    VAL --> ES{"Val Loss Improved?"}
-    ES -- "Yes" --> SAVE["Reset Patience + Save Best"]
-    ES -- "No" --> PAT{"Patience Exhausted?"}
-    PAT -- "Yes" --> STOP["Trigger Early Stopping"]
+    OV["1. Overfit-a-Single-Batch<br/>Sanity Check (loss < 0.05)"] --> EP["2. Epoch Start<br/>model.train() + DataLoader(shuffle=True)"]
+    EP --> STEP5["3. Canonical 5-Step Contract<br/>zero_grad(set_to_none) -> fwd -> loss -> bwd+clip -> step"]
+    STEP5 --> EVAL["4. Strict Eval Contract<br/>model.eval() + torch.inference_mode()"]
+    EVAL --> ES{"Val Loss < Best - delta?"}
+    ES -- "Yes" --> SAVE["Save Best via SafeTensors<br/>Reset patience counter"]
+    ES -- "No" --> PAT{"wait >= patience?"}
     PAT -- "No" --> EP
+    PAT -- "Yes" --> RESTORE["5. Load Best SafeTensors Weights<br/>Verify exact val_loss restoration"]
 ```
 
-- **دور الإحماء التدريجي (`LR Warmup`):** البدء بمعدل تعلّم صغير خلال الخطوات الأولى يمنع الأوزان العشوائية الأولية من القفز بعنف قبل استقرار إحصائيات التدرج.
-- **توازن الدفعة المصغرة (`Mini-Batch`):** الدفعات الصغيرة تضيف ضوضاء مفيدة للتعميم وتستهلك ذاكرة أقل، بينما تحافظ الدفعات الأكبر على استغلال معالجات الرسوميات (`GPU`).
+### 1. فجوة التعميم ومعيار التوقف المبكر
 
-### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
+تُقاس **فجوة التعميم (`Generalization Gap`)** عند الحقبة $t$ بالفرق بين خسارة التحقق وخسارة التدريب:
 
-| الخطأ الشائع | أثره في التدريب والإنتاج | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| نسيان تفعيل `model.eval()` و`torch.no_grad()` أثناء التحقق | تحديث خاطئ لإحصائيات التطبيع أو إبقاء Dropout مفعلاً مع استهلاك ذاكرة الرسم البياني | عزل التقييم في دالة مستقلة لا تحسب التدرجات ولا تعدل حالة التدريب |
-| إجراء التوقف المبكر بناءً على خسارة التدريب بدلاً من خسارة التحقق | تستمر الشبكة في حفظ الضوضاء (`Overfitting`) لأن خسارة التدريب تواصل الهبوط | ربط التوقف المبكر وحفظ أفضل نموذج بمقاييس مجموعة التحقق (`Validation`) فقط |
-| تحديث جدولة معدل التعلّم مرة كل حقبة عندما يكون محسوباً بالخطوات | تشوّه مسار الانخفاض أو بقاء معدل التعلّم مرتفعاً لنهاية التدريب | مواءمة `total_steps` بدقة مع عدد خطوات الدفعات الفعلي |
+$$\Delta_{\text{gen}}(t) = \mathcal{L}_{\text{val}}(t) - \mathcal{L}_{\text{train}}(t)$$
+
+يحدّث **التوقف المبكر (`Early Stopping`)** أفضل نقطة فحص محفوظة على القرص فقط عند تحقق تحسن جوهري أكبر من $\delta > 0$:
+
+$$\mathcal{L}_{\text{val}}(t) < \mathcal{L}_{\text{val}}^* - \delta \implies \theta^* \leftarrow \theta_t,\quad \text{wait} \leftarrow 0$$
+
+وعندما يبلغ العداد `wait == patience` تتوقف الحلقة وتُستعاد الأوزان المحفوظة $\theta^*$ من ملف `.safetensors` بدلاً من أوزان الحقبة الأخيرة $\theta_t$.
+
+### 2. تحجيم الإسقاط المعكوس (`Inverted Dropout`)
+
+أثناء وضع التدريب `model.train()` يُسقط `nn.Dropout(p)` كل عصبون باحتمال $p$ عبر قناع برنولي $m_i \sim \text{Bernoulli}(1 - p)$ ويُعيد تحجيم الباقي بمعامل $\frac{1}{1 - p}$:
+
+$$\tilde{h}_i = \frac{m_i \cdot h_i}{1 - p} \implies \mathbb{E}\!\left[\tilde{h}_i\right] = \frac{(1 - p)\, h_i}{1 - p} = h_i$$
+
+بهذا التحجيم المعكوس يبقى التوقع الرياضي للخرج مطابقاً تماماً لوضع التقييم `model.eval()` دون الحاجة لأي ضرب إضافي وقت الاستدلال.
 
 ---
 
-## 4. المصادر التعليمية المنتقاة
+## 3. أعطال حلقات التدريب الشائعة ودليل التشخيص السريع
 
-### أ) المصادر الأساسية
+| العطل الإنتاجي الشائع | البصمة الظاهرة | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. توقف مبكر صوري لا يستعيد الأوزان** | النموذج النهائي أسوأ من `best_val_loss` المسجّلة | تتبع `best_val_loss` كرقم فقط دون حفظ/استعادة `state_dict` | حفظ أفضل `state_dict` عبر `safetensors.torch.save_file` واستعادته عبر `load_file` عند نهاية التدريب |
+| **2. تقييم عشوائي غير مستقر** | اختلاف `val_loss` عند تكرار تقييم نفس النموذج على نفس البيانات | نسيان `model.eval()` فيبقى `Dropout` يغيّر المخرجات عشوائياً | تغليف التقييم دائماً عبر `model.eval()` و`@torch.inference_mode()` |
+| **3. استنزاف الذاكرة (`OOM`) أثناء التقييم** | ارتفاع استهلاك `RAM/VRAM` في حلقة التحقق أو جمع الخسارة | تراكم موتر `loss` المرتبط برسم `autograd` داخل متغير التجميع | استخدام `torch.inference_mode()` واستخراج القيمة الرقمية عبر `float(loss.item())` |
+| **4. تجاهل اختبار حفظ دفعة واحدة** | خسارة ثابتة حول $\ln(C)$ طوال عشرات الحقب | خطأ في التسميات أو نسيان `optimizer.step()` أو تجميد المعاملات | تشغيل `overfit_single_batch` كبوابة إجبارية قبل التدريب الكامل |
+
+---
+
+## 4. التطبيق العملي (`notebook.ipynb` + `examples/`)
+
+1. افتح [`notebook.ipynb`](notebook.ipynb) (محلياً أو عبر زر **Open in Colab** أعلى الصفحة) لاستعراض **الرسوم التشخيصية المدمجة (`image/png`)** لانهيار الخسارة في اختبار الدفعة الواحدة، ومنحنى `Train/Val` مع نجمة أفضل نقطة فحص `SafeTensors`، ومقارنة فجوة التعميم بين النموذج المنظّم وغير المنظّم، ثم أكمل تحدي المتعلّم غير المحلول (`# TODO`).
+2. شغّل السكربت المستقل مع خيار التصدير `--out` وبوابة `pytest` من داخل مجلد المحطة:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 python3 examples/pytorch_style_training_loop.py --out /tmp/sdc_t03_s05.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 pytest -v tests/test_training_loops_checkpoint.py
+```
+
+---
+
+## 5. المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية وأوراق تأسيسية
 - [PyTorch Tutorials — Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html) — المرجع الرسمي لكتابة حلقة التدريب والاختبار القياسية في `PyTorch`.
-- [PyTorch Official Tutorials](https://docs.pytorch.org/tutorials/) — بناء حلقات التدريب وإدارة الدفعات والتحقق في PyTorch.
+- [PyTorch Tutorials — Datasets & DataLoaders](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html) — تغليف البيانات داخل `Dataset` و`DataLoader` والخلط المنضبط للدفعات.
+- [Hugging Face SafeTensors Documentation](https://huggingface.co/docs/safetensors/en/index) — التوثيق الرسمي لحفظ واستعادة أوزان النماذج بأمان وسرعة دون `pickle`.
+- [Andrej Karpathy — A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/) — الدليل الهندسي المرجعي لاختبار حفظ دفعة واحدة وتشخيص حلقات التدريب.
 
-### ب) مصادر إضافية مختارة
-- [PyTorch Tutorials — Datasets & DataLoaders](https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html) — آلية تجهيز الدفعات والخلط والتحميل الموازي للبيانات.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN)* — *كتابة حلقة التدريب الكاملة مع الدفعات وجدولة معدل التعلّم.*
-- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN)* — *متابعة الخسارة وتحديث الأوزان في كل دورة تدريب.*
+### شروحات فيديو مختارة (YouTube)
+- [freeCodeCamp.org — PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) *(EN — بناء حلقة التدريب الكاملة والتقييم وحفظ النماذج في `PyTorch`)*.
+- [Andrej Karpathy — Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) *(EN — تتبّع خطوات `zero_grad` والانتشار العكسي وتحديث الأوزان خطوة بخطوة)*.
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
-
-يحاكي السكربت دورة تدريب كاملة على بيانات غير خطية من 3 فئات تشمل تقطيع الدفعات، إحماء وتخفيض `Cosine LR`، قص التدرج العالمي `max_norm=2.0`، ومراقبة التوقف المبكر.
-
-1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/pytorch_style_training_loop.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — حلقات التدريب في PyTorch (`assignment.md`)](assignment.md)**
-
----
-
-## 7. مراجعة سريعة قبل الانتقال
-
-- [ ] فهم تسلسل `forward -> loss -> backward -> clip -> step -> eval` داخل حلقة التدريب.
-- [ ] ضبط معامل `patience` ومتابعة الفرق بين `train_loss` و`val_loss`.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/pytorch_style_training_loop.py`](examples/pytorch_style_training_loop.py) وإتمام [`assignment.md`](assignment.md).
-- [ ] الاستعداد لتتويج المستوى عبر [مشروع المستوى المبتدئ](../project-train-compare-basic-neural-nets/README.md).
-
----
-
-[⬅️ المحطة السابقة](../04-backpropagation-implementation/README.md) · [📚 المستوى المبتدئ](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../../level-2-intermediate/06-regularization-and-normalization/README.md)
+[المحطة السابقة: بناء الانتشار العكسي برمجياً](../04-backpropagation-implementation/README.md) · [المستوى المبتدئ](../README.md) · [فهرس المسار](../../README.md) · [مشروع المستوى المبتدئ](../project-train-compare-basic-neural-nets/README.md)

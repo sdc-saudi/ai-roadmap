@@ -107,6 +107,7 @@ def main() -> int:
     env.setdefault("OPENBLAS_NUM_THREADS", "1")
     env.setdefault("MKL_NUM_THREADS", "1")
     env.setdefault("LOKY_MAX_CPU_COUNT", "1")
+    env.setdefault("TORCH_NUM_THREADS", "1")
     cmd = [sys.executable, "-m", "pytest", "-q"]
     if not args.no_xdist and importlib.util.find_spec("xdist") is not None:
         cmd.extend(["-n", "auto"])

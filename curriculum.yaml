@@ -1427,7 +1427,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Machine Learning (Track 02)
   prerequisite_tracks: [02-machine-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 02-machine-learning]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers)
     والتدريب الموزع والاستدلال الفعّال.
@@ -1442,101 +1442,140 @@ tracks:
       slug: 01-tensors-and-autodiff
       title_en: Tensors and autodiff
       title_ar: الموترات والتفاضل التلقائي
-      skills: [PyTorch tensors, broadcasting, autograd, computational graphs]
+      skills: [PyTorch tensors, strides & memory layout, silent broadcasting guard, autograd & gradcheck]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 02-machine-learning]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — Autograd Mechanics
         url: https://docs.pytorch.org/docs/stable/autograd.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: PyTorch Documentation — Tensors & Memory Layout
+        url: https://docs.pytorch.org/docs/stable/tensors.html
+      - title: Andrej Karpathy — micrograd
+        url: https://github.com/karpathy/micrograd
+    - number: "01b"
+      slug: 01b-pytorch-2x-foundations-and-gpu-workflows
+      title_en: PyTorch 2.x foundations & GPU workflows
+      title_ar: أساسيات PyTorch 2.x وتدفقات GPU
+      skills: [nn.Module parameters & buffers, deterministic DataLoader, inference_mode, SafeTensors checkpointing, torch.compile awareness]
+      format: colab_notebook
+      estimated_minutes: 135
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/03-deep-learning/level-1-beginner/01-tensors-and-autodiff]
+      required_libraries: [torch, safetensors, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: PyTorch Tutorials — Datasets & DataLoaders
+        url: https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html
+      - title: PyTorch Tutorials — Introduction to torch.compile
+        url: https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html
+      - title: Hugging Face SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/en/index
     - number: 2
       slug: 02-neural-network-fundamentals
       title_en: Neural network fundamentals
       title_ar: أساسيات الشبكات العصبية
-      skills: [MLPs, activations, Kaiming/Xavier init, representation capacity]
+      skills: [MLPs, Glorot/Xavier vs Kaiming/He init, dying ReLU, GELU/SiLU/SwiGLU]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/03-deep-learning/level-1-beginner/01-tensors-and-autodiff]
-      required_libraries: []
+      prerequisites: [tracks/03-deep-learning/level-1-beginner/01b-pytorch-2x-foundations-and-gpu-workflows]
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — Build the Neural Network
         url: https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
+      - title: PyTorch Documentation — torch.nn.init
+        url: https://docs.pytorch.org/docs/stable/nn.init.html
+      - title: He et al. — Delving Deep into Rectifiers (Kaiming Init)
+        url: https://arxiv.org/abs/1502.01852
+      - title: Shazeer — GLU Variants Improve Transformer (SwiGLU)
+        url: https://arxiv.org/abs/2002.05202
     - number: 3
       slug: 03-losses-and-optimizers
       title_en: Losses and optimizers
       title_ar: دوال الخسارة والمحسّنات
-      skills: [cross-entropy loss, AdamW, learning rate schedules, gradient clipping]
+      skills: [LogSumExp cross-entropy, decoupled AdamW vs L2, warmup-cosine LR, gradient clipping]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, tracks/03-deep-learning/level-1-beginner/02-neural-network-fundamentals]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — torch.optim
         url: https://docs.pytorch.org/docs/stable/optim.html
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: PyTorch Documentation — torch.optim.AdamW
+        url: https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html
+      - title: PyTorch Documentation — torch.nn.CrossEntropyLoss
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
+      - title: PyTorch Documentation — SequentialLR
+        url: https://docs.pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.SequentialLR.html
+      - title: Loshchilov & Hutter — Decoupled Weight Decay Regularization (AdamW)
+        url: https://arxiv.org/abs/1711.05101
     - number: 4
       slug: 04-backpropagation-implementation
       title_en: Backpropagation implementation
       title_ar: بناء الانتشار العكسي برمجياً
-      skills: [chain rule, reverse-mode autodiff, numerical gradcheck, vanishing gradients]
+      skills: [batched matrix-calculus backprop, SiLU/GELU Jacobians, custom autograd.Function, float64 gradcheck]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/12-calculus-and-optimization, tracks/03-deep-learning/level-1-beginner/03-losses-and-optimizers]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Stanford CS231n — Backpropagation & Intuitions
         url: https://cs231n.github.io/optimization-2/
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: PyTorch Documentation — Extending PyTorch (torch.autograd.Function)
+        url: https://docs.pytorch.org/docs/stable/notes/extending.html
+      - title: PyTorch Documentation — torch.autograd.gradcheck
+        url: https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html
+      - title: PyTorch Documentation — Autograd Mechanics
+        url: https://docs.pytorch.org/docs/stable/autograd.html
     - number: 5
       slug: 05-training-loops
       title_en: Training loops
       title_ar: حلقات التدريب في PyTorch
-      skills: [DataLoader, train/eval loops, checkpointing, early stopping]
+      skills: [PyTorch Dataset/DataLoader, canonical 5-step train/eval contract, overfit-one-batch gate, SafeTensors early stopping]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/04-backpropagation-implementation]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — Optimizing Model Parameters
         url: https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: PyTorch Tutorials — Datasets & DataLoaders
+        url: https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html
+      - title: Hugging Face SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: Andrej Karpathy — A Recipe for Training Neural Networks
+        url: https://karpathy.github.io/2019/04/25/recipe/
     project:
       slug: project-train-compare-basic-neural-nets
       title_en: Train and compare basic neural nets
       title_ar: تدريب ومقارنة شبكات عصبية أساسية
-      skills: [PyTorch training pipeline, architecture ablations, loss curves, reproducible checkpoints]
+      skills: [PyTorch training pipeline, leakage-free architecture ablations, Pre-Norm ResidualSiLUMLP, SafeTensors + SHA-256 checkpoints]
       estimated_minutes: 600
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/05-training-loops]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, pydantic]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
-      url: https://skillsbuild.org/
+      url: https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals
       status: verified
       note_ar: شارة تأسيسية مجانية في الذكاء الاصطناعي وتعلّم الآلة
   - slug: level-2-intermediate
@@ -1548,101 +1587,139 @@ tracks:
       slug: 06-regularization-and-normalization
       title_en: Regularization and normalization
       title_ar: التنظيم والتطبيع (Regularization & Normalization)
-      skills: [LayerNorm & RMSNorm, BatchNorm, dropout, weight decay]
+      skills: [12-layer Pre-Norm RMSNorm signal propagation, ManualRMSNorm vs torch.nn.RMSNorm, BatchNorm1d failure modes, Dropout + decoupled AdamW]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-1-beginner/project-train-compare-basic-neural-nets]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Ioffe & Szegedy — Batch Normalization Paper
+      - title: PyTorch Documentation — torch.nn.RMSNorm
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html
+      - title: PyTorch Documentation — torch.nn.LayerNorm
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.LayerNorm.html
+      - title: PyTorch Documentation — torch.nn.BatchNorm1d
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html
+      - title: Zhang & Sennrich — Root Mean Square Layer Normalization (RMSNorm)
+        url: https://arxiv.org/abs/1910.07467
+      - title: Xiong et al. — On Layer Normalization in the Transformer Architecture (Pre-LN vs Post-LN)
+        url: https://arxiv.org/abs/2002.04745
+      - title: Ioffe & Szegedy — Batch Normalization
         url: https://arxiv.org/abs/1502.03167
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
     - number: 7
       slug: 07-cnn-architectures
       title_en: CNN architectures
       title_ar: معماريات الشبكات الالتفافية (CNNs)
-      skills: [2D convolutions, residual connections, ConvNeXt/ResNet, receptive fields]
+      skills: [analytical & autograd receptive fields, Depthwise-Separable Conv2d MACs, ResNetPreActBlock, ConvNeXtBlock & translation equivariance]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/06-regularization-and-normalization]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch Documentation — torch.nn.Conv2d
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html
       - title: Stanford CS231n — Convolutional Neural Networks
         url: https://cs231n.github.io/convolutional-networks/
-      - title: Stanford CS231n — CNNs & Visual Recognition
-        url: https://cs231n.stanford.edu/
+      - title: He et al. — Deep Residual Learning for Image Recognition (ResNet)
+        url: https://arxiv.org/abs/1512.03385
+      - title: Liu et al. — A ConvNet for the 2020s (ConvNeXt)
+        url: https://arxiv.org/abs/2201.03545
+      - title: Howard et al. — MobileNets (Depthwise Separable Convolutions)
+        url: https://arxiv.org/abs/1704.04861
     - number: 8
       slug: 08-sequence-models
       title_en: Sequence models
       title_ar: نماذج التسلسلات الزمنية والنصية
-      skills: [RNNs & GRUs, sequence padding, state-space intuition, gradient stability]
+      skills: [masked DataLoader collate_fn & ignore_index=-100, pack_padded_sequence invariance, BPTT RNN/GRU/LSTM gradient flow, Selective SSM bridge]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/07-cnn-architectures]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Christopher Olah — Understanding LSTM & GRU Networks
+      - title: PyTorch Documentation — Recurrent Layers (RNN/GRU/LSTM)
+        url: https://docs.pytorch.org/docs/stable/nn.html#recurrent-layers
+      - title: PyTorch Documentation — pack_padded_sequence
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.rnn.pack_padded_sequence.html
+      - title: Christopher Olah — Understanding LSTM Networks
         url: https://colah.github.io/posts/2015-08-Understanding-LSTMs/
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
+      - title: Cho et al. — Learning Phrase Representations using RNN Encoder-Decoder (GRU)
+        url: https://arxiv.org/abs/1406.1078
+      - title: 'Gu & Dao — Mamba: Linear-Time Sequence Modeling with Selective State Spaces'
+        url: https://arxiv.org/abs/2312.00752
     - number: 9
       slug: 09-attention-and-transformers
       title_en: Attention and Transformers
       title_ar: آلية الانتباه والمحولات (Transformers)
-      skills: [scaled dot-product attention, RoPE & GQA, KV cache, mini-GPT implementation]
+      skills: [einops GQA & F.scaled_dot_product_attention parity, RoPE relative invariance, Pre-Norm RMSNorm & SwiGLU Mini-GPT, incremental KV-Cache & O(S^2) scaling]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/08-sequence-models]
-      required_libraries: []
+      required_libraries: [torch, einops, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Vaswani et al. — Attention Is All You Need
         url: https://arxiv.org/abs/1706.03762
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
+      - title: PyTorch Documentation — F.scaled_dot_product_attention
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
+      - title: 'Su et al. — RoFormer: Enhanced Transformer with Rotary Position Embedding (RoPE)'
+        url: https://arxiv.org/abs/2104.09864
+      - title: 'Ainslie et al. — GQA: Training Generalized Multi-Query Transformer Models'
+        url: https://arxiv.org/abs/2305.13245
+      - title: 'Dao et al. — FlashAttention: Fast and Memory-Efficient Exact Attention'
+        url: https://arxiv.org/abs/2205.14135
+      - title: Shazeer — GLU Variants Improve Transformer (SwiGLU)
+        url: https://arxiv.org/abs/2002.05202
     - number: 10
       slug: 10-transfer-learning
       title_en: Transfer learning
       title_ar: نقل التعلّم (Transfer Learning)
-      skills: [pretrained backbones, linear probing, layer unfreezing, differential learning rates]
+      skills: [SafeTensors offline pretraining & transfer, Frozen Linear Probe & BatchNorm.eval() proof, differential-LR AdamW fine-tuning, BF16 autocast + pathology hooks + ONNX Runtime parity]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/09-attention-and-transformers]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — Transfer Learning for Computer Vision
         url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: PyTorch Documentation — Automatic Mixed Precision (torch.amp)
+        url: https://docs.pytorch.org/docs/stable/amp.html
+      - title: PyTorch Documentation — ONNX Export (torch.onnx)
+        url: https://docs.pytorch.org/docs/stable/onnx.html
+      - title: Hugging Face SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: ONNX Runtime Documentation
+        url: https://onnxruntime.ai/docs/
+      - title: Stanford CS231n — Transfer Learning Notes
+        url: https://cs231n.github.io/transfer-learning/
     project:
       slug: project-transfer-learn-cnn-or-transformer
       title_en: Transfer-learn CNN or transformer
       title_ar: تطبيق نقل التعلّم على CNN أو Transformer
-      skills: [transfer learning, backbone fine-tuning, ablation benchmarks, checkpoint evaluation]
+      skills: [matched-budget Conv1d/GRU/RoPE-Attention backbones, dynamic-padding DataLoader collate_fn, two-stage transfer & differential-LR AdamW, SafeTensors + BF16 autocast + ONNX Runtime parity]
       estimated_minutes: 840
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/10-transfer-learning]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, numpy, pydantic]
       status: ready
     certification:
       name: NVIDIA DLI Deep Learning Certificate
-      url: https://www.nvidia.com/en-us/training/
+      url: https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-01+V1
       status: verified
       note_ar: شهادة إتمام تطبيقية عبر معهد NVIDIA Deep Learning Institute
   - slug: level-3-advanced

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-dl-transfer-pkg"
+version = "1.0.0"
+description = "Track 03 Level 2 Capstone: Matched-Budget PyTorch Architecture Benchmark (Conv1d Residual, Packed GRU, RoPE+SDPA Transformer) with Two-Stage Transfer Learning, SafeTensors, BF16 Autocast, and ONNX Runtime Export Parity."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "safetensors>=0.4,<1",
+    "onnxruntime>=1.19,<2",
+    "onnxscript>=0.2,<1",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dl_transfer_pkg*"]

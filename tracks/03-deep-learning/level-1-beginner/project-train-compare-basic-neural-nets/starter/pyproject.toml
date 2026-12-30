@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-neural-bench-pkg"
+version = "1.0.0"
+description = "Track 03 Level 1 Capstone: Modular PyTorch + SafeTensors Neural Architecture Benchmark with Zero r^2 Leakage, Overfit-One-Batch Gate, Matched Parameter Budgets, and SHA-256 Checkpoints."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "safetensors>=0.4,<1",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["neural_bench_pkg*"]

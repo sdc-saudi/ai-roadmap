@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`179` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -141,6 +141,8 @@
 | :--- | :--- | :-: | :--- |
 | **Andrej Karpathy** | [Building micrograd (Autograd & Backprop)](https://www.youtube.com/watch?v=VMj-3S1tku0) | EN | `01`، `04`، `05`، `15` |
 | **3Blue1Brown** | [But What Is a Neural Network? (Ch. 1)](https://www.youtube.com/watch?v=aircAruvnKk) | EN | `01` |
+| **PyTorch Foundation** | [torch.compile: The Missing Manual](https://www.youtube.com/watch?v=rew5CSUaIXg) | EN | `01b` |
+| **The Augmented** | [PyTorch Dataloading Explained (Made Simple)](https://www.youtube.com/watch?v=Jo8lCFLMpCQ) | EN | `01b` |
 | **3Blue1Brown** | [Neural Networks & Transformers (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) | EN | `02` |
 | **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `02`، `05`، `06`، `10`، `13` |
 | **3Blue1Brown** | [Essence of Calculus (قائمة تشغيل، 12 محاضرة)](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) | EN | `03` |
