@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -74,7 +74,7 @@
 - [ ] [19. التقييم الإنتاجي والاستجابة للحوادث — Production evaluation and incident response](tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — Production-ready AI service with monitoring](tracks/01-ai-engineering/level-4-professional/project-production-ai-service-monitoring/README.md)
 
-## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`21` محطة)
+## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`22` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow](tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow/README.md)
@@ -94,6 +94,7 @@
 - [ ] [🏁 **مشروع المستوى:** مقارنة معيارية لثلاثة نماذج مع الضبط — Benchmark 3 models with tuning](tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning/README.md)
 
 ### المستوى المتقدم (Advanced)
+- [ ] [10b. تقدير عدم اليقين والتنبؤ التوافقي — Uncertainty quantification & conformal prediction](tracks/02-machine-learning/level-3-advanced/10b-uncertainty-and-conformal-prediction/README.md)
 - [ ] [11. السلاسل الزمنية والتنبؤ — Time series and forecasting](tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting/README.md)
 - [ ] [12. أنظمة التوصية — Recommender systems](tracks/02-machine-learning/level-3-advanced/12-recommender-systems/README.md)
 - [ ] [13. كشف الشذوذ — Anomaly detection](tracks/02-machine-learning/level-3-advanced/13-anomaly-detection/README.md)

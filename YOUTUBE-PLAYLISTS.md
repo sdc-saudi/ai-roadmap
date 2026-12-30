@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -36,7 +36,7 @@
 | **3Blue1Brown** | [Gradient Descent, How Neural Networks Learn (Ch. 2)](https://www.youtube.com/watch?v=IHZwWFHWa-w) | محطة صفر `12` · المسار `03` (`03`) | شرح بصري للهبوط بالتدرج وتقليل دالة الخسارة |
 | **3Blue1Brown** | [Backpropagation Calculus (Ch. 4)](https://www.youtube.com/watch?v=tIeHLnjs5U8) | محطة صفر `12` · المسار `03` (`04`) | الاشتقاق الدقيق لقاعدة السلسلة داخل الانتشار الخلفي |
 | **3Blue1Brown** | [Bayes Theorem, the Geometry of Changing Beliefs](https://www.youtube.com/watch?v=HZGCoVF3YvM) | محطة صفر `13` | الحدس الهندسي لمبرهنة بايز ومغالطة المعدل الأساسي |
-| **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | محطة صفر `11` · المسارات `01` (`06`)، `02` (`12`)، `03` (`12`)، `04` (`02`) | شرح التشابه الجيبي وتطبيقه في التمثيلات والبحث الدلالي |
+| **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | محطة صفر `11` · المسارات `01` (`06`)، `03` (`12`)، `04` (`02`) | شرح التشابه الجيبي وتطبيقه في التمثيلات والبحث الدلالي |
 | **StatQuest** | [Principal Component Analysis (PCA), Step-by-Step](https://www.youtube.com/watch?v=FgakZw6K1QQ) | محطة صفر `11` · المسار `02` (`08`) | تفصيل خطوة بخطوة لتحليل المكونات الرئيسية وتفسير التباين |
 | **StatQuest** | [Maximum Likelihood, Clearly Explained](https://www.youtube.com/watch?v=XepXtl9YKwc) | محطة صفر `13` | شرح مفهوم الإمكان الأعظم `MLE` وملاءمة التوزيعات الإحصائية |
 | **StatQuest** | [Bootstrapping Main Ideas](https://www.youtube.com/watch?v=isEcgoCmlO0) | محطة صفر `13` · المسار `07` (`08`) | إعادة المعاينة بالبوتستراب وبناء فترات ثقة غير معلمية |
@@ -95,7 +95,7 @@
 | **freeCodeCamp.org** | [Machine Learning for Everybody (Full Course)](https://www.youtube.com/watch?v=i_LwzRVP7bg) | EN | `01`، `04` |
 | **StatQuest** | [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) | EN | `01` |
 | **freeCodeCamp.org** | [Machine Learning with Python and Scikit-Learn (Full Course)](https://www.youtube.com/watch?v=hDKCxebp88A) | EN | `01` |
-| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `12`، `15`، `16`، `18`، `19`، `20` |
+| **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `15`، `16`، `18`، `19`، `20` |
 | **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07`، `19` |
 | **freeCodeCamp.org** | [Scikit-learn Crash Course (Machine Learning Library for Python)](https://www.youtube.com/watch?v=0B5eIE_1vpU) | EN | `03` |
 | **Data School** | [How do I encode categorical features using scikit-learn?](https://www.youtube.com/watch?v=irHhDMbw3xo) | EN | `03` |
@@ -115,8 +115,12 @@
 | **A Data Odyssey** | [SHAP values for beginners \| What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) | EN | `10` |
 | **StatQuest** | [K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) | EN | `08`، `13` |
 | **StatQuest** | [Principal Component Analysis (PCA)](https://www.youtube.com/watch?v=FgakZw6K1QQ) | EN | `08` |
+| **Anastasios Nikolas Angelopoulos** | [A Tutorial on Conformal Prediction](https://www.youtube.com/watch?v=nql000Lu_iE) | EN | `10b` |
+| **Professor Py: AI Foundations** | [Conformal Prediction: Get Reliable Uncertainty with MAPIE in Python](https://www.youtube.com/watch?v=3j8Z_6rR1gM) | EN | `10b` |
 | **freeCodeCamp.org** | [Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) | EN | `11` |
-| **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `12` |
+| **Roan Brasil Monteiro** | [Time Series EP12: How to Evaluate Forecasts Honestly (Walk-Forward Backtesting & MASE)!](https://www.youtube.com/watch?v=goS9TUQQPEM) | EN | `11` |
+| **DigitalSreeni** | [Recommendation Systems — A Deep Dive into Collaborative Filtering](https://www.youtube.com/watch?v=EdDj06vxjnw) | EN | `12` |
+| **Binod Suman Academy** | [Matrix Factorization in Recommendation Systems](https://www.youtube.com/watch?v=JJnIR_S6dg0) | EN | `12` |
 | **StatQuest** | [p-values: What they are and how to interpret them](https://www.youtube.com/watch?v=vemZtEM63GY) | EN | `14` |
 | **freeCodeCamp.org** | [Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) | EN | `14` |
 | **StatQuest** | [Regularization: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30) | EN | `15` |

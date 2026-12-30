@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 21
+  station_count: 22
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -1156,40 +1156,67 @@ tracks:
     title_ar: المستوى المتقدم
     title_en: Advanced
     stations:
+    - number: "10b"
+      slug: 10b-uncertainty-and-conformal-prediction
+      title_en: Uncertainty quantification & conformal prediction
+      title_ar: تقدير عدم اليقين والتنبؤ التوافقي
+      skills: [finite-sample exchangeability & conformal quantile, Split Conformal vs CQR (LightGBM + MAPIE v1), multiclass LAC/APS adaptive prediction sets, Mondrian group-conditional coverage restoration]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning, tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, mapie, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: MAPIE Official Documentation (v1)
+        url: https://mapie.readthedocs.io/en/stable/
+      - title: Angelopoulos & Bates — A Gentle Introduction to Conformal Prediction
+        url: https://arxiv.org/abs/2107.07511
+      - title: Romano, Patterson & Candès — Conformalized Quantile Regression (CQR)
+        url: https://arxiv.org/abs/1905.03222
     - number: 11
       slug: 11-time-series-and-forecasting
       title_en: Time series and forecasting
       title_ar: السلاسل الزمنية والتنبؤ
-      skills: [walk-forward validation, lag & rolling features, seasonality, MASE & sMAPE]
+      skills: [true Hyndman MASE & Pinball quantile loss, expanding rolling-origin backtesting, strictly causal shift(horizon) feature engineering & zero-leakage audit, Global LightGBM multi-series & probabilistic forecasting]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-2-intermediate/project-benchmark-3-models-tuning]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-3-advanced/10b-uncertainty-and-conformal-prediction]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — TimeSeriesSplit
+      - title: "Hyndman & Athanasopoulos — Forecasting: Principles and Practice (FPP3 — Accuracy & MASE)"
+        url: https://otexts.com/fpp3/accuracy.html
+      - title: Nixtla mlforecast — End-to-End Global ML Forecasting Walkthrough
+        url: https://nixtlaverse.nixtla.io/mlforecast/docs/getting-started/end_to_end_walkthrough.html
+      - title: scikit-learn — TimeSeriesSplit Reference
         url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
-      - title: ISLP — An Introduction to Statistical Learning (Python)
-        url: https://www.statlearning.com/
+      - title: "Ansari et al. — Chronos: Learning the Language of Time Series"
+        url: https://arxiv.org/abs/2403.07815
     - number: 12
       slug: 12-recommender-systems
       title_en: Recommender systems
       title_ar: أنظمة التوصية
-      skills: [candidate generation, two-stage ranking, matrix factorization, NDCG@K & cold-start]
+      skills: [two-stage candidate retrieval & LGBMRanker lambdarank, Sparse Item-Item Cosine CF & Implicit ALS weighted MF, strict per-user temporal holdout & cold-start fallback, Recall@K/NDCG@K & Catalog Coverage/Gini popularity-bias audit]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-3-advanced/11-time-series-and-forecasting]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scipy, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Google ML Crash Course — Recommendation Systems
-        url: https://developers.google.com/machine-learning/recommendation
-      - title: Dive into Deep Learning — Recommender Systems
-        url: https://d2l.ai/
+      - title: Google for Developers — Recommendation Systems Overview & Candidate Generation
+        url: https://developers.google.com/machine-learning/recommendation/overview/candidate-generation
+      - title: LightGBM Official Reference — LGBMRanker (lambdarank)
+        url: https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMRanker.html
+      - title: Dive into Deep Learning — Recommender Systems Introduction
+        url: https://d2l.ai/chapter_recommender-systems/recsys-intro.html
+      - title: SciPy Documentation — Sparse Matrices (scipy.sparse)
+        url: https://docs.scipy.org/doc/scipy/reference/sparse.html
     - number: 13
       slug: 13-anomaly-detection
       title_en: Anomaly detection
