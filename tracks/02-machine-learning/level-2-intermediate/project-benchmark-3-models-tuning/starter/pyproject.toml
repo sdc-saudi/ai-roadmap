@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-benchmark-3-models-tuning"
+version = "1.0.0"
+description = "Track 02 Level 2 Capstone: Leak-Free 3-Model Tabular Benchmark (LogisticRegression, RandomForest, Optuna-tuned LightGBM) with StratifiedGroupKFold, CalibratedClassifierCV, TunedThresholdClassifierCV, Exact TreeSHAP & Subgroup Error Slicing."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn>=1.5,<2",
+    "lightgbm>=4.5,<5",
+    "optuna>=4.0,<5",
+    "shap>=0.46,<1",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["benchmark_pkg*"]

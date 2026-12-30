@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `166` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -74,11 +74,11 @@
 - [ ] [19. التقييم الإنتاجي والاستجابة للحوادث — Production evaluation and incident response](tracks/01-ai-engineering/level-4-professional/19-production-evaluation-and-incident-response/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء اصطناعي جاهزة للإنتاج مع مراقبة — Production-ready AI service with monitoring](tracks/01-ai-engineering/level-4-professional/project-production-ai-service-monitoring/README.md)
 
-## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`20` محطة)
+## 02. [تعلّم الآلة — Machine Learning](tracks/02-machine-learning/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. صياغة المشكلة وسير عمل تعلّم الآلة — Problem framing & ML workflow](tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow/README.md)
-- [ ] [02. تقسيم البيانات ومنع تسرب البيانات — Dataset splits and leakage](tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/README.md)
+- [ ] [02. تقسيم البيانات ومنع تسرّب البيانات — Dataset splits and leakage](tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/README.md)
 - [ ] [03. المعالجة المسبقة وهندسة الخصائص — Preprocessing & feature engineering](tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering/README.md)
 - [ ] [04. الانحدار والتصنيف — Regression and classification](tracks/02-machine-learning/level-1-beginner/04-regression-and-classification/README.md)
 - [ ] [05. مقاييس التقييم وخطوط الأساس — Metrics and baselines](tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines/README.md)
@@ -86,6 +86,7 @@
 
 ### المستوى المتوسط (Intermediate)
 - [ ] [06. نماذج الأشجار والتعزيز (Boosting) — Tree ensembles and boosting](tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting/README.md)
+- [ ] [06b. تعلّم الآلة الجدولي الحديث (GBDT والنماذج التأسيسية) — Modern tabular ML: GBDTs & foundation models](tracks/02-machine-learning/level-2-intermediate/06b-modern-tabular-ml-gbdt-and-foundation-models/README.md)
 - [ ] [07. ضبط المعاملات الفائقة والتحقق المتقاطع — Hyperparameter tuning and CV](tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv/README.md)
 - [ ] [08. التعلّم غير الخاضع للإشراف — Unsupervised learning](tracks/02-machine-learning/level-2-intermediate/08-unsupervised-learning/README.md)
 - [ ] [09. البيانات غير المتوازنة ومعايرة الاحتمالات — Imbalanced data and calibration](tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration/README.md)

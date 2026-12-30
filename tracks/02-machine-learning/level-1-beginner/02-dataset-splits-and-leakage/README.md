@@ -1,112 +1,113 @@
-[⬅️ المحطة السابقة](../01-problem-framing-and-ml-workflow/README.md) · [📚 المستوى المبتدئ](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../03-preprocessing-and-feature-engineering/README.md)
+[المحطة السابقة: صياغة المشكلة وسير عمل تعلّم الآلة](../01-problem-framing-and-ml-workflow/README.md) · [المستوى المبتدئ](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: المعالجة المسبقة وهندسة الخصائص](../03-preprocessing-and-feature-engineering/README.md)
 
 ---
 
-# المحطة 02 — `Dataset splits and leakage` | تقسيم البيانات ومنع تسرب البيانات
+# المحطة 02 — `Dataset splits and leakage` | تقسيم البيانات ومنع تسرّب البيانات
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/notebook.ipynb)
+[![Open In Colab](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/notebook.ipynb)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | تعلّم الآلة (`Machine Learning`) |
-| **المستوى** | المستوى المبتدئ (`Beginner`) |
-| **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 01 — صياغة المشكلة وسير عمل تعلّم الآلة](../01-problem-framing-and-ml-workflow/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/leakage_safe_splitter.py`](examples/leakage_safe_splitter.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | تعلّم الآلة (`Machine Learning`) — المستوى المبتدئ (`Level 1: Beginner`) |
+| **الصيغة والبيئة** | دفتر تفاعلي (`Colab Notebook` على `CPU` مع رسوم `PNG` مدمجة) |
+| **الوقت الواقعي** | **105 دقيقة** (`25 د` مفاهيم التقسيم الطبقي والمجمّع والزمني بفاصل التطهير والحظر + `35 د` مقارنة مقسّمات `scikit-learn` وتسرّب المعالجة المسبقة + `25 د` تحدي `# TODO` لمدقق فجوة التطهير + `20 د` بوابة `pytest` و`--out`) |
+| **المتطلبات السابقة** | [المحطة 01 — صياغة المشكلة وسير عمل تعلّم الآلة](../01-problem-framing-and-ml-workflow/README.md) |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/leakage_safe_splitter.py`](examples/leakage_safe_splitter.py) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_splits_leakage_checkpoint.py`](tests/test_splits_leakage_checkpoint.py) |
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## 1. المشكلة الهندسية والقرار المعماري
 
-يُعد **تسرب البيانات (`Data Leakage`)** أكثر الأخطاء خداعاً في تعلّم الآلة: يحقق النموذج دقة `95%` في بيئة التطوير، ثم ينهار في الإنتاج فور مواجهة مستخدمين جدد أو أيام مستقبلية.
+يُعد **تسرّب البيانات (`Data Leakage`)** أخطر مصدر للأرقام المضلِّلة في تعلّم الآلة: يظهر النموذج في التقييم المتقاطع وكأنه يحقق `ROC-AUC = 0.80+` ثم ينهار فور مواجهة عملاء جدد أو أيام مستقبلية. يحدث هذا التسرّب عبر قناتين خفيتين في المشاريع الواقعية:
+1. **تسرّب عبر حدود التقسيم (`Split-Boundary Leakage`):** توزيع سجلات نفس العميل بين التدريب والتحقق (`StratifiedKFold` على بيانات متعددة السجلات للكيان الواحد)، أو استخدام `TimeSeriesSplit` خام دون **تطهير لأفق التسمية (`Purge Window`)** ودون **فاصل حظر زمني صارم (`Strict Embargo Gap`)** مما يسمح بتداخل أحداث اليوم نفسه أو تسرّب المعلومات المستقبلية.
+2. **تسرّب المعالجة المسبقة (`Preprocessing Fit-Before-Split Leakage`):** استدعاء `StandardScaler().fit(X_all)` أو اختيار الخصائص `SelectKBest` على كامل الجدول قبل التحقق المتقاطع، مما يضخّم دقة التحقق المتقاطع حتى على بيانات عشوائية لا تحتوي أي إشارة حقيقية!
 
-تركز هذه المحطة على اختيار استراتيجية التقسيم الصحيحة حسب بنية البيانات (`Stratified`، و`Group`، و`Temporal`) وفرض قاعدة ذهبية لا استثناء فيها: **يتم التقسيم أولاً قبل حساب أي متوسط أو انحراف معياري أو ترميز**.
+بنهاية هذه المحطة ستبني وتتحقق عملياً مما يلي:
+- فرض قاعدة عدم التداخل الصارمة على المجموعات ($G_{\text{train}} \cap G_{\text{val}} = \varnothing$) وقاعدة الترتيب الزمني الصارم بأصغر قطعي (`<`) التي تمنع تداخل اليوم الواحد (`max_train_time + label_horizon + embargo < min_val_time`).
+- مقارنة خمس استراتيجيات حقيقية على بيانات زمنية متعددة الكيانات (`1,200` حدث عبر `120` عميلاً على مدار `180` يوماً مع انزياح زمني): `StratifiedKFold`، و`GroupKFold`، و`StratifiedGroupKFold`، و`TimeSeriesSplit`، ومقسّم مخصص متوافق مع `scikit-learn` باسم `PurgedEmbargoedTimeSeriesSplit`.
+- إثبات تسرّب المعالجة المسبقة كمياً عبر مقارنة التجهيز قبل التقسيم (`StandardScaler` و`SelectKBest` على `X_all`) ضد خط `Pipeline` النظيف داخل طيات التحقق المتقاطع.
+- اجتياز جميع اختبارات [`tests/test_splits_leakage_checkpoint.py`](tests/test_splits_leakage_checkpoint.py) بنسبة `100%`.
+
+### التوصية الإنتاجية الافتراضية (2026) والمفاضلات
+
+| بنية البيانات | التوصية الافتراضية (2026) | متى تختار البديل؟ | ما يجب تجنبه |
+| :--- | :--- | :--- | :--- |
+| **سجلات متكررة لنفس العميل أو المريض أو المتجر (دون تسلسل زمني حرج)** | **`StratifiedGroupKFold`** لضمان صفر تداخل للكيانات مع الحفاظ على توازن الفئات | استخدم `GroupKFold` في مسائل الانحدار المستمر حيث لا توجد فئات طبقية | استخدام `StratifiedKFold` العادي الذي يحفظ بصمة الكيان ويضخّم `ROC-AUC` زيفاً |
+| **أحداث ومعاملات زمنية بأفق تسمية متعدد الأيام (`Label Horizon > 0`)** | **`PurgedEmbargoedTimeSeriesSplit`** (تطهير أفق التسمية + فاصل حظر صارم `<`) | يكفي `TimeSeriesSplit` فقط إذا كانت التسمية فوريةً ($H = 0$) وكل طية تفصلها طوابع زمنية فريدة دون تداخل يومي | استخدام شرط `max_train <= min_val` الضعيف الذي يسرّب أحداث اليوم الحدودي نفسه |
+| **المعالجة المسبقة واختيار الخصائص داخل `CV`** | **تغليف كل محوّل داخل `sklearn.pipeline.Pipeline`** قبل استدعاء `cross_val_score` | في النماذج الموزعة الضخمة، احفظ إحصاءات كل طية بشكل مستقل مع التحقق الآلي من مصدرها | استدعاء `.fit_transform(X_all)` على كامل البيانات قبل التقسيم أو التحقق المتقاطع |
+
+> **متى لا تستخدم التقسيم العشوائي أو `TimeSeriesSplit` الخام؟**
+> لا تستخدم التقسيم العشوائي (`train_test_split` أو `StratifiedKFold`) أبداً عندما تظهر نفس الهوية (عميل، جهاز، مستند، مريض) في أكثر من صف، ولا تستخدم `TimeSeriesSplit` الخام عندما توجد عدة أحداث في اليوم الواحد أو عندما تتأخر معرفة النتيجة عدة أيام (`label_horizon_days > 0`)؛ لأن التقييم سيقيس قدرتك على حفظ الماضي القريب وتسرّب المعلومات المستقبلية بدلاً من التعميم الحقيقي.
 
 ---
 
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. التفريق بين التقسيم الطبقي (`Stratified`) وتقسيم المجموعات (`Group Split`) والتقسيم الزمني (`Temporal Split`).
-2. اكتشاف تسرب المعالجة المسبقة (`Preprocessing Leakage`) وتسرب الكيانات المتكررة (`Entity Overlap`).
-3. كتابة دوال تحقق آلية (`assert_leakage_free`) تضمن صفر تداخل بين `Train / Val / Test`.
-4. قياس الفارق الكمي بين التقييم المضلّل بتسرب الكيانات والتقييم الصادق الآمن.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### مسار التقسيم الآمن من التسرب (`Leakage-Free Pipeline`)
+## 2. الآلية الرياضية والحدس الهندسي (`KaTeX`)
 
 ```mermaid
 flowchart LR
-    RAW["البيانات الخام (Raw Dataset)"] --> SPLIT["1. تقسيم أولاً (Stratified / Group / Temporal)"]
-    SPLIT --> TR["Train Set"]
-    SPLIT --> VA["Val / Test Sets"]
-    TR --> FIT["2. fit() للمعالجة على Train فقط"]
-    FIT --> TRANS["3. transform() لمجموعتي Train وTest بنفس المعاملات"]
+    RAW["بيانات زمنية متعددة الكيانات (1200 حدث / 120 عميلاً)"] --> SPLIT["1. تقسيم صارم أولاً"]
+    SPLIT --> SGKF["StratifiedGroupKFold (عزل الكيانات + توازن الفئات)"]
+    SPLIT --> PETS["PurgedEmbargoedTimeSeriesSplit (تطهير H + حظر Delta)"]
+    SGKF --> PIPE["2. sklearn Pipeline: fit على Train فقط ثم transform على Val"]
+    PETS --> PIPE
+    PIPE --> AUDIT["3. مدقق assert_strict_split_invariants"]
 ```
 
-### اختيار استراتيجية التقسيم المناسبة
+### 1. قاعدة عزل الكيانات (`Group Disjointness`)
 
-| طبيعة البيانات | الاستراتيجية الصحيحة | الخطر عند استخدام التقسيم العشوائي |
-| :--- | :--- | :--- |
-| صفوف مستقلة مع اختلال فئات | `Stratified Split` | فقدان الفئة النادرة من مجموعة الاختبار |
-| عدة سجلات لنفس المستخدم أو المريض | `Group Split` | حفظ هوية المستخدم بدل تعلّم النمط العام |
-| طلبات أو معاملات مرتبة زمنياً | `Temporal Split` | استراق النظر إلى أنماط المستقبل (`Look-ahead`) |
+لضمان قياس التعميم على عملاء لم يرهم النموذج قط، يجب أن يكون تقاطع مجموعات المعرّفات خالياً تماماً في كل طية:
 
-### أبرز الأخطاء الشائعة في الواقع
+$$G_{\text{train}} \cap G_{\text{val}} = \varnothing, \qquad G_{\text{train}} \cap G_{\text{test}} = \varnothing$$
 
-| الخطأ الشائع | أثره الفعلي | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| توحيد القياس (`StandardScaler`) على كامل الجدول قبل `train_test_split` | تتسرب إحصاءات مجموعة الاختبار إلى التدريب فترتفع النتيجة بشكل زائف | استدعاء `fit()` على `Train` فقط ثم `transform()` على `Val/Test` |
-| تطبيق التقسيم العشوائي على بيانات تحوي عدة زيارات لنفس العميل | يتوزع العميل الواحد بين التدريب والاختبار وتُقاس القدرة على التذكر لا التعميم | عزل الكيانات عبر `group_split` والتحقق من `train_ids & test_ids == set()` |
+حيث يمثل $G_S = \{g_i : i \in S\}$ مجموعة الكيانات الفريدة في الشريحة $S$.
 
----
+### 2. متراجحة الترتيب الزمني الصارم والتطهير وفجوة الحظر (`Purge + Strict Embargo`)
 
-## 4. المصادر التعليمية المنتقاة
+إذا كان لكل حدث في التدريب زمن وقوع $t_i$ وأفق تسمية قدره $H$ يوماً (أي لا تتأكد النتيجة الحقيقية إلا عند $t_i + H$)، ونرغب في فاصل أمان إضافي (`Embargo`) قدره $\Delta_{\text{embargo}} \ge 0$ لمنع الارتباط الذاتي القصير، فيجب فرض المتراجحة **القطعية** التالية (بإشارة `<` الصارمة لإغلاق ثغرة التداخل في اليوم نفسه):
 
-### أ) المصادر الأساسية
-- [scikit-learn — Cross-validation & Splitting](https://scikit-learn.org/stable/modules/cross_validation.html) — دليل اختيار استراتيجيات التقسيم الطبقية والزمنية والمجمّعة.
-- [scikit-learn Official User Guide](https://scikit-learn.org/stable/user_guide.html) — المرجع الرسمي المفتوح لتقسيم البيانات ومنع التسرب والتحقق المتقاطع.
+$$t_{\text{train}}^{\max} + H + \Delta_{\text{embargo}} < t_{\text{val}}^{\min}$$
 
-### ب) مصادر إضافية مختارة
-- [scikit-learn — Common Pitfalls: Data Leakage](https://scikit-learn.org/stable/common_pitfalls.html) — أمثلة موثقة لأشهر حالات تسرب البيانات وكيفية إغلاقها.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN)* — *أساسيات تقسيم البيانات وتجنب تلوث التقييم ببيانات التدريب.*
-- [StatQuest — Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN)* — *شرح منهجي لخوارزميات تعلّم الآلة والتقييم والتحقق والإحصاء التطبيقي.*
+حيث $t_{\text{train}}^{\max} = \max_{i \in \text{train}} t_i$ و$t_{\text{val}}^{\min} = \min_{j \in \text{val}} t_j$. أي صف تدريبي يقع ضمن نافذة التطهير والحظر $[t_{\text{val}}^{\min} - H - \Delta_{\text{embargo}},\, t_{\text{val}}^{\min})$ يُستبعد تلقائياً من تلك الطية حتى لا تتسرّب أي معلومة مستقبلية إلى التدريب.
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## 3. أعطال التقسيم وتسرّب البيانات الشائعة في الإنتاج ودليل التشخيص السريع
 
-يُظهر التطبيق العملي عملياً كيف يحقق التقسيم الطبقي العشوائي على سجلات متكررة للمستخدمين دقة خادعة نتيجة حفظ الكيانات، مقابل التقييم النزيه عبر `group_split` و`temporal_split` وفحص التداخل.
-
-1. التشغيل السحابي المباشر عبر زر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/leakage_safe_splitter.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — إضافة تقسيم زمني بفاصل أمان (Embargo Gap) والتحقق من التسرب (`assignment.md`)](assignment.md)**
+| العطل الإنتاجي الشائع | الأثر التشغيلي على النظام | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. حفظ بصمة الكيان (`Entity Memorization`)** | هبوط حاد في `ROC-AUC` (`-0.18` إلى `-0.20`) عند دخول عملاء جدد | استخدام `StratifiedKFold` على سجلات متعددة للعميل نفسه | الانتقال إلى `StratifiedGroupKFold` والتحقق من `shared_entities == 0` |
+| **2. تداخل اليوم الحدودي (`Same-Timestamp Overlap`)** | تسرّب صامت بين آخر يوم في التدريب وأول يوم في التحقق | فحص `max_train > min_val` الضعيف أو تقسيم فهرس الصفوف في `TimeSeriesSplit` الخام | فرض شرط أصغر قطعي `<` على الطوابع الزمنية الفريدة (`t_train_max < t_val_min`) |
+| **3. تسرّب أفق التسمية (`Multi-Day Label Overlap`)** | تقييم متفائل زائفاً لأن تسميات نهاية التدريب تعتمد على أحداث داخل فترة التحقق | تجاهل طول أفق التسمية `label_horizon_days` عند قص شريحة التدريب | تطبيق نافذة التطهير `Purge` مع فاصل حظر `Embargo` عبر `PurgedEmbargoedTimeSeriesSplit` |
+| **4. اختيار الخصائص أو التطبيع قبل التقسيم** | يقفز `ROC-AUC` على بيانات ضجيج عشوائي خالص من `0.50` إلى `0.78+` | استدعاء `StandardScaler().fit(X_all)` و`SelectKBest().fit(X_all, y)` قبل `CV` | وضع جميع خطوات المعالجة واختيار الخصائص داخل `Pipeline` واحد يُدرَّب داخل كل طية |
+| **5. اختلال توزيع الفئة بين طيات `GroupKFold`** | تذبذب كبير في نتائج التحقق المتقاطع خاصةً مع الفئات النادرة | `GroupKFold` يعزل الكيانات دون موازنة نسبة الفئة الإيجابية | اعتماد `StratifiedGroupKFold` لتوحيد عزل الكيانات وتوازن الفئات معاً |
 
 ---
 
-## 7. مراجعة سريعة قبل الانتقال
+## 4. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-- [ ] تنفيذ `group_split` و`temporal_split` وفحص عدم وجود أي تداخل.
-- [ ] التأكد من حساب `mean` و`std` من بيانات التدريب وحدها.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/leakage_safe_splitter.py`](examples/leakage_safe_splitter.py) وإتمام [`assignment.md`](assignment.md).
+1. افتح [`notebook.ipynb`](notebook.ipynb) (محلياً أو عبر زر **Open in Colab** في الأعلى) لمعاينة **الرسم التشخيصي المدمج (`image/png`)** الذي يعرض الجدول الزمني لطيات `PurgedEmbargoedTimeSeriesSplit` (`Train` و`Purge` و`Embargo` و`Validation`) وفجوة التضخيم الكمي بين المقسّمات وتسرّب المعالجة المسبقة، ثم أكمل تحدي المتعلّم غير المحلول (`# TODO`).
+2. شغّل السكربت المستقل مع خيار التصدير `--out` وبوابة `pytest` من داخل مجلد المحطة:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 examples/leakage_safe_splitter.py --out /tmp/sdc_t02_s02.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 pytest -v tests/test_splits_leakage_checkpoint.py
+```
 
 ---
 
-[⬅️ المحطة السابقة](../01-problem-framing-and-ml-workflow/README.md) · [📚 المستوى المبتدئ](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../03-preprocessing-and-feature-engineering/README.md)
+## 5. المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية أساسية
+- [scikit-learn — Cross-validation & Splitting Guide](https://scikit-learn.org/stable/modules/cross_validation.html) — الدليل الرسمي لاختيار مقسّمات البيانات الطبقية والمجمّعة والزمنية.
+- [scikit-learn — Common Pitfalls & Data Leakage](https://scikit-learn.org/stable/common_pitfalls.html) — حالات موثقة لتسرّب المعالجة المسبقة وكيفية إغلاقها عبر `Pipeline`.
+- [scikit-learn — StratifiedGroupKFold Official Reference](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) — المرجع الدقيق لعزل الكيانات مع الحفاظ على نسب الفئات.
+- [scikit-learn — TimeSeriesSplit Official Reference](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) — أساسيات التقسيم الزمني المتقدم وحدود استخدامه مع فجوة `gap`.
+
+### شروحات فيديو مختارة (YouTube)
+- [StatQuest — Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) *(EN — شرح منهجي لأساسيات التحقق المتقاطع ومنع تلوث بيانات الاختبار)*.
+- [StatQuest — Machine Learning (قائمة تشغيل شاملة)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) *(EN — مرجع بصري متكامل لتقييم النماذج والتحقق الإحصائي وتفادي فرط التخصيص)*.
+
+---
+
+[المحطة السابقة: صياغة المشكلة وسير عمل تعلّم الآلة](../01-problem-framing-and-ml-workflow/README.md) · [المستوى المبتدئ](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: المعالجة المسبقة وهندسة الخصائص](../03-preprocessing-and-feature-engineering/README.md)

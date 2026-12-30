@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`174` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -20,8 +20,8 @@
 | **Codezilla** | [مقدمة شاملة في البرمجة ولغة بايثون](https://www.youtube.com/watch?v=XhQsG1YRvOg) | محطة صفر `02` | مدخل تطبيقي مبسط لمفاهيم البرمجة بلغة Python |
 | **Data Science بالعربي** | [شرح Power BI وبناء لوحات الأعمال](https://www.youtube.com/watch?v=VycnrG3iweY) | المسار `07` (`01`، `06`، `20`) | تصميم مؤشرات ولوحات تقارير الأعمال في Power BI |
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | المسار `01` (`16`) · المسار `06` (`18`) · المسار `08` (`04`) | بناء صور Docker وتغليف تطبيقات الإنتاج بالعربية |
-| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | محطة صفر `05` · المسار `02` (`03`) | الفرق بين البرمجة التقليدية وتعلّم الآلة والخصائص |
-| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | محطة صفر `05` · المسار `02` (`01`) | تمهيد شامل لمفاهيم الذكاء الاصطناعي وتطوره |
+| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | محطة صفر `05` | الفرق بين البرمجة التقليدية وتعلّم الآلة والخصائص |
+| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | محطة صفر `05` | تمهيد شامل لمفاهيم الذكاء الاصطناعي وتطوره |
 | **أحمد الدسوقي** | [استيراد البيانات وبناء تقارير Power BI وPower Query](https://www.youtube.com/watch?v=LuUU5SiB2XU) | المسار `07` (`06`) | استيراد البيانات وتصميم لوحات التقارير التفاعلية |
 | **د. محمد الدسوقي** | [عملي أساسيات قواعد البيانات وأوامر SQL](https://www.youtube.com/watch?v=A54KSeCfHjM) | محطة صفر `09` · المسار `07` (`02`، `14`) | أوامر DDL والاستعلامات والربط العلائقي عملياً |
 
@@ -93,20 +93,26 @@
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
 | **freeCodeCamp.org** | [Machine Learning for Everybody (Full Course)](https://www.youtube.com/watch?v=i_LwzRVP7bg) | EN | `01`، `04` |
-| **Hesham Asem** | [ما هو الذكاء الاصطناعي (الدورة الكاملة)](https://www.youtube.com/watch?v=knk-OkojGkk) | عربي | `01` |
+| **StatQuest** | [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) | EN | `01` |
+| **freeCodeCamp.org** | [Machine Learning with Python and Scikit-Learn (Full Course)](https://www.youtube.com/watch?v=hDKCxebp88A) | EN | `01` |
 | **StatQuest** | [Machine Learning (قائمة تشغيل شاملة، 106 دروس)](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) | EN | `02`، `12`، `15`، `16`، `18`، `19`، `20` |
 | **StatQuest** | [Cross Validation Fundamentals](https://www.youtube.com/watch?v=fSytzGwwBVw) | EN | `02`، `07`، `19` |
-| **Hesham Asem** | [ما هو علم تعلّم الآلة](https://www.youtube.com/watch?v=9-UTJxHXlVQ) | عربي | `03` |
+| **freeCodeCamp.org** | [Scikit-learn Crash Course (Machine Learning Library for Python)](https://www.youtube.com/watch?v=0B5eIE_1vpU) | EN | `03` |
+| **Data School** | [How do I encode categorical features using scikit-learn?](https://www.youtube.com/watch?v=irHhDMbw3xo) | EN | `03` |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | EN | `03` |
 | **StatQuest** | [Linear Regression, Clearly Explained](https://www.youtube.com/watch?v=7ArmBVF2dCs) | EN | `04` |
 | **StatQuest** | [Logistic Regression](https://www.youtube.com/watch?v=yIYKR4sgzI8) | EN | `04` |
+| **StatQuest** | [Regularization Part 2: Lasso (L1) Regression](https://www.youtube.com/watch?v=NGf0voTMlcs) | EN | `04` |
 | **StatQuest** | [ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) | EN | `05`، `09` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `05`، `09` |
 | **StatQuest** | [Gradient Boost Part 1](https://www.youtube.com/watch?v=3CC4N4z3GJc) | EN | `06` |
 | **StatQuest** | [Random Forests Part 1](https://www.youtube.com/watch?v=J4Wdy0Wc_xQ) | EN | `06` |
 | **StatQuest** | [Decision and Classification Trees](https://www.youtube.com/watch?v=_L39rN6gz7Y) | EN | `06`، `13` |
+| **StatQuest** | [XGBoost Part 2: Classification](https://www.youtube.com/watch?v=8b1JEDvenQU) | EN | `06b` |
 | **StatQuest** | [Bias and Variance Tradeoff](https://www.youtube.com/watch?v=EuBBz3bI-aA) | EN | `07`، `10` |
-| **StatQuest** | [XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) | EN | `07`، `10` |
+| **StatQuest** | [XGBoost in Python from Start to Finish](https://www.youtube.com/watch?v=GrJP9FLV3FE) | EN | `07` |
+| **IBM Technology** | [What is Explainable AI?](https://www.youtube.com/watch?v=jFHPEQi55Ko) | EN | `10` |
+| **A Data Odyssey** | [SHAP values for beginners \| What they mean and their applications](https://www.youtube.com/watch?v=MQ6fFDwjuco) | EN | `10` |
 | **StatQuest** | [K-means Clustering](https://www.youtube.com/watch?v=4b5d3muPQmA) | EN | `08`، `13` |
 | **StatQuest** | [Principal Component Analysis (PCA)](https://www.youtube.com/watch?v=FgakZw6K1QQ) | EN | `08` |
 | **freeCodeCamp.org** | [Time Series Forecasting in Python](https://www.youtube.com/watch?v=fxx_E0ojKrc) | EN | `11` |
@@ -115,7 +121,7 @@
 | **freeCodeCamp.org** | [Statistics Full University Course](https://www.youtube.com/watch?v=xxpc-HPKN28) | EN | `14` |
 | **StatQuest** | [Regularization: Ridge (L2) Regression](https://www.youtube.com/watch?v=Q81RR3yKn30) | EN | `15` |
 | **freeCodeCamp.org** | [MLOps Course: Production Grade Projects](https://www.youtube.com/watch?v=-dJPoLm_gtE) | EN | `16`، `17`، `20` |
-| **StatQuest** | [XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) | EN | `17` |
+| **StatQuest** | [XGBoost Part 1: Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E) | EN | `06b`، `17` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `18` |
 
 ### المسار `03` — [التعلّم العميق (`Deep Learning`)](tracks/03-deep-learning/README.md)

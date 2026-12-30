@@ -870,7 +870,7 @@ tracks:
   prerequisites_label: Python + NumPy & Pandas + Math Spine (11–13)
   prerequisite_tracks: []
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: بناء وتقييم وضبط نماذج تعلّم الآلة الخاضعة للإشراف وغير الخاضعة للإشراف، من صياغة المشكلة ومنع تسرب البيانات
     إلى الحوكمة والتحقق الإنتاجي.
@@ -885,66 +885,80 @@ tracks:
       slug: 01-problem-framing-and-ml-workflow
       title_en: Problem framing & ML workflow
       title_ar: صياغة المشكلة وسير عمل تعلّم الآلة
-      skills: [ML problem framing, prediction-point leakage, dummy baselines, KPI alignment]
+      skills: [ML problem framing, Pydantic v2 prediction-point contract, DummyClassifier baseline, business KPI threshold, post-outcome leakage audit]
       format: colab_notebook
-      estimated_minutes: 80
-      quality_tier: 3
+      estimated_minutes: 90
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Google Machine Learning Crash Course — Problem Framing
-        url: https://developers.google.com/machine-learning/crash-course
-      - title: ISLP — An Introduction to Statistical Learning (Python)
-        url: https://www.statlearning.com/
+      - title: Google for Developers — Introduction to Machine Learning Problem Framing
+        url: https://developers.google.com/machine-learning/problem-framing
+      - title: Google for Developers — Rules of Machine Learning
+        url: https://developers.google.com/machine-learning/guides/rules-of-ml
+      - title: scikit-learn — DummyClassifier Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
     - number: 2
       slug: 02-dataset-splits-and-leakage
       title_en: Dataset splits and leakage
-      title_ar: تقسيم البيانات ومنع تسرب البيانات
-      skills: [stratified splits, group splits, temporal splits, pipeline leakage prevention]
+      title_ar: تقسيم البيانات ومنع تسرّب البيانات
+      skills: [StratifiedGroupKFold, PurgedEmbargoedTimeSeriesSplit, strict temporal embargo invariants, preprocessing leakage prevention, entity-disjoint CV]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/01-problem-framing-and-ml-workflow]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Cross-validation & Splitting
+      - title: scikit-learn — Cross-validation & Splitting Guide
         url: https://scikit-learn.org/stable/modules/cross_validation.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — Common Pitfalls & Data Leakage
+        url: https://scikit-learn.org/stable/common_pitfalls.html
+      - title: scikit-learn — StratifiedGroupKFold Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html
+      - title: scikit-learn — TimeSeriesSplit Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
     - number: 3
       slug: 03-preprocessing-and-feature-engineering
       title_en: Preprocessing & feature engineering
       title_ar: المعالجة المسبقة وهندسة الخصائص
-      skills: [ColumnTransformer, missing-value indicators, cross-fitted target encoding, feature scaling]
+      skills: [ColumnTransformer, MCAR/MAR/MNAR missingness indicators, cross-fitted TargetEncoder, RobustScaler outlier resilience, periodic SplineTransformer]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/02-dataset-splits-and-leakage]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Preprocessing Data
+      - title: scikit-learn — Preprocessing Data User Guide
         url: https://scikit-learn.org/stable/modules/preprocessing.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — Pipelines & ColumnTransformer (Compose)
+        url: https://scikit-learn.org/stable/modules/compose.html
+      - title: scikit-learn — TargetEncoder Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html
+      - title: scikit-learn — Time-related Cyclical Feature Engineering (SplineTransformer)
+        url: https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html
     - number: 4
       slug: 04-regression-and-classification
       title_en: Regression and classification
       title_ar: الانحدار والتصنيف
-      skills: [linear regression, logistic regression, gradient descent, L1/L2 regularization]
+      skills: [Ridge/Lasso/ElasticNet, Softmax LogisticRegression, regularized GD gradcheck, residual heteroscedasticity]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, tracks/02-machine-learning/level-1-beginner/03-preprocessing-and-feature-engineering]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
+      - title: scikit-learn — Linear Models User Guide
+        url: https://scikit-learn.org/stable/modules/linear_model.html
+      - title: scikit-learn — Lasso Path Visualization Example
+        url: https://scikit-learn.org/stable/auto_examples/linear_model/plot_lasso_lars.html
       - title: Google ML Crash Course — Linear & Logistic Regression
         url: https://developers.google.com/machine-learning/crash-course/linear-regression
       - title: ISLP — An Introduction to Statistical Learning (Python)
@@ -953,33 +967,37 @@ tracks:
       slug: 05-metrics-and-baselines
       title_en: Metrics and baselines
       title_ar: مقاييس التقييم وخطوط الأساس
-      skills: [ROC-AUC & PR-AUC, log loss, confusion matrices, baseline benchmarking]
+      skills: [PR-AUC & ROC-AUC, LogLoss & Brier, MCC & confusion matrix, Dummy baselines, cost-matrix threshold tuning]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/04-regression-and-classification]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Metrics and Scoring
+      - title: scikit-learn — Metrics and Scoring User Guide
         url: https://scikit-learn.org/stable/modules/model_evaluation.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — Cost-Sensitive Learning & Threshold Tuning Example
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
+      - title: scikit-learn — TunedThresholdClassifierCV Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TunedThresholdClassifierCV.html
+      - title: scikit-learn — DummyClassifier Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html
     project:
       slug: project-predictive-model-leakage-safe-split
       title_en: Predictive model with leakage-safe split
       title_ar: نموذج تنبؤي بتقسيم آمن من التسرب
-      skills: [leakage-safe Pipeline, group/temporal CV, baseline comparison, pytest data checks]
+      skills: [PredictionPointContract, StratifiedGroupKFold & purged embargo CV, cross-fitted TargetEncoder Pipeline, cost-matrix evaluation]
       estimated_minutes: 480
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/05-metrics-and-baselines]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, pydantic]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
-      url: https://skillsbuild.org/
+      url: https://www.credly.com/org/ibm-skillsbuild/badge/artificial-intelligence-fundamentals
       status: verified
       note_ar: مسار وشارات رقمية مجانية معتمدة من IBM لتأسيس مهارات الذكاء الاصطناعي
   - slug: level-2-intermediate
@@ -991,97 +1009,142 @@ tracks:
       slug: 06-tree-ensembles-and-boosting
       title_en: Tree ensembles and boosting
       title_ar: نماذج الأشجار والتعزيز (Boosting)
-      skills: [decision trees, Random Forest, gradient boosting, LightGBM & CatBoost]
+      skills: [2nd-order Taylor/Newton GBDT math, vectorized Newton leaf weight & split gain, Random Forest Bagging vs Boosting curves, LightGBM early stopping]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-1-beginner/project-predictive-model-leakage-safe-split]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
+      - title: XGBoost Documentation — Introduction to Boosted Trees
+        url: https://xgboost.readthedocs.io/en/stable/tutorials/model.html
+      - title: LightGBM Documentation — Features & Leaf-wise Architecture
+        url: https://lightgbm.readthedocs.io/en/stable/Features.html
       - title: scikit-learn — Ensemble Methods
         url: https://scikit-learn.org/stable/modules/ensemble.html
       - title: ISLP — An Introduction to Statistical Learning (Python)
         url: https://www.statlearning.com/
+    - number: "06b"
+      slug: 06b-modern-tabular-ml-gbdt-and-foundation-models
+      title_en: "Modern tabular ML: GBDTs & foundation models"
+      title_ar: تعلّم الآلة الجدولي الحديث (GBDT والنماذج التأسيسية)
+      skills: [LightGBM Fisher native categorical splits, MNAR native NaN branch routing, monotone_constraints zero-violation audit, TabPFN v2 & TabICL regime policy]
+      format: colab_notebook
+      estimated_minutes: 150
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: LightGBM Documentation — Advanced Topics (Optimal Categorical Split & Monotonic Constraints)
+        url: https://lightgbm.readthedocs.io/en/stable/Advanced-Topics.html
+      - title: scikit-learn — Monotonic Constraints in HistGradientBoosting
+        url: https://scikit-learn.org/stable/auto_examples/ensemble/plot_monotonic_constraints.html
+      - title: Nature (2025) — TabPFN v2 Tabular Foundation Model
+        url: https://www.nature.com/articles/s41586-024-08328-6
+      - title: Prior Labs — TabPFN Official Repository
+        url: https://github.com/PriorLabs/TabPFN
+      - title: arXiv (2025) — TabICL In-Context Learning on Large Tabular Data
+        url: https://arxiv.org/abs/2502.05564
     - number: 7
       slug: 07-hyperparameter-tuning-and-cv
       title_en: Hyperparameter tuning and CV
       title_ar: ضبط المعاملات الفائقة والتحقق المتقاطع
-      skills: [nested cross-validation, Bayesian HPO, Optuna pruning, overfitting control]
+      skills: [Nested CV & winner's-curse optimism audit, Grid/Random/HalvingRandomSearchCV, Optuna TPESampler & MedianPruner, multi-objective Pareto front HPO]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06-tree-ensembles-and-boosting]
-      required_libraries: []
+      prerequisites: [tracks/02-machine-learning/level-2-intermediate/06b-modern-tabular-ml-gbdt-and-foundation-models]
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, optuna, matplotlib, pydantic]
       status: ready
       resources:
       - title: scikit-learn — Tuning the Hyper-parameters of an Estimator
         url: https://scikit-learn.org/stable/modules/grid_search.html
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: scikit-learn — Nested versus Non-Nested Cross-Validation
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
+      - title: Optuna Tutorial — Efficient Optimization Algorithms (TPE & Pruning)
+        url: https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/003_efficient_optimization_algorithms.html
+      - title: Optuna Recipe — Multi-Objective Optimization (Pareto Front)
+        url: https://optuna.readthedocs.io/en/stable/tutorial/20_recipes/002_multi_objective.html
     - number: 8
       slug: 08-unsupervised-learning
       title_en: Unsupervised learning
       title_ar: التعلّم غير الخاضع للإشراف
-      skills: [k-means++, HDBSCAN, PCA & SVD, cluster validation]
+      skills: [StandardScaler & SVD PCA reconstruction, K-Means++ vs GaussianMixture (BIC/AIC), HDBSCAN & DBSCAN density/noise clustering, Silhouette/Davies-Bouldin/ARI validation]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/02-machine-learning/level-2-intermediate/07-hyperparameter-tuning-and-cv]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Clustering
+      - title: scikit-learn — Clustering User Guide
         url: https://scikit-learn.org/stable/modules/clustering.html
+      - title: scikit-learn — Gaussian Mixture Models
+        url: https://scikit-learn.org/stable/modules/mixture.html
+      - title: scikit-learn — HDBSCAN Official Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html
+      - title: scikit-learn — Principal Component Analysis (PCA)
+        url: https://scikit-learn.org/stable/modules/decomposition.html#pca
       - title: ISLP — An Introduction to Statistical Learning (Python)
         url: https://www.statlearning.com/
     - number: 9
       slug: 09-imbalanced-data-and-calibration
       title_en: Imbalanced data and calibration
       title_ar: البيانات غير المتوازنة ومعايرة الاحتمالات
-      skills: [class imbalance, threshold optimization, probability calibration, Brier score & ECE]
+      skills: [~2% rare-event fraud modeling, prior-shift log-odds distortion audit, CalibratedClassifierCV (Platt vs Isotonic) & Brier decomposition/ECE, leak-free TunedThresholdClassifierCV cost optimization]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/08-unsupervised-learning]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, matplotlib, pydantic]
       status: ready
       resources:
-      - title: scikit-learn — Probability Calibration
+      - title: scikit-learn — Probability Calibration User Guide
         url: https://scikit-learn.org/stable/modules/calibration.html
-      - title: scikit-learn Official User Guide
-        url: https://scikit-learn.org/stable/user_guide.html
+      - title: scikit-learn — TunedThresholdClassifierCV Reference
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TunedThresholdClassifierCV.html
+      - title: scikit-learn — Cost-Sensitive Learning & Threshold Tuning
+        url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
     - number: 10
       slug: 10-explainability-and-error-analysis
       title_en: Explainability and error analysis
       title_ar: قابلية التفسير وتحليل الأخطاء
-      skills: [SHAP values, permutation importance, slice error analysis, model diagnostics]
+      skills: [exact TreeSHAP & additivity verification, permutation importance collinearity dilution audit, PDP & ICE heterogeneous effects, automated subgroup error slicing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/09-imbalanced-data-and-calibration]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, shap, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Christoph Molnar — Interpretable Machine Learning
-        url: https://christophm.github.io/interpretable-ml-book/
-      - title: Stanford CS229 — Machine Learning Course Notes
-        url: https://cs229.stanford.edu/
+      - title: SHAP Official Documentation — Introduction to Shapley Values
+        url: https://shap.readthedocs.io/en/latest/example_notebooks/overviews/An%20introduction%20to%20explainable%20AI%20with%20Shapley%20values.html
+      - title: SHAP Official Reference — TreeExplainer
+        url: https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html
+      - title: scikit-learn — Permutation Feature Importance
+        url: https://scikit-learn.org/stable/modules/permutation_importance.html
+      - title: scikit-learn — Partial Dependence & ICE Plots
+        url: https://scikit-learn.org/stable/modules/partial_dependence.html
+      - title: Christoph Molnar — Interpretable Machine Learning (SHAP Chapter)
+        url: https://christophm.github.io/interpretable-ml-book/shap.html
     project:
       slug: project-benchmark-3-models-tuning
       title_en: Benchmark 3 models with tuning
       title_ar: مقارنة معيارية لثلاثة نماذج مع الضبط
-      skills: [multi-model benchmark, Optuna tuning, probability calibration, SHAP error analysis]
+      skills: [leak-free StratifiedGroupKFold 3-model benchmark, Optuna TPESampler & MedianPruner LightGBM HPO, CalibratedClassifierCV & TunedThresholdClassifierCV, exact TreeSHAP & Pydantic v2 subgroup error report]
       estimated_minutes: 720
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/02-machine-learning/level-2-intermediate/10-explainability-and-error-analysis]
-      required_libraries: []
+      required_libraries: [numpy, pandas, scikit-learn, lightgbm, optuna, shap, pydantic]
       status: ready
     certification:
       name: AWS Certified AI Practitioner (AIF-C01)
