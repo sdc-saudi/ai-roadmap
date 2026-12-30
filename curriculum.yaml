@@ -1658,50 +1658,68 @@ tracks:
       slug: 09-attention-and-transformers
       title_en: Attention and Transformers
       title_ar: آلية الانتباه والمحولات (Transformers)
-      skills: [scaled dot-product attention, RoPE & GQA, KV cache, mini-GPT implementation]
+      skills: [einops GQA & F.scaled_dot_product_attention parity, RoPE relative invariance, Pre-Norm RMSNorm & SwiGLU Mini-GPT, incremental KV-Cache & O(S^2) scaling]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/08-sequence-models]
-      required_libraries: []
+      required_libraries: [torch, einops, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Vaswani et al. — Attention Is All You Need
         url: https://arxiv.org/abs/1706.03762
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
+      - title: PyTorch Documentation — F.scaled_dot_product_attention
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
+      - title: 'Su et al. — RoFormer: Enhanced Transformer with Rotary Position Embedding (RoPE)'
+        url: https://arxiv.org/abs/2104.09864
+      - title: 'Ainslie et al. — GQA: Training Generalized Multi-Query Transformer Models'
+        url: https://arxiv.org/abs/2305.13245
+      - title: 'Dao et al. — FlashAttention: Fast and Memory-Efficient Exact Attention'
+        url: https://arxiv.org/abs/2205.14135
+      - title: Shazeer — GLU Variants Improve Transformer (SwiGLU)
+        url: https://arxiv.org/abs/2002.05202
     - number: 10
       slug: 10-transfer-learning
       title_en: Transfer learning
       title_ar: نقل التعلّم (Transfer Learning)
-      skills: [pretrained backbones, linear probing, layer unfreezing, differential learning rates]
+      skills: [SafeTensors offline pretraining & transfer, Frozen Linear Probe & BatchNorm.eval() proof, differential-LR AdamW fine-tuning, BF16 autocast + pathology hooks + ONNX Runtime parity]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/09-attention-and-transformers]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — Transfer Learning for Computer Vision
         url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: PyTorch Documentation — Automatic Mixed Precision (torch.amp)
+        url: https://docs.pytorch.org/docs/stable/amp.html
+      - title: PyTorch Documentation — ONNX Export (torch.onnx)
+        url: https://docs.pytorch.org/docs/stable/onnx.html
+      - title: Hugging Face SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/en/index
+      - title: ONNX Runtime Documentation
+        url: https://onnxruntime.ai/docs/
+      - title: Stanford CS231n — Transfer Learning Notes
+        url: https://cs231n.github.io/transfer-learning/
     project:
       slug: project-transfer-learn-cnn-or-transformer
       title_en: Transfer-learn CNN or transformer
       title_ar: تطبيق نقل التعلّم على CNN أو Transformer
-      skills: [transfer learning, backbone fine-tuning, ablation benchmarks, checkpoint evaluation]
+      skills: [matched-budget Conv1d/GRU/RoPE-Attention backbones, dynamic-padding DataLoader collate_fn, two-stage transfer & differential-LR AdamW, SafeTensors + BF16 autocast + ONNX Runtime parity]
       estimated_minutes: 840
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/10-transfer-learning]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, numpy, pydantic]
       status: ready
     certification:
       name: NVIDIA DLI Deep Learning Certificate
-      url: https://www.nvidia.com/en-us/training/
+      url: https://learn.nvidia.com/courses/course-detail?course_id=course-v1:DLI+C-FX-01+V1
       status: verified
       note_ar: شهادة إتمام تطبيقية عبر معهد NVIDIA Deep Learning Institute
   - slug: level-3-advanced
