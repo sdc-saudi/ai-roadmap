@@ -1427,7 +1427,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Machine Learning (Track 02)
   prerequisite_tracks: [02-machine-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/08-numpy-and-pandas, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 02-machine-learning]
-  station_count: 21
+  station_count: 22
   status: ready
   summary_ar: فهم وتطبيق الشبكات العصبية العميقة باستخدام PyTorch من الموترات والتفاضل التلقائي إلى المحولات (Transformers)
     والتدريب الموزع والاستدلال الفعّال.
@@ -1731,101 +1731,164 @@ tracks:
       slug: 11-generative-architectures
       title_en: Generative architectures
       title_ar: المعماريات التوليدية
-      skills: [VAEs, diffusion & flow matching, noise schedules, sampling trade-offs]
+      skills: [PyTorch VAE & reparameterization autograd, Posterior Collapse vs KL-Warmup + Free-Bits, Rectified Flow / Flow Matching Euler ODE, DDPM linear vs cosine noise schedules]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-2-intermediate/project-transfer-learn-cnn-or-transformer]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Kingma & Welling — Auto-Encoding Variational Bayes (VAE)
         url: https://arxiv.org/abs/1312.6114
-      - title: Deep Learning Book — Goodfellow et al.
-        url: https://www.deeplearningbook.org/
+      - title: Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)
+        url: https://arxiv.org/abs/2006.11239
+      - title: Nichol & Dhariwal — Improved Denoising Diffusion Probabilistic Models
+        url: https://arxiv.org/abs/2102.09672
+      - title: Lipman et al. — Flow Matching for Generative Modeling
+        url: https://arxiv.org/abs/2210.02747
+      - title: 'Liu et al. — Flow Straight and Fast: Rectified Flow'
+        url: https://arxiv.org/abs/2209.03003
+      - title: Lilian Weng — What are Diffusion Models?
+        url: https://lilianweng.github.io/posts/2021-07-11-diffusion-models/
     - number: 12
       slug: 12-representation-and-contrastive-learning
       title_en: Representation and contrastive learning
       title_ar: تعلّم التمثيلات والتعلّم التبايني
-      skills: [InfoNCE loss, CLIP/SigLIP alignment, self-supervised representations, embedding collapse]
+      skills: [True Symmetric InfoNCE / NT-Xent, SigLIP pairwise sigmoid loss, SVD effective-rank collapse audit, Frozen Linear Probe vs random encoder & DINOv2/I-JEPA framing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/11-generative-architectures]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: 'Chen et al. — SimCLR: Contrastive Learning of Visual Representations'
+      - title: 'Chen et al. — SimCLR: A Simple Framework for Contrastive Learning'
         url: https://arxiv.org/abs/2002.05709
-      - title: Dive into Deep Learning (D2L.ai)
-        url: https://d2l.ai/
+      - title: 'Radford et al. — CLIP: Learning Transferable Visual Models'
+        url: https://arxiv.org/abs/2103.00020
+      - title: 'Zhai et al. — SigLIP: Sigmoid Loss for Language Image Pre-Training'
+        url: https://arxiv.org/abs/2303.15343
+      - title: Wang & Isola — Alignment and Uniformity in Contrastive Learning
+        url: https://arxiv.org/abs/2005.10242
+      - title: 'Oquab et al. — DINOv2: Learning Robust Visual Features without Supervision'
+        url: https://arxiv.org/abs/2304.07193
+      - title: 'Assran et al. — I-JEPA: Joint-Embedding Predictive Architecture'
+        url: https://arxiv.org/abs/2301.08243
     - number: 13
       slug: 13-distributed-and-mixed-precision-training
       title_en: Distributed and mixed precision training
       title_ar: التدريب الموزع والدقة المختلطة
-      skills: [BF16/FP16 AMP, gradient accumulation, DDP, memory optimization]
+      skills: [IEEE-754 FP16 normal/subnormal vs BF16 tensor audit, PyTorch BF16 autocast & GradScaler backoff, exact K-step gradient accumulation parity vs BatchNorm caveat, DDP/ZeRO/FSDP2 VRAM & Ring All-Reduce analyzer]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/12-representation-and-contrastive-learning]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — Automatic Mixed Precision (AMP)
         url: https://docs.pytorch.org/docs/stable/amp.html
+      - title: PyTorch Tutorials — Getting Started with Distributed Data Parallel (DDP)
+        url: https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html
+      - title: PyTorch Documentation — FSDP2 (fully_shard)
+        url: https://docs.pytorch.org/docs/stable/distributed.fsdp.fully_shard.html
+      - title: PyTorch Tutorials — Getting Started with FSDP
+        url: https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html
+      - title: 'Rajbhandari et al. — ZeRO: Memory Optimizations Toward Training Trillion Parameter Models'
+        url: https://arxiv.org/abs/1910.02054
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
     - number: 14
       slug: 14-fine-tuning-strategies
       title_en: Fine-tuning strategies
       title_ar: استراتيجيات الضبط الدقيق (Fine-Tuning)
-      skills: [LoRA adapters, parameter-efficient tuning, knowledge distillation, catastrophic forgetting]
+      skills: [PyTorch LoRALinear & zero-overhead merge, DoRA weight magnitude/direction decomposition, QLoRA 4-bit NF4 + AdamW VRAM accounting, SafeTensors adapter-only checkpointing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/13-distributed-and-mixed-precision-training]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: 'Hu et al. — LoRA: Low-Rank Adaptation of Large Language Models'
         url: https://arxiv.org/abs/2106.09685
+      - title: 'Dettmers et al. — QLoRA: Efficient Finetuning of Quantized LLMs'
+        url: https://arxiv.org/abs/2305.14314
+      - title: 'Liu et al. — DoRA: Weight-Decomposed Low-Rank Adaptation'
+        url: https://arxiv.org/abs/2402.09353
       - title: Hugging Face PEFT — LoRA Conceptual Guide
         url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
+      - title: Hugging Face — PEFT Documentation
+        url: https://huggingface.co/docs/peft/index
+    - number: "14b"
+      slug: 14b-post-training-alignment-and-distillation
+      title_en: Post-training alignment and distillation
+      title_ar: محاذاة ما بعد التدريب والتقطير
+      skills: [SFT prompt-token masking (-100), DPO exact loss & implicit reward margin, GRPO critic-free group advantages & Schulman k3 KL, temperature-scaled logit & feature knowledge distillation]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites: [tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies]
+      required_libraries: [torch, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: 'Rafailov et al. — Direct Preference Optimization (DPO): Your Language Model is Secretly a Reward Model'
+        url: https://arxiv.org/abs/2305.18290
+      - title: 'Shao et al. — DeepSeekMath: Pushing the Limits of Mathematical Reasoning (GRPO)'
+        url: https://arxiv.org/abs/2402.03300
+      - title: Hinton, Vinyals & Dean — Distilling the Knowledge in a Neural Network
+        url: https://arxiv.org/abs/1503.02531
+      - title: Hugging Face TRL — Documentation Overview
+        url: https://huggingface.co/docs/trl/index
+      - title: Hugging Face TRL — DPO Trainer
+        url: https://huggingface.co/docs/trl/main/en/dpo_trainer
+      - title: Hugging Face TRL — GRPO Trainer
+        url: https://huggingface.co/docs/trl/main/en/grpo_trainer
     - number: 15
       slug: 15-debugging-and-interpretability
       title_en: Debugging and interpretability
       title_ar: تشخيص الأخطاء وقابلية التفسير العميقة
-      skills: [activation diagnostics, gradient norms, Integrated Gradients, feature attribution]
+      skills: [Overfit-One-Batch gate, PyTorch forward & full-backward pathology hooks, Integrated Gradients & Completeness Axiom, overcomplete Sparse Autoencoder (SAE) mechanistic interpretability]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/03-deep-learning/level-3-advanced/14-fine-tuning-strategies]
-      required_libraries: []
+      prerequisites: [tracks/03-deep-learning/level-3-advanced/14b-post-training-alignment-and-distillation]
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Andrej Karpathy — A Recipe for Training Neural Networks
         url: https://karpathy.github.io/2019/04/25/recipe/
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Sundararajan, Taly & Yan — Axiomatic Attribution for Deep Networks (Integrated Gradients)
+        url: https://arxiv.org/abs/1703.01365
+      - title: Adebayo et al. — Sanity Checks for Saliency Maps
+        url: https://arxiv.org/abs/1810.03292
+      - title: 'Anthropic — Towards Monosemanticity: Sparse Autoencoders (SAEs)'
+        url: https://transformer-circuits.pub/2023/monosemantic-features
+      - title: Captum — Model Interpretability for PyTorch
+        url: https://captum.ai/docs/introduction
+      - title: PyTorch Documentation — Module Forward & Backward Hooks
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html
     project:
       slug: project-fine-tune-benchmark-advanced-model
       title_en: Fine-tune and benchmark advanced model
       title_ar: ضبط دقيق ومقارنة معيارية لنموذج متقدم
-      skills: [AMP/LoRA fine-tuning, interpretability audit, latency vs accuracy, reproducible eval]
+      skills: [Pre-Norm RMSNorm+SwiGLU PyTorch backbone, Full-FT vs LoRA vs DoRA merge parity, Teacher-to-Student Knowledge Distillation, AdamW/QLoRA VRAM & SafeTensors SHA-256 checkpointing]
       estimated_minutes: 1020
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/15-debugging-and-interpretability]
-      required_libraries: []
+      required_libraries: [torch, safetensors, numpy, pydantic]
       status: ready
     certification:
       name: NVIDIA-Certified Associate (NCA)
-      url: https://www.nvidia.com/en-us/learn/certification/
+      url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/
       status: verified
       note_ar: شهادة تأسيسية-متوسطة ضمن مسار NVIDIA Certification Program
   - slug: level-4-professional
@@ -1837,101 +1900,143 @@ tracks:
       slug: 16-architecture-selection-and-benchmarking
       title_en: Architecture selection and benchmarking
       title_ar: اختيار المعمارية والقياس المعياري
-      skills: [PyTorch profiler, FLOPs vs memory bandwidth, latency benchmarking, architecture trade-offs]
+      skills: [Sparse MoE Top-k router & Switch load-balancing loss, exact Transformer activation RAM (B*H*S^2 + SwiGLU), Roofline arithmetic intensity analysis, torch.profiler & torch._dynamo.explain graph-break auditing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-3-advanced/project-fine-tune-benchmark-advanced-model]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Tutorials — PyTorch Profiler Recipe
         url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+      - title: PyTorch Documentation — torch.compiler FAQ & Graph Breaks
+        url: https://docs.pytorch.org/docs/stable/torch.compiler_faq.html
+      - title: Fedus, Zoph & Shazeer — Switch Transformers (MoE)
+        url: https://arxiv.org/abs/2101.03961
+      - title: Jiang et al. — Mixtral of Experts
+        url: https://arxiv.org/abs/2401.04088
+      - title: JAX Scaling Book — Roofline Performance Model
+        url: https://jax-ml.github.io/scaling-book/roofline/
       - title: Stanford CS336 — Language Modeling from Scratch
         url: https://cs336.stanford.edu/
     - number: 17
       slug: 17-efficient-inference-and-compression
       title_en: Efficient inference and compression
       title_ar: الاستدلال الفعّال وضغط النماذج
-      skills: [INT8/INT4 quantization, torchao, pruning, torch.compile]
+      skills: [Per-tensor vs per-channel INT8 & blockwise NF4/FP8 outlier quantization, Quantization-Aware Training (QAT) with STE, unstructured mask vs physical structured channel pruning, portable torch.onnx.export (onnxscript) & ONNX Runtime parity, GQA/FP8 KV-Cache sizing]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/16-architecture-selection-and-benchmarking]
-      required_libraries: []
+      required_libraries: [torch, onnxruntime, onnxscript, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch torchao — Quantization & Compression Documentation
+        url: https://docs.pytorch.org/ao/stable/index.html
       - title: PyTorch Tutorials — Pruning Tutorial
         url: https://docs.pytorch.org/tutorials/intermediate/pruning_tutorial.html
-      - title: PyTorch torchao — Quantization & Compression Docs
-        url: https://docs.pytorch.org/ao/stable/index.html
+      - title: PyTorch Tutorials — Export a Model to ONNX (onnxscript)
+        url: https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html
+      - title: ONNX Runtime — Official Inference Engine Documentation
+        url: https://onnxruntime.ai/docs/
+      - title: Xiao et al. — SmoothQuant
+        url: https://arxiv.org/abs/2211.10438
+      - title: Lin et al. — AWQ (Activation-Aware Weight Quantization)
+        url: https://arxiv.org/abs/2306.00978
+      - title: Ainslie et al. — GQA (Grouped-Query Attention)
+        url: https://arxiv.org/abs/2305.13245
     - number: 18
       slug: 18-training-at-scale
       title_en: Training at scale
       title_ar: التدريب على نطاق واسع
-      skills: [FSDP2, activation checkpointing, scaling laws, throughput MFU]
+      skills: [Non-reentrant activation checkpointing gradient parity, binary GiB 3D parallelism (FSDP2/TP/PP 1F1B bubble), modern NVLink Ring AllReduce scaling efficiency, Chinchilla vs inference-optimal over-training TCO & test-time compute]
       format: colab_notebook
       estimated_minutes: 165
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/17-efficient-inference-and-compression]
-      required_libraries: []
+      required_libraries: [torch, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: PyTorch Documentation — torch.utils.checkpoint
+        url: https://docs.pytorch.org/docs/stable/checkpoint.html
+      - title: PyTorch Tutorials — Getting Started with FSDP
+        url: https://docs.pytorch.org/tutorials/intermediate/FSDP_tutorial.html
       - title: Hoffmann et al. — Training Compute-Optimal LLMs (Chinchilla)
         url: https://arxiv.org/abs/2203.15556
-      - title: Stanford CS336 — Language Modeling from Scratch
-        url: https://cs336.stanford.edu/
+      - title: Rajbhandari et al. — ZeRO Memory Optimizations
+        url: https://arxiv.org/abs/1910.02054
+      - title: Snell et al. — Scaling LLM Test-Time Compute Optimally
+        url: https://arxiv.org/abs/2408.03314
+      - title: JAX Scaling Book — 3D Parallelism for Transformer Training
+        url: https://jax-ml.github.io/scaling-book/training/
     - number: 19
       slug: 19-safety-and-model-cards
       title_en: Safety and model cards
       title_ar: السلامة وبطاقات النماذج (Model Cards)
-      skills: [DL safety evaluation, model cards, capability limits, responsible release]
+      skills: [PyTorch FGSM/PGD L-infinity robustness & OOD entropy AUROC, calibration ECE & subgroup parity gates, SafeTensors zero-pickle SHA-256 weight verification, YAML/JSON ModelCard CLI auditor (0/1/2) for SDAIA PDPL / EU AI Act / NIST AI RMF]
       format: case_study_worksheet
       estimated_minutes: 105
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/18-training-at-scale]
-      required_libraries: []
+      required_libraries: [torch, safetensors, pyyaml, numpy, pydantic]
       status: ready
       resources:
       - title: Mitchell et al. — Model Cards for Model Reporting
         url: https://arxiv.org/abs/1810.03993
-      - title: Interpretable Machine Learning — Christoph Molnar
-        url: https://christophm.github.io/interpretable-ml-book/
+      - title: Goodfellow et al. — Explaining and Harnessing Adversarial Examples (FGSM)
+        url: https://arxiv.org/abs/1412.6572
+      - title: Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)
+        url: https://arxiv.org/abs/1706.06083
+      - title: PyTorch Tutorials — Adversarial Example Generation (FGSM)
+        url: https://docs.pytorch.org/tutorials/beginner/fgsm_tutorial.html
+      - title: Hugging Face — SafeTensors Documentation
+        url: https://huggingface.co/docs/safetensors/index
+      - title: Hugging Face — Model Cards Guide
+        url: https://huggingface.co/docs/hub/model-cards
+      - title: NIST — AI Risk Management Framework (AI RMF 1.0)
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
     - number: 20
       slug: 20-reproducible-research-project
       title_en: Reproducible research project
       title_ar: مشروع بحثي قابل لإعادة الإنتاج
-      skills: [multi-seed ablations, statistical significance, experiment logging, research reproducibility]
+      skills: [PyTorch deterministic execution & bitwise repeat verification, 5-seed controlled Pre-Norm RMSNorm + Cosine Warmup ablations, exact Student-t 95% CI (df=n-1) vs z=1.96 error analysis, paired Student-t test (ttest_rel) & Cohen's d_z manifest export]
       format: colab_notebook
       estimated_minutes: 210
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/19-safety-and-model-cards]
-      required_libraries: []
+      required_libraries: [torch, scipy, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: PyTorch Documentation — Reproducibility Notes
         url: https://docs.pytorch.org/docs/stable/notes/randomness.html
       - title: Pineau / NeurIPS — ML Reproducibility Checklist
         url: https://www.cs.mcgill.ca/~jpineau/ReproducibilityChecklist.pdf
+      - title: Pineau et al. — Improving Reproducibility in Machine Learning Research
+        url: https://arxiv.org/abs/2003.12206
+      - title: SciPy Documentation — scipy.stats.ttest_rel
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html
     project:
       slug: project-optimize-document-scalable-dl-pipeline
       title_en: Optimize and document scalable DL pipeline
       title_ar: تحسين وتوثيق خط تعلّم عميق قابل للتوسع
-      skills: [profiled DL pipeline, quantization/compression, multi-seed eval, model card]
+      skills: [installable PyTorch RMSNorm+SwiGLU BF16 + Grad Accumulation package, LoRA merge (< 1e-5) + per-channel INT8 + SafeTensors & ONNX Runtime parity (< 1e-4), streaming SHA-256 tail-tamper detection & Student-t multi-seed eval, reachable subgroup disparity + FGSM/ECE + SDAIA PDPL CLI release gate]
       estimated_minutes: 1500
-      quality_tier: 4
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/03-deep-learning/level-4-professional/20-reproducible-research-project]
-      required_libraries: []
+      required_libraries: [torch, safetensors, onnxruntime, onnxscript, scipy, pyyaml, numpy, pydantic]
       status: ready
     certification:
       name: Advanced Portfolio + Specialized DL Certification
-      url: https://www.nvidia.com/en-us/learn/certification/
+      url: https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-professional/
       status: portfolio_recommended
       note_ar: يوصى بمعرض أعمال تطبيقي قوي مع اختيار شهادة NVIDIA أو سحابية حسب التخصص
 - number: 4

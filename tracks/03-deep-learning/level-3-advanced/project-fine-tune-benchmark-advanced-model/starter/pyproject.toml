@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-l3-peft-pkg"
+version = "1.0.0"
+description = "Track 03 Level 3 Capstone: Pre-Norm RMSNorm+SwiGLU PyTorch PEFT (Full-FT, LoRA, DoRA), Teacher-to-Student Knowledge Distillation, AdamW/QLoRA VRAM Accounting, and SafeTensors Adapter/Merged Checkpointing."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "safetensors>=0.4,<1",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["l3_peft_pkg*"]

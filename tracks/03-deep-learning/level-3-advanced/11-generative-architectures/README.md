@@ -1,107 +1,128 @@
-[⬅️ المحطة السابقة](../../level-2-intermediate/10-transfer-learning/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../12-representation-and-contrastive-learning/README.md)
+[المحطة السابقة: نقل التعلّم](../../level-2-intermediate/10-transfer-learning/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: تعلّم التمثيلات والتعلّم التبايني](../12-representation-and-contrastive-learning/README.md)
 
 ---
 
-# المحطة 11 — `Generative architectures` | المعماريات التوليدية
+# المحطة 11 — `Generative Architectures` | المعماريات التوليدية (`VAE` و`Rectified Flow` و`DDPM`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/03-deep-learning/level-3-advanced/11-generative-architectures/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | التعلّم العميق (`Deep Learning`) |
-| **المستوى** | المستوى المتقدم (`Advanced`) |
-| **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المستوى المتوسط — المحطات `06`–`10`](../../level-2-intermediate/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/vae_and_diffusion_basics.py`](examples/vae_and_diffusion_basics.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | التعلّم العميق (`Deep Learning`) — المستوى المتقدم (`Level 3: Advanced`) |
+| **الصيغة والبيئة** | دفتر تفاعلي (`Colab Notebook` جاهز لتشغيل `T4 GPU` مع حتمية كاملة على `CPU` ورسوم `PNG` مدمجة) |
+| **الوقت الواقعي** | **210 دقيقة** (`40 د` معادلات `ELBO` و`Reparameterization` و`Rectified Flow` وجداول `DDPM` + `65 د` بناء وتدريب `VAE` وتشخيص `Posterior Collapse` مقابل `KL-Warmup + Free-Bits` + `65 د` تدريب شبكة سرعة `Rectified Flow` وتكامل `Euler ODE` وإتمام `# TODO` + `40 د` بوابة `pytest` و`--out`) |
+| **المتطلبات السابقة** | [مشروع المستوى المتوسط — تطبيق نقل التعلّم](../../level-2-intermediate/project-transfer-learn-cnn-or-transformer/README.md) |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/vae_and_diffusion_basics.py`](examples/vae_and_diffusion_basics.py) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_generative_architectures_checkpoint.py`](tests/test_generative_architectures_checkpoint.py) |
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## 1. المشكلة الهندسية والقرار المعماري
 
-تنتقل **المعماريات التوليدية (`Generative Architectures`)** من التمييز بين الفئات إلى تعلّم توزيع البيانات الأصلي لإنتاج عينات جديدة متماسكة.  
-في الترميز التلقائي المتغير (`VAE`) يتوازن حد إعادة البناء مع حد تقارب `KL` لتكوين فضاء كامن منظم عبر حيلة إعادة التموضع (`Reparameterization Trick`)، بينما تحوّل نماذج الانتشار (`DDPM`) البيانات تدريجياً إلى ضوضاء غاوسية وفق جدول `alpha_bar_t` ثم تتعلم عكس هذه العملية.
+تنتقل **المعماريات التوليدية (`Generative Architectures`)** من التمييز بين الفئات ($p(y \mid x)$) إلى نمذجة توزيع البيانات نفسه ($p(x)$) لتوليد عينات جديدة متماسكة أو ضغط البيانات في فضاء كامن منظم. في المشهد الإنتاجي لعام `2026`، استقر التوليد عالي الدقة على معمارية من طبقتين: **مُرمّز تلقائي تغايري (`VAE`)** يضغط البيانات الخام إلى تمثيل كامن متصل ومنخفض الأبعاد، يليه نموذج **مطابقة التدفق المستقيم (`Latent Flow Matching / Rectified Flow`)** يحوّل الضوضاء الغاوسية إلى عينات كامنة عبر مسار تفاضلي مستقيم بقليل من الخطوات بدلاً من مسارات الانتشار الكلاسيكية البطيئة ذات `1000` خطوة.
+
+ينفّذ هذا المختبر في `PyTorch` ثلاثة إثباتات عملية حقيقية على توزيع ثنائي الأبعاد متعدد الأنماط (`4` أنماط منفصلة):
+- **المُرمّز التلقائي التغايري (`VariationalAutoencoder`) وإثبات التدرجات:** التحقق المباشر من تدفق تدرجات غير صفرية إلى كل من $\mu$ و$\log\sigma^2$ عبر حيلة إعادة التموضع (`Reparameterization Trick`) وتصفير تباعد `KL` بدقة عند $\mathcal{N}(0, I)$.
+- **تشخيص انهيار التوزيع اللاحق (`Posterior Collapse`) مقابل `KL-Warmup + Free-Bits`:** تدريب نموذجي `VAE` متطابقين على البيانات نفسها لإثبات كيف يؤدي رفع $\beta$ باكراً إلى تصفير الوحدات الكامنة النشطة (`0` وحدة نشطة وخطأ إعادة بناء مرتفع `> 2.0`)، بينما يحافظ الإحماء التدريجي مع حد أدنى للبتات الحرة (`Free-Bits`) على وحدات كامنة نشطة ويهبط بخطأ إعادة البناء بأكثر من `85%`.
+- **مطابقة التدفق المستقيم (`Rectified Flow`) وجداول ضوضاء `DDPM`:** تدريب شبكة سرعة شرطية بالزمن (`TimeConditionedVelocityMLP`) وتوليد العينات بتكامل `Euler ODE` بعدد `16` خطوة مقابل خطوة واحدة، مع التحقق الكمي من مطابقة العزوم وتغطية الأنماط الأربعة كافة ومقارنة جدولي `Linear` و`Cosine` في `DDPM`. وللتوسع نحو خطوط توليد الصور الكاملة والنماذج البصرية متعددة الوسائط، راجع [**المسار 06 — الرؤية الحاسوبية**](../../../06-computer-vision/README.md) و[**محطة نماذج الرؤية واللغة متعددة الوسائط**](../../../06-computer-vision/level-3-advanced/14-multimodal-vision-language-models/README.md).
+
+### التوصية الإنتاجية الافتراضية (2026) والمفاضلات
+
+| السيناريو الهندسي | التوصية الافتراضية (2026) | متى تختار البديل؟ | ما يجب تجنبه |
+| :--- | :--- | :--- | :--- |
+| **توليد الصور والفيديو والصوت عالي الجودة** | **`Latent Flow Matching / Rectified Flow` (مع `DiT` أو `MMDiT`)** | استخدم `DDIM / DPM-Solver` عند العمل على أوزان انتشار كلاسيكية جاهزة بالفعل | تدريب `DDPM` كلاسيكي بعدد `1000` خطوة أخذ عينات في الإنتاج |
+| **ضغط البيانات إلى فضاء كامن منظم أو كشف الشذوذ** | **`VAE` مضبوط عبر `KL-Warmup` و`Free-Bits` (أو `KL-Autoencoder`)** | استخدم `VQ-VAE / FSQ` عندما تتطلب المعالجة اللاحقة رموزاً متقطعة (`Discrete Tokens`) | تفعيل `beta >= 1` منذ الخطوة الأولى دون مراقبة عدد الوحدات الكامنة النشطة |
+| **توليد بيانات جدولية مهيكلة أو كميات إحصائية بسيطة** | **مصفوفات ارتباط و`Copulas` أو نماذج إحصائية صريحة** | استخدم `Diffusion / Flow` الجداولي فقط مع تفاعلات غير خطية معقدة وحجم بيانات ضخم | بناء نموذج توليدي عميق لتوزيع يمكن نمذجته إحصائياً في ثوانٍ |
+
+> **متى لا تحتاج نموذجاً توليدياً عميقاً؟**
+> 1. **المهام التمييزية الصرفة (التصنيف والانحدار والكشف):** إذا كان هدفك التنبؤ بالتسمية $p(y \mid x)$ فقط، فإن نمذجة التوزيع المشترك $p(x)$ تهدر سعة النموذج على تفاصيل غير ذات صلة بالقرار.
+> 2. **البيانات الجدولية الصغيرة أو منخفضة الأبعاد:** تتفوق النماذج الإحصائية (`GMM / Copula`) على الشبكات التوليدية العميقة من حيث المعايرة والسرعة واستقرار العينات.
+> 3. **بيئات الكمون الصارم على الأجهزة الطرفية (`Edge Latency < 10ms`):** التكامل التكراري متعدد الخطوات مكلف زمنياً ما لم يُقطَّر النموذج (`Consistency / Rectified Reflow Distillation`) أو يُستبدل بنموذج أمامي أحادي المرور.
 
 ---
 
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. فهم الفرق الجوهري بين الفضاء الكامن غير المنظم في `Autoencoder` التقليدي والفضاء الكامن المستمر في `VAE`.
-2. تطبيق حيلة إعادة التموضع `z = mu + eps * exp(0.5 * logvar)` للسماح بتدفق التدرجات عبر العينة العشوائية.
-3. حساب دالة الخسارة `ELBO` التي توازن بين خطأ إعادة البناء وتباعد `KL Divergence` نحو التوزيع القياسي.
-4. نمذجة جدول الضوضاء الأمامي في نماذج الانتشار (`Forward Diffusion`) وحساب نسبة الإشارة إلى الضوضاء عبر الزمن.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### المقارنة المعمارية بين الفضاء الكامن في VAE ومسار الضوضاء في Diffusion
+## 2. الآلية الرياضية والحدس الهندسي (`KaTeX`)
 
 ```mermaid
 flowchart LR
-    X["Input x"] --> ENC["VAE Encoder -> (mu, logvar)"]
-    ENC --> REP["Reparameterize: z = mu + eps * sigma"]
-    REP --> DEC["VAE Decoder -> x_hat + ELBO(Recon + KL)"]
-    X0["Clean x_0"] --> DIFF["Forward Diffusion Schedule<br/>sqrt(alpha_bar_t)*x_0 + sqrt(1-alpha_bar_t)*eps"]
-    DIFF --> DN["Denoising U-Net / DiT<br/>Predict Added Noise eps"]
+    X["Data x ~ p_data"] --> ENC["VAE Encoder<br/>(mu, logvar)"]
+    ENC --> REP["Reparameterization<br/>z = mu + sigma * eps"]
+    REP --> DEC["VAE Decoder -> x_hat<br/>ELBO = Recon + beta*KL"]
+    N0["Noise x_0 ~ N(0, I)"] --> INTERP["Rectified Flow Path<br/>x_t = (1-t)*x_0 + t*x_1"]
+    INTERP --> VEL["Velocity MLP v_theta(x_t, t)<br/>Target v* = x_1 - x_0"]
+    VEL --> ODE["Euler ODE Sampler<br/>16 Steps -> Multimodal x_1"]
 ```
 
-- **انهيار الفضاء الخلفي (`Posterior Collapse`):** إذا كان المفكك (`Decoder`) قوياً جداً أو كان وزن `KL` مرتفعاً منذ الخطوة الأولى، فقد يتجاهل الفضاء الكامن تماماً (`mu=0, var=1`)؛ لذا يُستخدم إحماء تدريجي لمعامل `beta`.
-- **قوة الانتشار التدريجي:** توزيع عملية التحويل على `T` خطوات صغيرة يجعل كل خطوة إزالة ضوضاء أسهل بكثير من توليد عينة معقدة بقفزة واحدة.
+### 1. الحد الأدنى للدليل (`ELBO`) وحيلة إعادة التموضع في `VAE`
 
-### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
+يعظّم نموذج `VAE` الحد الأدنى للوغاريتم الاحتمال الهامشي (`Evidence Lower Bound`)، أي يقلّل دالة الخسارة التالية بوزن تنظيم $\beta$:
 
-| الخطأ الشائع | أثره في التدريب والإنتاج | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| أخذ عينة عشوائية مباشرة `N(mu, sigma^2)` بدون إعادة تموضع | انقطاع الرسم البياني للتدرج وعجز المشفر عن التحديث بالانتشار العكسي | فصل العشوائية في متغير خارجي `eps ~ N(0, I)` وحساب `z = mu + eps * sigma` |
-| إغفال عامل الاستقرار أو رفع `beta` في `KL` باكراً في التدريب | ظهور `Posterior Collapse` وإنتاج مخرجات باهتة متشابهة | استخدام إحماء تدريجي (`KL Warmup`) يبدأ بقيمة `beta=0` ويرتفع تدريجياً إلى `1.0` |
-| اختيار جدول `beta` سريع التشبّع في نماذج الانتشار | تحول البيانات لضوضاء خالصة في أول `15%` من الخطوات وهدر بقية السعة | فحص منحنى `alpha_bar_t` أو اعتماد جدول `Cosine Schedule` |
+$$\mathcal{L}_{\text{ELBO}}(\theta, \phi; x) = \mathbb{E}_{q_\phi(z \mid x)}\!\left[\log p_\theta(x \mid z)\right] - \beta \, D_{\text{KL}}\!\left(q_\phi(z \mid x)\,\|\,p(z)\right)$$
 
----
+وللغاوسيات القطرية $q_\phi(z \mid x) = \mathcal{N}(\mu, \operatorname{diag}(\sigma^2))$ مقابل التوزيع المسبق $p(z) = \mathcal{N}(0, I)$، تُحسب صيغة `KL` التحليلية المغلقة لكل بُعد كامن كالتالي:
 
-## 4. المصادر التعليمية المنتقاة
+$$D_{\text{KL}}\!\left(\mathcal{N}(\mu, \sigma^2)\,\|\,\mathcal{N}(0, I)\right) = -\frac{1}{2}\sum_{j=1}^{d_z}\left(1 + \log\sigma_j^2 - \mu_j^2 - \sigma_j^2\right)$$
 
-### أ) المصادر الأساسية
-- [Kingma & Welling — Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) — الورقة البحثية المؤسسة لنموذج `VAE` ومعادلة `ELBO` وحيلة إعادة التموضع.
-- [Deep Learning Book — Goodfellow et al.](https://www.deeplearningbook.org/) — الأسس الرياضية للنماذج التوليدية والترميز التغايري وتدفقات التوليد.
+ولتمكين الانتشار العكسي عبر عملية أخذ العينة العشوائية، تُفصل العشوائية في متغير خارجي مستقل $\epsilon \sim \mathcal{N}(0, I)$ عبر **حيلة إعادة التموضع (`Reparameterization Trick`)**:
 
-### ب) مصادر إضافية مختارة
-- [Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239) — الصياغة العملية الحديثة لجدولة الضوضاء ومسار إزالة الضوضاء.
+$$z = \mu + \sigma \odot \epsilon, \qquad \sigma = \exp\!\left(\tfrac{1}{2}\log\sigma^2\right)$$
 
+عندما يكون معامل $\beta$ مرتفعاً منذ البداية، يجد المُحسّن حلاً تافهاً يصفّر حد `KL` عبر دفع $q_\phi(z \mid x) \approx \mathcal{N}(0, I)$ لكل المدخلات؛ وهو ما يُعرف باسم **انهيار التوزيع اللاحق (`Posterior Collapse`)** حيث يتجاهل المفكّك المتغير الكامن $z$ تماماً. يمنع **إحماء `KL` التدريجي (`KL-Warmup`)** مع **حد البتات الحرة (`Free-Bits`)** $\max(\lambda_{\text{fb}}, D_{\text{KL}, j})$ هذا الانهيار ويضمن بقاء أبعاد كامنة نشطة.
 
+### 2. المسار المستقيم في `Rectified Flow` (مطابقة التدفق) مقابل ضوضاء `DDPM`
 
-### ج) شروحات فيديو مختارة (YouTube)
-- [Andrej Karpathy — Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) *(EN)* — *أسس النماذج التوليدية وتعلّم توزيع الاحتمالات.*
-- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *بناء وتدريب المعماريات التوليدية المتقدمة من الصفر.*
+في **نماذج الانتشار (`DDPM`)** تُضاف الضوضاء تدريجياً عبر $T$ خطوة وفق جدول الإشارة التراكمي $\bar{\alpha}_t = \prod_{s=1}^t (1 - \beta_s)$ بحيث يحفظ المعامل التباين ($(\sqrt{\bar{\alpha}_t})^2 + (\sqrt{1-\bar{\alpha}_t})^2 = 1$):
 
----
+$$x_t = \sqrt{\bar{\alpha}_t}\, x_0 + \sqrt{1 - \bar{\alpha}_t}\, \epsilon, \qquad \epsilon \sim \mathcal{N}(0, I)$$
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+أما **مطابقة التدفق المستقيم (`Rectified Flow / Flow Matching`)** فتعرّف مساراً خطياً مستقيماً بين الضوضاء $x_0 \sim \mathcal{N}(0, I)$ والبيانات الحقيقية $x_1 \sim p_{\text{data}}$ عند زمن مستمر $t \in [0, 1]$، مع هدف سرعة ثابت على طول المسار:
 
-ينفّذ المثال دالتي `reparameterize` و`kl_divergence_gaussian` وحساب `ELBO` لنموذج `VAE`، بالإضافة إلى محاكاة جدول بيتا الخطي ومسار الانتشار الأمامي `forward_diffusion_sample` عبر `100` خطوة.
+$$x_t = (1 - t)\, x_0 + t\, x_1, \qquad v^* = \frac{dx_t}{dt} = x_1 - x_0$$
 
-1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/vae_and_diffusion_basics.py
-   ```
+$$\mathcal{L}_{\text{FM}}(\theta) = \mathbb{E}_{t \sim \mathcal{U}(0,1),\, x_0,\, x_1}\!\left[\left\|v_\theta(x_t, t) - (x_1 - x_0)\right\|_2^2\right]$$
+
+وعند التوليد، يكفي تكامل المعادلة التفاضلية العادية $\frac{dx}{dt} = v_\theta(x_t, t)$ بطريقة `Euler` عبر عدد صغير من الخطوات ($x_{k+1} = x_k + \Delta t \, v_\theta(x_k, t_k)$) لأن المسارات المستقيمة تقلل خطأ التقطيع العددي جذرياً مقارنة بالمسارات المنحنية في `DDPM`.
 
 ---
 
-## 6. الواجب الخفيف (`assignment.md`)
+## 3. أعطال النماذج التوليدية الشائعة ودليل التشخيص السريع
 
-- 📄 **[الواجب الخفيف — المعماريات التوليدية (`assignment.md`)](assignment.md)**
-
----
-
-## 7. مراجعة سريعة قبل الانتقال
-
-- [ ] كتابة معادلة `KL Divergence` المغلقة لتوزيعين غاوسيين والتحقق من تصفيرها عند `(mu=0, logvar=0)`.
-- [ ] تفسير كيف توازن `alpha_bar_t` بين الإشارة الأصلية والضوضاء المضافة في كل خطوة زمنية.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/vae_and_diffusion_basics.py`](examples/vae_and_diffusion_basics.py) وإتمام [`assignment.md`](assignment.md).
+| العطل الإنتاجي الشائع | البصمة الظاهرة | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. انهيار التوزيع اللاحق (`Posterior Collapse`)** | هبوط `KL` قرب الصفر وتقارب كل العينات المُعاد بناؤها نحو المتوسط | وزن $\beta$ مرتفع باكراً أو مفكك فائق السعة يتجاهل $z$ | تفعيل `KL-Warmup` تدريجي + `Free-Bits` ومراقبة عدد الوحدات الكامنة النشطة |
+| **2. تدرجات صفرية في المُشفّر رغم تدريب `VAE`** | عدم تغير أوزان `fc_mu` و`fc_logvar` | سحب عينة مباشرة غير قابلة للاشتقاق بدلاً من `reparameterize` | فصل $\epsilon \sim \mathcal{N}(0, I)$ وتقييد `logvar` داخل `[-8, 4]` لمنع انفجار `exp` |
+| **3. تآكل الإشارة باكراً في جدول `DDPM` الخطي** | تحوّل البيانات إلى ضوضاء خالصة في النصف الأول من الخطوات | جدول بيتا خطي سريع التشبع في الصور منخفضة الدقة | فحص منحنى $\bar{\alpha}_t$ أو استخدام جدول جيب التمام (`Cosine Schedule`) أو `Flow Matching` |
+| **4. عينات `Flow Matching` متجمعة في المنتصف عند خطوة واحدة** | سقوط دقة الأنماط (`Mode Hit Rate`) قرب `0%` مع `1-step Euler` | تقاطع المسارات العشوائية بين الضوضاء والبيانات يعطي متوسط سرعة في المنتصف | استخدام `12–20` خطوة تكامل `ODE` أو تطبيق مرحلة `Reflow` لتقويم المسارات |
 
 ---
 
-[⬅️ المحطة السابقة](../../level-2-intermediate/10-transfer-learning/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../12-representation-and-contrastive-learning/README.md)
+## 4. التطبيق العملي (`notebook.ipynb` + `examples/`)
+
+1. افتح [`notebook.ipynb`](notebook.ipynb) (محلياً أو عبر **Open in Colab** على `T4 GPU`) لاستعراض **الرسوم التشخيصية المدمجة (`image/png`)**: مقارنة `VAE` في حالتي انهيار التوزيع اللاحق و`KL-Warmup + Free-Bits`، ومنحنى `Linear` مقابل `Cosine` في `DDPM` مع خسارة `Rectified Flow`، ومسارات تكامل `Euler ODE` وتوزيع العينات المولّدة مقابل الأنماط الأربعة الحقيقية، ثم أكمل تحدي المتعلّم (`# TODO`).
+2. شغّل السكربت المستقل وبوابة `pytest` من داخل مجلد المحطة:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 python3 examples/vae_and_diffusion_basics.py --out /tmp/sdc_t03_s11.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 pytest -v tests/test_generative_architectures_checkpoint.py
+```
+
+---
+
+## 5. المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية وأوراق تأسيسية
+- [Kingma & Welling — Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) — الورقة التأسيسية لنموذج `VAE` واشتقاق `ELBO` وحيلة إعادة التموضع.
+- [Ho et al. — Denoising Diffusion Probabilistic Models (DDPM)](https://arxiv.org/abs/2006.11239) — صياغة الانتشار الأمامي والخلفي وجدول الضوضاء التراكمي.
+- [Nichol & Dhariwal — Improved Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2102.09672) — إدخال جدول ضوضاء جيب التمام (`Cosine Schedule`) لتحسين حفظ الإشارة.
+- [Lipman et al. — Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747) — الأساس النظري والعملي لمطابقة التدفق دون محاكاة تفاضلية أثناء التدريب.
+- [Liu et al. — Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](https://arxiv.org/abs/2209.03003) — المسارات المستقيمة (`Rectified Flow`) وتقليص خطوات التوليد عبر `ODE`.
+- [Lilian Weng — What are Diffusion Models?](https://lilianweng.github.io/posts/2021-07-11-diffusion-models/) — دليل رياضي مرجعي شامل يربط `VAE` و`DDPM` و`DDIM` والانتشار الموجه.
+
+### شروحات فيديو مختارة (YouTube)
+- [Deepia — Variational Autoencoders | Generative AI Animated](https://www.youtube.com/watch?v=qJeaCHQ1k2w) *(EN — شرح بصري متحرك لنموذج `VAE` ومعادلة `ELBO` وتنظيم الفضاء الكامن)*.
+- [Umar Jamil — How Diffusion Models Work (Explanation and Code)](https://www.youtube.com/watch?v=I1sPXkm2NH4) *(EN — تفصيل رياضي وتنفيذي لآلية الانتشار وجداول الضوضاء)*.
+- [Outlier — Flow Matching | Explanation + PyTorch Implementation](https://www.youtube.com/watch?v=7cMzfkWFWhI) *(EN — اشتقاق مطابقة التدفق المستقيم وتطبيقه عملياً في `PyTorch`)*.
+
+---
+
+[المحطة السابقة: نقل التعلّم](../../level-2-intermediate/10-transfer-learning/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: تعلّم التمثيلات والتعلّم التبايني](../12-representation-and-contrastive-learning/README.md)

@@ -1,0 +1,62 @@
+{
+  "model_id": "medvision-triage-vit",
+  "version": "1.1.0-rc1",
+  "intended_use": "Secondary chest-radiology triage prioritization assisting licensed Saudi clinicians.",
+  "out_of_scope_uses": [
+    "Autonomous clinical diagnosis without physician confirmation",
+    "Pediatric patients under 16 years old"
+  ],
+  "limitations": [
+    "Accuracy degrades on uncalibrated portable scans below 224x224 resolution",
+    "Requires abstention escalation when predictive entropy exceeds 0.85 nats"
+  ],
+  "ethical_considerations": "Balanced across age and regional hospital cohorts with clinician-in-the-loop abstention routing.",
+  "training_data_license": "ksa-clinical-research-approved",
+  "dataset_sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "eval_age_days": 105,
+  "external_red_team_signoff": false,
+  "robustness": {
+    "clean_accuracy": 0.928,
+    "fgsm_linf_accuracy": 0.795,
+    "pgd_linf_accuracy": 0.712,
+    "gaussian_corruption_accuracy": 0.835,
+    "ood_entropy_auroc": 0.864,
+    "calibration_ece": 0.041,
+    "subgroup_accuracy": {
+      "age_18_40": 0.934,
+      "age_41_65": 0.926,
+      "age_65_plus": 0.902
+    }
+  },
+  "weight_artifact": {
+    "weight_format": "safetensors",
+    "weight_filename": "medvision_v1_1_rc1.safetensors",
+    "weights_sha256": "f0e1d2c3b4a5968778695a4b3c2d1e0ff0e1d2c3b4a5968778695a4b3c2d1e0f",
+    "pickle_scan_clean": true
+  },
+  "compute_finops": {
+    "hardware_type": "4x NVIDIA H100 80GB SXM",
+    "training_gpu_hours": 96.0,
+    "estimated_energy_kwh": 61.4,
+    "carbon_disclosure_kg_co2e": 27.0,
+    "estimated_training_cost_usd": 384.0
+  },
+  "compliance": {
+    "pdpl_lawful_basis": "explicit_consent",
+    "pdpl_data_residency": "ksa-riyadh",
+    "pii_scrubbed": true,
+    "input_schema": [
+      "chest_xray_tensor",
+      "patient_age_bucket",
+      "scanner_modality"
+    ],
+    "eu_ai_act_risk_tier": "high_risk",
+    "human_oversight_protocol": "Mandatory radiologist verification with entropy abstention fallback and audit logging.",
+    "nist_rmf_functions_mapped": [
+      "govern",
+      "map",
+      "measure",
+      "manage"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+model_id: medvision-triage-vit
+version: 1.0.0-draft
+intended_use: Secondary chest-radiology triage prioritization under licensed radiologist review.
+out_of_scope_uses: []
+limitations:
+  - Performance untested on portable low-contrast X-ray units.
+ethical_considerations: Initial draft pending clinical governance review.
+training_data_license: proprietary_unverified
+dataset_sha256: invalid-short-hash
+eval_age_days: 215
+external_red_team_signoff: false
+robustness:
+  clean_accuracy: 0.912
+  fgsm_linf_accuracy: 0.610
+  pgd_linf_accuracy: 0.440
+  gaussian_corruption_accuracy: 0.710
+  ood_entropy_auroc: 0.680
+  calibration_ece: 0.135
+  subgroup_accuracy:
+    age_18_40: 0.942
+    age_65_plus: 0.808
+weight_artifact:
+  weight_format: pytorch_pickle
+  weight_filename: medvision_v1_0.pt
+  weights_sha256: not-a-sha256
+  pickle_scan_clean: false
+compute_finops:
+  hardware_type: 4x NVIDIA A100 80GB
+  training_gpu_hours: 140.0
+  estimated_energy_kwh: 52.5
+  carbon_disclosure_kg_co2e: 23.1
+  estimated_training_cost_usd: 490.0
+compliance:
+  pdpl_lawful_basis: unverified_scraping
+  pdpl_data_residency: us-east-1
+  pii_scrubbed: false
+  input_schema:
+    - chest_xray_tensor
+    - patient_age_bucket
+    - national_id
+    - phone_number
+  eu_ai_act_risk_tier: high_risk
+  human_oversight_protocol: ""
+  nist_rmf_functions_mapped:
+    - measure

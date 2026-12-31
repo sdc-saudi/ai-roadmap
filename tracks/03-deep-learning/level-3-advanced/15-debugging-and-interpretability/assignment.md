@@ -1,45 +1,51 @@
-# الواجب الخفيف — `Debugging and interpretability` | تشخيص الأخطاء وقابلية التفسير العميقة
+# بوابة إثبات البناء — `Proof-of-Build Checkpoint` | تشخيص الأخطاء وقابلية التفسير العميقة (`Hooks` و`IG` و`SAE`)
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المستوى المتقدم (`Advanced`)  
-> **الهدف:** بناء فحص `Overfit-One-Batch` آلي وإضافة مقياس `Input x Gradient` (`x_j * dScore/dx_j`) لمقارنته مع `Saliency` الخام.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/dl_diagnostics_and_saliency.py`](examples/dl_diagnostics_and_saliency.py) وتفحّص تنبيهات النموذج المعطّل مقابل السليم.
-2. **الخطوة 2:** اكتب دالة `overfit_one_batch_check(samples)` تدرب نموذجاً خطياً أو ذا طبقتين على `4` أمثلة لعدد `60` خطوة وتعيد `True` إذا انخفضت الخسارة بأكثر من `90%`.
-3. **الخطوة 3:** أضف دالة `input_times_gradient(x, W1, b1, W2)` لحساب مساهمة كل ميزة بإشارتها (موجبة تدعم القرار، وسالبة تعارضه).
-4. **الخطوة 4:** اختبر الدالة على عينة مزيّفة تحتوي ميزة ضوضائية كبيرة القيمة لكن وزنها قريب من الصفر وتأكد من عدم تضخم أهميتها.
+> **المدة المقترحة:** 30 دقيقة · **المستوى:** المتقدم (`Level 3: Advanced`) · **الاعتماد:** `quality_tier: 1`
+> **الهدف:** تنفيذ بوابة `Overfit-One-Batch` وخطافات `PyTorch` الأمامية والخلفية لالتقاط موت `ReLU` وانفجار التدرج و`NaN`، وحساب `Integrated Gradients` مع إثبات مسلّمة الاكتمال (`< 1e-2`)، وتدريب مشفر ذاتي متناثر `SAE` يحقق $R^2 \ge 0.85$ بتناثر منخفض ($L_0 \le 5$)، ثم اجتياز حزمة `pytest` بنسبة `100%`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## معايير القبول الموضوعية (`Acceptance Gate`)
 
-- [ ] يجتاز `overfit_one_batch_check` على النموذج السليم ويفشل بوضوح إذا عُطّل التحديث أو ضُرب التدرج في صفر.
-- [ ] تحدد `input_times_gradient` الميزة صاحبة التأثير الأعلى بإشارة متسقة مع مساهمتها.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/dl_diagnostics_and_saliency.py
-  ```
+يُعدّ هذا الواجب مكتملاً فقط عند تحقق جميع العتبات التالية آلياً في [`tests/test_dl_debugging_interp_checkpoint.py`](tests/test_dl_debugging_interp_checkpoint.py):
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- طبّق `Integrated Gradients` بتقريب ريمان على `10` خطوات بين المرجع `baseline = [0, 0, 0, 0]` والعينة `x`.
+| المؤشر | العتبة الإلزامية | ما الذي يتحقق منه الاختبار؟ |
+| :--- | :---: | :--- |
+| **بوابة `Overfit-One-Batch`** | هبوط خسارة `>= 95%` على السليم وفشل المعطّل | قدرة البوابة على كشف خلل التوصيل أو التحديث قبل التدريب الكامل |
+| **خطافات `Forward / Backward`** | `HEALTHY` للسليم + كشف `Dead-ReLU` و`Exploding` و`NaN` | التقاط أمراض التدريب آلياً عبر `register_forward_hook` و`register_full_backward_hook` |
+| **مسلّمة الاكتمال في `Integrated Gradients`** | `completeness_err < 1e-2` وعزل الميزتين `{0, 1}` | دقة التكامل العددي وتفوّق الميزات الحقيقية بأكثر من `3x` على الضوضاء |
+| **التفسير الآلي عبر `SAE`** | `R^2 >= 0.85` و`mean_L0 <= 5.0` ومحاذاة `cosine >= 0.85` | فك تراكب الميزات بتناثر فعلي وإعادة بناء دقيقة مع تطبيع أعمدة مفكك التشفير |
+| **الرسوم التشخيصية `--out`** | ملف `PNG` صالح (`\x89PNG`) | تصدير اللوحة ثلاثية المحاور (الخطافات + `IG` + `SAE`) |
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## المهام التطبيقية المطلوبة (30 دقيقة)
 
-1. في خوارزمية `Integrated Gradients` نجمع التدرجات على النقاط `alpha * x` للقيم `alpha in [0.1, ..., 1.0]` ثم نضرب المتوسط في `x`.
-2. احذر عند حساب `Dead ReLU` أن العينة الواحدة قد تصفّر عصبوناً طبيعياً؛ لذا نقيس العصبون الميت إذا كان صفراً عبر الدفعة كلها.
+### المهمة 1 — مراجعة الخطافات ومسلّمة `IG` و`SAE` (8 دقائق)
+افحص [`examples/dl_diagnostics_and_saliency.py`](examples/dl_diagnostics_and_saliency.py) وأجب عملياً عما يلي:
+1. لماذا يجب تطبيع أعمدة مفكك التشفير $W_{\text{dec}}$ إلى معيار وحدوي بعد كل خطوة تحسين في `SparseAutoencoder`؟
+2. كيف يتأثر خطأ الاكتمال $|\sum \text{IG}_i - (F(x) - F(x'))|$ إذا خُفّض عدد خطوات التكامل من `64` إلى `4`؟
 
-</details>
+### المهمة 2 — إكمال تحدي المتعلّم (`# TODO`) في الدفتر (12 دقيقة)
+افتح [`notebook.ipynb`](notebook.ipynb) وانتقل إلى **القسم 3 (تحدي المتعلّم غير المحلول)** وأكمل دالة `integrated_gradients_completeness_check(model, x, baseline, target_class, n_steps)`:
+1. كوّن نقاط المسار المستقيم باستخدام نقطة المنتصف $\alpha_k = (k + 0.5) / M$.
+2. احسب تدرج مخرج الفئة المستهدفة عبر `torch.autograd.grad` واضرب متوسط التدرجات في `(x - baseline)`.
+3. أعد قاموساً يحوي `attributions` و`ig_sum` و`score_delta` و`completeness_abs_error` وتأكد من أنها `< 1e-2`.
+
+### المهمة 3 — تشغيل بوابة `pytest` وخيار التصدير `--out` (10 دقائق)
+نفّذ الأمرين التاليين من داخل مجلد المحطة وتأكد من النجاح الكامل:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 python3 examples/dl_diagnostics_and_saliency.py --out /tmp/sdc_t03_s15.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 pytest -v tests/test_dl_debugging_interp_checkpoint.py
+```
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## قائمة التحقق الذاتي قبل الانتقال
+
+- [ ] تشغيل بوابة `Overfit-One-Batch` وخطافات `PyTorch` والتأكد من إزالة المقابض بعد الفحص.
+- [ ] التحقق من مسلّمة الاكتمال في `Integrated Gradients` وفك تراكب الميزات عبر `SAE`.
+- [ ] إكمال تحدي المتعلّم `# TODO` في [`notebook.ipynb`](notebook.ipynb) واجتياز [`tests/test_dl_debugging_interp_checkpoint.py`](tests/test_dl_debugging_interp_checkpoint.py) بنسبة `100%`، ثم الانتقال إلى [**مشروع المستوى المتقدم**](../project-fine-tune-benchmark-advanced-model/README.md).
+
+[العودة إلى صفحة المحطة](README.md)
