@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../07-semantic-and-instance-segmentation/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-ocr-and-document-vision/README.md)
+[⬅️ المحطة السابقة](../07b-open-vocabulary-detection-and-sam2/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-ocr-and-document-vision/README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | **المسار** | الرؤية الحاسوبية (`Computer Vision`) |
 | **المستوى** | المستوى المتوسط (`Intermediate`) |
 | **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 07 — التجزئة الدلالية وتجزئة الكائنات](../07-semantic-and-instance-segmentation/README.md) |
+| **المتطلب السابق** | [المحطة 07b — الكشف مفتوح المفردات وتجزئة SAM 2](../07b-open-vocabulary-detection-and-sam2/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/iou_video_tracker.py`](examples/iou_video_tracker.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
@@ -104,4 +104,4 @@ flowchart LR
 
 ---
 
-[⬅️ المحطة السابقة](../07-semantic-and-instance-segmentation/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-ocr-and-document-vision/README.md)
+[⬅️ المحطة السابقة](../07b-open-vocabulary-detection-and-sam2/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../09-ocr-and-document-vision/README.md)

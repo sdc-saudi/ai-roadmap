@@ -3155,7 +3155,7 @@ tracks:
   prerequisites_label: Python + Linear Algebra & Calculus (11–12) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 03-deep-learning]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية واللغة حتى النشر الفوري على الطرفية
     (Edge).
@@ -3276,36 +3276,57 @@ tracks:
       slug: 06-object-detection
       title_en: Object detection
       title_ar: كشف الأجسام (Object Detection)
-      skills: [RT-DETR & YOLO, anchor-free detection, NMS & confidence tuning, COCO evaluation]
+      skills: [GIoU & CIoU non-overlapping autograd, class-aware batched_nms vs agnostic, FPN multi-scale & FCOS assignment, DETR Hungarian bipartite matching & COCO mAP]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/project-image-classifier-and-evaluation]
-      required_libraries: []
+      required_libraries: [torchvision, torch, scipy, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: Redmon et al. — You Only Look Once (YOLO)
-        url: https://arxiv.org/abs/1506.02640
-      - title: Ultralytics YOLO Official Documentation
-        url: https://docs.ultralytics.com/
+      - title: Torchvision Official Docs — Detection Ops (batched_nms, GIoU/CIoU, FPN)
+        url: https://docs.pytorch.org/vision/stable/ops.html
+      - title: Carion et al. — End-to-End Object Detection with Transformers (DETR)
+        url: https://arxiv.org/abs/2005.12872
     - number: 7
       slug: 07-semantic-and-instance-segmentation
       title_en: Semantic and instance segmentation
       title_ar: التجزئة الدلالية وتجزئة الكائنات
-      skills: [pixel masks, instance segmentation, SAM 2 prompting, mIoU & mask AP]
+      skills: [PyTorch U-Net with skip connections, Cross-Entropy vs Focal vs Soft Dice + Tversky loss, NaN-safe mIoU & morphological Boundary F1, Distance-Transform marker-controlled cv2.watershed]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/06-object-detection]
-      required_libraries: []
+      required_libraries: [torch, torchvision, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: Ronneberger et al. — U-Net Paper
         url: https://arxiv.org/abs/1505.04597
-      - title: Ultralytics — Segmentation & Detection Docs
-        url: https://docs.ultralytics.com/
+      - title: OpenCV Official Tutorial — Image Segmentation with Watershed Algorithm
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_imgproc/py_watershed/py_watershed.markdown
+    - number: "07b"
+      slug: 07b-open-vocabulary-detection-and-sam2
+      title_en: Open-vocabulary detection and SAM 2
+      title_ar: الكشف مفتوح المفردات وتجزئة SAM 2
+      skills: [CLIP InfoNCE vs SigLIP pairwise sigmoid loss, open-vocabulary zero-shot grounding & batched_nms, promptable multi-mask decoder (point + box), SAM 2 streaming memory-bank cross-attention propagation]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites:
+      - tracks/06-computer-vision/level-2-intermediate/06-object-detection
+      - tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, numpy, matplotlib]
+      status: ready
+      resources:
+      - title: "Ravi et al. — SAM 2: Segment Anything in Images and Videos"
+        url: https://arxiv.org/abs/2408.00714
+      - title: Zhai et al. — Sigmoid Loss for Language Image Pre-Training (SigLIP)
+        url: https://arxiv.org/abs/2303.15343
+      - title: "Liu et al. — Grounding DINO: Marrying DINO with Grounded Pre-Training"
+        url: https://arxiv.org/abs/2303.05499
     - number: 8
       slug: 08-tracking-and-video-pipelines
       title_en: Tracking and video pipelines
@@ -3315,7 +3336,7 @@ tracks:
       estimated_minutes: 150
       quality_tier: 3
       colab_runtime: t4_gpu
-      prerequisites: [tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation]
+      prerequisites: [tracks/06-computer-vision/level-2-intermediate/07b-open-vocabulary-detection-and-sam2]
       required_libraries: []
       status: ready
       resources:

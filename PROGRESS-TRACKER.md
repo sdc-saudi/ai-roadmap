@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `169` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -216,7 +216,7 @@
 - [ ] [20. منتج وكيل ذكي متكامل — End-to-end agent product](tracks/05-agentic-ai/level-4-professional/20-end-to-end-agent-product/README.md)
 - [ ] [🏁 **مشروع المستوى:** وكيل إنتاجي محكوم مع سجلات تدقيق — Governed production agent with audit logs](tracks/05-agentic-ai/level-4-professional/project-governed-production-agent-audit-logs/README.md)
 
-## 06. [الرؤية الحاسوبية — Computer Vision](tracks/06-computer-vision/README.md) (`20` محطة)
+## 06. [الرؤية الحاسوبية — Computer Vision](tracks/06-computer-vision/README.md) (`21` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. صيغ الصور والعمليات على البكسلات — Image formats and pixel operations](tracks/06-computer-vision/level-1-beginner/01-image-formats-and-pixel-operations/README.md)
@@ -229,6 +229,7 @@
 ### المستوى المتوسط (Intermediate)
 - [ ] [06. كشف الأجسام (Object Detection) — Object detection](tracks/06-computer-vision/level-2-intermediate/06-object-detection/README.md)
 - [ ] [07. التجزئة الدلالية وتجزئة الكائنات — Semantic and instance segmentation](tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation/README.md)
+- [ ] [07b. الكشف مفتوح المفردات وتجزئة SAM 2 — Open-vocabulary detection and SAM 2](tracks/06-computer-vision/level-2-intermediate/07b-open-vocabulary-detection-and-sam2/README.md)
 - [ ] [08. التتبع وخطوط معالجة الفيديو — Tracking and video pipelines](tracks/06-computer-vision/level-2-intermediate/08-tracking-and-video-pipelines/README.md)
 - [ ] [09. التعرف الضوئي على النصوص ورؤية المستندات — OCR and document vision](tracks/06-computer-vision/level-2-intermediate/09-ocr-and-document-vision/README.md)
 - [ ] [10. نقل التعلّم في الرؤية الحاسوبية — Transfer learning for vision](tracks/06-computer-vision/level-2-intermediate/10-transfer-learning-for-vision/README.md)
