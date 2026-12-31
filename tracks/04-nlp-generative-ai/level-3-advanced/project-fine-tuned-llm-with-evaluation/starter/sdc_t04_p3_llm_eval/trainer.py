@@ -49,7 +49,7 @@ class LoRATrainingConfig(BaseModel):
     num_key_value_heads: int = Field(default=2, ge=1, le=4)
     lora_rank: int = Field(default=8, ge=2, le=32)
     lora_alpha: int = Field(default=16, ge=4, le=64)
-    train_steps: int = Field(default=56, ge=10, le=250)
+    train_steps: int = Field(default=68, ge=10, le=250)
     learning_rate: float = Field(default=2.2e-2, gt=0.0, le=0.2)
 
 
@@ -258,6 +258,11 @@ def train_and_verify_lora_sft(
         lr=cfg.learning_rate,
         weight_decay=1e-2,
     )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer,
+        T_max=cfg.train_steps,
+        eta_min=cfg.learning_rate * 0.1,
+    )
 
     peft_model.train()
     loss_history: list[float] = []
@@ -268,6 +273,7 @@ def train_and_verify_lora_sft(
         loss.backward()
         torch.nn.utils.clip_grad_norm_(peft_model.parameters(), 1.0)
         optimizer.step()
+        scheduler.step()
         loss_history.append(float(loss.detach().cpu().item()))
 
     peft_model.eval()
