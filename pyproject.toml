@@ -138,6 +138,7 @@ track-04 = [
 track-04-ci = [
     "tokenizers>=0.20,<1",
     "transformers>=4.46,<5",
+    "peft>=0.13,<1",
     "sacrebleu>=2.4,<3",
     "rapidfuzz>=3.0,<4",
 ]

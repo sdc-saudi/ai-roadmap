@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -144,7 +144,7 @@
 - [ ] [20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project](tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/README.md)
 - [ ] [🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline](tracks/03-deep-learning/level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)
 
-## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`19` محطة)
+## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization](tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization/README.md)
@@ -163,19 +163,20 @@
 
 ### المستوى المتقدم (Advanced)
 - [ ] [11. الضبط الدقيق وتقنيات PEFT و LoRA — Fine-tuning, PEFT and LoRA](tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora/README.md)
-- [ ] [12. تقنيات RAG المتقدمة وإعادة الترتيب — Advanced RAG and reranking](tracks/04-nlp-generative-ai/level-3-advanced/12-advanced-rag-and-reranking/README.md)
+- [ ] [11b. ما بعد التدريب ومواءمة التفضيلات (SFT وDPO وSimPO وORPO) — Post-training alignment (SFT, DPO, SimPO and ORPO)](tracks/04-nlp-generative-ai/level-3-advanced/11b-post-training-sft-dpo-and-alignment/README.md)
+- [ ] [12b. السياق الطويل وتمديد RoPE/YaRN وColBERT وموازنة كاش KV مقابل RAG — Long-context internals, RoPE/YaRN, ColBERT MaxSim and KV caching vs RAG](tracks/04-nlp-generative-ai/level-3-advanced/12b-long-context-caching-vs-rag/README.md)
 - [ ] [13. اختبارات الهلوسة والالتزام بالمصدر — Hallucination and groundedness tests](tracks/04-nlp-generative-ai/level-3-advanced/13-hallucination-and-groundedness-tests/README.md)
 - [ ] [14. مدخل إلى التوليد متعدد الوسائط — Multimodal generation overview](tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview/README.md)
 - [ ] [15. تقييم السلامة والتحيز — Safety and bias assessment](tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/README.md)
 - [ ] [🏁 **مشروع المستوى:** نموذج لغوي مضبوط بدقة مع تقييم شامل — Fine-tuned LLM with evaluation](tracks/04-nlp-generative-ai/level-3-advanced/project-fine-tuned-llm-with-evaluation/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] [16. معمارية أنظمة النماذج اللغوية الكبيرة — LLM system architecture](tracks/04-nlp-generative-ai/level-4-professional/16-llm-system-architecture/README.md)
-- [ ] [17. كفاءة الاستدلال والتكميم (Quantization) — Inference efficiency and quantization](tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/README.md)
-- [ ] [18. القياس المعياري واختبار الاختراق (Red Teaming) — Benchmarking and red teaming](tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/README.md)
-- [ ] [19. حوكمة البيانات والخصوصية — Data governance and privacy](tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy/README.md)
-- [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
-- [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
+- [ ] [16b. نماذج الاستدلال وخوارزمية GRPO وتوسيع حوسبة وقت الاختبار — Reasoning models, GRPO and test-time compute](tracks/04-nlp-generative-ai/level-4-professional/16b-reasoning-models-grpo-and-test-time-compute/README.md)
+- [ ] [17. كفاءة الاستدلال والتكميم وفك الترميز التخميني — Inference efficiency and quantization](tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/README.md)
+- [ ] [18. القياس المعياري للكمون واختبار الاختراق الهجومي — Benchmarking and red teaming](tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/README.md)
+- [ ] [19. حوكمة البيانات والخصوصية وتدقيق التذكّر — Data governance and privacy](tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy/README.md)
+- [ ] [20. تطبيق ذكاء توليدي إنتاجي عبر FastAPI وفك ترميز مقيّد وOpenTelemetry — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
+- [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي مكمّمة وموثّقة المصدر ببوابة سلامة CI — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)
 
 ## 05. [الوكلاء الأذكياء — Agentic AI](tracks/05-agentic-ai/README.md) (`24` محطة)
 

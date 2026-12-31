@@ -2046,7 +2046,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-  station_count: 19
+  station_count: 20
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
     واختبارات الهلوسة والسلامة.
@@ -2300,49 +2300,90 @@ tracks:
       slug: 11-fine-tuning-peft-and-lora
       title_en: Fine-tuning, PEFT and LoRA
       title_ar: الضبط الدقيق وتقنيات PEFT و LoRA
-      skills: [QLoRA, PEFT adapters, instruction datasets, SFT hyperparameter tuning]
+      skills: [bilingual corpus quality filtering, MinHash + LSH near-duplicate clustering, 13-gram & rapidfuzz ArabicMMLU decontamination, PEFT LoraConfig & Qwen2ForCausalLM, assistant-only -100 label masking, 4D block-diagonal sequence packing, QLoRA 4-bit NF4 VRAM budgeting, SafeTensors adapter reload & merge_and_unload parity]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/project-grounded-rag-assistant]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, safetensors, rapidfuzz, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: 'Hu et al. — LoRA: Low-Rank Adaptation of LLMs'
+      - title: 'Hu et al. (ICLR 2022) — LoRA: Low-Rank Adaptation of LLMs'
         url: https://arxiv.org/abs/2106.09685
+      - title: 'Dettmers et al. (NeurIPS 2023) — QLoRA: Efficient Finetuning of Quantized LLMs'
+        url: https://arxiv.org/abs/2305.14314
       - title: Hugging Face PEFT — LoRA Conceptual Guide
         url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
-    - number: 12
-      slug: 12-advanced-rag-and-reranking
-      title_en: Advanced RAG and reranking
-      title_ar: تقنيات RAG المتقدمة وإعادة الترتيب
-      skills: [long-context vs RAG, cross-encoder reranking, query rewriting, citation precision]
+      - title: Hugging Face TRL — SFTTrainer Documentation
+        url: https://huggingface.co/docs/trl/sft_trainer
+      - title: Lee et al. (ACL 2022) — Deduplicating Training Data Makes Language Models Better
+        url: https://arxiv.org/abs/2107.06499
+    - number: "11b"
+      slug: 11b-post-training-sft-dpo-and-alignment
+      title_en: Post-training alignment (SFT, DPO, SimPO and ORPO)
+      title_ar: ما بعد التدريب ومواءمة التفضيلات (SFT وDPO وSimPO وORPO)
+      skills: [ChatML bilingual role-boundary sanitization & -100 masking, PyTorch exact DPO loss & implicit KL reward margin, reference-free length-normalized SimPO, monolithic ORPO SFT + odds-ratio alignment, verbosity bias correlation audit, bilingual Arabic/English sycophancy flip-rate evaluation]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
-      colab_runtime: cpu
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Microsoft Azure AI Search — Hybrid Search & RRF
-        url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking
-      - title: Qdrant — Vector Search Documentation
-        url: https://qdrant.tech/documentation/
+      - title: 'Rafailov et al. (NeurIPS 2023) — Direct Preference Optimization (DPO)'
+        url: https://arxiv.org/abs/2305.18290
+      - title: 'Meng et al. (NeurIPS 2024) — SimPO: Reference-Free Preference Optimization'
+        url: https://arxiv.org/abs/2405.14734
+      - title: 'Hong et al. (EMNLP 2024) — ORPO: Monolithic Preference Optimization'
+        url: https://arxiv.org/abs/2403.07691
+      - title: Hugging Face TRL — DPOTrainer Documentation
+        url: https://huggingface.co/docs/trl/dpo_trainer
+      - title: Sharma et al. (ICLR 2024) — Towards Understanding Sycophancy in Language Models
+        url: https://arxiv.org/abs/2310.13548
+    - number: "12b"
+      slug: 12b-long-context-caching-vs-rag
+      title_en: Long-context internals, RoPE/YaRN, ColBERT MaxSim and KV caching vs RAG
+      title_ar: السياق الطويل وتمديد RoPE/YaRN وColBERT وموازنة كاش KV مقابل RAG
+      skills: [PyTorch RoPE vs Position Interpolation vs NTK-Aware vs YaRN, Hugging Face Qwen2Config YaRN scaling, bilingual Arabic/English NIAH lost-in-the-middle profiling, late-interaction ColBERT MaxSim vs dense retrieval, KV prefix-cache vs hybrid RAG TCO and TTFT break-even modeling]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/11b-post-training-sft-dpo-and-alignment]
+      required_libraries: [torch, transformers, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: 'Su et al. (2021) — RoFormer: Rotary Position Embedding (RoPE)'
+        url: https://arxiv.org/abs/2104.09864
+      - title: 'Peng et al. (ICLR 2024) — YaRN: Efficient Context Window Extension'
+        url: https://arxiv.org/abs/2309.00071
+      - title: 'Liu et al. (TACL 2024) — Lost in the Middle: How Language Models Use Long Contexts'
+        url: https://arxiv.org/abs/2307.03172
+      - title: 'Khattab & Zaharia (SIGIR 2020) — ColBERT: Late Interaction MaxSim'
+        url: https://arxiv.org/abs/2004.12832
+      - title: vLLM Documentation — Automatic Prefix Caching
+        url: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html
     - number: 13
       slug: 13-hallucination-and-groundedness-tests
       title_en: Hallucination and groundedness tests
       title_ar: اختبارات الهلوسة والالتزام بالمصدر
-      skills: [NLI entailment, claim decomposition, faithfulness scoring, abstention gating]
+      skills: [atomic-claim decomposition, bilingual BertForSequenceClassification NLI cross-encoder, bidirectional NLI semantic entropy, temperature-scaled ECE and AURC selective abstention]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/12-advanced-rag-and-reranking]
-      required_libraries: []
+      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/12b-long-context-caching-vs-rag]
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Min et al. (EMNLP 2023) — FActScore: Atomic Factuality Evaluation'
+        url: https://arxiv.org/abs/2305.14251
+      - title: 'Kuhn et al. (ICLR 2023) — Semantic Uncertainty & Semantic Entropy'
+        url: https://arxiv.org/abs/2302.09664
+      - title: 'Guo et al. (ICML 2017) — On Calibration of Modern Neural Networks (ECE)'
+        url: https://arxiv.org/abs/1706.04599
       - title: Anthropic — Reduce Hallucinations & Grounding Guardrails
         url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
       - title: Ragas — RAG Evaluation Framework Docs
@@ -2351,32 +2392,44 @@ tracks:
       slug: 14-multimodal-generation-overview
       title_en: Multimodal generation overview
       title_ar: مدخل إلى التوليد متعدد الوسائط
-      skills: [vision-language models, Arabic OCR & VQA, Whisper ASR, multimodal prompting]
+      skills: [Pillow image synthesis and magic-byte verification, PyTorch ViT Conv2d dynamic vision patching and PSNR tradeoff, PyTorch STFT and 80-bin Log-Mel spectrogram audio features, Arabic ASR CER/WER normalization and Pydantic v2 VLM invoice extraction]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/13-hallucination-and-groundedness-tests]
-      required_libraries: []
+      required_libraries: [torch, pillow, numpy, pydantic, rapidfuzz, matplotlib]
       status: ready
       resources:
-      - title: OpenAI — Vision & Multimodal Prompting Guide
+      - title: 'Dosovitskiy et al. (ICLR 2021) — Vision Transformer (ViT)'
+        url: https://arxiv.org/abs/2010.11929
+      - title: 'Wang et al. (2024) — Qwen2-VL Dynamic Resolution Vision-Language Models'
+        url: https://arxiv.org/abs/2409.12191
+      - title: 'Radford et al. (ICML 2023) — Whisper Robust Speech Recognition'
+        url: https://arxiv.org/abs/2212.04356
+      - title: OpenAI — Images and Vision Guide
         url: https://developers.openai.com/api/docs/guides/images-vision
-      - title: Hugging Face LLM Course — Chapter 1
-        url: https://huggingface.co/learn/llm-course/chapter1/1
+      - title: Hugging Face Transformers — Image-Text-to-Text Pipelines
+        url: https://huggingface.co/docs/transformers/tasks/image_text_to_text
     - number: 15
       slug: 15-safety-and-bias-assessment
       title_en: Safety and bias assessment
       title_ar: تقييم السلامة والتحيز
-      skills: [content safety classifiers, dialectal bias testing, over-refusal auditing, red-team datasets]
+      skills: [bilingual BertForSequenceClassification safety guardrails, Llama Guard / ShieldGemma / WildGuard safety taxonomies, Arabic dialectal over-refusal (FRR) and ASR parity auditing, threshold-swept ASR vs FRR Pareto frontier]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Inan et al. (2023) — Llama Guard: Input-Output Safeguard'
+        url: https://arxiv.org/abs/2312.06674
+      - title: 'Han et al. (NeurIPS 2024) — WildGuard Moderation & Refusal Evaluation'
+        url: https://arxiv.org/abs/2406.18495
+      - title: 'Röttger et al. (NAACL 2024) — XSTest Exaggerated Safety & Over-Refusal'
+        url: https://arxiv.org/abs/2308.01263
       - title: NIST — AI Risk Management Framework (AI RMF 1.0)
         url: https://www.nist.gov/itl/ai-risk-management-framework
       - title: OWASP Top 10 for LLM Applications
@@ -2385,12 +2438,12 @@ tracks:
       slug: project-fine-tuned-llm-with-evaluation
       title_en: Fine-tuned LLM with evaluation
       title_ar: نموذج لغوي مضبوط بدقة مع تقييم شامل
-      skills: [QLoRA fine-tuning, base vs tuned eval, hallucination testing, safety benchmark]
-      estimated_minutes: 750
-      quality_tier: 3
+      skills: [bilingual MinHash LSH dedup and 13-gram/RapidFuzz decontamination, Qwen2ForCausalLM assistant-only (-100) PEFT LoRA SFT with SafeTensors reload parity, real base-vs-tuned BPB and sacrebleu chrF++ evaluation, groundedness dialect parity and PII CI release gate]
+      estimated_minutes: 360
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, peft, safetensors, rapidfuzz, sacrebleu, pydantic, numpy]
       status: ready
     certification:
       name: Databricks Certified Generative AI Engineer Associate
@@ -2402,101 +2455,129 @@ tracks:
     title_ar: المستوى المحترف
     title_en: Professional
     stations:
-    - number: 16
-      slug: 16-llm-system-architecture
-      title_en: LLM system architecture
-      title_ar: معمارية أنظمة النماذج اللغوية الكبيرة
-      skills: [reasoning & test-time compute, model routing, context engineering, system SLAs]
+    - number: 16b
+      slug: 16b-reasoning-models-grpo-and-test-time-compute
+      title_en: Reasoning models, GRPO and test-time compute
+      title_ar: نماذج الاستدلال وخوارزمية GRPO وتوسيع حوسبة وقت الاختبار
+      skills: [PyTorch GRPO RLVR over Qwen2ForCausalLM + PEFT LoRA, deterministic arithmetic/JSON/safe-AST verifiers, group-relative advantages and Schulman k3 KL penalty, unbiased Pass@k and Test-Time Compute scaling (Majority Vote / ORM / Step PRM)]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 180
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/project-fine-tuned-llm-with-evaluation]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents & LLM Workflows
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
+      - title: 'DeepSeek-AI (2025) — DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL'
+        url: https://arxiv.org/abs/2501.12948
+      - title: 'Shao et al. (2024) — DeepSeekMath & GRPO Algorithm'
+        url: https://arxiv.org/abs/2402.03300
+      - title: 'Snell et al. (2024) — Scaling LLM Test-Time Compute Optimally'
+        url: https://arxiv.org/abs/2408.03314
+      - title: Hugging Face TRL — GRPOTrainer Documentation
+        url: https://huggingface.co/docs/trl/main/en/grpo_trainer
     - number: 17
       slug: 17-inference-efficiency-and-quantization
       title_en: Inference efficiency and quantization
-      title_ar: كفاءة الاستدلال والتكميم (Quantization)
-      skills: [4-bit/8-bit quantization, KV-cache memory, continuous batching, vLLM throughput]
+      title_ar: كفاءة الاستدلال والتكميم وفك الترميز التخميني
+      skills: [lossless speculative decoding rejection sampling on Qwen2ForCausalLM draft+target, PyTorch group-wise INT8/INT4 and AWQ salient-channel quantization, MHA/GQA/MLA KV-cache and prefill-vs-decode roofline physics, PagedAttention block-table fragmentation]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/16-llm-system-architecture]
-      required_libraries: []
+      prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/16b-reasoning-models-grpo-and-test-time-compute]
+      required_libraries: [torch, transformers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Leviathan et al. (ICML 2023) — Fast Inference via Speculative Decoding'
+        url: https://arxiv.org/abs/2211.17192
+      - title: 'Lin et al. (MLSys 2024) — AWQ: Activation-aware Weight Quantization'
+        url: https://arxiv.org/abs/2306.00978
+      - title: 'Kwon et al. (SOSP 2023) — PagedAttention & vLLM Memory Management'
+        url: https://arxiv.org/abs/2309.06180
+      - title: PyTorch AO (torchao) — Quantization Documentation
+        url: https://docs.pytorch.org/ao/stable/index.html
       - title: Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)
         url: https://huggingface.co/docs/transformers/quantization/overview
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
     - number: 18
       slug: 18-benchmarking-and-red-teaming
       title_en: Benchmarking and red teaming
-      title_ar: القياس المعياري واختبار الاختراق (Red Teaming)
-      skills: [automated red-teaming, jailbreak resistance, promptfoo/garak suites, regression benchmarking]
+      title_ar: القياس المعياري للكمون واختبار الاختراق الهجومي
+      skills: [bilingual multi-vector adversarial red-teaming (direct / Crescendo / Base64 / diacritic-ZW / indirect RAG), independent BertForSequenceClassification policy judge and canary exfiltration verifier, 4-layer defense-in-depth ASR vs FRR evaluation, concurrent asyncio token-streaming TTFT/TPOT/p99 SLO benchmark]
       format: colab_notebook
-      estimated_minutes: 150
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: OWASP — Top 10 for Large Language Model Applications
         url: https://owasp.org/projects/top-10-for-large-language-model-applications
       - title: Promptfoo — Open-Source LLM Red-Teaming & Evals
-        url: https://www.promptfoo.dev/docs/intro/
+        url: https://www.promptfoo.dev/docs/red-team/
+      - title: NVIDIA garak — LLM Vulnerability Scanner Documentation
+        url: https://docs.garak.ai/garak
+      - title: NIST AI 100-2 (E2025) — Adversarial Machine Learning Taxonomy
+        url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+      - title: 'Russinovich et al. (2024) — Crescendo Multi-Turn LLM Jailbreak'
+        url: https://arxiv.org/abs/2404.01833
     - number: 19
       slug: 19-data-governance-and-privacy
       title_en: Data governance and privacy
-      title_ar: حوكمة البيانات والخصوصية
-      skills: [PII detection & redaction, data minimization, Saudi PDPL, audit governance]
+      title_ar: حوكمة البيانات والخصوصية وتدقيق التذكّر
+      skills: [bilingual Saudi SDAIA/PDPL PII redaction with Arabic-Indic digit normalization, key-versioned HMAC-SHA256 pseudonymization with kid rotation unlinkability, empirical Carlini canary memorization exposure over offline Qwen2ForCausalLM logits, EU AI Act Art. 53 GPAI provenance and 8-control policy CLI gate]
       format: case_study_worksheet
-      estimated_minutes: 90
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming]
-      required_libraries: []
+      required_libraries: [torch, transformers, pydantic]
       status: ready
       resources:
-      - title: OWASP — Sensitive Information Disclosure in LLMs
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
-      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية ونظام PDPL
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: OWASP — Top 10 for Large Language Model Applications (LLM02)
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: 'Carlini et al. (USENIX Security 2019) — The Secret Sharer: Measuring Unintended Memorization'
+        url: https://arxiv.org/abs/1802.08232
+      - title: European Commission — EU AI Act Regulatory Framework (GPAI)
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+      - title: Microsoft Presidio — Open-Source PII Detection & Anonymization SDK
+        url: https://microsoft.github.io/presidio/
     - number: 20
       slug: 20-production-genai-application
       title_en: Production GenAI application
-      title_ar: تطبيق ذكاء توليدي في بيئة الإنتاج
-      skills: [end-to-end GenAI service, safety guardrails, telemetry & evals, release checklists]
+      title_ar: تطبيق ذكاء توليدي إنتاجي عبر FastAPI وفك ترميز مقيّد وOpenTelemetry
+      skills: [FastAPI ASGI service with strict Pydantic v2 contracts and httpx.ASGITransport async tests, offline Qwen2ForCausalLM + PEFT LoRA with FSM -inf logit-mask constrained JSON decoding, bilingual PDPL PII redaction + injection defense + offline Bert NLI groundedness gate, OpenTelemetry SDK GenAI Semantic Conventions (gen_ai.*) and stage latency SLOs]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 180
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, fastapi, httpx, opentelemetry-sdk, pydantic, numpy, matplotlib]
       status: ready
       resources:
-      - title: OpenAI — Production Best Practices for LLM Apps
-        url: https://developers.openai.com/api/docs/guides/production-best-practices
-      - title: LLMs from Scratch — Sebastian Raschka (GitHub)
-        url: https://github.com/rasbt/LLMs-from-scratch
+      - title: FastAPI Official Documentation
+        url: https://fastapi.tiangolo.com/
+      - title: OpenTelemetry — Semantic Conventions for Generative AI Systems (gen_ai.*)
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: 'Willard & Louf (2023) — Efficient Guided Generation for Large Language Models (FSM)'
+        url: https://arxiv.org/abs/2307.09702
+      - title: Pydantic v2 Validation Documentation
+        url: https://docs.pydantic.dev/latest/
+      - title: Google SRE Book — Service Level Objectives (SLOs)
+        url: https://sre.google/sre-book/service-level-objectives/
     project:
       slug: project-production-genai-service-safety-tests
       title_en: Production GenAI service with safety tests
-      title_ar: خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة
-      skills: [production GenAI API, automated safety CI, quantized serving, PDPL audit pack]
-      estimated_minutes: 960
-      quality_tier: 3
+      title_ar: خدمة ذكاء توليدي مكمّمة وموثّقة المصدر ببوابة سلامة CI
+      skills: [MinHash LSH dedup + 13-gram/RapidFuzz decontamination + SHA-256 dataset/SafeTensors provenance manifest, offline Qwen2ForCausalLM + PEFT LoRA + group-wise INT8 quantization + lossless speculative & FSM decoding, FastAPI ASGI service with OpenTelemetry GenAI spans and multi-stage uv CPU-safe Dockerfile, bilingual PDPL HMAC-SHA256 + Bert NLI + multi-vector red-team + sacrebleu chrF++ CLI release gate (exit 0/1)]
+      estimated_minutes: 480
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, safetensors, fastapi, httpx, opentelemetry-sdk, rapidfuzz, sacrebleu, pydantic, numpy]
       status: ready
     certification:
       name: 'NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)'

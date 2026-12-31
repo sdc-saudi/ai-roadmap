@@ -1,14 +1,19 @@
-# Starter Kit — Fine-Tuned LLM with Evaluation
+# Starter Kit — `sdc_t04_p3_llm_eval` (Fine-Tuned LLM with Real Evaluation Release Gate)
 
-نواة عملية لمشروع المستوى المتقدم تجمع التدريب منخفض الرتبة **`LoRA`** (تجميد `W_0`، حساب التوفير، وتقليص الخسارة) مع بوابة تقييم شاملة تقارن النموذج الأساسي بالنموذج المضبوط عبر جودة المجال، ومعدل الهلوسة، وتكافؤ العربية/الإنجليزية، وصفر تسريب PII.
+حزمة `Python` معيارية قابلة للتثبيت (`pyproject.toml`) لمشروع المستوى المتقدم في مسار اللغة والذكاء التوليدي، تعمل بالكامل دون اتصال على `CPU` (أو `Colab T4 GPU`) وتنفّذ ثلاث مراحل حقيقية بلا أي أرقام مصطنعة:
+
+1. **المرحلة 1 (`curation.py`):** تنقية النصوص العربية والإنجليزية من `data/train_raw.jsonl` وإزالة النسخ شبه المكررة عبر `MinHash + LSH` وتطهير التسرّب المعياري (`13-gram` + `rapidfuzz`) أمام `data/eval_heldout.jsonl`.
+2. **المرحلة 2 (`trainer.py`):** ضبط دقيق فعلي لمحوّل `PEFT / LoRA` على `Qwen2ForCausalLM` مع حجب رموز السؤال (`-100`) وحفظ المحوّل بصيغة `safetensors` وبصمة `SHA-256` والتحقق من تطابق الاستعادة (`torch.allclose`).
+3. **المرحلة 3 (`evaluator.py` + `cli.py`):** مقارنة حقيقية بين النموذج الأساسي والنموذج المضبوط على مقاييس `BPB` و`sacrebleu` `chrF++` والالتزام بالمصدر وتكافؤ اللهجات (`ar_msa` و`ar_gulf` و`en_general`) وفحص `PII` ومسابير السلامة (`data/safety_probes.jsonl`)، وإصدار تقرير `JSON` حاسم برمز خروج `0` (`APPROVED`) أو `1` (`BLOCKED`).
 
 ## التشغيل السريع
 
 ```bash
-python3 lora_eval_pipeline.py
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false python3 lora_eval_pipeline.py --out-json /tmp/l3_release_gate.json
 ```
 
-## خطوات التطوير المقترحة
-1. اربط مخرج `LoRA` (أو محوّل `PEFT/QLoRA` حقيقي في Colab GPU) بمسار RAG هجين (`BM25 + RRF`).
-2. أضف اختبارات تناقض على مستوى الادعاءات (`Claim-Level NLI`) من المحطة `13` لحساب `hallucination_rate` فعلياً من النصوص.
-3. ولّد بطاقة تقرير JSON تلخص مقارنة `Base` مقابل `Fine-Tuned` قبل اعتماد الإطلاق.
+## اختبارات القبول (`pytest`)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false pytest -v ../tests/test_capstone.py
+```

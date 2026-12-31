@@ -1,46 +1,36 @@
-# الواجب الخفيف — `Production GenAI application` | تطبيق ذكاء توليدي في بيئة الإنتاج
+# واجب إثبات البناء — `Production GenAI Application` | تطبيق ذكاء توليدي في بيئة الإنتاج
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** توسيع `slo_summary()` بحساب `cache_hit_rate` و`block_rate` وإضافة بوابة فحص مخرجات (`validate_slo_gate`).
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/production_genai_app.py`](examples/production_genai_app.py) وراجع مخرجات الطلبات الأربعة وملخص `slo_summary`.
-2. **الخطوة 2:** حدّث `slo_summary()` ليحسب `cache_hit_rate` (نسبة الطلبات ذات `status == 'cache_hit'`) و`block_rate` (نسبة الطلبات المحجوبة).
-3. **الخطوة 3:** أضف دالة `validate_slo_gate(slo, max_p95_ms=50.0)` تعيد `True` فقط إذا لم يتسرب أي PII وكان `p95_ms <= max_p95_ms`.
-4. **الخطوة 4:** أضف طلباً خامساً `R5` باللغة الإنجليزية يختبر استرجاع `'ENG-02'` حول `INT4 quantization` وتأكد من نجاحه.
+> **المدة المقترحة:** 40 دقيقة · **المستوى:** المحترف (`Level 4: Professional`)
+> **الهدف:** بناء وتشغيل خدمة `FastAPI` ثنائية اللغة مدعومة بمحرك `Qwen2ForCausalLM + PEFT LoRA` وفك الترميز المقيّد بآلة حالات محدودة (`FSM Logit Masking`) وتتبّع `OpenTelemetry GenAI` واجتياز بوابة `pytest`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Proof-of-Build Tasks`)
 
-- [ ] حساب `cache_hit_rate` و`block_rate` بدقة ضمن `slo_summary()`.
-- [ ] رجوع `True` من `validate_slo_gate` عند التزام الخدمة بالحدود.
-- [ ] استرجاع `'ENG-02'` للسؤال الإنجليزي المضاف.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/production_genai_app.py
-  ```
+1. **تشغيل الخدمة والتشخيص البصري:** شغّل [`examples/production_genai_app.py`](examples/production_genai_app.py) وافحص مخرجات الطلبات الخمسة وملخص `StageSLOSummary` المجمّع من `InMemorySpanExporter`.
+2. **التحقق من فك الترميز المقيّد (`FSM Logit Masking`):** راجع عدد الرموز المسموح بها في كل خطوة (`allowed_token_count`) مقابل حجم المفردات الكامل (`128`) وتحقق من أن كل مخرج `raw_constrained_json` يطابق عقد `StructuredDecision` في `Pydantic v2` بلا أي محاولات إصلاح نصية.
+3. **إكمال تحدّي المتعلّم في الدفتر:** افتح [`notebook.ipynb`](notebook.ipynb) وأكمل خلية التحدي (`# TODO`) لبناء بوابة تحقق ميزانية `SLO` وتتبّع التوكنات على مسار `POST /v1/generate` وتجربة رفض الحمولة الزائدة (`HTTP 422`).
+4. **اجتياز اختبارات `pytest` بالكامل:**
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف تصدير السجلات التشغيلية (`telemetry`) إلى ملف `JSONL` مؤقت مع التأكد من عدم وجود أي بريد أو مفتاح سري في الأسطر المكتوبة.
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false pytest -v tests/test_production_service_checkpoint.py
+```
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## معايير القبول والتحقق الذاتي (`Acceptance Criteria`)
 
-1. استخدم `sum(1 for e in self.telemetry if e['status'] == 'cache_hit') / max(len(self.telemetry), 1)` لحساب معدل إصابة الكاش.
-2. لربط السؤال الإنجليزي بالوثيقة `ENG-02`، تأكد من احتواء السؤال على كلمات مثل `quantization INT4`.
-
-</details>
+- [ ] استجابة نقطتي `GET /healthz` و`GET /readyz` برمز `HTTP 200` ورفض الحقول غير المصرّح بها في `POST /v1/generate` برمز `HTTP 422`.
+- [ ] تنقيح البيانات الشخصية السعودية (`PDPL`) وحجب محاولة الحقن برمز `HTTP 403` والامتناع الآمن عند غياب الدليل.
+- [ ] تسجيل جميع مقاطع التتبع بمعايير `OpenTelemetry GenAI` (`gen_ai.system` و`gen_ai.request.model` و`gen_ai.usage.*` و`gen_ai.response.finish_reasons`) مع `zero_pii_in_span_attributes == True`.
+- [ ] اجتياز جميع اختبارات [`tests/test_production_service_checkpoint.py`](tests/test_production_service_checkpoint.py) دون أخطاء أو تحذيرات.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## تحدٍ إضافي اختياري (`Stretch Goal`)
+
+- أضف حدّ معدّل طلبات (`Token Bucket Rate Limiter`) لكل `user_id` داخل نقطة `POST /v1/generate` يرجع `HTTP 429` مع ترويسة `Retry-After`، وتأكد من تسجيل سمة `http.response.status_code = 429` داخل مقطع `OpenTelemetry`.
+
+---
+
+[العودة إلى صفحة المحطة 20](README.md)

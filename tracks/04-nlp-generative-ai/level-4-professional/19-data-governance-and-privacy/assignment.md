@@ -1,46 +1,36 @@
-# الواجب الخفيف — `Data governance and privacy` | حوكمة البيانات والخصوصية
+# واجب إثبات البناء — `Data Governance & Privacy` | حوكمة البيانات والخصوصية
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** استكمال ورقة [`worksheet.md`](worksheet.md) وتوسيع المدقق برفض البيانات المصنفة `'restricted'` من مغادرة الاستضافة المحلية.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/privacy_governance_auditor.py`](examples/privacy_governance_auditor.py) وسجّل النتائج الكاملة داخل [`worksheet.md`](worksheet.md).
-2. **الخطوة 2:** أضف حقلاً جديداً `data_classification: str = 'confidential'` إلى `GovernanceConfig` وقيداً يرفض الإرسال السحابي الخارجي إذا كانت البيانات `'restricted'` مع وجود `uses_external_api=True`.
-3. **الخطوة 3:** أضف نمط كشف جديد في `PII_RULES` للبطاقات البنكية (`16` رقماً متصلة أو مفصولة بشرطة) واختبر استبدالها بالوسم `[CARD]`.
-4. **الخطوة 4:** تحقق من أن نسخة `v1.1` تستمر في نيل حالة `'APPROVED'` عند الالتزام بالاستضافة المحلية.
+> **المدة المقترحة:** 35 دقيقة · **المستوى:** المحترف (`Level 4: Professional`)
+> **الهدف:** إكمال ورقة العمل [`worksheet.md`](worksheet.md) بأرقام قياس حقيقية من `Qwen2ForCausalLM` واختبار بوابة الامتثال `SDAIA/PDPL + EU AI Act` عبر `pytest`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Proof-of-Build Tasks`)
 
-- [ ] تعبئة كافة الحقول الفارغة في [`worksheet.md`](worksheet.md) بأرقام دقيقة.
-- [ ] تنقيح أرقام البطاقات المكوّنة من 16 خانة واستبدالها بالوسم `[CARD]` ومنع إرسال البيانات `'restricted'` لواجهة خارجية.
-- [ ] نجاح التشغيل المحلي دون أخطاء.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/privacy_governance_auditor.py
-  ```
+1. **تشغيل المدقق واستخراج التقرير:** نفّذ [`examples/privacy_governance_auditor.py`](examples/privacy_governance_auditor.py) مع خيار `--out-json /tmp/s19_audit.json` واملأ جميع الجداول الفارغة والأسئلة التحليلية في [`worksheet.md`](worksheet.md) استناداً إلى القيم الفعلية في التقرير.
+2. **التحقق من تدوير مفاتيح `HMAC-SHA256`:** أضف إصدار مفتاح ثالث (`k2027-q1`) إلى `KeyRing` وتحقق من أن المعرّف نفسه (`EMP-402`) يعطي بصمة ثابتة داخل `k2027-q1` وبصمة غير قابلة للربط مقارنة بالإصدار `k2026-q4`.
+3. **اختبار عزل البيانات المصنّفة `restricted`:** شغّل المدقق على إعداد يضبط `data_classification="restricted"` مع `uses_external_api=True` وتأكد من عودة حالة `BLOCKED` ورمز الخروج `1` بسبب الضابط `PDPL-05`.
+4. **اجتياز بوابة `pytest` بالكامل:** نفّذ حزمة الاختبارات وتأكد من نجاح جميع الحالات الست دون أي تحذيرات:
 
----
-
-## تحدٍ إضافي اختياري (Stretch Goal)
-
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف دالة `prune_expired_logs(records, max_age_days=30)` تحذف تلقائياً السجلات الأقدم من مدة الاحتفاظ المعتمدة.
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 pytest -v tests/test_governance_checkpoint.py
+```
 
 ---
 
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+## معايير القبول والتحقق الذاتي (`Acceptance Criteria`)
 
-1. نمط البطاقة البنكية البسيط: `r'\b(?:\d{4}[- ]?){3}\d{4}\b'`، وضعه قبل أنماط الأرقام الأقصر حتى لا يتداخل.
-2. في `audit_governance_compliance`: تحقق من `if cfg.data_classification == 'restricted' and cfg.uses_external_api: violations.append(...)`.
-
-</details>
+- [ ] تعبئة جميع الحقول الفارغة في [`worksheet.md`](worksheet.md) بأرقام حقيقية مطابقة لملف `/tmp/s19_audit.json`.
+- [ ] التحقق من تنقيح جميع فئات البيانات الشخصية السعودية الخمس (بما فيها الأرقام العربية المشرقية `١٠٩٨٧٦٥٤٣٢`) مع `zero_raw_pii_remaining == True`.
+- [ ] إثبات قفزة تعرّض الكناري (`exposure_bits = 6.0` و`canary_rank = 1`) عند التدريب الخام مقارنة بالتدريب المنقّح (`gate_passed == True`).
+- [ ] نجاح تشغيل المدقق الطرفي (`exit 0` لملف `approved` و`exit 1` لملف `blocked`) واجتياز جميع اختبارات [`tests/test_governance_checkpoint.py`](tests/test_governance_checkpoint.py).
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+## تحدٍ إضافي اختياري (`Stretch Goal`)
+
+- أضف قاعدة كشف بطاقات الدفع (`16` رقماً) مدعومة بتحقق خوارزمية **Luhn** في `PII_RULES` حتى لا تلتقط أرقام الفواتير العادية كأخطاء إيجابية كاذبة، ثم أضف دالة `prune_expired_logs(records, max_age_days=30)` لحذف السجلات المنتهية تلقائياً.
+
+---
+
+[العودة إلى صفحة المحطة 19](README.md)

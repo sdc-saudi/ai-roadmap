@@ -52,7 +52,7 @@
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
 | **freeCodeCamp.org** | [Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) | محطة صفر `03`، `04` | الفروع والدمج وتوثيق المستودعات |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | محطة صفر `07` · المسار `01` (`02`، `05`) · المسار `04` (`08`) · المسار `05` (`02`، `03`) · المسار `08` (`03`) | طلبات HTTP وتصميم REST APIs وJSON |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `04` (`18`، `19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | محطة صفر `03` · المسار `08` (`05`، `08`، `09`) | تحديثات GitHub وسير عمل التكامل المستمر |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | محطة صفر `08`، `10` · المسار `02` (`03`) · المسار `07` (`03`، `04`) | تحليل البيانات باستخدام NumPy وPandas وMatplotlib |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | محطة صفر `01` · المسار `08` (`01`) | نظام Linux وإدارة الطرفية والعمليات |
@@ -200,7 +200,6 @@
 | **DataMListic** | [Term Frequency Inverse Document Frequency (TF-IDF) Explained](https://www.youtube.com/watch?v=zLMEnNbdh4Q) | EN | `02` |
 | **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
 | **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06` |
-| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `12` |
 | **Hugging Face** | [What is the BLEU metric?](https://www.youtube.com/watch?v=M05L1DhFqcw) | EN | `03` |
 | **DataMListic** | [BLEU Score Explained](https://www.youtube.com/watch?v=25kutmqou6o) | EN | `03` |
 | **John Snow Labs** | [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList (NLP Summit 2020)](https://www.youtube.com/watch?v=ytN72XLqzhk) | EN | `03` |
@@ -219,17 +218,37 @@
 | **Evidently AI** | [How to Create an LLM Judge and Align with Human Labels](https://www.youtube.com/watch?v=kP_aaFnXLmY) | EN | `10` |
 | **Arena** | [How to Evaluate LLMs: The Statistics Behind Arena's Rankings](https://www.youtube.com/watch?v=CnWt0Zarfoc) | EN | `10` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `13` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `12`، `20` |
-| **Coursesteach** | [LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) | EN | `11` |
+| **Umar Jamil** | [LoRA: Low-Rank Adaptation of Large Language Models (Explained Visually + PyTorch Code)](https://www.youtube.com/watch?v=PXWYUTMt-AU) | EN | `11` |
+| **Mark Hennings** | [LoRA & QLoRA Fine-tuning Explained In-Depth](https://www.youtube.com/watch?v=t1caDsMzWBk) | EN | `11` |
+| **Sebastian Raschka** | [Insights from Finetuning LLMs with Low-Rank Adaptation](https://www.youtube.com/watch?v=rgmJep4Sba4) | EN | `11` |
+| **Umar Jamil** | [Direct Preference Optimization (DPO) Explained: Bradley-Terry Model, Log Probabilities & Math](https://www.youtube.com/watch?v=hvGa5Mba4c8) | EN | `11b` |
+| **Nathan Lambert** | [Direct Preference Optimization (DPO) and Friends (Post-Training Course, Lecture 6)](https://www.youtube.com/watch?v=6g6b4gvO-y0) | EN | `11b` |
+| **Vizuara** | [Rotary Positional Encodings (RoPE) Explained Visually](https://www.youtube.com/watch?v=a17DlNxkv2k) | EN | `12b` |
+| **LeevaExplains** | [ColBERT Explained: Late Interaction & MaxSim for Better Retrieval](https://www.youtube.com/watch?v=cTgnwpxodVY) | EN | `12b` |
+| **Leonardo Gonzalez** | [Late Interaction Retrieval: from ColBERT to Wholembed v3](https://www.youtube.com/watch?v=Jh_r9nDTDY8) | EN | `12b` |
+| **Kamil Ciosek** | [Hallucination Detection on a Budget: Efficient Bayesian Estimation of Semantic Entropy](https://www.youtube.com/watch?v=x_8ORGLDZFU) | EN | `13` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `13` |
-| **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `14` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `14` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `15`، `18` |
-| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16`، `17`، `20` |
-| **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16` |
+| **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `14` |
+| **Aladdin Persson** | [Whisper Paper Explained: Robust Speech Recognition via Large-Scale Weak Supervision](https://www.youtube.com/watch?v=Kh058oMt-08) | EN | `14` |
+| **Probably Private** | [Using Guardrails for AI Security: LlamaGuard Demonstration](https://www.youtube.com/watch?v=MTFKSAfyGIo) | EN | `15` |
+| **Mohamed Almoghalis** | [Llama Guard: Prompt Engineering for Safety in LLM Inputs & Outputs](https://www.youtube.com/watch?v=P8e_vZd7ZT4) | EN | `15` |
+| **A Data Odyssey** | [Definitions of Fairness in Machine Learning (Equal Opportunity, Equalized Odds & Disparate Impact)](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
+| **StatQuest with Josh Starmer** | [Reinforcement Learning with GRPO, Clearly Explained!!!](https://www.youtube.com/watch?v=4XqexiQSx_Y) | EN | `16b` |
+| **codified** | [DeepSeek-R1 Explained: Pure RL, GRPO & Emergent Reasoning (2025 Paper)](https://www.youtube.com/watch?v=WlObXJlQxx8) | EN | `16b` |
+| **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16b` |
+| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16b`، `17`، `20` |
+| **Tales Of Tensors** | [Speculative Decoding: 3× Faster LLM Inference with Zero Quality Loss](https://www.youtube.com/watch?v=Qh9cIEelCj4) | EN | `17` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
-| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `18`، `19` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `18` |
+| **The Techzeen** | [Automated AI Red Teaming! Test LLMs with Garak, PyRIT & Promptfoo](https://www.youtube.com/watch?v=PCAKb0vuvlk) | EN | `18` |
+| **SecureTechIn** | [Test Your AI Like a Hacker — Promptfoo Tutorial (LLM Red-Teaming Guide)](https://www.youtube.com/watch?v=KghDstjwwNA) | EN | `18` |
+| **Google TechTalks** | [Privacy Auditing of Large Language Models](https://www.youtube.com/watch?v=TgJ4HPFIqF0) | EN | `19` |
+| **LangChain** | [Data Privacy for LLMs](https://www.youtube.com/watch?v=XmgXbqT7610) | EN | `19` |
+| **Solove on Tech** | [How to Build Privacy and AI Governance That Actually Works](https://www.youtube.com/watch?v=p0kclW_8hv4) | EN | `19` |
+| **Siddharth Kharche** | [FastAPI for AI Explained: Build Production-Ready APIs for LLMs, RAG & AI Agents](https://www.youtube.com/watch?v=AYDMAmKrIpY) | EN | `20` |
+| **OpenObservability Talks** | [OpenTelemetry for GenAI and the OpenLLMetry Project](https://www.youtube.com/watch?v=JnQXEMHh3aw) | EN | `20` |
+| **Arize AI** | [How to Set Up LLM Tracing in Minutes with OpenTelemetry (Ep. 3)](https://www.youtube.com/watch?v=GRuItd_7raY) | EN | `20` |
 
 ### المسار `05` — [الوكلاء الأذكياء (`Agentic AI`)](tracks/05-agentic-ai/README.md)
 
