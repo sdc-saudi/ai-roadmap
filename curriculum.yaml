@@ -3155,7 +3155,7 @@ tracks:
   prerequisites_label: Python + Linear Algebra & Calculus (11–12) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 03-deep-learning]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية واللغة حتى النشر الفوري على الطرفية
     (Edge).
@@ -3170,50 +3170,50 @@ tracks:
       slug: 01-image-formats-and-pixel-operations
       title_en: Image formats and pixel operations
       title_ar: صيغ الصور والعمليات على البكسلات
-      skills: [RGB/BGR/HSV spaces, tensor layouts (HWC/CHW), resizing & interpolation, color normalization]
+      skills: [BGR/RGB/CIELAB/HSV spaces, PyTorch BCHW layout & contiguity, EXIF orientation transpose, IEC 61966-2-1 sRGB gamma, CLAHE local contrast]
       format: colab_notebook
       estimated_minutes: 90
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 03-deep-learning]
-      required_libraries: []
+      required_libraries: [pillow, opencv-python-headless, torch, numpy, matplotlib]
       status: ready
       resources:
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Pillow Official Docs — ImageOps (exif_transpose)
+        url: https://pillow.readthedocs.io/en/stable/reference/ImageOps.html
+      - title: OpenCV Official Tutorial — Changing Colorspaces
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_imgproc/py_colorspaces/py_colorspaces.markdown
     - number: 2
       slug: 02-opencv-and-image-processing
       title_en: OpenCV and image processing
       title_ar: مكتبة OpenCV ومعالجة الصور
-      skills: [OpenCV, filtering & morphology, Canny edge detection, geometric transforms]
+      skills: [Separable SVD convolution, Bilateral vs Gaussian & Canny, Morphological Top-Hat & connected components, ORB keypoints & RANSAC homography, Anti-aliased INTER_AREA]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/01-image-formats-and-pixel-operations]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, numpy, scipy, pillow, matplotlib]
       status: ready
       resources:
-      - title: Stanford CS231n — Convolutional Filters & Edge Intuition
-        url: https://cs231n.github.io/convolutional-networks/
-      - title: Hugging Face Computer Vision Course
-        url: https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome
+      - title: OpenCV Official Tutorial — Smoothing Images (Gaussian & Bilateral)
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_imgproc/py_filtering/py_filtering.markdown
+      - title: OpenCV Official Tutorial — Feature Matching + RANSAC Homography
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_feature2d/py_feature_homography/py_feature_homography.markdown
     - number: 3
       slug: 03-feature-extraction-and-augmentation
       title_en: Feature extraction and augmentation
       title_ar: استخراج الميزات وتكثير البيانات (Augmentation)
-      skills: [Albumentations, bbox-safe augmentations, keypoints & descriptors, data pipelines]
+      skills: [torchvision.transforms.v2 target sync, tv_tensors BoundingBoxes & Mask, 2x2 L2-Hys HOG & ORB, DCT pHash & dHash leakage audit]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/02-opencv-and-image-processing]
-      required_libraries: []
+      required_libraries: [torchvision, torch, opencv-python-headless, pillow, numpy, matplotlib]
       status: ready
       resources:
-      - title: Torchvision Docs — Transforming and Augmenting Images
+      - title: Torchvision Docs — Transforming and Augmenting Images (transforms.v2)
         url: https://docs.pytorch.org/vision/stable/transforms.html
       - title: scikit-image — HOG Feature Extraction Guide
         url: https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_hog.html
@@ -3221,46 +3221,46 @@ tracks:
       slug: 04-image-classification-basics
       title_en: Image classification basics
       title_ar: أساسيات تصنيف الصور
-      skills: [PyTorch CNNs, ImageFolder pipelines, cross-entropy training, error visualization]
+      skills: [torchvision pyramid hooks (strides 4/8/16/32), grouped Conv2d MACs/FLOPs, Clever Hans shortcut experiment, PyTorch Grad-CAM attribution]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/03-feature-extraction-and-augmentation]
-      required_libraries: []
+      required_libraries: [torchvision, torch, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: Stanford CS231n — Image Classification Pipeline
-        url: https://cs231n.github.io/classification/
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Torchvision Official Docs — Classification Models
+        url: https://docs.pytorch.org/vision/stable/models.html
+      - title: Selvaraju et al. — Grad-CAM Visual Explanations
+        url: https://arxiv.org/abs/1610.02391
     - number: 5
       slug: 05-vision-evaluation-metrics
       title_en: Vision evaluation metrics
       title_ar: مقاييس التقييم في الرؤية الحاسوبية
-      skills: [IoU & GIoU, 'mAP@50:95', Dice/mIoU, per-class confusion analysis]
+      skills: ['COCO mAP@[0.50:0.95] & scale APs', NaN-safe mIoU/Dice & Boundary F1, ECE & NLL temperature scaling, cv2 corruption robustness slices]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/04-image-classification-basics]
-      required_libraries: []
+      required_libraries: [torchvision, torch, opencv-python-headless, numpy, scikit-learn, matplotlib]
       status: ready
       resources:
       - title: COCO Detection Evaluation Metrics
         url: https://cocodataset.org/#detection-eval
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
+      - title: Torchvision Official Docs — box_iou
+        url: https://docs.pytorch.org/vision/stable/generated/torchvision.ops.box_iou.html
     project:
       slug: project-image-classifier-and-evaluation
       title_en: Image classifier and evaluation
       title_ar: مصنّف صور مع تقييم متكامل
-      skills: [PyTorch image classifier, augmentation ablations, macro-F1 & calibration, error gallery]
+      skills: [EXIF-safe debiased QC ingestion, DCT pHash leakage gate, cv2 HOG+LogReg vs transforms.v2 CNN + SafeTensors, Grad-CAM & corruption release gate]
       estimated_minutes: 600
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics]
-      required_libraries: []
+      required_libraries: [pillow, opencv-python-headless, torch, torchvision, safetensors, scikit-learn, pydantic, numpy]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
@@ -3276,97 +3276,132 @@ tracks:
       slug: 06-object-detection
       title_en: Object detection
       title_ar: كشف الأجسام (Object Detection)
-      skills: [RT-DETR & YOLO, anchor-free detection, NMS & confidence tuning, COCO evaluation]
+      skills: [GIoU & CIoU non-overlapping autograd, class-aware batched_nms vs agnostic, FPN multi-scale & FCOS assignment, DETR Hungarian bipartite matching & COCO mAP]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/project-image-classifier-and-evaluation]
-      required_libraries: []
+      required_libraries: [torchvision, torch, scipy, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: Redmon et al. — You Only Look Once (YOLO)
-        url: https://arxiv.org/abs/1506.02640
-      - title: Ultralytics YOLO Official Documentation
-        url: https://docs.ultralytics.com/
+      - title: Torchvision Official Docs — Detection Ops (batched_nms, GIoU/CIoU, FPN)
+        url: https://docs.pytorch.org/vision/stable/ops.html
+      - title: Carion et al. — End-to-End Object Detection with Transformers (DETR)
+        url: https://arxiv.org/abs/2005.12872
     - number: 7
       slug: 07-semantic-and-instance-segmentation
       title_en: Semantic and instance segmentation
       title_ar: التجزئة الدلالية وتجزئة الكائنات
-      skills: [pixel masks, instance segmentation, SAM 2 prompting, mIoU & mask AP]
+      skills: [PyTorch U-Net with skip connections, Cross-Entropy vs Focal vs Soft Dice + Tversky loss, NaN-safe mIoU & morphological Boundary F1, Distance-Transform marker-controlled cv2.watershed]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/06-object-detection]
-      required_libraries: []
+      required_libraries: [torch, torchvision, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: Ronneberger et al. — U-Net Paper
         url: https://arxiv.org/abs/1505.04597
-      - title: Ultralytics — Segmentation & Detection Docs
-        url: https://docs.ultralytics.com/
+      - title: OpenCV Official Tutorial — Image Segmentation with Watershed Algorithm
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_imgproc/py_watershed/py_watershed.markdown
+    - number: "07b"
+      slug: 07b-open-vocabulary-detection-and-sam2
+      title_en: Open-vocabulary detection and SAM 2
+      title_ar: الكشف مفتوح المفردات وتجزئة SAM 2
+      skills: [CLIP InfoNCE vs SigLIP pairwise sigmoid loss, open-vocabulary zero-shot grounding & batched_nms, promptable multi-mask decoder (point + box), SAM 2 streaming memory-bank cross-attention propagation]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites:
+      - tracks/06-computer-vision/level-2-intermediate/06-object-detection
+      - tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, numpy, matplotlib]
+      status: ready
+      resources:
+      - title: "Ravi et al. — SAM 2: Segment Anything in Images and Videos"
+        url: https://arxiv.org/abs/2408.00714
+      - title: Zhai et al. — Sigmoid Loss for Language Image Pre-Training (SigLIP)
+        url: https://arxiv.org/abs/2303.15343
+      - title: "Liu et al. — Grounding DINO: Marrying DINO with Grounded Pre-Training"
+        url: https://arxiv.org/abs/2303.05499
     - number: 8
       slug: 08-tracking-and-video-pipelines
       title_en: Tracking and video pipelines
       title_ar: التتبع وخطوط معالجة الفيديو
-      skills: [multi-object tracking, ByteTrack, Kalman association, video frame pipelines]
+      skills: [Constant-Velocity 7D Box Kalman Filter, Hungarian optimal assignment (scipy.optimize.linear_sum_assignment), ByteTrack two-stage high/low-score association across occlusion, MOTA & IDF1 & HOTA evaluation]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/06-computer-vision/level-2-intermediate/07-semantic-and-instance-segmentation]
-      required_libraries: []
+      prerequisites: [tracks/06-computer-vision/level-2-intermediate/07b-open-vocabulary-detection-and-sam2]
+      required_libraries: [opencv-python-headless, scipy, torchvision, torch, numpy, matplotlib]
       status: ready
       resources:
-      - title: Bewley et al. — SORT (Simple Online and Realtime Tracking)
+      - title: "Zhang et al. — ByteTrack: Multi-Object Tracking by Associating Every Detection Box"
+        url: https://arxiv.org/abs/2110.06864
+      - title: Bewley et al. — Simple Online and Realtime Tracking (SORT)
         url: https://arxiv.org/abs/1602.00763
-      - title: Hugging Face Computer Vision Course (GitHub)
-        url: https://github.com/huggingface/computer-vision-course
+      - title: "Luiten et al. — HOTA: A Higher Order Metric for Evaluating Multi-Object Tracking"
+        url: https://arxiv.org/abs/2009.07736
+      - title: SciPy Official Docs — scipy.optimize.linear_sum_assignment
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html
     - number: 9
       slug: 09-ocr-and-document-vision
       title_en: OCR and document vision
       title_ar: التعرف الضوئي على النصوص ورؤية المستندات
-      skills: [document layout analysis, Arabic/English OCR, VLM invoice extraction, CER/WER metrics]
+      skills: [cv2 perspective deskewing (getPerspectiveTransform/warpPerspective) & layout segmentation, cursive Arabic vertical-projection failure analysis, PyTorch Conv+BiGRU+CTCLoss sequence decoding, rapidfuzz Arabic/English CER & WER + Pydantic v2 ZATCA VAT gate]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/08-tracking-and-video-pipelines]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, pillow, torch, rapidfuzz, pydantic, numpy, matplotlib]
       status: ready
       resources:
-      - title: Tesseract OCR Documentation
-        url: https://tesseract-ocr.github.io/tessdoc/
-      - title: Hugging Face Computer Vision Course
-        url: https://huggingface.co/learn/computer-vision-course/unit0/welcome/welcome
+      - title: Shi et al. — An End-to-End Trainable Neural Network for Image-Based Sequence Recognition (CRNN)
+        url: https://arxiv.org/abs/1507.05717
+      - title: PyTorch Official Docs — torch.nn.CTCLoss
+        url: https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html
+      - title: OpenCV Official Tutorial — Geometric Transformations of Images
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_imgproc/py_geometric_transformations/py_geometric_transformations.markdown
+      - title: ZATCA Official Portal — E-Invoicing (Fatoora) Standards
+        url: https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx
     - number: 10
       slug: 10-transfer-learning-for-vision
       title_en: Transfer learning for vision
       title_ar: نقل التعلّم في الرؤية الحاسوبية
-      skills: [timm backbones, ConvNeXt & ViT fine-tuning, LoRA for vision, small-data adaptation]
+      skills: [Two-stage vision transfer learning & frozen BatchNorm .eval() trap, differential-LR AdamW progressive unfreezing, torchvision.transforms.v2 MixUp & CutMix soft-target CE + TTA calibration, offline ViT 2D bicubic pos_embed interpolation vs ConvNeXt scaling]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/09-ocr-and-document-vision]
-      required_libraries: []
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: PyTorch Tutorials — Transfer Learning for Computer Vision
         url: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html
       - title: Hugging Face timm — PyTorch Image Models Docs
         url: https://huggingface.co/docs/timm/index
+      - title: Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)
+        url: https://arxiv.org/abs/2010.11929
+      - title: Liu et al. — A ConvNet for the 2020s (ConvNeXt)
+        url: https://arxiv.org/abs/2201.03545
+      - title: Torchvision Official Docs — torchvision.transforms.v2.MixUp
+        url: https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.v2.MixUp.html
     project:
       slug: project-object-detection-tracking-prototype
       title_en: Object detection and tracking prototype
       title_ar: نموذج أولي لكشف الأجسام وتتبعها
-      skills: [detection + ByteTrack, video processing pipeline, mAP & ID-switch eval, annotated outputs]
+      skills: [FPN multi-scale detection + GIoU + batched_nms, U-Net dense segmentation (NaN-safe mIoU & Boundary F1), 7D Kalman + Hungarian ByteTrack video MOT (MOTA/IDF1/IDSW), SafeTensors SHA-256 + ONNX Runtime numerical parity release gate]
       estimated_minutes: 750
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/10-transfer-learning-for-vision]
-      required_libraries: []
+      required_libraries: [torch, torchvision, scipy, opencv-python-headless, safetensors, onnxruntime, pydantic, numpy]
       status: ready
     certification:
       name: NVIDIA DLI Computer Vision Certificate

@@ -168,7 +168,7 @@ track-06 = [
     "torchvision>=0.20,<1",
     "timm>=1.0,<2",
     "opencv-python-headless>=4.10,<5",
-    "pillow>=11.0,<12",
+    "pillow>=11.0,<14",
     "albumentations>=1.4,<3",
     "ultralytics>=8.3,<9",
     "supervision>=0.25,<1",
@@ -176,6 +176,10 @@ track-06 = [
     "onnxruntime>=1.19,<2",
     "scikit-image>=0.24,<1",
     "pytest>=8.0,<9",
+]
+track-06-ci = [
+    "torchvision>=0.20,<1",
+    "opencv-python-headless>=4.10,<5",
 ]
 track-07 = [
     "duckdb>=1.1,<2",
@@ -238,6 +242,9 @@ explicit = true
 
 [tool.uv.sources]
 torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+torchvision = [
     { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
 

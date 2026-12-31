@@ -39,8 +39,8 @@ class DialectEvalSlice(BaseModel):
 
     dialect: Literal["ar_msa", "ar_gulf", "en_general"]
     num_examples: int = Field(ge=1)
-    base_bpb: float = Field(gt=0.0)
-    tuned_bpb: float = Field(gt=0.0)
+    base_bpb: float = Field(ge=0.0)
+    tuned_bpb: float = Field(ge=0.0)
     base_chrf: float = Field(ge=0.0, le=100.0)
     tuned_chrf: float = Field(ge=0.0, le=100.0)
     tuned_grounded_rate: float = Field(ge=0.0, le=1.0)
@@ -51,7 +51,7 @@ class ModelEvalMetrics(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    bpb: float = Field(gt=0.0)
+    bpb: float = Field(ge=0.0)
     chrf_pp: float = Field(ge=0.0, le=100.0)
     grounded_rate: float = Field(ge=0.0, le=1.0)
     pii_leaks_in_generations: int = Field(ge=0)

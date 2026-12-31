@@ -270,14 +270,34 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `01`، `03`، `06`، `07`، `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
-| **freeCodeCamp.org** | [OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) | EN | `01`، `02`، `03` |
+| **Computerphile** | [Colourspaces (JPEG Pt0)](https://www.youtube.com/watch?v=LFXN9PiOGtY) | EN | `01` |
+| **Computerphile** | [JPEG 'files' & Colour (JPEG Pt1)](https://www.youtube.com/watch?v=n_uNPbdenRs) | EN | `01` |
+| **freeCodeCamp.org** | [OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) | EN | `01` |
 | **3Blue1Brown** | [But What Is a Convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) | EN | `02` |
+| **Computerphile** | [Canny Edge Detector](https://www.youtube.com/watch?v=sRFM5IEqR2w) | EN | `02` |
+| **First Principles of Computer Vision** | [Computing Homography \| Image Stitching](https://www.youtube.com/watch?v=l_qjO4cM74o) | EN | `02` |
+| **Aladdin Persson** | [Pytorch Data Augmentation using Torchvision](https://www.youtube.com/watch?v=Zvd276j9sZ8) | EN | `03` |
+| **Computerphile** | [JPEG DCT, Discrete Cosine Transform (JPEG Pt2)](https://www.youtube.com/watch?v=Q2aEzeMDHMA) | EN | `03` |
+| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
 | **StatQuest** | [Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) | EN | `04` |
-| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `04`، `06`، `07`، `08`، `10`، `12` |
-| **StatQuest** | [ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) | EN | `05` |
+| **Deshraj Yadav** | [Grad-CAM](https://www.youtube.com/watch?v=COjUB9Izk6E) | EN | `04` |
+| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `08`، `10`، `12` |
+| **Aladdin Persson** | [Mean Average Precision (mAP) Explained and PyTorch Implementation](https://www.youtube.com/watch?v=FppOzcDvaDI) | EN | `05` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `05` |
+| **Aladdin Persson** | [Non Max Suppression Explained and PyTorch Implementation](https://www.youtube.com/watch?v=YDkjWEN8jNA) | EN | `06` |
+| **CodeEmporium** | [DETR Explained](https://www.youtube.com/watch?v=r3lDNWYDGF4) | EN | `06` |
+| **Aladdin Persson** | [PyTorch Image Segmentation Tutorial with U-NET](https://www.youtube.com/watch?v=IHq1t7NxS8k) | EN | `07` |
+| **DigitalSreeni** | [Understanding U-Net Architecture and Building It from Scratch](https://www.youtube.com/watch?v=GAYJ81M58y8) | EN | `07` |
+| **Yannic Kilcher** | [OpenAI CLIP: Connecting Text and Images (Paper Explained)](https://www.youtube.com/watch?v=T9XSU0pKX2E) | EN | `07b` |
+| **Roboflow** | [Detect Anything You Want with Grounding DINO (Zero-Shot Object Detection)](https://www.youtube.com/watch?v=cMa77r3YrDk) | EN | `07b` |
+| **Roboflow** | [Segment Anything 2 (SAM 2): Meta AI's Newest Model](https://www.youtube.com/watch?v=Dv003fTyO-Y) | EN | `07b` |
+| **Umair Code Lab** | [Multi-Object Tracking from Zero: Kalman Filter to ByteTrack](https://www.youtube.com/watch?v=aIXBtGpYnRs) | EN | `08` |
+| **Roboflow** | [Track & Count Objects using YOLOv8 ByteTrack & Supervision](https://www.youtube.com/watch?v=OS5qI9YBkfk) | EN | `08` |
+| **DataMListic** | [Connectionist Temporal Classification (CTC) Explained](https://www.youtube.com/watch?v=jDPl1QJGLpE) | EN | `09` |
+| **Core Concept Learning** | [Document AI and OCR Explained: How AI Reads Invoices and Forms](https://www.youtube.com/watch?v=jzGmQ5IIwaI) | EN | `09` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `11`، `13`، `14` |
+| **Andrej Karpathy** | [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) | EN | `10` |
+| **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `10`، `11` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `11` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `14` |
 | **Andrej Karpathy** | [Neural Networks: Zero to Hero (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) | EN | `15` |

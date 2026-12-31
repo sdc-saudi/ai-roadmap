@@ -108,6 +108,7 @@ def main() -> int:
     env.setdefault("MKL_NUM_THREADS", "1")
     env.setdefault("LOKY_MAX_CPU_COUNT", "1")
     env.setdefault("TORCH_NUM_THREADS", "1")
+    env.setdefault("OPENCV_FOR_THREADS_NUM", "1")
     env.setdefault("HF_HUB_OFFLINE", "1")
     env.setdefault("TRANSFORMERS_OFFLINE", "1")
     env.setdefault("TOKENIZERS_PARALLELISM", "false")
