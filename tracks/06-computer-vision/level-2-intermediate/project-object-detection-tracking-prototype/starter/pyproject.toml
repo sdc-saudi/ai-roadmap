@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-t06-p2-det-seg-track"
+version = "1.0.0"
+description = "Track 06 Level 2 Capstone: Modular Multi-Scale FPN Object Detection, U-Net Dense Segmentation & 7D Kalman + Hungarian ByteTrack Video Benchmark with transforms.v2 Synchronization, SafeTensors SHA-256, ONNX Runtime Parity, and Pydantic v2 Release Gate."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "scipy>=1.13,<2",
+    "opencv-python-headless>=4.10,<5",
+    "safetensors>=0.4,<1",
+    "onnx>=1.16,<2",
+    "onnxruntime>=1.19,<2",
+    "pydantic>=2.9,<3",
+    "numpy>=1.26,<3",
+]
+
+[project.scripts]
+sdc-det-seg-track = "sdc_t06_p2_det_seg_track.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sdc_t06_p2_det_seg_track*"]

@@ -291,7 +291,13 @@
 | **Yannic Kilcher** | [OpenAI CLIP: Connecting Text and Images (Paper Explained)](https://www.youtube.com/watch?v=T9XSU0pKX2E) | EN | `07b` |
 | **Roboflow** | [Detect Anything You Want with Grounding DINO (Zero-Shot Object Detection)](https://www.youtube.com/watch?v=cMa77r3YrDk) | EN | `07b` |
 | **Roboflow** | [Segment Anything 2 (SAM 2): Meta AI's Newest Model](https://www.youtube.com/watch?v=Dv003fTyO-Y) | EN | `07b` |
+| **Umair Code Lab** | [Multi-Object Tracking from Zero: Kalman Filter to ByteTrack](https://www.youtube.com/watch?v=aIXBtGpYnRs) | EN | `08` |
+| **Roboflow** | [Track & Count Objects using YOLOv8 ByteTrack & Supervision](https://www.youtube.com/watch?v=OS5qI9YBkfk) | EN | `08` |
+| **DataMListic** | [Connectionist Temporal Classification (CTC) Explained](https://www.youtube.com/watch?v=jDPl1QJGLpE) | EN | `09` |
+| **Core Concept Learning** | [Document AI and OCR Explained: How AI Reads Invoices and Forms](https://www.youtube.com/watch?v=jzGmQ5IIwaI) | EN | `09` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `11`، `13`، `14` |
+| **Andrej Karpathy** | [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) | EN | `10` |
+| **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `10`، `11` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `11` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `14` |
 | **Andrej Karpathy** | [Neural Networks: Zero to Hero (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) | EN | `15` |
