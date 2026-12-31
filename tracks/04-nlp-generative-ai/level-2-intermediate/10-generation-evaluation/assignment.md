@@ -1,46 +1,40 @@
-# الواجب الخفيف — `Generation evaluation` | تقييم جودة النصوص المولّدة
+# الواجب التطبيقي — `Generation Evaluation` | تقييم التوليد العربي ومعايرة `LLM-as-a-Judge` و`Bradley-Terry`
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المتوسط (`Intermediate`)  
-> **الهدف:** إضافة بوابة نجاح (`passes_eval_gate`) ترفض أي نموذج تقل فيه `faithfulness` عن `0.75` وحساب معدل التلفيق (`1 - faithfulness`).
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/generation_eval_harness.py`](examples/generation_eval_harness.py) وراجع متوسط الالتزام بالمصدر للنظامين A و B.
-2. **الخطوة 2:** أضف دالة `passes_eval_gate(report, min_faithfulness=0.75, min_win_rate=0.60)` تعيد `True` فقط إذا اجتاز النظام B العتبتين.
-3. **الخطوة 3:** أضف مقياس `unsupported_ratio = round(1.0 - faithfulness, 4)` داخل مخرجات `score_response`.
-4. **الخطوة 4:** أضف حالة اختبار رابعة `C4` باللغة العربية تقارن فيها تعادلاً متقارباً بين إجابتين.
+> **المدة المقترحة:** 25 دقيقة · **المستوى:** المتوسط (`Intermediate`)  
+> **الهدف:** بناء بوابة قبول آلية (`evaluate_release_gate`) تجمع بين `chrF++` وكشف الانهيار التكراري (`distinct-2`) ومعايرة `Cohen's kappa` وعدم تداخل فترات ثقة `Bradley-Terry Elo`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Task`)
 
-- [ ] رفض النظام A في البوابة بسبب تدني `faithfulness` وقبول النظام B.
-- [ ] تحقق العلاقة `faithfulness + unsupported_ratio == 1.0` للإجابات غير الفارغة.
-- [ ] عدم كسر الاختبارات الأصلية.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
+1. **الخطوة 1:** شغّل [`examples/generation_eval_harness.py`](examples/generation_eval_harness.py) وافحص فجوة `chrF++` مقابل `BLEU` على الجمل العربية (`AR-1` حتى `AR-4`)، وقيم `distinct-2` في حالة الانهيار التكراري.
+2. **الخطوة 2:** أنشئ دالة `passes_generation_release_gate(report)` تتحقق من أربعة شروط إنتاجية مجتمعة:
+   - `report.morph_paraphrase_metrics.chrf_pp >= 65.0` و`degeneration_flagged_cases == 0`.
+   - `report.judge_audit.calibrated_swap_consistency == 1.0` و`calibrated_cohen_kappa >= 0.80`.
+   - انخفاض القيمة المطلقة لتحيّز الإطالة (`abs(calibrated_verbosity_spearman_r) < abs(raw_verbosity_spearman_r)`).
+   - تفوّق النموذج الأول في لوحة `Bradley-Terry` على النموذج الأخير بفترتي ثقة غير متداخلتين (`top.elo_ci_low > bottom.elo_ci_high`).
+3. **الخطوة 3:** اختبر إضافة زوج تقييم جديد باللغة العربية يضع إجابة دقيقة موجزة في الخانة `B` وإجابة إنشائية مطوّلة في الخانة `A`، وتأكد من ثبات حكم النظام المعاير بعد التبديل.
+4. **الخطوة 4:** تحقّق من نجاح بوابة الاختبارات الآلية في `tests/test_generation_eval_checkpoint.py`.
+
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] رصد تفوّق `chrF++` على `BLEU` بأكثر من `20` نقطة على الصياغات العربية الصرفية ورصد كل حالات التكرار عبر `distinct-2`.
+- [ ] تحسّن تناسق التبديل إلى `1.0` وارتفاع `Cohen's kappa` إلى `>= 0.80` بعد معايرة الحاكم.
+- [ ] تلاشي تدرّج الإمكان الأعظم (`bt_grad_norm < 1e-5`) واتساق ترتيب `Bradley-Terry Elo` مع القوة الكامنة.
+- [ ] نجاح التشغيل المحلي وبوابة الاختبارات دون أخطاء:
   ```bash
-  python3 examples/generation_eval_harness.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 python3 examples/generation_eval_harness.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 pytest -v tests/test_generation_eval_checkpoint.py
   ```
 
 ---
 
-## تحدٍ إضافي اختياري (Stretch Goal)
+## تحدٍ إضافي اختياري (`Stretch Goal`)
 
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- احسب معامل الارتباط أو تقييم تفضيل طولي يختبر هل يتغير ترتيب النظامين عند رفع وزن الإيجاز إلى `0.40`.
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. اجعل `passes_eval_gate` تقرأ القيم من قاموس `evaluate_models` مباشرة.
-2. لتسجيل تعادل في `C4`، اجعل الفرق بين مجموعتي `composite` أقل من `0.02`.
-
-</details>
+- اختبر حساسية عرض فترات ثقة `Bradley-Terry Elo` عند خفض `battles_per_pair` من `40` إلى `12`، واحسب متى تتداخل فترتا ثقة المركز الأول والمركز الثاني.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة](README.md)

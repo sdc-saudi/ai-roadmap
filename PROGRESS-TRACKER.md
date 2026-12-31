@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -144,7 +144,7 @@
 - [ ] [20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project](tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/README.md)
 - [ ] [🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline](tracks/03-deep-learning/level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)
 
-## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
+## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`19` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization](tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization/README.md)
@@ -158,7 +158,6 @@
 - [ ] [06. خطوط معالجة اللغة المعتمدة على المحولات — Transformer NLP pipelines](tracks/04-nlp-generative-ai/level-2-intermediate/06-transformer-nlp-pipelines/README.md)
 - [ ] [07. استخراج الكيانات والتصنيف والتلخيص — NER, classification and summarization](tracks/04-nlp-generative-ai/level-2-intermediate/07-ner-classification-and-summarization/README.md)
 - [ ] [08. واجهات النماذج اللغوية والمخرجات المهيكلة — LLM APIs and structured output](tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output/README.md)
-- [ ] [09. أساسيات التوليد المعزز بالاسترجاع (RAG) — RAG fundamentals](tracks/04-nlp-generative-ai/level-2-intermediate/09-rag-fundamentals/README.md)
 - [ ] [10. تقييم جودة النصوص المولّدة — Generation evaluation](tracks/04-nlp-generative-ai/level-2-intermediate/10-generation-evaluation/README.md)
 - [ ] [🏁 **مشروع المستوى:** مساعد RAG موثّق بالمصادر — Grounded RAG assistant](tracks/04-nlp-generative-ai/level-2-intermediate/project-grounded-rag-assistant/README.md)
 

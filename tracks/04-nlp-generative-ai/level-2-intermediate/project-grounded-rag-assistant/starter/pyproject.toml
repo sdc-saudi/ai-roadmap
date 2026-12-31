@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-nlp-seq-gen-pkg"
+version = "1.0.0"
+description = "Track 04 Level 2 Capstone: Bilingual Arabic/English BertForTokenClassification + PyTorch Linear-Chain CRF (-100 Subword Alignment & Strict Span F1), Offline Qwen2ForCausalLM + FSMConstrainedLogitsProcessor + Min-p + KV-Cache Grounded JSON Reports, Tokenizer-Fair BPB + Arabic chrF++, and SafeTensors SHA-256 Checkpoint Integrity."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "transformers>=4.46,<5",
+    "tokenizers>=0.20,<1",
+    "safetensors>=0.4,<1",
+    "sacrebleu>=2.4,<3",
+    "pydantic>=2.9,<3",
+    "numpy>=1.26,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nlp_seq_gen_pkg*"]

@@ -1,4 +1,4 @@
-[المحطة السابقة: استخراج الكيانات والتصنيف](../07-ner-classification-and-summarization/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: أساسيات التوليد المعزز بالاسترجاع (RAG)](../09-rag-fundamentals/README.md)
+[المحطة السابقة: استخراج الكيانات والتصنيف](../07-ner-classification-and-summarization/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: تقييم جودة النصوص المولّدة](../10-generation-evaluation/README.md)
 
 ---
 
@@ -108,4 +108,4 @@ PYTHONDONTWRITEBYTECODE=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFL
 
 ---
 
-[المحطة السابقة: استخراج الكيانات والتصنيف](../07-ner-classification-and-summarization/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: أساسيات التوليد المعزز بالاسترجاع (RAG)](../09-rag-fundamentals/README.md)
+[المحطة السابقة: استخراج الكيانات والتصنيف](../07-ner-classification-and-summarization/README.md) · [المستوى المتوسط](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: تقييم جودة النصوص المولّدة](../10-generation-evaluation/README.md)

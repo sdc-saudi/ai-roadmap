@@ -2046,7 +2046,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-  station_count: 20
+  station_count: 19
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
     واختبارات الهلوسة والسلامة.
@@ -2252,50 +2252,39 @@ tracks:
         url: https://arxiv.org/abs/2408.02442
       - title: XGrammar — Flexible and Efficient Structured Generation Engine
         url: https://github.com/mlc-ai/xgrammar
-    - number: 9
-      slug: 09-rag-fundamentals
-      title_en: RAG fundamentals
-      title_ar: أساسيات التوليد المعزز بالاسترجاع (RAG)
-      skills: [document chunking, hybrid retrieval, grounded prompting, source attribution]
-      format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 3
-      colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: Anthropic — Contextual Retrieval
-        url: https://www.anthropic.com/research/contextual-retrieval
-      - title: Ragas — RAG Evaluation Framework Docs
-        url: https://docs.ragas.io/en/stable/
     - number: 10
       slug: 10-generation-evaluation
       title_en: Generation evaluation
       title_ar: تقييم جودة النصوص المولّدة
-      skills: [LLM-as-a-judge, rubric calibration, pairwise evaluation, human agreement (Cohen kappa)]
+      skills: [Arabic chrF++ vs BLEU & ROUGE-L, distinct-n degeneration audit, calibrated LLM-as-a-Judge position & verbosity bias audit, Cohen kappa human agreement, Bradley-Terry MLE Arena Elo & 95% bootstrap CIs]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/09-rag-fundamentals]
-      required_libraries: []
+      prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/08-llm-apis-and-structured-output]
+      required_libraries: [sacrebleu, rapidfuzz, scipy, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Ragas — Evaluation Framework for RAG & GenAI
-        url: https://docs.ragas.io/en/stable/
+      - title: Zheng et al. (NeurIPS 2023) — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+        url: https://arxiv.org/abs/2306.05685
+      - title: "Chiang et al. (ICML 2024) — Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference"
+        url: https://arxiv.org/abs/2403.04132
+      - title: "Popović (WMT 2017) — chrF++: Words Helping Character n-grams"
+        url: https://aclanthology.org/W17-4770/
+      - title: Koto et al. (ACL 2024) — ArabicMMLU Benchmark
+        url: https://arxiv.org/abs/2402.12840
       - title: Promptfoo — Open-Source LLM Evaluation Docs
         url: https://www.promptfoo.dev/docs/intro/
     project:
       slug: project-grounded-rag-assistant
       title_en: Grounded RAG assistant
       title_ar: مساعد RAG موثّق بالمصادر
-      skills: [bilingual RAG assistant, structured citations, judge calibration, pytest eval harness]
+      skills: [bilingual BertForTokenClassification + PyTorch Linear-Chain CRF & -100 subword alignment, strict entity-level Span F1 & zero illegal BIO transitions, offline Qwen2ForCausalLM + FSMConstrainedLogitsProcessor + Min-p + KV-Cache parity, Pydantic v2 extra=forbid grounded JSON reports, tokenizer-fair BPB & Arabic chrF++, SafeTensors + SHA-256 checkpoint reload parity]
       estimated_minutes: 480
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/10-generation-evaluation]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, safetensors, sacrebleu, pydantic, numpy]
       status: ready
     certification:
       name: Google Cloud Generative AI Leader
