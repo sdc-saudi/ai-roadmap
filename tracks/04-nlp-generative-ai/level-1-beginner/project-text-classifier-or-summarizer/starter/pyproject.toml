@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-nlp-triage-pkg"
+version = "1.0.0"
+description = "Track 04 Level 1 Capstone: Bilingual Arabic/English NLP Triage Package with Task-Aware Normalization, rapidfuzz Near-Duplicate Leakage Audit, Char+Word TF-IDF Baseline, Offline BertForSequenceClassification + SafeTensors, and CheckList Behavioral Slicing."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "transformers>=4.46,<5",
+    "tokenizers>=0.20,<1",
+    "scikit-learn>=1.5,<2",
+    "rapidfuzz>=3.9,<4",
+    "safetensors>=0.4,<1",
+    "numpy>=1.26,<3",
+    "pydantic>=2.9,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nlp_triage_pkg*"]

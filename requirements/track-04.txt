@@ -1,6 +1,9 @@
 # Track 04 — NLP & Generative AI (Transformers, Post-Training & Arabic NLP; bitsandbytes on Colab T4 GPU)
 torch>=2.5,<3
+tokenizers>=0.20,<1
 transformers>=4.46,<5
+sacrebleu>=2.4,<3
+rapidfuzz>=3.0,<4
 peft>=0.13,<1
 trl>=0.12,<1
 datasets>=3.0,<4

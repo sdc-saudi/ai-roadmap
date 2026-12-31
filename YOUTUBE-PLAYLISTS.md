@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`180` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -46,7 +46,7 @@
 | **Alex The Analyst** | [Free Data Analyst Bootcamp (Reference)](https://www.youtube.com/watch?v=cnjhHZNJEDk) | محطة صفر `08` · المسار `07` (`01`، `09`، `11`، `16`، `20`) | مرجع تطبيقي شامل لتحليل البيانات وSQL ولوحات الأعمال |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | محطة صفر `07` · المسار `01` (`04`، `05`، `15`، `17`) · المسار `04` (`08`) · المسار `05` (`03`) · المسار `08` (`03`) | بناء خدمات FastAPI الإنتاجية وتوثيق العقود |
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | محطة صفر `06` · المسار `01` (`13`) · المسار `03` (`19`) · المسار `04` (`15`، `18`) · المسار `05` (`14`، `17`، `19`) · المسار `08` (`14`، `19`) | مخاطر حقن الأوامر وحماية تطبيقات النماذج اللغوية |
-| **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | محطة صفر `06` · المسار `01` (`08`، `19`) · المسار `03` (`19`) · المسار `04` (`10`، `13`) | أسباب هلوسة النماذج اللغوية وطرق رصدها وتقليلها |
+| **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | محطة صفر `06` · المسار `01` (`08`، `19`) · المسار `03` (`19`) · المسار `04` (`13`) | أسباب هلوسة النماذج اللغوية وطرق رصدها وتقليلها |
 | **Programming with Mosh** | [Python Full Course for Beginners](https://www.youtube.com/watch?v=_uQrJ0TkZlc) | محطة صفر `02` | دورة تأسيسية شاملة في لغة Python |
 | **freeCodeCamp.org** | [Python Data Science: EDA, A/B Testing & BI](https://www.youtube.com/watch?v=FTpmwX94_Yo) | محطة صفر `10` · المسار `07` (`04`، `07`، `09`، `10`، `17`، `18`) | التحليل الاستكشافي واختبارات A/B وبناء التقارير بلغة Python |
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
@@ -190,22 +190,36 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `01`، `06`، `07` |
-| **Andrej Karpathy** | [Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `01` |
-| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `02`، `09`، `12` |
+| **Andrej Karpathy** | [Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `01` |
+| **Hugging Face** | [Byte Pair Encoding Tokenization](https://www.youtube.com/watch?v=HEikzVL-lZU) | EN | `01` |
+| **Hugging Face** | [WordPiece Tokenization](https://www.youtube.com/watch?v=qpv6ms_t_1A) | EN | `01` |
+| **AI Decoded بالمصري** | [Tokenization for Arabic (NLP — Part 4)](https://www.youtube.com/watch?v=b1rU7a2LqYs) | AR | `01b` |
+| **Hugging Face** | [Unigram Tokenization](https://www.youtube.com/watch?v=TGZfZVuF9Yc) | EN | `01b` |
 | **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `02` |
-| **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `03` |
-| **StatQuest** | [Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) | EN | `03`، `07` |
+| **StatQuest** | [Word Embedding and Word2Vec, Clearly Explained](https://www.youtube.com/watch?v=viZrOnJclY0) | EN | `02` |
+| **DataMListic** | [Term Frequency Inverse Document Frequency (TF-IDF) Explained](https://www.youtube.com/watch?v=zLMEnNbdh4Q) | EN | `02` |
+| **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
+| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06` |
+| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `12` |
+| **Hugging Face** | [What is the BLEU metric?](https://www.youtube.com/watch?v=M05L1DhFqcw) | EN | `03` |
+| **DataMListic** | [BLEU Score Explained](https://www.youtube.com/watch?v=25kutmqou6o) | EN | `03` |
+| **John Snow Labs** | [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList (NLP Summit 2020)](https://www.youtube.com/watch?v=ytN72XLqzhk) | EN | `03` |
 | **Andrej Karpathy** | [Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) | EN | `04` |
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `04` |
-| **IBM Technology** | [4 Methods of Prompt Engineering](https://www.youtube.com/watch?v=1c9iyoVIwDs) | EN | `05` |
-| **Coursera** | [Prompt Engineering: A Beginner's Guide](https://www.youtube.com/watch?v=OeVzbJ6XwYs) | EN | `05` |
+| **Hugging Face** | [What is perplexity?](https://www.youtube.com/watch?v=NURcDHhYe98) | EN | `04` |
+| **Skills Pragati** | [LLM Decoding: Greedy, Beam Search, Temperature, Top-K & Top-P](https://www.youtube.com/watch?v=zGbVv2KNpSM) | EN | `04` |
+| **Hugging Face** | [Data Processing for Token Classification](https://www.youtube.com/watch?v=iY2AZYdZAr0) | EN | `07` |
+| **ritvikmath** | [Conditional Random Fields: Data Science Concepts](https://www.youtube.com/watch?v=rI3DQS0P2fk) | EN | `07` |
+| **At A Glance!** | [Conditional Random Fields (CRF) in NLP](https://www.youtube.com/watch?v=SJ6XZfLH2c0) | EN | `07` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `06` |
-| **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `08` |
-| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `08` |
-| **Schovia** | [Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) | EN | `09` |
-| **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `10`، `13` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `10`، `12`، `20` |
+| **Efficient NLP** | [Structured Output from LLMs: Grammars, Regex, and State Machines](https://www.youtube.com/watch?v=xpvFinvqRCA) | EN | `08` |
+| **AI Engineer** | [No More Bad Outputs with Structured Generation (Remi Louf)](https://www.youtube.com/watch?v=aNmfvN6S_n4) | EN | `08` |
+| **Mehdi Hosseini Moghadam** | [Constrained Decoding and Structured Output](https://www.youtube.com/watch?v=btMNL18Q4d8) | EN | `08` |
+| **Stanford Online** | [LLM-as-a-Judge: How to Grade AI Agents (CS329Z)](https://www.youtube.com/watch?v=J61-q-mk9y0) | EN | `10` |
+| **Evidently AI** | [How to Create an LLM Judge and Align with Human Labels](https://www.youtube.com/watch?v=kP_aaFnXLmY) | EN | `10` |
+| **Arena** | [How to Evaluate LLMs: The Statistics Behind Arena's Rankings](https://www.youtube.com/watch?v=CnWt0Zarfoc) | EN | `10` |
+| **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `13` |
+| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `12`، `20` |
 | **Coursesteach** | [LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) | EN | `11` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `13` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `14` |
