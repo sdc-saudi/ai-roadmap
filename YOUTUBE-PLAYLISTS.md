@@ -52,7 +52,7 @@
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
 | **freeCodeCamp.org** | [Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) | محطة صفر `03`، `04` | الفروع والدمج وتوثيق المستودعات |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | محطة صفر `07` · المسار `01` (`02`، `05`) · المسار `04` (`08`) · المسار `05` (`02`، `03`) · المسار `08` (`03`) | طلبات HTTP وتصميم REST APIs وJSON |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `04` (`18`، `19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `04` (`19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | محطة صفر `03` · المسار `08` (`05`، `08`، `09`) | تحديثات GitHub وسير عمل التكامل المستمر |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | محطة صفر `08`، `10` · المسار `02` (`03`) · المسار `07` (`03`، `04`) | تحليل البيانات باستخدام NumPy وPandas وMatplotlib |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | محطة صفر `01` · المسار `08` (`01`) | نظام Linux وإدارة الطرفية والعمليات |
@@ -235,12 +235,16 @@
 | **Probably Private** | [Using Guardrails for AI Security: LlamaGuard Demonstration](https://www.youtube.com/watch?v=MTFKSAfyGIo) | EN | `15` |
 | **Mohamed Almoghalis** | [Llama Guard: Prompt Engineering for Safety in LLM Inputs & Outputs](https://www.youtube.com/watch?v=P8e_vZd7ZT4) | EN | `15` |
 | **A Data Odyssey** | [Definitions of Fairness in Machine Learning (Equal Opportunity, Equalized Odds & Disparate Impact)](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `18` |
-| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16`، `17`، `20` |
-| **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16` |
+| **StatQuest with Josh Starmer** | [Reinforcement Learning with GRPO, Clearly Explained!!!](https://www.youtube.com/watch?v=4XqexiQSx_Y) | EN | `16b` |
+| **codified** | [DeepSeek-R1 Explained: Pure RL, GRPO & Emergent Reasoning (2025 Paper)](https://www.youtube.com/watch?v=WlObXJlQxx8) | EN | `16b` |
+| **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16b` |
+| **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16b`، `17`، `20` |
+| **Tales Of Tensors** | [Speculative Decoding: 3× Faster LLM Inference with Zero Quality Loss](https://www.youtube.com/watch?v=Qh9cIEelCj4) | EN | `17` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |
-| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `17` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `18`، `19` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `18` |
+| **The Techzeen** | [Automated AI Red Teaming! Test LLMs with Garak, PyRIT & Promptfoo](https://www.youtube.com/watch?v=PCAKb0vuvlk) | EN | `18` |
+| **SecureTechIn** | [Test Your AI Like a Hacker — Promptfoo Tutorial (LLM Red-Teaming Guide)](https://www.youtube.com/watch?v=KghDstjwwNA) | EN | `18` |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
 
 ### المسار `05` — [الوكلاء الأذكياء (`Agentic AI`)](tracks/05-agentic-ai/README.md)
 

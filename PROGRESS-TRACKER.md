@@ -171,9 +171,9 @@
 - [ ] [🏁 **مشروع المستوى:** نموذج لغوي مضبوط بدقة مع تقييم شامل — Fine-tuned LLM with evaluation](tracks/04-nlp-generative-ai/level-3-advanced/project-fine-tuned-llm-with-evaluation/README.md)
 
 ### المستوى المحترف (Professional)
-- [ ] [16. معمارية أنظمة النماذج اللغوية الكبيرة — LLM system architecture](tracks/04-nlp-generative-ai/level-4-professional/16-llm-system-architecture/README.md)
-- [ ] [17. كفاءة الاستدلال والتكميم (Quantization) — Inference efficiency and quantization](tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/README.md)
-- [ ] [18. القياس المعياري واختبار الاختراق (Red Teaming) — Benchmarking and red teaming](tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/README.md)
+- [ ] [16b. نماذج الاستدلال وخوارزمية GRPO وتوسيع حوسبة وقت الاختبار — Reasoning models, GRPO and test-time compute](tracks/04-nlp-generative-ai/level-4-professional/16b-reasoning-models-grpo-and-test-time-compute/README.md)
+- [ ] [17. كفاءة الاستدلال والتكميم وفك الترميز التخميني — Inference efficiency and quantization](tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization/README.md)
+- [ ] [18. القياس المعياري للكمون واختبار الاختراق الهجومي — Benchmarking and red teaming](tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/README.md)
 - [ ] [19. حوكمة البيانات والخصوصية — Data governance and privacy](tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy/README.md)
 - [ ] [20. تطبيق ذكاء توليدي في بيئة الإنتاج — Production GenAI application](tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application/README.md)
 - [ ] [🏁 **مشروع المستوى:** خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة — Production GenAI service with safety tests](tracks/04-nlp-generative-ai/level-4-professional/project-production-genai-service-safety-tests/README.md)

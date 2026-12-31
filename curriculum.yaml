@@ -2455,57 +2455,73 @@ tracks:
     title_ar: المستوى المحترف
     title_en: Professional
     stations:
-    - number: 16
-      slug: 16-llm-system-architecture
-      title_en: LLM system architecture
-      title_ar: معمارية أنظمة النماذج اللغوية الكبيرة
-      skills: [reasoning & test-time compute, model routing, context engineering, system SLAs]
+    - number: 16b
+      slug: 16b-reasoning-models-grpo-and-test-time-compute
+      title_en: Reasoning models, GRPO and test-time compute
+      title_ar: نماذج الاستدلال وخوارزمية GRPO وتوسيع حوسبة وقت الاختبار
+      skills: [PyTorch GRPO RLVR over Qwen2ForCausalLM + PEFT LoRA, deterministic arithmetic/JSON/safe-AST verifiers, group-relative advantages and Schulman k3 KL penalty, unbiased Pass@k and Test-Time Compute scaling (Majority Vote / ORM / Step PRM)]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 180
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/project-fine-tuned-llm-with-evaluation]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Anthropic — Building Effective Agents & LLM Workflows
-        url: https://www.anthropic.com/research/building-effective-agents
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
+      - title: 'DeepSeek-AI (2025) — DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL'
+        url: https://arxiv.org/abs/2501.12948
+      - title: 'Shao et al. (2024) — DeepSeekMath & GRPO Algorithm'
+        url: https://arxiv.org/abs/2402.03300
+      - title: 'Snell et al. (2024) — Scaling LLM Test-Time Compute Optimally'
+        url: https://arxiv.org/abs/2408.03314
+      - title: Hugging Face TRL — GRPOTrainer Documentation
+        url: https://huggingface.co/docs/trl/main/en/grpo_trainer
     - number: 17
       slug: 17-inference-efficiency-and-quantization
       title_en: Inference efficiency and quantization
-      title_ar: كفاءة الاستدلال والتكميم (Quantization)
-      skills: [4-bit/8-bit quantization, KV-cache memory, continuous batching, vLLM throughput]
+      title_ar: كفاءة الاستدلال والتكميم وفك الترميز التخميني
+      skills: [lossless speculative decoding rejection sampling on Qwen2ForCausalLM draft+target, PyTorch group-wise INT8/INT4 and AWQ salient-channel quantization, MHA/GQA/MLA KV-cache and prefill-vs-decode roofline physics, PagedAttention block-table fragmentation]
       format: colab_notebook
-      estimated_minutes: 165
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: t4_gpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/16-llm-system-architecture]
-      required_libraries: []
+      prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/16b-reasoning-models-grpo-and-test-time-compute]
+      required_libraries: [torch, transformers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Leviathan et al. (ICML 2023) — Fast Inference via Speculative Decoding'
+        url: https://arxiv.org/abs/2211.17192
+      - title: 'Lin et al. (MLSys 2024) — AWQ: Activation-aware Weight Quantization'
+        url: https://arxiv.org/abs/2306.00978
+      - title: 'Kwon et al. (SOSP 2023) — PagedAttention & vLLM Memory Management'
+        url: https://arxiv.org/abs/2309.06180
+      - title: PyTorch AO (torchao) — Quantization Documentation
+        url: https://docs.pytorch.org/ao/stable/index.html
       - title: Hugging Face — Quantization Overview (INT8 / NF4 / AWQ)
         url: https://huggingface.co/docs/transformers/quantization/overview
-      - title: vLLM Official Documentation
-        url: https://docs.vllm.ai/en/latest/
     - number: 18
       slug: 18-benchmarking-and-red-teaming
       title_en: Benchmarking and red teaming
-      title_ar: القياس المعياري واختبار الاختراق (Red Teaming)
-      skills: [automated red-teaming, jailbreak resistance, promptfoo/garak suites, regression benchmarking]
+      title_ar: القياس المعياري للكمون واختبار الاختراق الهجومي
+      skills: [bilingual multi-vector adversarial red-teaming (direct / Crescendo / Base64 / diacritic-ZW / indirect RAG), independent BertForSequenceClassification policy judge and canary exfiltration verifier, 4-layer defense-in-depth ASR vs FRR evaluation, concurrent asyncio token-streaming TTFT/TPOT/p99 SLO benchmark]
       format: colab_notebook
-      estimated_minutes: 150
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/17-inference-efficiency-and-quantization]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: OWASP — Top 10 for Large Language Model Applications
         url: https://owasp.org/projects/top-10-for-large-language-model-applications
       - title: Promptfoo — Open-Source LLM Red-Teaming & Evals
-        url: https://www.promptfoo.dev/docs/intro/
+        url: https://www.promptfoo.dev/docs/red-team/
+      - title: NVIDIA garak — LLM Vulnerability Scanner Documentation
+        url: https://docs.garak.ai/garak
+      - title: NIST AI 100-2 (E2025) — Adversarial Machine Learning Taxonomy
+        url: https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+      - title: 'Russinovich et al. (2024) — Crescendo Multi-Turn LLM Jailbreak'
+        url: https://arxiv.org/abs/2404.01833
     - number: 19
       slug: 19-data-governance-and-privacy
       title_en: Data governance and privacy

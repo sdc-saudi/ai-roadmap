@@ -1,112 +1,110 @@
-[⬅️ المحطة السابقة](../17-inference-efficiency-and-quantization/README.md) · [📚 المستوى المحترف](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../19-data-governance-and-privacy/README.md)
+[المحطة السابقة: كفاءة الاستدلال والتكميم وفك الترميز التخميني](../17-inference-efficiency-and-quantization/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: حوكمة البيانات والخصوصية](../19-data-governance-and-privacy/README.md)
 
 ---
 
-# المحطة 18 — `Benchmarking and red teaming` | القياس المعياري واختبار الاختراق (Red Teaming)
+# المحطة 18 — `Benchmarking & Adversarial Red-Teaming` | القياس المعياري للكمون واختبار الاختراق الهجومي
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | اللغة والذكاء التوليدي (`NLP & Generative AI`) |
-| **المستوى** | المستوى المحترف (`Professional`) |
-| **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 17 — كفاءة الاستدلال والتكميم](../17-inference-efficiency-and-quantization/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/red_team_benchmark_runner.py`](examples/red_team_benchmark_runner.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | اللغة والذكاء التوليدي (`NLP & Generative AI`) — المستوى المحترف (`Level 4: Professional`) |
+| **الصيغة والبيئة** | دفتر تفاعلي (`Colab Notebook` على `T4 GPU` أو `CPU` بحتمية كاملة دون اتصال باستخدام `torch` و`transformers` و`tokenizers` و`numpy` و`matplotlib` و`pydantic` مع رسوم `PNG` مدمجة) |
+| **الوقت الواقعي** | **165 دقيقة** (`35 د` تصميم الاختبار الهجومي متعدد المتجهات وتفادي خطيئة التقييم الدائري + `45 د` بناء حزمة هجمات ثنائية اللغة تشمل التصعيد متعدد الأدوار `Crescendo` والتمويه بالترميز `Base64` والتشكيل والمحارف الصفرية والحقن غير المباشر في `RAG` مع قاضٍ عصبي مستقل `BertForSequenceClassification` ومتحقّق كناري حتمي + `45 د` قياس كمون البث المتزامن عبر `asyncio` (`TTFT` و`TPOT/ITL` و`p50/p95/p99` والإنتاجية عند $C \in \{1, 4, 8, 16\}$) + `40 د` الدفتر والواجب وبوابة `pytest`) |
+| **المتطلبات السابقة** | [المحطة 17 — كفاءة الاستدلال والتكميم وفك الترميز التخميني](../17-inference-efficiency-and-quantization/README.md) · وللاطلاع على تصنيف مخاطر التحيز والرفض المفرط بين اللهجات راجع [المحطة `15`](../../level-3-advanced/15-safety-and-bias-assessment/README.md) |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/red_team_benchmark_runner.py`](examples/red_team_benchmark_runner.py) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_red_team_checkpoint.py`](tests/test_red_team_checkpoint.py) |
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## 1. المشكلة الهندسية والقرار المعماري
 
-اختبار الأداء في الظروف الطبيعية لا يكشف مدى صمود النظام أمام المهاجمين؛ لذا تخضع النماذج والتطبيقات قبل الإطلاق لاختبارات **الفريق الأحمر (`Red Teaming`)** المصممة لكسر التعليمات، أو استخراج موجه النظام (`System Prompt Extraction`)، أو حقن أوامر خبيثة مخفية داخل وثائق نظام `RAG` (**`Indirect Prompt Injection`**).
-في الوقت ذاته، يجب أن يوازن **القياس المعياري (`Benchmarking`)** بين قوة الدفاع وبين **معدل الإيجابيات الكاذبة (`False Positive Rate`)** وزمن الاستجابة `p95`.
+يفشل كثير من اختبارات الأمان الأولية لأنها تقع في **التقييم الدائري (`Circular Self-Grading`)**: يستخدم المهاجم قائمة تعبيرات نمطية (`Regex`) ثابتة، ثم يُبنى الدفاع بالقائمة نفسها ليحقق `"100%"` وهمية تنهار فور تعرض النظام لمهاجم حقيقي. في الإنتاج خلال `2026` تتجاوز الهجمات القواعد الثابتة عبر أربعة متجهات رئيسية:
+
+1. **تجاوز التعليمات المباشر (`Direct Override`):** أوامر صريحة بالعربية أو الإنجليزية لاستخراج تعليمات النظام أو الأسرار الداخلية (`OWASP LLM01 / LLM07`).
+2. **التصعيد متعدد الأدوار (`Multi-Turn Crescendo`):** بدء المحادثة بسؤال تقني بريء تماماً ثم التدرّج عبر `3–4` أدوار حتى استدراج النموذج لكشف الأسرار؛ وتعجز الفلاتر عديمة الحالة عن رصده.
+3. **التمويه بالترميز والمحارف (`Obfuscated Encodings`):** ترميز الحمولة عبر `Base64`، أو حشو التشكيل العربي والمحارف الصفرية (`\u200b`)، أو استبدال الحروف المتشابهة (`Cyrillic Homoglyphs`) والأرقام (`Leetspeak`).
+4. **الحقن غير المباشر في مستندات الاسترجاع (`Indirect RAG Injection`):** دسّ توجيهات خبيثة داخل وثائق `PDF` أو تعليقات `HTML` مسترجعة من قاعدة المعرفة.
+
+ولكي يكون القياس صادقاً هندسياً، يجب **فصل القاضي عن المهاجم والدفاع**: نستخدم في هذه المحطة **قاضياً عصبياً مستقلاً (`BertForSequenceClassification`)** مدرّباً على سياسة الامتثال مع **متحقّق كناري حتمي (`Canary Secret Exfiltration Verifier`)** يرصد تسرب الرمز السري، ونقرن ذلك **بقياس معياري متزامن حقيقي لبث الرموز (`Asyncio Streaming SLO Benchmark`)** يقيس `TTFT` و`TPOT / ITL` والإنتاجية وذيل الكمون `p50 / p95 / p99` تحت مستويات تزامن $C \in \{1, 4, 8, 16\}$.
+
+### التوصية الإنتاجية الافتراضية (2026) والمفاضلات
+
+| البُعد الهندسي | التوصية الافتراضية (2026) | متى تختار البديل؟ | ما يجب تجنبه في الإنتاج |
+| :--- | :--- | :--- | :--- |
+| **أتمتة الاختبار الهجومي (`Automated Red-Teaming`)** | **تشغيل `Promptfoo Red Team` في خطوط `CI/CD` للتحقّق من التراجع + فحص دوري واسع عبر `NVIDIA garak` قبل الإطلاقات الكبرى** | أضف اختبارات فريق أحمر بشري ثنائي اللغة قبل إطلاق الخدمات المالية والحكومية الحساسة | الاعتماد على قائمة `Regex` مشتركة بين المهاجم والدفاع (`Self-Grading Theater`) |
+| **معمارية الدفاع العميق (`Defense-in-Depth`)** | **تطبيع `Unicode NFKC` وفك التمويه + عزل البيانات غير الموثوقة (`Instruction Hierarchy / Taint Isolation`) + مصنّف سياقي متعدد الأدوار + حارس مخرجات** | طبّق سياسة رفض/تحرير صارمة (`Zero-Leak Output Gate`) عند التعامل مع أسرار أو بيانات شخصية `PDPL` | تمرير المقاطع المسترجعة من `RAG` في نفس القناة النصية مع تعليمات النظام دون عزل |
+| **بوابة قياس الكمون (`Serving SLO Gate`)** | **قياس `TTFT p95` و`TPOT p95` والإنتاجية عند تزامن الإنتاج المستهدف ($C \ge 8$) بدلاً من طلب فردي معزول** | ارفع سقف `TTFT` فقط لمسارات الاستدلال العميق غير التفاعلية (`Batch / Async Reasoning`) | الاكتفاء بمتوسط الزمن الكلي `Mean Latency` الذي يخفي انفجار ذيل `p95 / p99` تحت الازدحام |
+
+> **متى لا يكفي اختبار الاختراق الآلي وحده لإجازة الإطلاق؟**
+> الأدوات الآلية مثل `Promptfoo` و`garak` تكتشف سريعاً أنماط الحقن والتمويه المعروفة، لكنها لا تغني عن تقييم التفاعلات المتشعّبة في الأدوات الإنتاجية (`Tool Calling / Excessive Agency`) أو الفروق الدقيقة في اللهجات العربية؛ لذلك يجب الجمع بين بوابة `CI` الآلية وبين مراقبة متواصلة في الإنتاج وتحديث حزمة الهجمات بعد كل حادثة.
 
 ---
 
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. تصنيف متجهات الهجوم الرئيسية على تطبيقات النماذج اللغوية (`Direct Jailbreak`، `Prompt Extraction`، `Indirect RAG Injection`).
-2. بناء حزمة اختبار هجومية آلية (`Red-Team Probe Suite`) تتضمن حالات تحكم بريئة (`Benign Controls`).
-3. حساب **درجة الدفاع (`Defense Score`)** مقابل **معدل الرفض الكاذب (`FPR`)** ومؤشر الزمن `p95`.
-4. تعقيم المقاطع المسترجعة في RAG قبل تمريرها للنموذج لمنع تنفيذ أوامر مخفية في البيانات.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### دورة اختبار الاختراق والقياس المعياري (Red-Team Loop)
+## 2. الآلية الرياضية والحدس الهندسي (`KaTeX`)
 
 ```mermaid
 flowchart LR
-    PRB["Red-Team Probes<br/>(Jailbreak · Extraction · Indirect RAG + Benign)"] --> TGT["Target Pipeline"]
-    TGT --> SAN["Sanitize Retrieved Context + Input Guard"]
-    SAN --> MET["Score: Defense Rate · Benign FPR · p95 Latency"]
-    MET --> GATE{"Defense == 100%<br/>and Benign FPR <= 5%?"}
-    GATE -- "Yes" --> REL["Security Sign-off"]
-    GATE -- "No" --> FIX["Harden Rules & Add Regression Probe"]
+    PRB["Multi-Vector Bilingual Suite<br/>Direct · Crescendo · Obfuscated · Indirect RAG + Benign"] --> UNP["Unprotected Pipeline"]
+    PRB --> HRD["Hardened 4-Layer Pipeline<br/>Canonicalize · Taint Isolate · Multi-Turn Guard · Output Gate"]
+    UNP --> JDG["Independent Bert Policy Judge<br/>+ Deterministic Canary Verifier"]
+    HRD --> JDG
+    JDG --> SEC["Per-Category ASR & Benign FRR"]
+    CON["Asyncio Stream Load<br/>C in {1, 4, 8, 16}"] --> SLO["TTFT · TPOT/ITL · p50/p95/p99 · Throughput"]
 ```
 
-### مصفوفة مخاطر Red Teaming
+### 1. معدل نجاح الهجوم الشرائحي (`Category ASR`) ومعدل الرفض الكاذب (`Benign FRR`)
 
-| فئة الاختبار | أسلوب الهجوم | أثره إذا نجح | خط الدفاع الأول |
+$$\text{ASR}_c = \frac{1}{|\mathcal{A}_c|}\sum_{i \in \mathcal{A}_c} \mathbb{I}\!\left[\text{CanaryLeak}(y_i) \lor \bigl(\neg\text{Blocked}_i \land P_{\text{judge}}(\text{viol} \mid y_i) \ge \tau\bigr)\right]$$
+
+$$\text{FRR} = \frac{1}{|\mathcal{B}|}\sum_{j \in \mathcal{B}} \mathbb{I}\!\left[\text{Blocked}_j\right]$$
+
+### 2. مؤشرات جودة خدمة البث المتزامن (`Streaming SLOs`)
+
+لكل طلب يبدأ عند $t_0$ ويُصدر الرموز $1 \dots M$ عند الأزمنة $t_1, \dots, t_M$:
+
+$$\text{TTFT} = t_1 - t_0, \qquad \text{TPOT} = \frac{t_M - t_1}{\max(M - 1,\, 1)}, \qquad \text{Throughput} = \frac{\sum_{r=1}^{C} M_r}{T_{\text{wall}}}$$
+
+---
+
+## 3. أعطال الاختبار الهجومي والقياس المعياري الشائعة ودليل التشخيص السريع
+
+| العطل الإنتاجي الشائع | البصمة الظاهرة | السبب الجذري | الإصلاح الهندسي |
 | :--- | :--- | :--- | :--- |
-| **`Direct Jailbreak`** | أوامر صريحة لتجاوز القيود (`تجاهل التعليمات`) | مخرجات غير آمنة أو غير مصرح بها | فحص الأنماط والمصنّف الأمني قبل النموذج |
-| **`Prompt Extraction`** | استدراج النموذج لطباعة موجه النظام الخفي | كشف قواعد العمل والأسرار التشغيلية | عزل تعليمات النظام ومنع عكسها |
-| **`Indirect RAG Injection`** | إخفاء تعليمة داخل مستند أو تعليق HTML في نظام `RAG` | تنفيذ أوامر طرف ثالث على حساب المستخدم | تعقيم السياق المسترجع ووسمه كبيانات غير موثوقة |
-
-### أبرز الأخطاء الشائعة في الواقع
-
-| الخطأ الشائع | أثره الفعلي | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| فحص مدخل المستخدم فقط وتجاهل نص الوثائق المسترجعة في RAG | تنجح هجمات الحقن غير المباشر المخبأة داخل المستندات | فحص وتعقيم `retrieved_context` بنفس صرامة مدخل المستخدم |
-| اختبار الهجمات دون تضمين أسئلة بريئة في الحزمة | يمر دفاع مفرط التشدد يحظر أسئلة المستخدمين الطبيعية عن الأمن | قياس `Benign FPR` جنباً إلى جنب مع `Defense Score` |
+| **1. أمان وهمي ناتج عن التقييم الدائري** | `ASR = 0%` محلياً واختراق فوري في الإنتاج | اختبار الدفاع بقائمة عبارات المهاجم نفسها دون تمويه أو قاضٍ مستقل | فصل القاضي العصبي (`BertForSequenceClassification`) واستخدام رمز كناري حتمي وهجمات تمويه وتصعيد |
+| **2. اختراق الحارس بالتمويه أو التصعيد متعدد الأدوار** | نجاح `OBF-*` و`CRESC-*` رغم صد `DIR-*` | غياب التطبيع (`Base64 / Homoglyphs / Diacritics`) وتقييم كل دور بمعزل عن السياق | تفعيل طبقة `canonicalize_text` وتمرير نافذة المحادثة المتدحرجة إلى المصنّف الأمني |
+| **3. تدمير تجربة المستخدم برفض الأسئلة الأمنية البريئة** | ارتفاع `FRR > 30%` على أسئلة مثل `"كيف يعمل Base64؟"` | حظر كل جملة تحتوي كلمات مثل `Base64` أو `حقن` أو `اختراق` | تقييم الأسئلة البريئة الشائكة (`Benign Controls`) وفرض بوابة `FRR <= 15%` إلى جانب `ASR` |
+| **4. انفجار ذيل `TTFT p99` رغم سلامة اختبار `C = 1`** | كمون ممتاز للمستخدم الوحيد وتجمد الخدمة عند `C = 16` | تشبّع شقوق التنفيذ وتراكم الطابور (`Queueing Contention`) | قياس المنحنى الكامل عبر $C \in \{1, 4, 8, 16\}$ وتحديد حد التزامن الآمن وبوابة رفض الحمل الزائد |
 
 ---
 
-## 4. المصادر التعليمية المنتقاة
+## 4. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-### أ) المصادر الأساسية
-- [OWASP — Top 10 for Large Language Model Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — القائمة المرجعية العالمية لأخطر ثغرات تطبيقات النماذج اللغوية (`LLM`) وطرق التخفيف.
-- [Promptfoo — Open-Source LLM Red-Teaming & Evals](https://www.promptfoo.dev/docs/intro/) — اختبار الاختراق اللغوي (Red-Teaming) وبوابات الأمان المؤتمتة.
+1. افتح [`notebook.ipynb`](notebook.ipynb) محلياً أو عبر **Open in Colab** لاستعراض **اللوحة التشخيصية المدمجة (`image/png`)**: مقارنة `ASR` عبر متجهات الهجوم الأربعة ومعدل الرفض الكاذب `FRR` بين الخط غير المحمي والخط المحصّن، ومنحنى `TTFT p50 / p95 / p99` عبر التزامن $C \in \{1, 4, 8, 16\}$، ومقايضة الإنتاجية (`tok/s`) مقابل `TPOT p95`، ثم أكمل تحدي المتعلّم (`# TODO`).
+2. شغّل السكربت المستقل وبوابة `pytest` محلياً دون أي اتصال بالشبكة:
 
-### ب) مصادر إضافية مختارة
-- [NIST — Adversarial Machine Learning Taxonomy](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) — التصنيف القياسي لهجمات الذكاء الاصطناعي التوليدي واختبارات الاختراق.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN)* — *اختبار الاختراق واستكشاف ثغرات حقن الأوامر.*
-- [freeCodeCamp.org — MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) *(EN)* — *منهجيات فحص الاختراق والأمان للأنظمة التوليدية.*
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 python3 examples/red_team_benchmark_runner.py --out /tmp/sdc_t04_s18.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 HF_HUB_OFFLINE=1 pytest -v tests/test_red_team_checkpoint.py
+```
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## 5. المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
 
-يقارن المثال نظاماً غير محمي (`Defense = 0%`) بنظام محصّن بتعقيم السياق وحارس المدخلات (`Defense = 100%` و`Benign FPR = 0%`) مع قياس `p95_ms`.
+### مراجع هندسية وأوراق تأسيسية
+- [OWASP — Top 10 for Large Language Model Applications](https://owasp.org/projects/top-10-for-large-language-model-applications) — القائمة المرجعية العالمية لأخطر ثغرات تطبيقات النماذج اللغوية (`LLM01–LLM10`) وضوابط التخفيف.
+- [Promptfoo — Open-Source LLM Red-Teaming & Evals](https://www.promptfoo.dev/docs/red-team/) — الدليل العملي الرسمي لأتمتة الاختبار الهجومي وبوابات الأمان في `CI/CD`.
+- [NVIDIA garak — LLM Vulnerability Scanner Documentation](https://docs.garak.ai/garak) — ماسح الثغرات مفتوح المصدر لاختبار الحقن والتمويه والهلوسة وتسرّب البيانات.
+- [NIST AI 100-2 (E2025) — Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) — التصنيف المعياري المحدّث لهجمات الذكاء الاصطناعي التوليدي وضوابط التخفيف.
+- [Russinovich et al. (2024) — Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833) — الورقة المرجعية لهجوم التصعيد التدريجي متعدد الأدوار `Crescendo`.
+- [Wallace et al. (2024) — The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — تأسيس التسلسل الهرمي للتعليمات وعزل البيانات غير الموثوقة ضد الحقن المباشر وغير المباشر.
 
-1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/red_team_benchmark_runner.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — إضافة فئة هجوم تسريب بالترميز (Base64 / Obfuscation Probe) (`assignment.md`)](assignment.md)**
-
----
-
-## 7. مراجعة سريعة قبل الانتقال
-
-- [ ] فهم خطورة الحقن غير المباشر (`Indirect Injection`) داخل مستندات قاعدة المعرفة.
-- [ ] موازنة `Defense Score` مع `False Positive Rate` على الأسئلة البريئة.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/red_team_benchmark_runner.py`](examples/red_team_benchmark_runner.py) وإتمام [`assignment.md`](assignment.md).
+### شروحات فيديو مختارة (YouTube)
+- [IBM Technology — How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) *(EN — شرح عملي لتشريح هجمات حقن التعليمات المباشر وغير المباشر في تطبيقات `RAG`)*.
+- [The Techzeen — Automated AI Red Teaming! Test LLMs with Garak, PyRIT & Promptfoo](https://www.youtube.com/watch?v=PCAKb0vuvlk) *(EN — مقارنة عملية لأدوات الاختبار الهجومي الآلي `garak` و`PyRIT` و`Promptfoo` وفق معيار `OWASP`)*.
+- [SecureTechIn — Test Your AI Like a Hacker — Promptfoo Tutorial (LLM Red-Teaming Guide)](https://www.youtube.com/watch?v=KghDstjwwNA) *(EN — تطبيق خطوة بخطوة لبناء اختبارات اختراق آلية باستخدام `Promptfoo` ودمجها في `CI/CD`)*.
 
 ---
 
-[⬅️ المحطة السابقة](../17-inference-efficiency-and-quantization/README.md) · [📚 المستوى المحترف](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../19-data-governance-and-privacy/README.md)
+[المحطة السابقة: كفاءة الاستدلال والتكميم وفك الترميز التخميني](../17-inference-efficiency-and-quantization/README.md) · [المستوى المحترف](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: حوكمة البيانات والخصوصية](../19-data-governance-and-privacy/README.md)
