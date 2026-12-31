@@ -199,7 +199,7 @@
 | **StatQuest** | [Word Embedding and Word2Vec, Clearly Explained](https://www.youtube.com/watch?v=viZrOnJclY0) | EN | `02` |
 | **DataMListic** | [Term Frequency Inverse Document Frequency (TF-IDF) Explained](https://www.youtube.com/watch?v=zLMEnNbdh4Q) | EN | `02` |
 | **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
-| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06`، `07` |
+| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06` |
 | **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `09`، `12` |
 | **Hugging Face** | [What is the BLEU metric?](https://www.youtube.com/watch?v=M05L1DhFqcw) | EN | `03` |
 | **DataMListic** | [BLEU Score Explained](https://www.youtube.com/watch?v=25kutmqou6o) | EN | `03` |
@@ -208,10 +208,13 @@
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `04` |
 | **Hugging Face** | [What is perplexity?](https://www.youtube.com/watch?v=NURcDHhYe98) | EN | `04` |
 | **Skills Pragati** | [LLM Decoding: Greedy, Beam Search, Temperature, Top-K & Top-P](https://www.youtube.com/watch?v=zGbVv2KNpSM) | EN | `04` |
-| **StatQuest** | [Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) | EN | `07` |
+| **Hugging Face** | [Data Processing for Token Classification](https://www.youtube.com/watch?v=iY2AZYdZAr0) | EN | `07` |
+| **ritvikmath** | [Conditional Random Fields: Data Science Concepts](https://www.youtube.com/watch?v=rI3DQS0P2fk) | EN | `07` |
+| **At A Glance!** | [Conditional Random Fields (CRF) in NLP](https://www.youtube.com/watch?v=SJ6XZfLH2c0) | EN | `07` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `06` |
-| **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `08` |
-| **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `08` |
+| **Efficient NLP** | [Structured Output from LLMs: Grammars, Regex, and State Machines](https://www.youtube.com/watch?v=xpvFinvqRCA) | EN | `08` |
+| **AI Engineer** | [No More Bad Outputs with Structured Generation (Remi Louf)](https://www.youtube.com/watch?v=aNmfvN6S_n4) | EN | `08` |
+| **Mehdi Hosseini Moghadam** | [Constrained Decoding and Structured Output](https://www.youtube.com/watch?v=btMNL18Q4d8) | EN | `08` |
 | **Schovia** | [Vector Databases Explained Simply](https://www.youtube.com/watch?v=CmkNyA5lGTc) | EN | `09` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `10`، `13` |
 | **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `10`، `12`، `20` |

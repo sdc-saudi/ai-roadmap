@@ -2193,53 +2193,65 @@ tracks:
       slug: 06-transformer-nlp-pipelines
       title_en: Transformer NLP pipelines
       title_ar: خطوط معالجة اللغة المعتمدة على المحولات
-      skills: [Hugging Face Transformers, encoder vs decoder models, AraBERT & Qwen, batch inference]
+      skills: [Hugging Face Transformers encoders, ModernBERT & AraBERT, extractive QA span masking, Cross-Encoder vs Bi-Encoder, length-sorted dynamic bucketing]
       format: colab_notebook
       estimated_minutes: 135
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/project-text-classifier-or-summarizer]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Hugging Face NLP Course — How Transformers Work
+      - title: Hugging Face LLM Course — How Transformers Work
         url: https://huggingface.co/learn/llm-course/chapter1/3
-      - title: Hugging Face LLM Course — Chapter 1
-        url: https://huggingface.co/learn/llm-course/chapter1/1
+      - title: "Hugging Face Blog — Finally a Replacement for BERT: Introducing ModernBERT"
+        url: https://huggingface.co/blog/modernbert
+      - title: Hugging Face Transformers — ModernBERT Documentation
+        url: https://huggingface.co/docs/transformers/model_doc/modernbert
+      - title: Warner et al. (2024) — ModernBERT Paper
+        url: https://arxiv.org/abs/2412.13663
     - number: 7
       slug: 07-ner-classification-and-summarization
       title_en: NER, classification and summarization
       title_ar: استخراج الكيانات والتصنيف والتلخيص
-      skills: [BIO token tagging, seqeval F1, text classification, abstractive summarization]
+      skills: [subword -100 BIO alignment, PyTorch Linear-Chain CRF, Forward LogSumExp & Viterbi decoding, seqeval strict Entity Span F1]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/06-transformer-nlp-pipelines]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Hugging Face NLP Course — Token Classification (NER)
+      - title: Hugging Face LLM Course — Token Classification (NER)
         url: https://huggingface.co/learn/llm-course/chapter7/2
-      - title: Speech and Language Processing (SLP3) — Jurafsky & Martin
-        url: https://web.stanford.edu/~jurafsky/slp3/
+      - title: Hugging Face Transformers — Token Classification Guide
+        url: https://huggingface.co/docs/transformers/tasks/token_classification
+      - title: seqeval — Strict Entity-Level Span F1 Evaluation
+        url: https://github.com/chakki-works/seqeval
+      - title: Lample et al. (2016) — Neural Architectures for Named Entity Recognition
+        url: https://arxiv.org/abs/1603.01360
     - number: 8
       slug: 08-llm-apis-and-structured-output
       title_en: LLM APIs and structured output
       title_ar: واجهات النماذج اللغوية والمخرجات المهيكلة
-      skills: [constrained decoding, JSON Schema enforcement, Pydantic extraction, structured NLP APIs]
+      skills: [transformers LogitsProcessor, FSM constrained decoding, precompiled bitmask cache, Pydantic v2 extra=forbid, KV-Cache & Min-p]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 3
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/07-ner-classification-and-summarization]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, pydantic, numpy, matplotlib]
       status: ready
       resources:
-      - title: Anthropic — Structured JSON & Tool Use Patterns
-        url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
       - title: OpenAI API — Structured Model Outputs
         url: https://developers.openai.com/api/docs/guides/structured-outputs
+      - title: Willard & Louf (2023) — Efficient Guided Generation for Large Language Models (Outlines)
+        url: https://arxiv.org/abs/2307.09702
+      - title: Tam et al. (2024) — Let Me Speak Freely? Format Restrictions on LLMs
+        url: https://arxiv.org/abs/2408.02442
+      - title: XGrammar — Flexible and Efficient Structured Generation Engine
+        url: https://github.com/mlc-ai/xgrammar
     - number: 9
       slug: 09-rag-fundamentals
       title_en: RAG fundamentals
