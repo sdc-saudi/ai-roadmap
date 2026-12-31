@@ -43,9 +43,9 @@ class SegmentationLabConfig:
     image_size: int = 64
     train_samples: int = 16
     val_samples: int = 8
-    epochs: int = 12
+    epochs: int = 14
     batch_size: int = 4
-    lr: float = 1.2e-2
+    lr: float = 1.0e-2
 
 
 # ---------------------------------------------------------------------------
@@ -134,16 +134,16 @@ def generate_imbalanced_segmentation_dataset(
 # 2. Real Compact PyTorch U-Net with Encoder-Decoder Skip Connections
 # ---------------------------------------------------------------------------
 class ConvBlock(nn.Module):
-    """Double 3x3 Conv2d + BatchNorm2d + ReLU block."""
+    """Double 3x3 Conv2d + GroupNorm + ReLU block (stable on small segmentation batches)."""
 
     def __init__(self, in_ch: int, out_ch: int) -> None:
         super().__init__()
         self.net = nn.Sequential(
             nn.Conv2d(in_ch, out_ch, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(out_ch),
+            nn.GroupNorm(4, out_ch),
             nn.ReLU(inplace=True),
             nn.Conv2d(out_ch, out_ch, kernel_size=3, padding=1, bias=False),
-            nn.BatchNorm2d(out_ch),
+            nn.GroupNorm(4, out_ch),
             nn.ReLU(inplace=True),
         )
 
