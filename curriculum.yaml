@@ -2525,47 +2525,59 @@ tracks:
     - number: 19
       slug: 19-data-governance-and-privacy
       title_en: Data governance and privacy
-      title_ar: حوكمة البيانات والخصوصية
-      skills: [PII detection & redaction, data minimization, Saudi PDPL, audit governance]
+      title_ar: حوكمة البيانات والخصوصية وتدقيق التذكّر
+      skills: [bilingual Saudi SDAIA/PDPL PII redaction with Arabic-Indic digit normalization, key-versioned HMAC-SHA256 pseudonymization with kid rotation unlinkability, empirical Carlini canary memorization exposure over offline Qwen2ForCausalLM logits, EU AI Act Art. 53 GPAI provenance and 8-control policy CLI gate]
       format: case_study_worksheet
-      estimated_minutes: 90
-      quality_tier: 2
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/18-benchmarking-and-red-teaming]
-      required_libraries: []
+      required_libraries: [torch, transformers, pydantic]
       status: ready
       resources:
-      - title: OWASP — Sensitive Information Disclosure in LLMs
-        url: https://owasp.org/projects/top-10-for-large-language-model-applications
-      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
+      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية ونظام PDPL
         url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: OWASP — Top 10 for Large Language Model Applications (LLM02)
+        url: https://owasp.org/projects/top-10-for-large-language-model-applications
+      - title: 'Carlini et al. (USENIX Security 2019) — The Secret Sharer: Measuring Unintended Memorization'
+        url: https://arxiv.org/abs/1802.08232
+      - title: European Commission — EU AI Act Regulatory Framework (GPAI)
+        url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+      - title: Microsoft Presidio — Open-Source PII Detection & Anonymization SDK
+        url: https://microsoft.github.io/presidio/
     - number: 20
       slug: 20-production-genai-application
       title_en: Production GenAI application
-      title_ar: تطبيق ذكاء توليدي في بيئة الإنتاج
-      skills: [end-to-end GenAI service, safety guardrails, telemetry & evals, release checklists]
+      title_ar: تطبيق ذكاء توليدي إنتاجي عبر FastAPI وفك ترميز مقيّد وOpenTelemetry
+      skills: [FastAPI ASGI service with strict Pydantic v2 contracts and httpx.ASGITransport async tests, offline Qwen2ForCausalLM + PEFT LoRA with FSM -inf logit-mask constrained JSON decoding, bilingual PDPL PII redaction + injection defense + offline Bert NLI groundedness gate, OpenTelemetry SDK GenAI Semantic Conventions (gen_ai.*) and stage latency SLOs]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 3
-      colab_runtime: cpu
+      estimated_minutes: 180
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/19-data-governance-and-privacy]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, fastapi, httpx, opentelemetry-sdk, pydantic, numpy, matplotlib]
       status: ready
       resources:
-      - title: OpenAI — Production Best Practices for LLM Apps
-        url: https://developers.openai.com/api/docs/guides/production-best-practices
-      - title: LLMs from Scratch — Sebastian Raschka (GitHub)
-        url: https://github.com/rasbt/LLMs-from-scratch
+      - title: FastAPI Official Documentation
+        url: https://fastapi.tiangolo.com/
+      - title: OpenTelemetry — Semantic Conventions for Generative AI Systems (gen_ai.*)
+        url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+      - title: 'Willard & Louf (2023) — Efficient Guided Generation for Large Language Models (FSM)'
+        url: https://arxiv.org/abs/2307.09702
+      - title: Pydantic v2 Validation Documentation
+        url: https://docs.pydantic.dev/latest/
+      - title: Google SRE Book — Service Level Objectives (SLOs)
+        url: https://sre.google/sre-book/service-level-objectives/
     project:
       slug: project-production-genai-service-safety-tests
       title_en: Production GenAI service with safety tests
-      title_ar: خدمة ذكاء توليدي إنتاجية مع اختبارات سلامة
-      skills: [production GenAI API, automated safety CI, quantized serving, PDPL audit pack]
-      estimated_minutes: 960
-      quality_tier: 3
+      title_ar: خدمة ذكاء توليدي مكمّمة وموثّقة المصدر ببوابة سلامة CI
+      skills: [MinHash LSH dedup + 13-gram/RapidFuzz decontamination + SHA-256 dataset/SafeTensors provenance manifest, offline Qwen2ForCausalLM + PEFT LoRA + group-wise INT8 quantization + lossless speculative & FSM decoding, FastAPI ASGI service with OpenTelemetry GenAI spans and multi-stage uv CPU-safe Dockerfile, bilingual PDPL HMAC-SHA256 + Bert NLI + multi-vector red-team + sacrebleu chrF++ CLI release gate (exit 0/1)]
+      estimated_minutes: 480
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/04-nlp-generative-ai/level-4-professional/20-production-genai-application]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, safetensors, fastapi, httpx, opentelemetry-sdk, rapidfuzz, sacrebleu, pydantic, numpy]
       status: ready
     certification:
       name: 'NVIDIA-Certified Professional: Generative AI LLMs (NCP-GENL)'

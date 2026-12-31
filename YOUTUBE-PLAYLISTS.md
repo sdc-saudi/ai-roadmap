@@ -52,7 +52,7 @@
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
 | **freeCodeCamp.org** | [Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) | محطة صفر `03`، `04` | الفروع والدمج وتوثيق المستودعات |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | محطة صفر `07` · المسار `01` (`02`، `05`) · المسار `04` (`08`) · المسار `05` (`02`، `03`) · المسار `08` (`03`) | طلبات HTTP وتصميم REST APIs وJSON |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `04` (`19`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | محطة صفر `03` · المسار `08` (`05`، `08`، `09`) | تحديثات GitHub وسير عمل التكامل المستمر |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | محطة صفر `08`، `10` · المسار `02` (`03`) · المسار `07` (`03`، `04`) | تحليل البيانات باستخدام NumPy وPandas وMatplotlib |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | محطة صفر `01` · المسار `08` (`01`) | نظام Linux وإدارة الطرفية والعمليات |
@@ -218,7 +218,6 @@
 | **Evidently AI** | [How to Create an LLM Judge and Align with Human Labels](https://www.youtube.com/watch?v=kP_aaFnXLmY) | EN | `10` |
 | **Arena** | [How to Evaluate LLMs: The Statistics Behind Arena's Rankings](https://www.youtube.com/watch?v=CnWt0Zarfoc) | EN | `10` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `13` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `20` |
 | **Umar Jamil** | [LoRA: Low-Rank Adaptation of Large Language Models (Explained Visually + PyTorch Code)](https://www.youtube.com/watch?v=PXWYUTMt-AU) | EN | `11` |
 | **Mark Hennings** | [LoRA & QLoRA Fine-tuning Explained In-Depth](https://www.youtube.com/watch?v=t1caDsMzWBk) | EN | `11` |
 | **Sebastian Raschka** | [Insights from Finetuning LLMs with Low-Rank Adaptation](https://www.youtube.com/watch?v=rgmJep4Sba4) | EN | `11` |
@@ -244,7 +243,12 @@
 | **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `18` |
 | **The Techzeen** | [Automated AI Red Teaming! Test LLMs with Garak, PyRIT & Promptfoo](https://www.youtube.com/watch?v=PCAKb0vuvlk) | EN | `18` |
 | **SecureTechIn** | [Test Your AI Like a Hacker — Promptfoo Tutorial (LLM Red-Teaming Guide)](https://www.youtube.com/watch?v=KghDstjwwNA) | EN | `18` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
+| **Google TechTalks** | [Privacy Auditing of Large Language Models](https://www.youtube.com/watch?v=TgJ4HPFIqF0) | EN | `19` |
+| **LangChain** | [Data Privacy for LLMs](https://www.youtube.com/watch?v=XmgXbqT7610) | EN | `19` |
+| **Solove on Tech** | [How to Build Privacy and AI Governance That Actually Works](https://www.youtube.com/watch?v=p0kclW_8hv4) | EN | `19` |
+| **Siddharth Kharche** | [FastAPI for AI Explained: Build Production-Ready APIs for LLMs, RAG & AI Agents](https://www.youtube.com/watch?v=AYDMAmKrIpY) | EN | `20` |
+| **OpenObservability Talks** | [OpenTelemetry for GenAI and the OpenLLMetry Project](https://www.youtube.com/watch?v=JnQXEMHh3aw) | EN | `20` |
+| **Arize AI** | [How to Set Up LLM Tracing in Minutes with OpenTelemetry (Ep. 3)](https://www.youtube.com/watch?v=GRuItd_7raY) | EN | `20` |
 
 ### المسار `05` — [الوكلاء الأذكياء (`Agentic AI`)](tracks/05-agentic-ai/README.md)
 
