@@ -280,8 +280,9 @@
 | **Computerphile** | [JPEG DCT, Discrete Cosine Transform (JPEG Pt2)](https://www.youtube.com/watch?v=Q2aEzeMDHMA) | EN | `03` |
 | **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `06`، `07`، `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
 | **StatQuest** | [Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) | EN | `04` |
-| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `04`، `06`، `07`، `08`، `10`، `12` |
-| **StatQuest** | [ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) | EN | `05` |
+| **Deshraj Yadav** | [Grad-CAM](https://www.youtube.com/watch?v=COjUB9Izk6E) | EN | `04` |
+| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `06`، `07`، `08`، `10`، `12` |
+| **Aladdin Persson** | [Mean Average Precision (mAP) Explained and PyTorch Implementation](https://www.youtube.com/watch?v=FppOzcDvaDI) | EN | `05` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `05` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `11`، `13`، `14` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `11` |

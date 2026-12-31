@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-t06-p1-vision-qc"
+version = "1.0.0"
+description = "Track 06 Level 1 Capstone: Modular Computer Vision Quality Inspection & Classification Package with EXIF-Safe Ingestion, Zero Color-Luminance Shortcut Audit, DCT pHash Leakage Gate, cv2 HOG+LogReg Baseline vs PyTorch transforms.v2 CNN + SafeTensors SHA-256, Grad-CAM Foreground Attribution, Corruption Slicing, and ECE Release Gate."
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=11.0,<14",
+    "opencv-python-headless>=4.10,<5",
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "safetensors>=0.4,<1",
+    "scikit-learn>=1.5,<2",
+    "pydantic>=2.9,<3",
+    "numpy>=1.26,<3",
+]
+
+[project.scripts]
+sdc-vision-qc = "sdc_t06_p1_vision_qc.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sdc_t06_p1_vision_qc*"]

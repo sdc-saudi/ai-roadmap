@@ -3221,46 +3221,46 @@ tracks:
       slug: 04-image-classification-basics
       title_en: Image classification basics
       title_ar: أساسيات تصنيف الصور
-      skills: [PyTorch CNNs, ImageFolder pipelines, cross-entropy training, error visualization]
+      skills: [torchvision pyramid hooks (strides 4/8/16/32), grouped Conv2d MACs/FLOPs, Clever Hans shortcut experiment, PyTorch Grad-CAM attribution]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/03-feature-extraction-and-augmentation]
-      required_libraries: []
+      required_libraries: [torchvision, torch, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: Stanford CS231n — Image Classification Pipeline
-        url: https://cs231n.github.io/classification/
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Torchvision Official Docs — Classification Models
+        url: https://docs.pytorch.org/vision/stable/models.html
+      - title: Selvaraju et al. — Grad-CAM Visual Explanations
+        url: https://arxiv.org/abs/1610.02391
     - number: 5
       slug: 05-vision-evaluation-metrics
       title_en: Vision evaluation metrics
       title_ar: مقاييس التقييم في الرؤية الحاسوبية
-      skills: [IoU & GIoU, 'mAP@50:95', Dice/mIoU, per-class confusion analysis]
+      skills: ['COCO mAP@[0.50:0.95] & scale APs', NaN-safe mIoU/Dice & Boundary F1, ECE & NLL temperature scaling, cv2 corruption robustness slices]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/04-image-classification-basics]
-      required_libraries: []
+      required_libraries: [torchvision, torch, opencv-python-headless, numpy, scikit-learn, matplotlib]
       status: ready
       resources:
       - title: COCO Detection Evaluation Metrics
         url: https://cocodataset.org/#detection-eval
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
+      - title: Torchvision Official Docs — box_iou
+        url: https://docs.pytorch.org/vision/stable/generated/torchvision.ops.box_iou.html
     project:
       slug: project-image-classifier-and-evaluation
       title_en: Image classifier and evaluation
       title_ar: مصنّف صور مع تقييم متكامل
-      skills: [PyTorch image classifier, augmentation ablations, macro-F1 & calibration, error gallery]
+      skills: [EXIF-safe debiased QC ingestion, DCT pHash leakage gate, cv2 HOG+LogReg vs transforms.v2 CNN + SafeTensors, Grad-CAM & corruption release gate]
       estimated_minutes: 600
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-1-beginner/05-vision-evaluation-metrics]
-      required_libraries: []
+      required_libraries: [pillow, opencv-python-headless, torch, torchvision, safetensors, scikit-learn, pydantic, numpy]
       status: ready
     certification:
       name: IBM SkillsBuild AI Credential
