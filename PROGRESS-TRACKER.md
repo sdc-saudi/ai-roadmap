@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `167` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -144,7 +144,7 @@
 - [ ] [20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project](tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/README.md)
 - [ ] [🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline](tracks/03-deep-learning/level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)
 
-## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`19` محطة)
+## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization](tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization/README.md)
@@ -163,7 +163,8 @@
 
 ### المستوى المتقدم (Advanced)
 - [ ] [11. الضبط الدقيق وتقنيات PEFT و LoRA — Fine-tuning, PEFT and LoRA](tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora/README.md)
-- [ ] [12. تقنيات RAG المتقدمة وإعادة الترتيب — Advanced RAG and reranking](tracks/04-nlp-generative-ai/level-3-advanced/12-advanced-rag-and-reranking/README.md)
+- [ ] [11b. ما بعد التدريب ومواءمة التفضيلات (SFT وDPO وSimPO وORPO) — Post-training alignment (SFT, DPO, SimPO and ORPO)](tracks/04-nlp-generative-ai/level-3-advanced/11b-post-training-sft-dpo-and-alignment/README.md)
+- [ ] [12b. السياق الطويل وتمديد RoPE/YaRN وColBERT وموازنة كاش KV مقابل RAG — Long-context internals, RoPE/YaRN, ColBERT MaxSim and KV caching vs RAG](tracks/04-nlp-generative-ai/level-3-advanced/12b-long-context-caching-vs-rag/README.md)
 - [ ] [13. اختبارات الهلوسة والالتزام بالمصدر — Hallucination and groundedness tests](tracks/04-nlp-generative-ai/level-3-advanced/13-hallucination-and-groundedness-tests/README.md)
 - [ ] [14. مدخل إلى التوليد متعدد الوسائط — Multimodal generation overview](tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview/README.md)
 - [ ] [15. تقييم السلامة والتحيز — Safety and bias assessment](tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment/README.md)

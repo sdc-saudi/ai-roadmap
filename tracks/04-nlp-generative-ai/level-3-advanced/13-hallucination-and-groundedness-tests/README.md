@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../12-advanced-rag-and-reranking/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../14-multimodal-generation-overview/README.md)
+[⬅️ المحطة السابقة](../12b-long-context-caching-vs-rag/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../14-multimodal-generation-overview/README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | **المسار** | اللغة والذكاء التوليدي (`NLP & Generative AI`) |
 | **المستوى** | المستوى المتقدم (`Advanced`) |
 | **الوقت المتوقع** | 50 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 12 — تقنيات RAG المتقدمة وإعادة الترتيب](../12-advanced-rag-and-reranking/README.md) |
+| **المتطلب السابق** | [المحطة 12b — السياق الطويل وتمديد RoPE/YaRN وColBERT وموازنة كاش KV مقابل RAG](../12b-long-context-caching-vs-rag/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/hallucination_groundedness_suite.py`](examples/hallucination_groundedness_suite.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
@@ -115,4 +115,4 @@ flowchart LR
 
 ---
 
-[⬅️ المحطة السابقة](../12-advanced-rag-and-reranking/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../14-multimodal-generation-overview/README.md)
+[⬅️ المحطة السابقة](../12b-long-context-caching-vs-rag/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../14-multimodal-generation-overview/README.md)

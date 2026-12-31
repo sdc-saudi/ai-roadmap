@@ -2046,7 +2046,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-  station_count: 19
+  station_count: 20
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
     واختبارات الهلوسة والسلامة.
@@ -2300,36 +2300,71 @@ tracks:
       slug: 11-fine-tuning-peft-and-lora
       title_en: Fine-tuning, PEFT and LoRA
       title_ar: الضبط الدقيق وتقنيات PEFT و LoRA
-      skills: [QLoRA, PEFT adapters, instruction datasets, SFT hyperparameter tuning]
+      skills: [bilingual corpus quality filtering, MinHash + LSH near-duplicate clustering, 13-gram & rapidfuzz ArabicMMLU decontamination, PEFT LoraConfig & Qwen2ForCausalLM, assistant-only -100 label masking, 4D block-diagonal sequence packing, QLoRA 4-bit NF4 VRAM budgeting, SafeTensors adapter reload & merge_and_unload parity]
       format: colab_notebook
-      estimated_minutes: 210
-      quality_tier: 2
+      estimated_minutes: 180
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-2-intermediate/project-grounded-rag-assistant]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, safetensors, rapidfuzz, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: 'Hu et al. — LoRA: Low-Rank Adaptation of LLMs'
+      - title: 'Hu et al. (ICLR 2022) — LoRA: Low-Rank Adaptation of LLMs'
         url: https://arxiv.org/abs/2106.09685
+      - title: 'Dettmers et al. (NeurIPS 2023) — QLoRA: Efficient Finetuning of Quantized LLMs'
+        url: https://arxiv.org/abs/2305.14314
       - title: Hugging Face PEFT — LoRA Conceptual Guide
         url: https://huggingface.co/docs/peft/main/en/conceptual_guides/lora
-    - number: 12
-      slug: 12-advanced-rag-and-reranking
-      title_en: Advanced RAG and reranking
-      title_ar: تقنيات RAG المتقدمة وإعادة الترتيب
-      skills: [long-context vs RAG, cross-encoder reranking, query rewriting, citation precision]
+      - title: Hugging Face TRL — SFTTrainer Documentation
+        url: https://huggingface.co/docs/trl/sft_trainer
+      - title: Lee et al. (ACL 2022) — Deduplicating Training Data Makes Language Models Better
+        url: https://arxiv.org/abs/2107.06499
+    - number: "11b"
+      slug: 11b-post-training-sft-dpo-and-alignment
+      title_en: Post-training alignment (SFT, DPO, SimPO and ORPO)
+      title_ar: ما بعد التدريب ومواءمة التفضيلات (SFT وDPO وSimPO وORPO)
+      skills: [ChatML bilingual role-boundary sanitization & -100 masking, PyTorch exact DPO loss & implicit KL reward margin, reference-free length-normalized SimPO, monolithic ORPO SFT + odds-ratio alignment, verbosity bias correlation audit, bilingual Arabic/English sycophancy flip-rate evaluation]
       format: colab_notebook
-      estimated_minutes: 135
-      quality_tier: 2
-      colab_runtime: cpu
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/11-fine-tuning-peft-and-lora]
-      required_libraries: []
+      required_libraries: [torch, transformers, peft, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Microsoft Azure AI Search — Hybrid Search & RRF
-        url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking
-      - title: Qdrant — Vector Search Documentation
-        url: https://qdrant.tech/documentation/
+      - title: 'Rafailov et al. (NeurIPS 2023) — Direct Preference Optimization (DPO)'
+        url: https://arxiv.org/abs/2305.18290
+      - title: 'Meng et al. (NeurIPS 2024) — SimPO: Reference-Free Preference Optimization'
+        url: https://arxiv.org/abs/2405.14734
+      - title: 'Hong et al. (EMNLP 2024) — ORPO: Monolithic Preference Optimization'
+        url: https://arxiv.org/abs/2403.07691
+      - title: Hugging Face TRL — DPOTrainer Documentation
+        url: https://huggingface.co/docs/trl/dpo_trainer
+      - title: Sharma et al. (ICLR 2024) — Towards Understanding Sycophancy in Language Models
+        url: https://arxiv.org/abs/2310.13548
+    - number: "12b"
+      slug: 12b-long-context-caching-vs-rag
+      title_en: Long-context internals, RoPE/YaRN, ColBERT MaxSim and KV caching vs RAG
+      title_ar: السياق الطويل وتمديد RoPE/YaRN وColBERT وموازنة كاش KV مقابل RAG
+      skills: [PyTorch RoPE vs Position Interpolation vs NTK-Aware vs YaRN, Hugging Face Qwen2Config YaRN scaling, bilingual Arabic/English NIAH lost-in-the-middle profiling, late-interaction ColBERT MaxSim vs dense retrieval, KV prefix-cache vs hybrid RAG TCO and TTFT break-even modeling]
+      format: colab_notebook
+      estimated_minutes: 165
+      quality_tier: 1
+      colab_runtime: t4_gpu
+      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/11b-post-training-sft-dpo-and-alignment]
+      required_libraries: [torch, transformers, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: 'Su et al. (2021) — RoFormer: Rotary Position Embedding (RoPE)'
+        url: https://arxiv.org/abs/2104.09864
+      - title: 'Peng et al. (ICLR 2024) — YaRN: Efficient Context Window Extension'
+        url: https://arxiv.org/abs/2309.00071
+      - title: 'Liu et al. (TACL 2024) — Lost in the Middle: How Language Models Use Long Contexts'
+        url: https://arxiv.org/abs/2307.03172
+      - title: 'Khattab & Zaharia (SIGIR 2020) — ColBERT: Late Interaction MaxSim'
+        url: https://arxiv.org/abs/2004.12832
+      - title: vLLM Documentation — Automatic Prefix Caching
+        url: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html
     - number: 13
       slug: 13-hallucination-and-groundedness-tests
       title_en: Hallucination and groundedness tests
@@ -2339,7 +2374,7 @@ tracks:
       estimated_minutes: 120
       quality_tier: 3
       colab_runtime: t4_gpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/12-advanced-rag-and-reranking]
+      prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/12b-long-context-caching-vs-rag]
       required_libraries: []
       status: ready
       resources:

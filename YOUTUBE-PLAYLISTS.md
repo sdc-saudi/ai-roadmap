@@ -200,7 +200,6 @@
 | **DataMListic** | [Term Frequency Inverse Document Frequency (TF-IDF) Explained](https://www.youtube.com/watch?v=zLMEnNbdh4Q) | EN | `02` |
 | **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
 | **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06` |
-| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `12` |
 | **Hugging Face** | [What is the BLEU metric?](https://www.youtube.com/watch?v=M05L1DhFqcw) | EN | `03` |
 | **DataMListic** | [BLEU Score Explained](https://www.youtube.com/watch?v=25kutmqou6o) | EN | `03` |
 | **John Snow Labs** | [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList (NLP Summit 2020)](https://www.youtube.com/watch?v=ytN72XLqzhk) | EN | `03` |
@@ -219,8 +218,15 @@
 | **Evidently AI** | [How to Create an LLM Judge and Align with Human Labels](https://www.youtube.com/watch?v=kP_aaFnXLmY) | EN | `10` |
 | **Arena** | [How to Evaluate LLMs: The Statistics Behind Arena's Rankings](https://www.youtube.com/watch?v=CnWt0Zarfoc) | EN | `10` |
 | **IBM Technology** | [Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) | EN | `13` |
-| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `12`، `20` |
-| **Coursesteach** | [LoRA Fine-Tuning Explained for LLMs](https://www.youtube.com/watch?v=weBjuvpvY7A) | EN | `11` |
+| **freeCodeCamp.org** | [Production RAG with Vector DBs](https://www.youtube.com/watch?v=mHxLXzYjQRE) | EN | `20` |
+| **Umar Jamil** | [LoRA: Low-Rank Adaptation of Large Language Models (Explained Visually + PyTorch Code)](https://www.youtube.com/watch?v=PXWYUTMt-AU) | EN | `11` |
+| **Mark Hennings** | [LoRA & QLoRA Fine-tuning Explained In-Depth](https://www.youtube.com/watch?v=t1caDsMzWBk) | EN | `11` |
+| **Sebastian Raschka** | [Insights from Finetuning LLMs with Low-Rank Adaptation](https://www.youtube.com/watch?v=rgmJep4Sba4) | EN | `11` |
+| **Umar Jamil** | [Direct Preference Optimization (DPO) Explained: Bradley-Terry Model, Log Probabilities & Math](https://www.youtube.com/watch?v=hvGa5Mba4c8) | EN | `11b` |
+| **Nathan Lambert** | [Direct Preference Optimization (DPO) and Friends (Post-Training Course, Lecture 6)](https://www.youtube.com/watch?v=6g6b4gvO-y0) | EN | `11b` |
+| **Vizuara** | [Rotary Positional Encodings (RoPE) Explained Visually](https://www.youtube.com/watch?v=a17DlNxkv2k) | EN | `12b` |
+| **LeevaExplains** | [ColBERT Explained: Late Interaction & MaxSim for Better Retrieval](https://www.youtube.com/watch?v=cTgnwpxodVY) | EN | `12b` |
+| **Leonardo Gonzalez** | [Late Interaction Retrieval: from ColBERT to Wholembed v3](https://www.youtube.com/watch?v=Jh_r9nDTDY8) | EN | `12b` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `13` |
 | **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `14` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `14` |
