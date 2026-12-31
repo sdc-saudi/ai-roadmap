@@ -5,7 +5,7 @@
 
 # متتبع التقدم الشخصي — SDC AI Roadmap Progress Tracker
 
-> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `169` محطة تخصصية · `32` مشروعاً تطبيقياً.
+> **الإجمالي:** `13` وحدة في محطة صفر · `8` مسارات · `168` محطة تخصصية · `32` مشروعاً تطبيقياً.
 
 ### طريقة استخدام متتبع التقدم
 1. أنشئ نسخة خاصة عبر **Fork** للمستودع إلى حسابك على GitHub (أو انسخ هذا الملف إلى مستودعك الشخصي).
@@ -144,7 +144,7 @@
 - [ ] [20. مشروع بحثي قابل لإعادة الإنتاج — Reproducible research project](tracks/03-deep-learning/level-4-professional/20-reproducible-research-project/README.md)
 - [ ] [🏁 **مشروع المستوى:** تحسين وتوثيق خط تعلّم عميق قابل للتوسع — Optimize and document scalable DL pipeline](tracks/03-deep-learning/level-4-professional/project-optimize-document-scalable-dl-pipeline/README.md)
 
-## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`21` محطة)
+## 04. [اللغة والذكاء التوليدي — NLP & Generative AI](tracks/04-nlp-generative-ai/README.md) (`20` محطة)
 
 ### المستوى المبتدئ (Beginner)
 - [ ] [01. تطبيع النصوص وتقطيعها (Tokenization) — Text normalization and tokenization](tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization/README.md)
@@ -152,7 +152,6 @@
 - [ ] [02. تمثيلات النصوص والتضمينات (Embeddings) — Text representations and embeddings](tracks/04-nlp-generative-ai/level-1-beginner/02-text-representations-and-embeddings/README.md)
 - [ ] [03. مهام معالجة اللغة ومقاييس تقييمها — NLP tasks and metrics](tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics/README.md)
 - [ ] [04. أساسيات النماذج اللغوية — Language models basics](tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics/README.md)
-- [ ] [05. هندسة الأوامر واستخدام النماذج — Prompting and model usage](tracks/04-nlp-generative-ai/level-1-beginner/05-prompting-and-model-usage/README.md)
 - [ ] [🏁 **مشروع المستوى:** مصنّف نصوص أو ملخص ذكي — Text classifier or summarizer](tracks/04-nlp-generative-ai/level-1-beginner/project-text-classifier-or-summarizer/README.md)
 
 ### المستوى المتوسط (Intermediate)

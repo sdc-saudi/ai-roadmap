@@ -1,12 +1,14 @@
-[🏠 الرئيسية](../../../README.md) · [🗺️ فهرس المسار](../README.md) · [المستوى التالي ➡️](../level-2-intermediate/README.md)
+[الرئيسية](../../../README.md) · [فهرس المسار](../README.md) · [المستوى التالي: المتوسط](../level-2-intermediate/README.md)
 
 ---
 
 # المستوى الأول: المبتدئ — `Level 1: Beginner`
 
-> **المسار:** اللغة والذكاء التوليدي (`NLP & Generative AI`) · **المحطات:** `01`، `01b`، `02` – `05` (6 محطات) · **المشروع الختامي:** [`project-text-classifier-or-summarizer`](project-text-classifier-or-summarizer/README.md)
+> **المسار:** اللغة والذكاء التوليدي (`NLP & Generative AI`) · **المحطات:** `01`، `01b`، `02` – `04` (5 محطات) · **المشروع الختامي:** [`project-text-classifier-or-summarizer`](project-text-classifier-or-summarizer/README.md)
 
-يرسّخ هذا المستوى المهارات التأسيسية لمعالجة اللغات الطبيعية وبداية الذكاء التوليدي: التطبيع الواعي بالمهمة للنصوص العربية ومقطّعات `tokenizers` (`BPE` و`WordPiece` و`Unigram`)، وتحليل ضريبة التقطيع العربي واللهجات السعودية والمصرية والشامية والتبديل اللغوي ومقاييس `ArabicMMLU` و`AlGhafa`، وتمثيلات `TF-IDF (char+word)` مع `Monroe Log-Odds` وتضمينات `BertModel` السياقية المقنّعة، وقياس الجودة بمقاييس `F1` و`BLEU` و`ROUGE-L` و`Perplexity`، وفهم النماذج اللغوية واستراتيجيات التوليد (`Temperature` و`Top-k` و`Top-p`)، وصولاً إلى هندسة الأوامر الموثوقة.
+يرسّخ هذا المستوى المهارات التأسيسية لمعالجة اللغات الطبيعية وبداية الذكاء التوليدي: التطبيع الواعي بالمهمة للنصوص العربية ومقطّعات `tokenizers` (`BPE` و`WordPiece` و`Unigram`)، وتحليل ضريبة التقطيع العربي واللهجات السعودية والمصرية والشامية والتبديل اللغوي ومقاييس `ArabicMMLU` و`AlGhafa`، وتمثيلات `TF-IDF (char+word)` مع `Monroe Log-Odds` وتضمينات `BertModel` السياقية المقنّعة، وتقييم التوليد والتصنيف عبر `chrF++` و`rapidfuzz` واختبارات `CheckList` السلوكية، والنماذج اللغوية السببية (`Qwen2ForCausalLM` و`KV-Cache` و`BPB` و`Min-p`).
+
+> **ملاحظة دمج منهجي (إزالة التكرار):** دُمجت محطة هندسة الأوامر (`Prompting`) لتوحيد المنهج وتفادي التكرار داخل [**المسار 01 — المحطة 03: تصميم الأوامر والمخرجات المهيكلة**](../../01-ai-engineering/level-1-beginner/03-prompt-design-and-structured-output/README.md)؛ راجعها هناك إن رغبت في تعميق أنماط التوجيه والمخرجات المهيكلة.
 
 ---
 
@@ -19,9 +21,8 @@
 | **02** | [تمثيلات النصوص والتضمينات (Embeddings) — **Text representations and embeddings**](02-text-representations-and-embeddings/README.md) | Colab Notebook | [`tfidf_and_embeddings_search.py`](02-text-representations-and-embeddings/examples/tfidf_and_embeddings_search.py) |
 | **03** | [مهام معالجة اللغة ومقاييس تقييمها — **NLP tasks and metrics**](03-nlp-tasks-and-metrics/README.md) | Colab Notebook | [`nlp_evaluation_metrics.py`](03-nlp-tasks-and-metrics/examples/nlp_evaluation_metrics.py) |
 | **04** | [أساسيات النماذج اللغوية — **Language models basics**](04-language-models-basics/README.md) | Colab Notebook | [`ngram_lm_sampling.py`](04-language-models-basics/examples/ngram_lm_sampling.py) |
-| **05** | [هندسة الأوامر واستخدام النماذج — **Prompting and model usage**](05-prompting-and-model-usage/README.md) | Colab Notebook | [`prompt_patterns_evaluator.py`](05-prompting-and-model-usage/examples/prompt_patterns_evaluator.py) |
-| **🏁** | [**مشروع المستوى: مصنّف نصوص أو ملخص ذكي — Text classifier or summarizer**](project-text-classifier-or-summarizer/README.md) | Capstone Project | [`starter/classifier_summarizer.py`](project-text-classifier-or-summarizer/starter/classifier_summarizer.py) |
+| **المشروع** | [**مشروع المستوى: مصنّف نصوص أو ملخص ذكي — Text classifier or summarizer**](project-text-classifier-or-summarizer/README.md) | Capstone Project | [`starter/nlp_triage_pkg/evaluate.py`](project-text-classifier-or-summarizer/starter/nlp_triage_pkg/evaluate.py) |
 
 ---
 
-[🗺️ العودة إلى فهرس المسار](../README.md) · [ابدأ بالمحطة 01 ➡️](01-text-normalization-and-tokenization/README.md)
+[العودة إلى فهرس المسار](../README.md) · [ابدأ بالمحطة 01](01-text-normalization-and-tokenization/README.md)

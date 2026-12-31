@@ -1,4 +1,4 @@
-[⬅️ المحطة السابقة](../../level-1-beginner/05-prompting-and-model-usage/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-ner-classification-and-summarization/README.md)
+[⬅️ المحطة السابقة](../../level-1-beginner/04-language-models-basics/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-ner-classification-and-summarization/README.md)
 
 ---
 
@@ -11,7 +11,7 @@
 | **المسار** | اللغة والذكاء التوليدي (`NLP & Generative AI`) |
 | **المستوى** | المستوى المتوسط (`Intermediate`) |
 | **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المستوى المبتدئ — المحطات `01`–`05`](../../level-1-beginner/README.md) |
+| **المتطلب السابق** | [المستوى المبتدئ — المحطات `01`–`04`](../../level-1-beginner/README.md) |
 | **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/transformer_pipeline_sim.py`](examples/transformer_pipeline_sim.py) |
 | **الواجب الخفيف** | [`assignment.md`](assignment.md) |
 
@@ -108,4 +108,4 @@ flowchart LR
 
 ---
 
-[⬅️ المحطة السابقة](../../level-1-beginner/05-prompting-and-model-usage/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-ner-classification-and-summarization/README.md)
+[⬅️ المحطة السابقة](../../level-1-beginner/04-language-models-basics/README.md) · [📚 المستوى المتوسط](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../07-ner-classification-and-summarization/README.md)

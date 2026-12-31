@@ -2046,7 +2046,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-  station_count: 21
+  station_count: 20
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
     واختبارات الهلوسة والسلامة.
@@ -2126,63 +2126,58 @@ tracks:
       slug: 03-nlp-tasks-and-metrics
       title_en: NLP tasks and metrics
       title_ar: مهام معالجة اللغة ومقاييس تقييمها
-      skills: [macro-F1, BLEU & ROUGE, BERTScore, exact-match & perplexity]
+      skills: [Arabic clitic BLEU collapse vs chrF++ (sacrebleu), ROUGE-L & distinct-n degeneration diversity, rapidfuzz near-duplicate leakage & GroupShuffleSplit, Macro vs Micro F1 under class skew, CheckList Arabic/English negation & dialect slicing, tokenizer-fair BPB preview]
       format: colab_notebook
-      estimated_minutes: 80
-      quality_tier: 2
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/02-text-representations-and-embeddings]
-      required_libraries: []
+      required_libraries: [sacrebleu, rapidfuzz, scikit-learn, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: Post (WMT 2018) — A Call for Clarity in Reporting BLEU Scores (SacreBLEU)
+        url: https://aclanthology.org/W18-6319/
+      - title: "Popović (WMT 2017) — chrF++: Words Helping Character n-grams"
+        url: https://aclanthology.org/W17-4770/
+      - title: Ribeiro et al. (ACL 2020) — Behavioral Testing of NLP Models with CheckList
+        url: https://aclanthology.org/2020.acl-main.442/
       - title: Hugging Face — Evaluate Library Documentation
         url: https://huggingface.co/docs/evaluate/index
-      - title: Speech and Language Processing (SLP3) — Jurafsky & Martin
-        url: https://web.stanford.edu/~jurafsky/slp3/
+      - title: RapidFuzz Official Documentation
+        url: https://rapidfuzz.github.io/RapidFuzz/
     - number: 4
       slug: 04-language-models-basics
       title_en: Language models basics
       title_ar: أساسيات النماذج اللغوية
-      skills: [causal language modeling, sampling (top-p/temperature), perplexity, context length]
+      skills: [offline Qwen2ForCausalLM & Rust ByteLevel BPE, causal shift loss (-100 pad masking) & sequence packing, KV-cache exact logit parity, tokenizer-fair BPB vs misleading subword perplexity, beam search length normalization, temperature / top-k / top-p / Min-p & repetition penalty]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 2
+      estimated_minutes: 135
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/13-probability-statistics-and-info-theory, tracks/04-nlp-generative-ai/level-1-beginner/03-nlp-tasks-and-metrics]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Hugging Face — How to Generate Text (Greedy, Top-k, Top-p)
+      - title: Hugging Face — How to Generate Text (Greedy, Beam Search, Top-k, Top-p)
         url: https://huggingface.co/blog/how-to-generate
+      - title: Hugging Face Transformers — Text Generation Strategies
+        url: https://huggingface.co/docs/transformers/generation_strategies
+      - title: Holtzman et al. (ICLR 2020) — The Curious Case of Neural Text Degeneration
+        url: https://arxiv.org/abs/1904.09751
+      - title: "Nguyen et al. (ICLR 2025) — Turning Up the Heat: Min-p Sampling"
+        url: https://arxiv.org/abs/2407.01082
       - title: LLMs from Scratch — Sebastian Raschka (GitHub)
         url: https://github.com/rasbt/LLMs-from-scratch
-    - number: 5
-      slug: 05-prompting-and-model-usage
-      title_en: Prompting and model usage
-      title_ar: هندسة الأوامر واستخدام النماذج
-      skills: [system/user roles, few-shot prompting, instruction following, Arabic prompt patterns]
-      format: colab_notebook
-      estimated_minutes: 90
-      quality_tier: 3
-      colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics]
-      required_libraries: []
-      status: ready
-      resources:
-      - title: OpenAI — Prompt Engineering Guide
-        url: https://developers.openai.com/api/docs/guides/prompt-engineering
-      - title: Claude Docs — Prompt Engineering Overview
-        url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
     project:
       slug: project-text-classifier-or-summarizer
       title_en: Text classifier or summarizer
       title_ar: مصنّف نصوص أو ملخص ذكي
-      skills: [bilingual NLP pipeline, dataset splits, metric benchmarking, error analysis]
-      estimated_minutes: 300
-      quality_tier: 2
+      skills: [bilingual Arabic/English triage corpus (MSA/Saudi/Egyptian/code-switching), task-aware Arabic normalization, rapidfuzz near-duplicate leakage gate, Char(3-5)+Word TF-IDF baseline vs offline BertForSequenceClassification, SafeTensors + SHA-256 checkpoint reload parity, CheckList behavioral probes & subgroup slices]
+      estimated_minutes: 420
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/05-prompting-and-model-usage]
-      required_libraries: []
+      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/04-language-models-basics]
+      required_libraries: [torch, transformers, tokenizers, scikit-learn, rapidfuzz, safetensors, numpy, pydantic]
       status: ready
     certification:
       name: 'NVIDIA-Certified Associate: Generative AI LLMs (NCA-GENL)'

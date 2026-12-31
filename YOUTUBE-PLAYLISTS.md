@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`182` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -201,12 +201,14 @@
 | **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
 | **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06`، `07` |
 | **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `09`، `12` |
-| **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `03` |
-| **StatQuest** | [Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) | EN | `03`، `07` |
+| **Hugging Face** | [What is the BLEU metric?](https://www.youtube.com/watch?v=M05L1DhFqcw) | EN | `03` |
+| **DataMListic** | [BLEU Score Explained](https://www.youtube.com/watch?v=25kutmqou6o) | EN | `03` |
+| **John Snow Labs** | [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList (NLP Summit 2020)](https://www.youtube.com/watch?v=ytN72XLqzhk) | EN | `03` |
 | **Andrej Karpathy** | [Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) | EN | `04` |
 | **Andrej Karpathy** | [Intro to Large Language Models](https://www.youtube.com/watch?v=zjkBMFhNj_g) | EN | `04` |
-| **IBM Technology** | [4 Methods of Prompt Engineering](https://www.youtube.com/watch?v=1c9iyoVIwDs) | EN | `05` |
-| **Coursera** | [Prompt Engineering: A Beginner's Guide](https://www.youtube.com/watch?v=OeVzbJ6XwYs) | EN | `05` |
+| **Hugging Face** | [What is perplexity?](https://www.youtube.com/watch?v=NURcDHhYe98) | EN | `04` |
+| **Skills Pragati** | [LLM Decoding: Greedy, Beam Search, Temperature, Top-K & Top-P](https://www.youtube.com/watch?v=zGbVv2KNpSM) | EN | `04` |
+| **StatQuest** | [Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) | EN | `07` |
 | **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `06` |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | EN | `08` |
 | **Corey Schafer** | [Python FastAPI Tutorial (Full Course)](https://www.youtube.com/watch?v=iukOehU5aF4) | EN | `08` |
