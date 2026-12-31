@@ -2369,15 +2369,21 @@ tracks:
       slug: 13-hallucination-and-groundedness-tests
       title_en: Hallucination and groundedness tests
       title_ar: اختبارات الهلوسة والالتزام بالمصدر
-      skills: [NLI entailment, claim decomposition, faithfulness scoring, abstention gating]
+      skills: [atomic-claim decomposition, bilingual BertForSequenceClassification NLI cross-encoder, bidirectional NLI semantic entropy, temperature-scaled ECE and AURC selective abstention]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/12b-long-context-caching-vs-rag]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Min et al. (EMNLP 2023) — FActScore: Atomic Factuality Evaluation'
+        url: https://arxiv.org/abs/2305.14251
+      - title: 'Kuhn et al. (ICLR 2023) — Semantic Uncertainty & Semantic Entropy'
+        url: https://arxiv.org/abs/2302.09664
+      - title: 'Guo et al. (ICML 2017) — On Calibration of Modern Neural Networks (ECE)'
+        url: https://arxiv.org/abs/1706.04599
       - title: Anthropic — Reduce Hallucinations & Grounding Guardrails
         url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
       - title: Ragas — RAG Evaluation Framework Docs
@@ -2386,32 +2392,44 @@ tracks:
       slug: 14-multimodal-generation-overview
       title_en: Multimodal generation overview
       title_ar: مدخل إلى التوليد متعدد الوسائط
-      skills: [vision-language models, Arabic OCR & VQA, Whisper ASR, multimodal prompting]
+      skills: [Pillow image synthesis and magic-byte verification, PyTorch ViT Conv2d dynamic vision patching and PSNR tradeoff, PyTorch STFT and 80-bin Log-Mel spectrogram audio features, Arabic ASR CER/WER normalization and Pydantic v2 VLM invoice extraction]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/13-hallucination-and-groundedness-tests]
-      required_libraries: []
+      required_libraries: [torch, pillow, numpy, pydantic, rapidfuzz, matplotlib]
       status: ready
       resources:
-      - title: OpenAI — Vision & Multimodal Prompting Guide
+      - title: 'Dosovitskiy et al. (ICLR 2021) — Vision Transformer (ViT)'
+        url: https://arxiv.org/abs/2010.11929
+      - title: 'Wang et al. (2024) — Qwen2-VL Dynamic Resolution Vision-Language Models'
+        url: https://arxiv.org/abs/2409.12191
+      - title: 'Radford et al. (ICML 2023) — Whisper Robust Speech Recognition'
+        url: https://arxiv.org/abs/2212.04356
+      - title: OpenAI — Images and Vision Guide
         url: https://developers.openai.com/api/docs/guides/images-vision
-      - title: Hugging Face LLM Course — Chapter 1
-        url: https://huggingface.co/learn/llm-course/chapter1/1
+      - title: Hugging Face Transformers — Image-Text-to-Text Pipelines
+        url: https://huggingface.co/docs/transformers/tasks/image_text_to_text
     - number: 15
       slug: 15-safety-and-bias-assessment
       title_en: Safety and bias assessment
       title_ar: تقييم السلامة والتحيز
-      skills: [content safety classifiers, dialectal bias testing, over-refusal auditing, red-team datasets]
+      skills: [bilingual BertForSequenceClassification safety guardrails, Llama Guard / ShieldGemma / WildGuard safety taxonomies, Arabic dialectal over-refusal (FRR) and ASR parity auditing, threshold-swept ASR vs FRR Pareto frontier]
       format: colab_notebook
-      estimated_minutes: 120
-      quality_tier: 3
+      estimated_minutes: 150
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/14-multimodal-generation-overview]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, numpy, matplotlib, pydantic]
       status: ready
       resources:
+      - title: 'Inan et al. (2023) — Llama Guard: Input-Output Safeguard'
+        url: https://arxiv.org/abs/2312.06674
+      - title: 'Han et al. (NeurIPS 2024) — WildGuard Moderation & Refusal Evaluation'
+        url: https://arxiv.org/abs/2406.18495
+      - title: 'Röttger et al. (NAACL 2024) — XSTest Exaggerated Safety & Over-Refusal'
+        url: https://arxiv.org/abs/2308.01263
       - title: NIST — AI Risk Management Framework (AI RMF 1.0)
         url: https://www.nist.gov/itl/ai-risk-management-framework
       - title: OWASP Top 10 for LLM Applications
@@ -2420,12 +2438,12 @@ tracks:
       slug: project-fine-tuned-llm-with-evaluation
       title_en: Fine-tuned LLM with evaluation
       title_ar: نموذج لغوي مضبوط بدقة مع تقييم شامل
-      skills: [QLoRA fine-tuning, base vs tuned eval, hallucination testing, safety benchmark]
-      estimated_minutes: 750
-      quality_tier: 3
+      skills: [bilingual MinHash LSH dedup and 13-gram/RapidFuzz decontamination, Qwen2ForCausalLM assistant-only (-100) PEFT LoRA SFT with SafeTensors reload parity, real base-vs-tuned BPB and sacrebleu chrF++ evaluation, groundedness dialect parity and PII CI release gate]
+      estimated_minutes: 360
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/04-nlp-generative-ai/level-3-advanced/15-safety-and-bias-assessment]
-      required_libraries: []
+      required_libraries: [torch, transformers, tokenizers, peft, safetensors, rapidfuzz, sacrebleu, pydantic, numpy]
       status: ready
     certification:
       name: Databricks Certified Generative AI Engineer Associate

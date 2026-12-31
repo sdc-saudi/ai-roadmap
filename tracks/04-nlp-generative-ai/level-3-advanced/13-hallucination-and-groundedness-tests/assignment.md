@@ -1,46 +1,36 @@
-# الواجب الخفيف — `Hallucination and groundedness tests` | اختبارات الهلوسة والالتزام بالمصدر
+# الواجب التطبيقي — `Hallucination & Groundedness Verification (NLI, Semantic Entropy & AURC)`
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المتقدم (`Advanced`)  
-> **الهدف:** بناء دالة إصلاح تلقائي `prune_unsupported_claims(answer, evidence)` تبقي الجمل المؤكدة فقط أو تمتنع عند وجود تناقض صريح.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/hallucination_groundedness_suite.py`](examples/hallucination_groundedness_suite.py) وافحص مخرجات `details` لكل جملة.
-2. **الخطوة 2:** أضف دالة `prune_unsupported_claims(answer, evidence)` تفحص جميع الادعاءات: إذا وُجد أي `CONTRADICTED` تُعيد رسالة امتناع، وإلا تُعيد الجمل التي حالتها `ENTAILED` فقط.
-3. **الخطوة 3:** اختبر الدالة على إجابة تحوي جملة مؤكدة واحدة وجملة ثانية غير مدعومة (بدون تناقض) وتأكد من حذف الجملة غير المدعومة مع الإبقاء على المؤكدة.
-4. **الخطوة 4:** أضف حالة اختبار باللغة الإنجليزية تحوي تغييراً في النسبة المئوية مثل `95%` مقابل `50%`.
+> **المدة المقترحة:** 30 دقيقة · **المستوى:** المتقدم (`Advanced`)  
+> **الهدف:** اختبار حساسية مصنّف `BertForSequenceClassification` ثنائي اللغة على ادعاءات رقمية ونفي عربي جديد، وبناء دالة تنقية للادعاءات (`filter_supported_claims`) تحذف الادعاءات المتناقضة وغير المدعومة قبل إرسال الإجابة.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Task`)
 
-- [ ] إعادة رسالة الامتناع فوراً عند وجود أي تناقض رقمي أو نفي.
-- [ ] إسقاط الادعاءات `UNSUPPORTED` والإبقاء على `ENTAILED` في وضع الإصلاح.
-- [ ] التقاط التناقض الإنجليزي `95%` مقابل `50%` بدقة.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
+1. **الخطوة 1:** شغّل [`examples/hallucination_groundedness_suite.py`](examples/hallucination_groundedness_suite.py) وافحص دقة مصنّف `NLI` ومقارنة الانتروبيا الدلالية (`H_SE`) ومعايرة `ECE` ومنحنى `AURC`.
+2. **الخطوة 2:** أضف دليلاً عربياً جديداً حول سياسة الاسترجاع أو الفوترة مع إجابتين (ملتزمة ومهلوسة رقمياً) وتأكد عبر `verify_claims_with_nli` أن البوابة تُرجع `PASS` للأولى و`BLOCK_AND_ABSTAIN` للثانية.
+3. **الخطوة 3:** جرّب تغيير معامل العتبة `entailment_equivalence_threshold` في `compute_semantic_entropy` بين `0.35` و`0.75` وراقب أثره على عدد العناقيد الدلالية في حالة إعادة الصياغة العربية مقابل الاختلاق المعرفي.
+4. **الخطوة 4:** أكمل خلية التحدي (`# TODO`) في [`notebook.ipynb`](notebook.ipynb) لتصفية الادعاءات غير المدعومة وإعادة بناء إجابة نظيفة أو الامتناع الآمن، ثم شغّل حزمة `tests/test_hallucination_checkpoint.py`.
+
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] تقسيم الإجابات المركّبة عربياً وإنجليزياً إلى ادعاءات ذرية تحفظ الأرقام والكيانات التنظيمية.
+- [ ] هبوط خسارة تدريب `BertForSequenceClassification` وتحقيق دقة تحقق محجوزة لا تقل عن `75%`.
+- [ ] إثبات أن الانتروبيا الدلالية لإعادة الصياغة (`H_SE < 0.05`) أقل بفارق كبير من الاختلاق المعرفي.
+- [ ] التحقق من معايرة `ECE` و`AURC >= Oracle AURC` ونجاح التشغيل والاختبارات محلياً:
   ```bash
-  python3 examples/hallucination_groundedness_suite.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python3 examples/hallucination_groundedness_suite.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 pytest -v tests/test_hallucination_checkpoint.py
   ```
 
 ---
 
-## تحدٍ إضافي اختياري (Stretch Goal)
+## تحدٍ إضافي اختياري (`Stretch Goal`)
 
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف قاموس متضادات عربية/إنجليزية (مثل `يسمح/يمنع`، `يزيد/يقلل`، `allow/forbid`) لكشف التناقض الدلالي حتى بدون أداة نفي صريحة.
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. في `prune_unsupported_claims`: تحقق أولاً `if any(r.verdict == 'CONTRADICTED' for r in results): return ABSTAIN_MSG`.
-2. لاحظ أن `clean_tokens` يبقي على الرمز `%` مما يسمح بالتقاط `95%` و`50%` في `c_nums` و`e_nums`.
-
-</details>
+- اختبر استبدال النموذج المدمج على بطاقة `Colab T4 GPU` بنموذج مفتوح مدرّب مسبقاً مثل `MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` وقارن زمن الاستدلال ودقة التناقضات العربية المعقدة.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة](README.md)

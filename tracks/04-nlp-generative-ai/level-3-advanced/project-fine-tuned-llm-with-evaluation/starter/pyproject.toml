@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-t04-p3-llm-eval"
+version = "1.0.0"
+description = "Track 04 Level 3 Capstone: Bilingual Corpus Curation (MinHash LSH & 13-gram/RapidFuzz Decontamination), Offline Qwen2ForCausalLM Assistant-Only (-100) LoRA SFT with SafeTensors Parity, and Real Base-vs-Tuned Evaluation Release Gate (BPB, chrF++, Groundedness, Dialect Parity & PII Safety)."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "transformers>=4.46,<5",
+    "tokenizers>=0.20,<1",
+    "peft>=0.14,<1",
+    "safetensors>=0.4,<1",
+    "rapidfuzz>=3.9,<4",
+    "sacrebleu>=2.4,<3",
+    "pydantic>=2.9,<3",
+    "numpy>=1.26,<3",
+]
+
+[project.scripts]
+sdc-l3-release-gate = "sdc_t04_p3_llm_eval.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sdc_t04_p3_llm_eval*"]

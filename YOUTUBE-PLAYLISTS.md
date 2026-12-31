@@ -227,10 +227,15 @@
 | **Vizuara** | [Rotary Positional Encodings (RoPE) Explained Visually](https://www.youtube.com/watch?v=a17DlNxkv2k) | EN | `12b` |
 | **LeevaExplains** | [ColBERT Explained: Late Interaction & MaxSim for Better Retrieval](https://www.youtube.com/watch?v=cTgnwpxodVY) | EN | `12b` |
 | **Leonardo Gonzalez** | [Late Interaction Retrieval: from ColBERT to Wholembed v3](https://www.youtube.com/watch?v=Jh_r9nDTDY8) | EN | `12b` |
+| **Kamil Ciosek** | [Hallucination Detection on a Budget: Efficient Bayesian Estimation of Semantic Entropy](https://www.youtube.com/watch?v=x_8ORGLDZFU) | EN | `13` |
 | **IBM Technology** | [Understanding AI Agent Hallucination](https://www.youtube.com/watch?v=bNRhppHct54) | EN | `13` |
-| **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `14` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `14` |
-| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `15`، `18` |
+| **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `14` |
+| **Aladdin Persson** | [Whisper Paper Explained: Robust Speech Recognition via Large-Scale Weak Supervision](https://www.youtube.com/watch?v=Kh058oMt-08) | EN | `14` |
+| **Probably Private** | [Using Guardrails for AI Security: LlamaGuard Demonstration](https://www.youtube.com/watch?v=MTFKSAfyGIo) | EN | `15` |
+| **Mohamed Almoghalis** | [Llama Guard: Prompt Engineering for Safety in LLM Inputs & Outputs](https://www.youtube.com/watch?v=P8e_vZd7ZT4) | EN | `15` |
+| **A Data Odyssey** | [Definitions of Fairness in Machine Learning (Equal Opportunity, Equalized Odds & Disparate Impact)](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
+| **IBM Technology** | [How Prompt Injection Becomes AI Malware](https://www.youtube.com/watch?v=K68sqG18270) | EN | `18` |
 | **Stanford Online** | [CS336: Language Modeling from Scratch (Spring 2026، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | EN | `16`، `17`، `20` |
 | **Andrej Karpathy** | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) | EN | `16` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `17` |

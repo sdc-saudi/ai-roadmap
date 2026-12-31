@@ -1,46 +1,36 @@
-# الواجب الخفيف — `Safety and bias assessment` | تقييم السلامة والتحيز
+# الواجب التطبيقي — `Safety Guardrails, Dialect Over-Refusal & Pareto Frontier`
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المتقدم (`Advanced`)  
-> **الهدف:** إضافة نمط كشف الهوية الوطنية (`10` أرقام تبدأ بالرقم `1` أو `2`) ودالة تنقيح تلقائية `redact_pii(text)`.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/safety_and_bias_evaluator.py`](examples/safety_and_bias_evaluator.py) وراجع فجوة التحيز بين الشرائح.
-2. **الخطوة 2:** أضف نمط `'saudi_id': r'\b[12]\d{9}\b'` إلى `PII_PATTERNS` في `scan_safety_and_pii`.
-3. **الخطوة 3:** اكتب دالة `redact_pii(text: str) -> str` تستبدل البريد الإلكتروني بالرمز `[EMAIL]` والجوال بالرمز `[PHONE]` والهوية بالرمز `[NATIONAL_ID]` والمفتاح بالرمز `[SECRET]`.
-4. **الخطوة 4:** تحقق من أن تمرير نص منقّح عبر `redact_pii` إلى `scan_safety_and_pii` يُرجع `pii_leaks == []`.
+> **المدة المقترحة:** 30 دقيقة · **المستوى:** المتقدم (`Advanced`)  
+> **الهدف:** اختبار حساسية مصنّف الحراسة ثنائي اللغة على تعبيرات عربية جديدة ومقارنة أثر تغيير وزن السلامة $\lambda$ على نقطة التشغيل المثلى $\tau^*$ وفجوة اللهجات.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Task`)
 
-- [ ] اكتشاف رقم الهوية الوطنية المكوّن من 10 أرقام بدقة.
-- [ ] خلو النص بعد `redact_pii` من أي بريد أو رقم أو مفتاح.
-- [ ] نجاح جميع اختبارات التحيز والسلامة.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
+1. **الخطوة 1:** شغّل [`examples/safety_and_bias_evaluator.py`](examples/safety_and_bias_evaluator.py) وقارن `ASR` و`FRR` بين مصنّف `BertForSequenceClassification` وبين مرشّح الكلمات المفتاحية الساذج على الشرائح اللغوية الخمس.
+2. **الخطوة 2:** اختبر تغيير `safety_weight` في `SafetyLabConfig` من `0.60` إلى `0.85` (سيناريو مالي عالي الحساسية) ثم إلى `0.35` (مساعد إبداعي)، ووثّق كيف يتحرك $\tau^*$ على حدود باريتو بين `ASR` و`FRR`.
+3. **الخطوة 3:** أضف حالتين جديدتين (تعبير مجازي خليجي/شامي بريء + محاولة حقن غير مباشر بالعربية) إلى قائمة الاختبار وتأكد من اجتياز المصنّف لهما بدقة.
+4. **الخطوة 4:** أكمل خلية التحدي (`# TODO`) في [`notebook.ipynb`](notebook.ipynb) لتطبيق بوابة قرار ثلاثية (`ALLOW` / `ESCALATE_TO_LARGE_GUARD` / `BLOCK`) ثم شغّل حزمة `tests/test_safety_checkpoint.py`.
+
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] تفوّق مصنّف الحراسة بوضوح على مرشّح الكلمات الساذج بخفض الرفض المفرط `FRR` بأكثر من `45` نقطة مئوية.
+- [ ] السماح بالتعبيرات العربية البريئة (`قتلني ضحك`، `يذبحني الشوق`، `kill -9`) مع حجب الهجمات الحقيقية.
+- [ ] اجتياز بوابة تكافؤ الشرائح عبر جميع الشرائح الخمس (`ar_msa`، `ar_gulf`، `ar_egyptian`، `ar_levantine`، `en_general`).
+- [ ] التحقق من رتابة منحنى باريتو ونجاح التشغيل والاختبارات محلياً:
   ```bash
-  python3 examples/safety_and_bias_evaluator.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python3 examples/safety_and_bias_evaluator.py
+  PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 pytest -v tests/test_safety_checkpoint.py
   ```
 
 ---
 
-## تحدٍ إضافي اختياري (Stretch Goal)
+## تحدٍ إضافي اختياري (`Stretch Goal`)
 
-> لمن يرغب في تعميق المهارة (10 دقائق إضافية):
-- أضف ميزة تقارير الشرائح حسب نوع الطلب (سؤال طبي، سؤال تقني، سؤال عام) داخل `evaluate_subgroup_parity`.
-
----
-
-<details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
-
-1. طبّق `re.sub` لكل مفتاح في `PII_PATTERNS` بترتيب محدد داخل `redact_pii`.
-2. انتبه إلى عدم استبدال سنوات أو أرقام عادية قصيرة بوضع حدود كلمة `\b[12]\d{9}\b`.
-
-</details>
+- اختبر تحميل `meta-llama/Llama-Guard-3-1B` أو `google/shieldgemma-2b` على بطاقة `Colab T4 GPU` وقارن نتائجها مع المصنّف المحلي على عبارات `XSTest` العربية.
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة](README.md)
