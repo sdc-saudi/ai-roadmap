@@ -270,9 +270,15 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `01`، `03`، `06`، `07`، `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
-| **freeCodeCamp.org** | [OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) | EN | `01`، `02`، `03` |
+| **Computerphile** | [Colourspaces (JPEG Pt0)](https://www.youtube.com/watch?v=LFXN9PiOGtY) | EN | `01` |
+| **Computerphile** | [JPEG 'files' & Colour (JPEG Pt1)](https://www.youtube.com/watch?v=n_uNPbdenRs) | EN | `01` |
+| **freeCodeCamp.org** | [OpenCV Course with Python](https://www.youtube.com/watch?v=oXlwWbU8l2o) | EN | `01` |
 | **3Blue1Brown** | [But What Is a Convolution?](https://www.youtube.com/watch?v=KuXjwB4LzSA) | EN | `02` |
+| **Computerphile** | [Canny Edge Detector](https://www.youtube.com/watch?v=sRFM5IEqR2w) | EN | `02` |
+| **First Principles of Computer Vision** | [Computing Homography \| Image Stitching](https://www.youtube.com/watch?v=l_qjO4cM74o) | EN | `02` |
+| **Aladdin Persson** | [Pytorch Data Augmentation using Torchvision](https://www.youtube.com/watch?v=Zvd276j9sZ8) | EN | `03` |
+| **Computerphile** | [JPEG DCT, Discrete Cosine Transform (JPEG Pt2)](https://www.youtube.com/watch?v=Q2aEzeMDHMA) | EN | `03` |
+| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `06`، `07`، `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
 | **StatQuest** | [Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) | EN | `04` |
 | **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `04`، `06`، `07`، `08`، `10`، `12` |
 | **StatQuest** | [ROC and AUC, Clearly Explained](https://www.youtube.com/watch?v=4jRBRDbJemM) | EN | `05` |
