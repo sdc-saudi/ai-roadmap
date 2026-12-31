@@ -4,9 +4,9 @@
 
 # المستوى الأول: المبتدئ — `Level 1: Beginner`
 
-> **المسار:** اللغة والذكاء التوليدي (`NLP & Generative AI`) · **المحطات:** `01` – `05` · **المشروع الختامي:** [`project-text-classifier-or-summarizer`](project-text-classifier-or-summarizer/README.md)
+> **المسار:** اللغة والذكاء التوليدي (`NLP & Generative AI`) · **المحطات:** `01`، `01b`، `02` – `05` (6 محطات) · **المشروع الختامي:** [`project-text-classifier-or-summarizer`](project-text-classifier-or-summarizer/README.md)
 
-يرسّخ هذا المستوى المهارات التأسيسية لمعالجة اللغات الطبيعية وبداية الذكاء التوليدي: تنظيف وتطبيع النصوص العربية والإنجليزية وبناء مُقطّع `BPE` من الصفر، تحويل النصوص إلى تمثيلات `TF-IDF` وتضمينات دلالية للبحث، قياس الجودة بمقاييس `F1` و`BLEU` و`ROUGE-L` و`Perplexity`، فهم النماذج اللغوية واستراتيجيات التوليد (`Temperature`، `Top-k`، `Top-p`)، وصولاً إلى هندسة الأوامر الموثوقة.
+يرسّخ هذا المستوى المهارات التأسيسية لمعالجة اللغات الطبيعية وبداية الذكاء التوليدي: التطبيع الواعي بالمهمة للنصوص العربية ومقطّعات `tokenizers` (`BPE` و`WordPiece` و`Unigram`)، وتحليل ضريبة التقطيع العربي واللهجات السعودية والمصرية والشامية والتبديل اللغوي ومقاييس `ArabicMMLU` و`AlGhafa`، وتمثيلات `TF-IDF (char+word)` مع `Monroe Log-Odds` وتضمينات `BertModel` السياقية المقنّعة، وقياس الجودة بمقاييس `F1` و`BLEU` و`ROUGE-L` و`Perplexity`، وفهم النماذج اللغوية واستراتيجيات التوليد (`Temperature` و`Top-k` و`Top-p`)، وصولاً إلى هندسة الأوامر الموثوقة.
 
 ---
 
@@ -15,6 +15,7 @@
 | # | المحطة | الصيغة | التطبيق العملي |
 | :-: | :--- | :--- | :--- |
 | **01** | [تطبيع النصوص وتقطيعها (Tokenization) — **Text normalization and tokenization**](01-text-normalization-and-tokenization/README.md) | Colab Notebook | [`arabic_bpe_tokenizer.py`](01-text-normalization-and-tokenization/examples/arabic_bpe_tokenizer.py) |
+| **01b** | [معالجة العربية وتقطيع اللهجات والمقاييس العربية — **Arabic NLP, dialectal tokenization & benchmarks**](01b-arabic-nlp-tokenization-and-benchmarks/README.md) | Colab Notebook | [`arabic_dialect_fertility_lab.py`](01b-arabic-nlp-tokenization-and-benchmarks/examples/arabic_dialect_fertility_lab.py) |
 | **02** | [تمثيلات النصوص والتضمينات (Embeddings) — **Text representations and embeddings**](02-text-representations-and-embeddings/README.md) | Colab Notebook | [`tfidf_and_embeddings_search.py`](02-text-representations-and-embeddings/examples/tfidf_and_embeddings_search.py) |
 | **03** | [مهام معالجة اللغة ومقاييس تقييمها — **NLP tasks and metrics**](03-nlp-tasks-and-metrics/README.md) | Colab Notebook | [`nlp_evaluation_metrics.py`](03-nlp-tasks-and-metrics/examples/nlp_evaluation_metrics.py) |
 | **04** | [أساسيات النماذج اللغوية — **Language models basics**](04-language-models-basics/README.md) | Colab Notebook | [`ngram_lm_sampling.py`](04-language-models-basics/examples/ngram_lm_sampling.py) |

@@ -4,7 +4,7 @@
 
 # دليل شروحات الفيديو وقوائم التشغيل — `YouTube Curated Library`
 
-يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`181` وحدة ومحطة).
+يجمع هذا الفهرس شروحات الفيديو وقوائم التشغيل العربية والإنجليزية المنتقاة والمتحقق منها على **YouTube** لتكملة القراءة والتطبيق العملي داخل Google Colab في كل من [**محطة صفر**](00-station-zero/README.md) والمسارات التخصصية الثمانية (`182` وحدة ومحطة).
 
 > **تلميح الاستخدام:** تتضمن كل محطة داخل المستودع قسماً مخصصاً بعنوان **`ج) شروحات فيديو مختارة (YouTube)`** يربطها مباشرةً بأنسب فيديوهات هذا الفهرس، ويخضع هذا الملف لفحص التطابق الآلي عبر `scripts/check_links.py`.
 
@@ -190,10 +190,17 @@
 
 | القناة | الفيديو أو قائمة التشغيل | اللغة | المحطات المرتبطة |
 | :--- | :--- | :-: | :--- |
-| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `01`، `06`، `07` |
-| **Andrej Karpathy** | [Let's Build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `01` |
-| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `02`، `09`، `12` |
+| **Andrej Karpathy** | [Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) | EN | `01` |
+| **Hugging Face** | [Byte Pair Encoding Tokenization](https://www.youtube.com/watch?v=HEikzVL-lZU) | EN | `01` |
+| **Hugging Face** | [WordPiece Tokenization](https://www.youtube.com/watch?v=qpv6ms_t_1A) | EN | `01` |
+| **AI Decoded بالمصري** | [Tokenization for Arabic (NLP — Part 4)](https://www.youtube.com/watch?v=b1rU7a2LqYs) | AR | `01b` |
+| **Hugging Face** | [Unigram Tokenization](https://www.youtube.com/watch?v=TGZfZVuF9Yc) | EN | `01b` |
 | **StatQuest** | [Cosine Similarity, Clearly Explained](https://www.youtube.com/watch?v=e9U0QAFbfLI) | EN | `02` |
+| **StatQuest** | [Word Embedding and Word2Vec, Clearly Explained](https://www.youtube.com/watch?v=viZrOnJclY0) | EN | `02` |
+| **DataMListic** | [Term Frequency Inverse Document Frequency (TF-IDF) Explained](https://www.youtube.com/watch?v=zLMEnNbdh4Q) | EN | `02` |
+| **CodeEmporium** | [BERT Neural Network Explained](https://www.youtube.com/watch?v=xI0HHN5XKDo) | EN | `02` |
+| **Prof. Ryan Ahmed** | [Hugging Face Tutorial for Beginners](https://www.youtube.com/watch?v=3xLTD5wSBEs) | EN | `06`، `07` |
+| **freeCodeCamp.org** | [Vector Search RAG Tutorial](https://www.youtube.com/watch?v=JEBDfGqrAUA) | EN | `09`، `12` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `03` |
 | **StatQuest** | [Naive Bayes, Clearly Explained](https://www.youtube.com/watch?v=O2L2Uv9pdDA) | EN | `03`، `07` |
 | **Andrej Karpathy** | [Building makemore (Language Modeling)](https://www.youtube.com/watch?v=PaCmpygFfXo) | EN | `04` |

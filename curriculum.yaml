@@ -2046,7 +2046,7 @@ tracks:
   prerequisites_label: Python + Math Spine (11–13) + Deep Learning (Track 03)
   prerequisite_tracks: [03-deep-learning]
   prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/12-calculus-and-optimization, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-  station_count: 20
+  station_count: 21
   status: ready
   summary_ar: معالجة اللغات الطبيعية والنماذج اللغوية الكبيرة من التقطيع والتمثيلات النصية إلى RAG والضبط الدقيق بتقنية LoRA
     واختبارات الهلوسة والسلامة.
@@ -2061,36 +2061,67 @@ tracks:
       slug: 01-text-normalization-and-tokenization
       title_en: Text normalization and tokenization
       title_ar: تطبيع النصوص وتقطيعها (Tokenization)
-      skills: [BPE tokenization, Unicode & Arabic normalization, token fertility, subword vocabularies]
+      skills: [task-aware Arabic normalization, Unicode bidi & tatweel hazard auditing, Rust tokenizers (BPE/WordPiece/Unigram), token fertility & bytes-per-token, lossless ByteLevel BPE]
       format: colab_notebook
       estimated_minutes: 105
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [00-station-zero/02-python, 00-station-zero/11-linear-algebra-for-ai, 00-station-zero/13-probability-statistics-and-info-theory, 03-deep-learning]
-      required_libraries: []
+      required_libraries: [tokenizers, tiktoken, numpy, matplotlib, pydantic]
       status: ready
       resources:
-      - title: Hugging Face NLP Course — Tokenizers & BPE
+      - title: Hugging Face LLM Course — Tokenizers Overview
         url: https://huggingface.co/learn/llm-course/chapter2/4
-      - title: Hugging Face LLM Course — Chapter 1
-        url: https://huggingface.co/learn/llm-course/chapter1/1
+      - title: Hugging Face Tokenizers Documentation (Rust Engine)
+        url: https://huggingface.co/docs/tokenizers/index
+      - title: Sennrich et al. — Neural Machine Translation of Rare Words with Subword Units (BPE)
+        url: https://arxiv.org/abs/1508.07909
+      - title: Kudo — Subword Regularization (Unigram LM)
+        url: https://arxiv.org/abs/1804.10959
+    - number: "01b"
+      slug: 01b-arabic-nlp-tokenization-and-benchmarks
+      title_en: Arabic NLP, dialectal tokenization & benchmarks
+      title_ar: معالجة العربية وتقطيع اللهجات والمقاييس العربية
+      skills: [Arabic dialectal fertility tax, cross-lingual parity ratio, code-switching tokenization, context-window shrinkage & API cost modeling, Arabic clitic morphology, ArabicMMLU & AlGhafa benchmarks]
+      format: colab_notebook
+      estimated_minutes: 120
+      quality_tier: 1
+      colab_runtime: cpu
+      prerequisites: [tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization]
+      required_libraries: [tokenizers, tiktoken, numpy, matplotlib, pydantic]
+      status: ready
+      resources:
+      - title: Petrov et al. — Language Model Tokenizers Introduce Unfairness Between Languages
+        url: https://arxiv.org/abs/2305.15425
+      - title: Koto et al. — ArabicMMLU Benchmark
+        url: https://arxiv.org/abs/2402.12840
+      - title: Almazrouei et al. — AlGhafa Evaluation Benchmark for Arabic Language Models
+        url: https://aclanthology.org/2023.arabicnlp-1.21/
+      - title: "Bari et al. — ALLaM: Large Language Models for Arabic and English"
+        url: https://arxiv.org/abs/2407.15390
     - number: 2
       slug: 02-text-representations-and-embeddings
       title_en: Text representations and embeddings
       title_ar: تمثيلات النصوص والتضمينات (Embeddings)
-      skills: [TF-IDF & BM25, multilingual dense embeddings, semantic retrieval, Arabic dialect handling]
+      skills: [char(3-5)+word TF-IDF sparse baselines, Monroe Log-Odds with Dirichlet prior, offline BertModel contextual embeddings, Arabic homograph disambiguation, attention-masked mean pooling, anisotropy & Matryoshka truncation]
       format: colab_notebook
-      estimated_minutes: 105
-      quality_tier: 3
+      estimated_minutes: 120
+      quality_tier: 1
       colab_runtime: cpu
-      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/04-nlp-generative-ai/level-1-beginner/01-text-normalization-and-tokenization]
-      required_libraries: []
+      prerequisites: [00-station-zero/11-linear-algebra-for-ai, tracks/04-nlp-generative-ai/level-1-beginner/01b-arabic-nlp-tokenization-and-benchmarks]
+      required_libraries: [torch, transformers, tokenizers, scikit-learn, numpy, matplotlib, pydantic]
       status: ready
       resources:
       - title: Jurafsky & Martin — Vector Semantics and Embeddings (SLP3)
         url: https://web.stanford.edu/~jurafsky/slp3/
-      - title: Stanford CS336 — Language Modeling from Scratch
-        url: https://cs336.stanford.edu/
+      - title: scikit-learn — TfidfVectorizer Documentation
+        url: https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
+      - title: Hugging Face Transformers — BERT Model Documentation
+        url: https://huggingface.co/docs/transformers/model_doc/bert
+      - title: Ethayarajh — How Contextual are Contextualized Word Representations?
+        url: https://arxiv.org/abs/1909.00512
+      - title: Kusupati et al. — Matryoshka Representation Learning
+        url: https://arxiv.org/abs/2205.13147
     - number: 3
       slug: 03-nlp-tasks-and-metrics
       title_en: NLP tasks and metrics
