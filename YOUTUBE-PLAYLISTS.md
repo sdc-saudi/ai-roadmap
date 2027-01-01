@@ -296,6 +296,8 @@
 | **DataMListic** | [Connectionist Temporal Classification (CTC) Explained](https://www.youtube.com/watch?v=jDPl1QJGLpE) | EN | `09` |
 | **Core Concept Learning** | [Document AI and OCR Explained: How AI Reads Invoices and Forms](https://www.youtube.com/watch?v=jzGmQ5IIwaI) | EN | `09` |
 | **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `14` |
+| **Umar Jamil** | [How Diffusion Models Work (Explanation and Code)](https://www.youtube.com/watch?v=I1sPXkm2NH4) | EN | `14` |
+| **Umar Jamil** | [Coding Stable Diffusion from Scratch in PyTorch](https://www.youtube.com/watch?v=ZBKpAp_6TGI) | EN | `14` |
 | **Andrej Karpathy** | [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) | EN | `10` |
 | **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `10`، `11` |
 | **AI Coffee Break with Letitia** | [Masked Autoencoders Are Scalable Vision Learners — Paper Explained and Animated](https://www.youtube.com/watch?v=Dp6iICL2dVI) | EN | `11` |
@@ -305,8 +307,8 @@
 | **Ultralytics** | [How to Do Pose Estimation with Ultralytics YOLO and MediaPipe](https://www.youtube.com/watch?v=EoNV0JDCJA8) | EN | `12` |
 | **Y Me** | [Epipolar Geometry Explained Simply \| Computer Vision & Stereo Vision](https://www.youtube.com/watch?v=6ESEkAXE1-Y) | EN | `13` |
 | **Bilawal Sidhu** | [3D Gaussian Splatting — Explained!](https://www.youtube.com/watch?v=sQcrZHvrEnU) | EN | `13` |
-| **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `14` |
-| **Andrej Karpathy** | [Neural Networks: Zero to Hero (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) | EN | `15` |
+| **Stanford University School of Engineering** | [Lecture 16: Adversarial Examples and Adversarial Training](https://www.youtube.com/watch?v=CIfsB_EYsVI) | EN | `15` |
+| **A Data Odyssey** | [Definitions of Fairness in Machine Learning: Equal Opportunity, Equalized Odds & Disparate Impact](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
 | **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `16`، `17` |
 | **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `18` |
 | **freeCodeCamp.org** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | EN | `18`، `20` |

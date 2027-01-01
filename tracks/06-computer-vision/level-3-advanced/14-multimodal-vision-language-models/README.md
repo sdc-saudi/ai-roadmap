@@ -1,107 +1,106 @@
-[⬅️ المحطة السابقة](../13-3d-vision-and-depth-overview/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../15-robustness-and-dataset-bias/README.md)
+[المحطة السابقة: مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق](../13-3d-vision-and-depth-overview/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: المتانة وتحيز مجموعات البيانات البصرية](../15-robustness-and-dataset-bias/README.md)
 
 ---
 
-# المحطة 14 — `Multimodal vision-language models` | نماذج الرؤية واللغة متعددة الوسائط (VLMs)
+# المحطة 14 — `Multimodal vision-language models` | نماذج الرؤية واللغة التوليدية (`VLMs`) والانتشار الكامن (`ControlNet`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sdc-saudi/ai-roadmap/blob/main/tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models/notebook.ipynb)
 
-| البند | التفاصيل |
+| الخاصية | القيمة |
 | :--- | :--- |
-| **المسار** | الرؤية الحاسوبية (`Computer Vision`) |
-| **المستوى** | المستوى المتقدم (`Advanced`) |
-| **الوقت المتوقع** | 55 دقيقة (قراءة + تطبيق + واجب خفيف) |
-| **المتطلب السابق** | [المحطة 13 — مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق](../13-3d-vision-and-depth-overview/README.md) |
-| **ملف التطبيق** | [`notebook.ipynb`](notebook.ipynb) · [`examples/clip_zero_shot_vlm.py`](examples/clip_zero_shot_vlm.py) |
-| **الواجب الخفيف** | [`assignment.md`](assignment.md) |
+| **المسار والمستوى** | الرؤية الحاسوبية (`Computer Vision`) — المستوى المتقدم (`Level 3: Advanced`) |
+| **الصيغة والبيئة** | دفتر تفاعلي (`Colab Notebook` على `T4 GPU` أو `CPU` مع رسوم `PNG` مدمجة وتشغيل غير متصل بالكامل `HF_HUB_OFFLINE=1`) |
+| **الوقت الواقعي** | **180 دقيقة** (`35 د` هندسة التقطيع الديناميكي لنسبة العرض وضغط الرموز عبر `PixelShuffle` وتقييم هلوسة `POPE` وتوجيه `CFG` وفرع `ControlNet` الصفري + `75 د` مختبر `Qwen2ForCausalLM` غير المتصل مع استخلاص صناديق `[0..1000]` عبر `box_iou` ومختبر الانتشار الكامن بكتل `AdaLN-Zero` وحواف `cv2.Canny` + `45 د` تحدي المتعلّم `# TODO` لبناء دالة التوجيه `CFG` وفحص الصناديق المطبّعة + `25 د` بوابة `pytest` و`--out`) |
+| **المتطلبات السابقة** | [المحطة 13 — مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق](../13-3d-vision-and-depth-overview/README.md) |
+| **ملفات العمل** | [`notebook.ipynb`](notebook.ipynb) · [`examples/clip_zero_shot_vlm.py`](examples/clip_zero_shot_vlm.py) · [`assignment.md`](assignment.md) |
+| **اختبار إثبات البناء** | [`tests/test_vlm_diffusion_controlnet_checkpoint.py`](tests/test_vlm_diffusion_controlnet_checkpoint.py) |
 
 ---
 
-## 1. نبذة وأهمية الموضوع
+## 1. المشكلة الهندسية والقرار المعماري
 
-كانت مصنفات الرؤية التقليدية مقيّدة بقائمة ثابتة من الفئات وقت التدريب؛ وإذا أردت إضافة فئة جديدة وجب جمع صور وتدريب الرأس من جديد!  
-غيّرت **نماذج الرؤية واللغة (`VLMs`) مثل `CLIP`** هذه القاعدة بمواءمة مرمّز بصري (`Image Encoder`) ومرمّز نصي (`Text Encoder`) داخل **فضاء متجهات مشترك مطبّع**، مما يتيح **التصنيف دون تدريب مسبق (`Zero-Shot Classification`)** والبحث الدلالي في الصور بالنص الطبيعي مباشرة.
+تجاوزت الرؤية متعددة الوسائط في أواخر `2026` حدود التصنيف الثابت أو نماذج `CLIP` أحادية المتجه؛ إذ تعتمد الأنظمة الحديثة على ركيزتين متكاملتين هما **نماذج الرؤية واللغة التوليدية عالية الدقة (`Native VLMs`)** و**نماذج الانتشار الكامن الموجهة مكانياً (`Latent Diffusion + ControlNet`)**:
+1. **التقطيع الديناميكي لنسبة العرض (`Dynamic Aspect-Ratio Tiling`) وضغط `PixelShuffle` ($2\times 2 \to 4\times$):** عندما يُسحق مستند عريض (`96×192`) بسذاجة إلى مربع صغير (`32×32`)، تنهار الرموز الشريطية والخطوط الدقيقة تماماً (`PSNR` منخفض وفقدان حاد للطاقة عالية التردد). الحل في `Qwen2.5-VL` و`InternVL` هو تقسيم المشهد ديناميكياً إلى رقع محلية تحافظ على النسبة مع مصغّرة شاملة، ثم طيّ كل رقعة مكانية $2\times 2$ عبر **`nn.PixelUnshuffle(2)`** لتقليص عدد الرموز البصرية بمقدار **`4×`** (`192 -> 48` رمزاً) قبل حقنها في جذع لغوي حقيقي (**`Qwen2ForCausalLM`** غير متصل).
+2. **التأريض البصري (`[0..1000]` Visual Grounding) وتدقيق الهلوسة (`POPE`):** تحويل إحداثيات الصناديق المطبّعة من مخرجات النموذج (`<box>[x1, y1, x2, y2]</box>`) إلى إحداثيات البكسل الفعلية مع قياس `torchvision.ops.box_iou` وكشف خطأ فك التشفير المربّع، ثم تشغيل اختبار **`POPE` (Polling-based Object Probing Evaluation)** لكشف **انحياز الإجابة بنعم (`Yes-Bias`)** الذي يرفع معدل الهلوسة على الكائنات الغائبة رغم ارتفاع الاستدعاء (`Recall`) الظاهري!
+3. **الانتشار الكامن (`AdaLN-Zero`) وتوجيه `CFG` وفرع `Canny ControlNet` الصفري:** ضغط المشهد عبر مشفّر مكاني (`CompactSpatialVAE`)، وتدريب مزيل ضوضاء كامن مكيّف زمنياً عبر كتل **`AdaLN-Zero`**، ثم مسح معامل التوجيه الخالي من المصنّف **`CFG`** ($w \in \{1.0, 3.0, 7.5, 15.0\}$) لإثبات تشبّع البكسلات وانجراف المعيار عند القيم المتطرفة، وأخيراً إضافة فرع **`ControlNet`** مهيأ بصفر تام (`zero_conv`) يغذى بخرائط حواف **`cv2.Canny`** مع إثبات اضطراب صفري دقيق عند الخطوة `0` قبل تعلّم المحاذاة المكانية الصارمة.
+
+### مصفوفة القرار الهندسي (أواخر 2026): النماذج متعددة الوسائط والتوليد الموجّه
+
+| المهمة البصرية الإنتاجية | الخيار المعماري الموصى به (2026) | السبب الهندسي الحاسم | القيد أو الفخ الواجب تجنبه |
+| :--- | :--- | :--- | :--- |
+| **قراءة المستندات والتأريض البصري (`VQA / Grounding`)** | **نموذج `VLM` توليدي بتقطيع ديناميكي (`Qwen2.5-VL` / `InternVL`) وضغط `PixelShuffle`** | يحافظ على التفاصيل الدقيقة في المستندات العريضة ويقلّص تكلفة الانتباه `4×` مع إخراج إحداثيات `[0..1000]` | سحق الصورة العريضة إلى `224×224` أو إهمال تدقيق هلوسة `POPE` |
+| **استرجاع سريع لملايين الصور بالنص** | **مرمّز ثنائي متباين (`SigLIP 2` / `OpenCLIP`) مع فهرس متجهات** | زمن استعلام بالملي ثانية (`O(1)` عبر `FAISS`) بتكلفة حوسبة ضئيلة جداً | تشغيل `VLM` توليدي ثقيل على كل صورة مرشحة أثناء الاسترجاع الأولي |
+| **توليد صور مقيدة هندسياً بمخطط أو حواف** | **انتشار كامن (`DiT` / `Flux` / `SD3`) + فرع `ControlNet` مهيأ عبر `zero_conv`** | يضمن التهيئة الصفرية الحفاظ على قدرات النموذج الأساسي عند الخطوة `0` ثم يفرض تطابق الحواف | رفع معامل `CFG` إلى قيم متطرفة (`w >= 15`) يسبب تشبّع الألوان وتشويه التباين |
+
+> **لماذا نهيّئ طبقة الإخراج في `ControlNet` بأوزان صفرية تماماً (`zero_conv`)؟**
+> لأن حقن ضوضاء عشوائية من فرع تكييف جديد مباشرة في خرائط ميزات مزيل ضوضاء مدرب مسبقاً يدمّر تمثيلاته المتعلّمة في أول خطوات التدرج! تضمن `zero_conv` أن يكون الخرج متطابقاً رياضياً مع النموذج الأساسي عند الخطوة `0` (`max_diff == 0.0`)، بينما تسمح التدرجات بتنمية الأوزان تدريجياً لتوجيه المشهد وفق خريطة `Canny`.
 
 ---
 
-## 2. الأهداف العملية لهذه المحطة
-
-بنهاية هذه المحطة تكون الحصيلة العملية:
-
-1. بناء معمارية **ثنائية المرمّز (`Dual-Encoder`)**: برج بصري يرمّز الصورة وبرج نصي يرمّز الأوصاف العربية والإنجليزية.
-2. تطبيق تطبيع المتجهات (`L2 Normalization`) وحساب **تشابه جيب التمام (`Cosine Similarity`)** مقيّساً بمعامل الحرارة (`Temperature`).
-3. تنفيذ **التصنيف الصفري (`Zero-Shot`)** لثلاثة مشاهد بصرية بأوصاف إنجليزية وعربية دون أي أمثلة تدريبية مسبقة.
-4. فهم تأثير **هندسة القوالب النصية (`Prompt Engineering for VLMs`)** ومعامل الحرارة في حسم الفروق القريبة.
-
----
-
-## 3. الشرح المفاهيمي والتقني المركز
-
-### معمارية التصنيف الصفري بنمط CLIP
+## 2. الآلية الرياضية والحدس الهندسي (`KaTeX`)
 
 ```mermaid
 flowchart LR
-    IMG["RGB Scene"] --> VE["Vision Encoder + L2 Norm<br/>6-Dim Unit Vector v"]
-    TXT["Candidate Text Prompts<br/>(EN / AR)"] --> TE["Text Encoder + L2 Norm<br/>6-Dim Unit Vectors t_i"]
-    VE --> SIM["Cosine Similarity / Temperature<br/>(v · t_i) / tau"]
-    TE --> SIM
-    SIM --> SM["Softmax Zero-Shot Probabilities"]
+    DOC["مستند عريض 96x192"] --> TILE["تقطيع ديناميكي 1x2 مع مصغرة شاملة"]
+    TILE --> PS["مشفّر رقع + ضغط PixelShuffle 4x"]
+    PS --> LLM["جذع Qwen2ForCausalLM غير متصل + تأريض [0..1000] وتدقيق POPE"]
+    IMG["مشهد 32x32 + حواف cv2.Canny"] --> VAE["مشفّر كامن 8x8x4 ومزيل ضوضاء AdaLN-Zero"]
+    VAE --> CFG["مسح توجيه CFG وفرع ControlNet الصفري"]
 ```
 
-- **دور معامل الحرارة (`tau`):** قسمة تشابه جيب التمام (المحصور بين `-1` و`+1`) على حرارة صغيرة مثل `0.08` أو `0.10` يبرز الفارق بين أقرب وصف وبقية الأوصاف في مخرجات `Softmax`.
-- **تعدد اللغات والبحث الدلالي:** بمجرد ترميز الصور مرة واحدة وفهرسة متجهاتها، يكفي تمرير وصف نصي جديد لإجراء استرجاع صوري فوري (`Text-to-Image Retrieval`).
+### 1. فك تشفير صناديق التأريض `[0..1000]` ومقاييس `POPE`
 
-### أبرز الأخطاء الشائعة في الواقع (Common Pitfalls)
+تُحوَّل إحداثيات الصندوق المطبّعة $(n_{x1}, n_{y1}, n_{x2}, n_{y2}) \in [0, 1000]^4$ إلى بكسل المشهد الفعلي بأبعاده الحقيقية $(W, H)$، بينما يقيس `POPE` معدل الهلوسة كمعامل الإيجابيات الكاذبة على الكائنات الغائبة:
 
-| الخطأ الشائع | أثره في الأداء | كيف يتم تجنبه؟ |
-| :--- | :--- | :--- |
-| تمرير كلمة وحيدة مبهمة مثل `"box"` بدون سياق وصفي | التباس دلالي يضعف تشابه `CLIP` مع الصورة الحقيقية | استخدام قوالب وصفية مثل `"a photo of a ..., a visual object"` أو تجميع قوالب (`Prompt Ensembling`) |
-| مقارنة متجهات الصورة والنص قبل تطبيع `L2` | تحيز التشابه لأطوال المتجهات بدلاً من الاتجاه الدلالي | تطبيق `v / \|\|v\|\|_2` دائماً على مخرجات المرمّزين قبل الضرب النقطي |
-| الاعتماد على `Zero-Shot` في فئات دقيقة جداً (أمراض نادرة أو أرقام تسلسلية) | دقة منخفضة لأن الفئة نادرة في نصوص الويب المسبقة | تطبيق ضبط تكيفي خفيف (`Linear Probe / LoRA`) على عينات المجال |
+$$x_k = \frac{n_{xk}}{1000} \cdot W, \qquad y_k = \frac{n_{yk}}{1000} \cdot H, \qquad \text{Hallucination Rate} = \frac{\text{FP}_{\text{absent}}}{\text{FP}_{\text{absent}} + \text{TN}_{\text{absent}}}$$
 
----
+### 2. معادلة التوجيه الخالي من المصنّف (`CFG`) وفرع `ControlNet` الصفري
 
-## 4. المصادر التعليمية المنتقاة
+يُحسب التنبؤ الموجّه بالجمع الخطي بين التنبؤ غير المشروط $\epsilon_\emptyset$ والمشروط $\epsilon_c$، ويُضاف أثر فرع `ControlNet` عبر طبقة التهيئة الصفرية $\mathcal{Z}(\cdot;\Theta_z)$ التي تحقق $\mathcal{Z}(h;\Theta_z^{(0)}) = 0$:
 
-### أ) المصادر الأساسية
-- [Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)](https://arxiv.org/abs/2103.00020) — الورقة المؤسسة لنماذج `CLIP` والتصنيف الصفري.
-- [Hugging Face Computer Vision Course (GitHub)](https://github.com/huggingface/computer-vision-course) — النماذج البصرية اللغوية متعددة الوسائط (VLMs) والربط بين الصورة والنص.
-
-### ب) مصادر إضافية مختارة
-- [Hugging Face — CLIP Model Documentation](https://huggingface.co/docs/transformers/model_doc/clip) — المرجع العملي لاستخدام نماذج `CLIP` وتجميع القوالب النصية.
-
-
-
-### ج) شروحات فيديو مختارة (YouTube)
-- [Umar Jamil — Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN)* — *شرح وبناء نموذج رؤية ولغة متعدد الوسائط من الصفر.*
-- [3Blue1Brown — Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) *(EN)* — *الأساس المفاهيمي لربط المحولات اللغوية بالمجال البصري.*
+$$\hat{\epsilon}(z_t, c) = \epsilon_\emptyset(z_t) + w \cdot \bigl(\epsilon_c(z_t) - \epsilon_\emptyset(z_t)\bigr), \qquad h' = h + \mathcal{Z}\!\left(\mathcal{F}_{\text{ctrl}}(z_t, E_{\text{Canny}});\Theta_z\right)$$
 
 ---
 
-## 5. التطبيق العملي (`notebook.ipynb` + `examples/`)
+## 3. دليل الأعطال الإنتاجية والتشخيص السريع (`Failure Playbook`)
 
-ينفّذ المثال محاكاة متكاملة لنموذج `CLIP` ثنائي المرمّز يصنف مشاهد (`sunny_beach`، `green_forest`، `night_city`) عبر أوصاف نصية بالإنجليزية ثم بالعربية (`شاطئ مشمس`، `غابة خضراء`، `مدينة ليلية`) بدقة `100%` ودون أي تدريب مسبق.
-
-1. التشغيل السحابي المباشر عبر **`Open in Colab`** أعلى الصفحة.
-2. التشغيل المحلي للسكربت المستقل:
-   ```bash
-   python3 examples/clip_zero_shot_vlm.py
-   ```
-
----
-
-## 6. الواجب الخفيف (`assignment.md`)
-
-- 📄 **[الواجب الخفيف — تجميع القوالب النصية والبحث الدلالي للصور (`assignment.md`)](assignment.md)**
+| العطل الإنتاجي الشائع | البصمة الظاهرة | السبب الجذري | الإصلاح الهندسي |
+| :--- | :--- | :--- | :--- |
+| **1. عجز نموذج `VLM` عن قراءة الرموز الشريطية والنصوص الصغيرة** | هبوط `PSNR` بأكثر من `6 dB` وفقدان حواف المستند العريض | سحق الصورة العريضة مباشرة إلى مربع صغير مثل `32×32` أو `224×224` | اعتماد التقطيع الديناميكي المطابق لنسبة العرض مع مصغّرة شاملة وضغط `PixelShuffle` |
+| **2. انزياح صناديق التأريض أفقياً إلى نصف العرض** | هبوط `box_iou` من `> 0.85` إلى `< 0.35` على الصور المستطيلة | ضرب إحداثيات `[0..1000]` في `H` للمحورين معاً بدلاً من `W` للأفقي و`H` للرأسي | فك تشفير الإحداثي السيني بعرض الصورة الحقيقي $W$ والصادي بارتفاعها $H$ دائماً |
+| **3. هلوسة `VLM` رغم `Recall > 95%` في التقييم** | إجابة النموذج بكلمة `"Yes"` على أكثر من `75%` من الأسئلة حتى للكائنات الغائبة | غلبة الانحياز اللغوي المسبق (`Yes-Bias`) على الدليل البصري الفعلي | تشغيل بوابة `POPE` المتوازنة ومراقبة `Yes Ratio` و`Hallucination FPR` معاً |
+| **4. احتراق ألوان الانتشار وتشوه الحواف عند التوليد** | ارتفاع حاد في نسبة البكسلات المشبّعة ومعيار الفضاء الكامن | ضبط معامل `CFG` عند قيمة متطرفة (`w >= 15`) أو تهيئة فرع `ControlNet` عشوائياً | حصر `CFG` ضمن النطاق المستقر (`w ∈ [3.0, 7.5]`) وتهيئة `zero_conv` بأصفار تامة |
 
 ---
 
-## 7. مراجعة سريعة قبل الانتقال
+## 4. التطبيق العملي (`notebook.ipynb` + `examples/`)
 
-- [ ] فهم سبب تطبيع `L2` قبل حساب تشابه جيب التمام بين المرمّز البصري والنصي.
-- [ ] تتبع أثر معامل الحرارة `temperature` على توزيع احتمالات `Softmax`.
-- [ ] تشغيل [`notebook.ipynb`](notebook.ipynb) و[`examples/clip_zero_shot_vlm.py`](examples/clip_zero_shot_vlm.py) وإتمام [`assignment.md`](assignment.md).
+1. افتح [`notebook.ipynb`](notebook.ipynb) (محلياً أو عبر زر **Open in Colab** أعلى الصفحة) لمعاينة **الشبكة التشخيصية ثلاثية اللوحات (`image/png`)**: مقارنة السحق الساذج مقابل التقطيع الديناميكي مع صناديق التأريض `[0..1000]`، ومصفوفة تدقيق هلوسة `POPE` مع ضغط `PixelShuffle 4×`، ومنحنى تشبّع `CFG` مقارنةً بمخرجات **`Canny ControlNet`**، ثم أكمل تحدي المتعلّم غير المحلول (`# TODO`).
+2. شغّل السكربت المستقل وبوابة `pytest` من داخل مجلد المحطة (بوضع غير متصل بالكامل):
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false python3 examples/clip_zero_shot_vlm.py --out /tmp/sdc_t06_s14.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false pytest -v tests/test_vlm_diffusion_controlnet_checkpoint.py
+```
 
 ---
 
-[⬅️ المحطة السابقة](../13-3d-vision-and-depth-overview/README.md) · [📚 المستوى المتقدم](../README.md) · [🗺️ فهرس المسار](../../README.md) · [المحطة التالية ➡️](../15-robustness-and-dataset-bias/README.md)
+## 5. المصادر التعليمية المفتوحة (متحقق منها حياً — HTTP 200)
+
+### مراجع هندسية وأوراق بحثية رسمية
+- [Wang et al. — Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution](https://arxiv.org/abs/2409.12191) — الورقة المرجعية للدقة الديناميكية وتمثيل الرموز البصرية والتأريض الدقيق في نماذج `VLM` الحديثة.
+- [Li et al. — Evaluating Object Hallucination in Large Vision-Language Models (`POPE`)](https://arxiv.org/abs/2305.10355) — معيار `POPE` القياسي لقياس انحياز الإجابة بنعم ومعدل هلوسة الكائنات في `VLMs`.
+- [Ho & Salimans — Classifier-Free Diffusion Guidance (`CFG`)](https://arxiv.org/abs/2207.12598) — اشتقاق معادلة التوجيه الخالي من المصنّف والمفاضلة بين جودة العينة والتنوّع.
+- [Peebles & Xie — Scalable Diffusion Models with Transformers (`DiT` & `AdaLN-Zero`)](https://arxiv.org/abs/2212.09748) — معمارية محوّلات الانتشار الكامن وكتل التكييف الصفرية `AdaLN-Zero`.
+- [Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (`ControlNet`)](https://arxiv.org/abs/2302.05543) — تصميم فرع التحكم المكاني بحواف `Canny` وطبقات الالتفاف الصفرية `zero_conv`.
+- [Hugging Face Transformers — `Qwen2-VL` Model Documentation](https://huggingface.co/docs/transformers/model_doc/qwen2_vl) — التوثيق الرسمي لتشغيل معالجات الرؤية الديناميكية والتأريض في `transformers`.
+- [Hugging Face Diffusers — `ControlNet` Documentation](https://huggingface.co/docs/diffusers/using-diffusers/controlnet) — الدليل التطبيقي الرسمي لتشغيل خطوط `ControlNet` الموجهة بالحواف والعمق.
+
+### شروحات فيديو مختارة (YouTube)
+- [Umar Jamil — Coding a Multimodal (Vision) Language Model from Scratch in PyTorch](https://www.youtube.com/watch?v=vAmKB7iPkWw) *(EN — بناء كامل لمسقط الرؤية وربطه بجذع لغوي سببي خطوة بخطوة في PyTorch)*.
+- [Umar Jamil — How Diffusion Models Work (Explanation and Code)](https://www.youtube.com/watch?v=I1sPXkm2NH4) *(EN — اشتقاق رياضي وبرمجي لعملية الانتشار الكامن وتوجيه CFG)*.
+- [Umar Jamil — Coding Stable Diffusion from Scratch in PyTorch](https://www.youtube.com/watch?v=ZBKpAp_6TGI) *(EN — تفصيل معماري للمشفّر الكامن VAE والتكييف الزمني والفضاء الكامن)*.
+
+---
+
+[المحطة السابقة: مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق](../13-3d-vision-and-depth-overview/README.md) · [المستوى المتقدم](../README.md) · [فهرس المسار](../../README.md) · [المحطة التالية: المتانة وتحيز مجموعات البيانات البصرية](../15-robustness-and-dataset-bias/README.md)

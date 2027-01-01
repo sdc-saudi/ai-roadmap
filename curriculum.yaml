@@ -3488,46 +3488,78 @@ tracks:
       slug: 14-multimodal-vision-language-models
       title_en: Multimodal vision-language models
       title_ar: نماذج الرؤية واللغة متعددة الوسائط (VLMs)
-      skills: [generative VLMs, grounding & VQA, structured JSON from images, visual hallucination checks]
+      skills:
+      - dynamic aspect-ratio tiling & 2x2 PixelShuffle (4x token compression)
+      - offline Qwen2ForCausalLM multimodal grounding ([0..1000] box_iou)
+      - POPE hallucination & Yes-bias evaluation
+      - AdaLN-Zero latent diffusion & CFG scale sweep
+      - zero-initialized Canny ControlNet spatial conditioning
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/13-3d-vision-and-depth-overview]
-      required_libraries: []
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, pillow, numpy, matplotlib]
       status: ready
       resources:
-      - title: Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)
-        url: https://arxiv.org/abs/2103.00020
-      - title: Hugging Face Computer Vision Course (GitHub)
-        url: https://github.com/huggingface/computer-vision-course
+      - title: 'Wang et al. — Qwen2-VL: Enhancing Vision-Language Model''s Perception at Any Resolution'
+        url: https://arxiv.org/abs/2409.12191
+      - title: Li et al. — Evaluating Object Hallucination in Large Vision-Language Models (POPE)
+        url: https://arxiv.org/abs/2305.10355
+      - title: Ho & Salimans — Classifier-Free Diffusion Guidance (CFG)
+        url: https://arxiv.org/abs/2207.12598
+      - title: Peebles & Xie — Scalable Diffusion Models with Transformers (DiT)
+        url: https://arxiv.org/abs/2212.09748
+      - title: Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet)
+        url: https://arxiv.org/abs/2302.05543
+      - title: Hugging Face Transformers — Qwen2-VL Docs
+        url: https://huggingface.co/docs/transformers/model_doc/qwen2_vl
+      - title: Hugging Face Diffusers — ControlNet Docs
+        url: https://huggingface.co/docs/diffusers/using-diffusers/controlnet
     - number: 15
       slug: 15-robustness-and-dataset-bias
       title_en: Robustness and dataset bias
       title_ar: المتانة وتحيز مجموعات البيانات البصرية
-      skills: [corruption benchmarks, lighting/occlusion stress tests, Grad-CAM, slice fairness]
+      skills:
+      - Laplacian-variance blur & illumination PSI/Wasserstein drift monitoring
+      - PyTorch autograd PGD physical adversarial patch attack & defense
+      - spatial median + JPEG squeeze & adversarial patch training
+      - subgroup accuracy/TPR/FPR disparity gate
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models]
-      required_libraries: []
+      required_libraries: [torch, opencv-python-headless, scipy, scikit-learn, numpy, matplotlib]
       status: ready
       resources:
       - title: Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)
         url: https://arxiv.org/abs/1903.12261
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
+      - title: Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)
+        url: https://arxiv.org/abs/1706.06083
+      - title: Brown et al. — Adversarial Patch
+        url: https://arxiv.org/abs/1712.09665
+      - title: 'Buolamwini & Gebru — Gender Shades: Intersectional Accuracy Disparities'
+        url: https://proceedings.mlr.press/v81/buolamwini18a.html
+      - title: PyTorch Tutorials — Adversarial Example Generation
+        url: https://pytorch.org/tutorials/beginner/fgsm_tutorial.html
+      - title: SciPy Docs — wasserstein_distance
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html
     project:
       slug: project-vision-language-or-pose-analysis
       title_en: Vision-language or pose-analysis project
       title_ar: مشروع رؤية-لغة أو تحليل وضعية الجسم
-      skills: [VLM or pose pipeline, robustness stress suite, structured outputs, evaluation report]
+      skills:
+      - Farneback optical flow & GroupNorm 2D heatmap pose (PCK/OKS)
+      - factorized (2+1)D action recognition & same-video leakage audit
+      - dynamic-tiling PixelShuffle VLM grounding ([0..1000] box_iou) & POPE
+      - ViT PatchCore AUROC, visual drift, PGD patch & subgroup bias gates
+      - SafeTensors SHA-256 reload parity & Pydantic v2 release-gate CLI
       estimated_minutes: 840
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias]
-      required_libraries: []
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, pillow, safetensors, scipy, scikit-learn, pydantic, numpy]
       status: ready
     certification:
       name: 'NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)'
