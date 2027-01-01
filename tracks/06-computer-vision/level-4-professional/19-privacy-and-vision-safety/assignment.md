@@ -1,38 +1,40 @@
-# الواجب الخفيف — `Privacy and vision safety` | الخصوصية وسلامة أنظمة الرؤية
+# الواجب التطبيقي — `Privacy and vision safety` | الخصوصية وسلامة أنظمة الرؤية
 
-> **المدة المقترحة:** 20 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** استكمال ورقة العمل [`worksheet.md`](worksheet.md)، وإضافة فحص فشل الطمس الضعيف (`block_size=2`) وتوسيع المدقق لفئة ثالثة (`"badge"`).
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/vision_privacy_auditor.py`](examples/vision_privacy_auditor.py) واملأ جميع الخانات التحليلية والقرار في [`worksheet.md`](worksheet.md).
-2. **الخطوة 2:** اختبر طمس الوجه واللوحة بحجم كتلة صغير جداً (`block_size=2`) ومرّره إلى `audit_vision_release` لملاحظة رفض البوابة لعدم هبوط التباين أسفل `35`.
-3. **الخطوة 3:** أضف فئة حساس ثالثة `"badge"` (شارة موظف عالية التباين في `x: 2..8, y: 10..13`) إلى قائمة `pii_regions` وعمّم منطق الفحص في `audit_vision_release` ليفحص أي فئة في `pii_regions`.
-4. **الخطوة 4:** تحقّق من صدور `"BLOCKED"` قبل طمس `"badge"` وصدور `"APPROVED"` بعد طمس الفئات الثلاث جميعها بحجم `block_size=8`.
+> **المدة المقترحة:** 30 دقيقة · **المستوى:** المحترف (`Level 4: Professional`)  
+> **الهدف:** استكمال ورقة دراسة الحالة الفارغة [`worksheet.md`](worksheet.md) استناداً إلى قياسات [`examples/vision_privacy_auditor.py`](examples/vision_privacy_auditor.py)؛ ثم اختبار كشف التلاعب ببيان المصدر `C2PA` وإضافة فحص فشل الإقامة السحابية خارج المملكة.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Tasks`)
 
-- [ ] اكتمال جميع حقول التقييم والقرار التنفيذي في [`worksheet.md`](worksheet.md).
-- [ ] يرفض المدقق تلقائياً الطمس الضعيف (`block_size=2`) أو نسيان طمس فئة `"badge"`.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/vision_privacy_auditor.py
-  ```
+1. **الخطوة 1 — استخراج الأدلة وتعبئة ورقة القرار:** شغّل المدقّق على ملفات التعريف الثلاثة (`--all-profiles` و`--json`) واملأ جميع الجداول الفارغة وقوائم التحقق والقرار التنفيذي في [`worksheet.md`](worksheet.md).
+2. **الخطوة 2 — اختبار كشف التلاعب بالأصل البصري (`C2PA Tamper Test`):** أنشئ بيان مصدر صالحاً عبر `build_c2pa_manifest(asset_bytes)`؛ ثم عدّل بايتاً واحداً في الصورة المصدّرة قبل استدعاء `verify_c2pa_provenance_manifest` وتحقق من تحوّل `hard_binding_verified` إلى `False` ورصد المخالفة في `issues`.
+3. **الخطوة 3 — اختبار مقارنة الطمس الصلب مقابل البكسلة:** شغّل `audit_redaction_and_depixelation` على تدفق الكاميرات بكلٍّ من `"naive_pixelation_8x8"` و`"solid_fill"` و`"heavy_blur_plus_noise"`؛ وسجّل فرق `reid_top1_attack_accuracy` و`mean_max_template_ncc`.
+4. **الخطوة 4 — فحص بوابة الطرفية (`CLI Exit Codes`):** شغّل المدقّق عبر الطرفية وتأكد أن `mallvision_v2_prod` يُرجع رمز الخروج `0` بينما يُرجع كلٌّ من `mallvision_v1_draft` و`scraped_face_db_prohibited` رمز الخروج `1`.
+
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] استكمال جميع الخانات الفارغة وقوائم التحقق في [`worksheet.md`](worksheet.md) بأرقام القياس الفعلية.
+- [ ] إثبات فشل بكسلة `8x8` أمام هجوم مطابقة القوالب المصغّرة مقارنةً بالطمس غير العكوس.
+- [ ] التحقق من عمل بوابة `pytest` والطرفية بنجاح:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 python3 examples/vision_privacy_auditor.py --all-profiles
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 pytest -v tests/test_vision_privacy_safety_checkpoint.py
+```
 
 ---
 
 <details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+<summary>تلميحات هندسية مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. بدلاً من كتابة `if label == ...` لكل فئة يدوياً، يمكن فحص جميع عناصر `pii_regions` عندما تكون قائمة الحماية الفعالة `{"face", "plate", "badge"}`.
-2. حجم الكتلة `block_size=8` يدمج تفاصيل الوجه واللوحة داخل متوسط لوني واحد غير قابل لإعادة البناء.
+1. تذكّر أن أي كاشف يفشل في التقاط وجه أو لوحة في الزوايا المظلمة (`missed_pii_false_negatives > 0`) يسرّب البيانات الشخصية الخام بغض النظر عن قوة خوارزمية الطمس نفسها؛ لذا يعالج `detect_pii_regions_cv2(..., mode="calibrated")` تباين الإضاءة عبر `cv2.createCLAHE` قبل استخراج المناطق.
+2. لاختبار كشف التلاعب في `C2PA`: انسخ مصفوفة البايتات عبر `tampered = bytearray(asset_bytes); tampered[-5] ^= 0xFF` ثم مرّر `bytes(tampered)` إلى `verify_c2pa_provenance_manifest`.
 
 </details>
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة 19](README.md)
