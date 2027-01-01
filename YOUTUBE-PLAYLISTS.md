@@ -309,9 +309,14 @@
 | **Bilawal Sidhu** | [3D Gaussian Splatting — Explained!](https://www.youtube.com/watch?v=sQcrZHvrEnU) | EN | `13` |
 | **Stanford University School of Engineering** | [Lecture 16: Adversarial Examples and Adversarial Training](https://www.youtube.com/watch?v=CIfsB_EYsVI) | EN | `15` |
 | **A Data Odyssey** | [Definitions of Fairness in Machine Learning: Equal Opportunity, Equalized Odds & Disparate Impact](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
-| **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `16`، `17` |
-| **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `18` |
-| **freeCodeCamp.org** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | EN | `18`، `20` |
+| **PyTorch Foundation** | [Deep Dive on PyTorch Quantization (Chris Gottbrath)](https://www.youtube.com/watch?v=c3MT2qV5f9w) | EN | `16` |
+| **Neuralearn** | [Practical Post Training Quantization of an Onnx Model](https://www.youtube.com/watch?v=Y90nwPSPItE) | EN | `16` |
+| **PyTorch Foundation** | [Profiling and Optimizing PyTorch Applications with the PyTorch Profiler (Sabrina Smai)](https://www.youtube.com/watch?v=8Rr_8jy1_GY) | EN | `17` |
+| **Ultralytics** | [How to Use SAHI with Ultralytics YOLO11 for Object Detection in Drone Footage](https://www.youtube.com/watch?v=ILqMBah5ZvI) | EN | `17` |
+| **MasterLAB Systems** | [Monitor Python FastAPI in Real-Time with Prometheus & Grafana](https://www.youtube.com/watch?v=tskCWURmPDo) | EN | `18` |
+| **Eric Roby** | [OpenTelemetry FastAPI Tutorial: Get GREAT App Performance NOW!](https://www.youtube.com/watch?v=m28TTogdcbk) | EN | `18` |
+| **Ridwanray** | [Build a Video Streaming Service using FastAPI and Generators](https://www.youtube.com/watch?v=eJnz12Mw6yk) | EN | `18` |
+| **freeCodeCamp.org** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | EN | `20` |
 | **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
 
 ### المسار `07` — [علم البيانات والتحليل (`Data Science & Analytics`)](tracks/07-data-science-analytics/README.md)

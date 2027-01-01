@@ -3575,53 +3575,69 @@ tracks:
       slug: 16-edge-inference-and-optimization
       title_en: Edge inference and optimization
       title_ar: الاستدلال على الأجهزة الطرفية والتحسين
-      skills: [ONNX export, ONNX Runtime, INT8 quantization, edge latency vs accuracy]
+      skills: [ONNX export, ONNX Runtime INT8 quantization, preprocessing skew elimination, depthwise-separable efficiency]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/project-vision-language-or-pose-analysis]
-      required_libraries: []
+      required_libraries: [torch, torchvision, onnx, onnxruntime, opencv-python-headless, pillow, numpy, matplotlib]
       status: ready
       resources:
       - title: 'Howard et al. — MobileNets: Efficient CNNs for Mobile Vision'
         url: https://arxiv.org/abs/1704.04861
+      - title: ONNX Runtime — Quantize ONNX Models (Dynamic & Static INT8)
+        url: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
+      - title: PyTorch Official Docs — Exporting Models to ONNX (torch.onnx)
+        url: https://docs.pytorch.org/docs/stable/onnx.html
       - title: PyTorch torchao — Quantization & Edge Optimization
         url: https://docs.pytorch.org/ao/stable/index.html
+      - title: Jacob et al. — Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference
+        url: https://arxiv.org/abs/1712.05877
     - number: 17
       slug: 17-real-time-performance-profiling
       title_en: Real-time performance profiling
       title_ar: قياس وتحليل الأداء في الوقت الحقيقي
-      skills: [PyTorch profiler, FPS & p95 latency, preprocessing bottlenecks, batching]
+      skills: [PyTorch profiler, Vision Roofline analysis, SAHI tiled inference, batched_nms & latency SLO]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-4-professional/16-edge-inference-and-optimization]
-      required_libraries: []
+      required_libraries: [torch, torchvision, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: PyTorch Profiler Recipe
+      - title: PyTorch Profiler Recipe — Official Performance Profiling Guide
         url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Akyon et al. — Slicing Aided Hyper Inference (SAHI) for Small Object Detection
+        url: https://arxiv.org/abs/2202.06934
+      - title: TorchVision Docs — torchvision.ops.batched_nms
+        url: https://docs.pytorch.org/vision/stable/generated/torchvision.ops.batched_nms.html
+      - title: NVIDIA TensorRT Developer Guide — Latency & Throughput Optimization
+        url: https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html
     - number: 18
       slug: 18-video-pipeline-deployment
       title_en: Video pipeline deployment
       title_ar: نشر خطوط معالجة الفيديو
-      skills: [PyAV/OpenCV threading, frame queues, backpressure & frame dropping, containerized video API]
+      skills: [OpenCV video ingestion, bounded ring-buffer backpressure, FastAPI vision ASGI serving, Prometheus & OpenTelemetry telemetry]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/06-computer-vision/level-4-professional/17-real-time-performance-profiling]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, pillow, torch, fastapi, httpx, prometheus-client, opentelemetry-sdk, pydantic, numpy, matplotlib]
       status: ready
       resources:
       - title: NVIDIA DeepStream SDK — Pipeline Architecture
         url: https://docs.nvidia.com/metropolis/deepstream/dev-guide/
-      - title: Docker Learn — Official Container Guides
-        url: https://docs.docker.com/learn/
+      - title: FastAPI Official Docs — Async Tests & ASGITransport
+        url: https://fastapi.tiangolo.com/advanced/async-tests/
+      - title: OpenTelemetry Python — Instrumentation & Tracing SDK
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
+      - title: Prometheus Python Client — Metrics & Custom CollectorRegistry
+        url: https://prometheus.github.io/client_python/
+      - title: Pillow Official Docs — ImageOps.exif_transpose
+        url: https://pillow.readthedocs.io/en/stable/reference/ImageOps.html
     - number: 19
       slug: 19-privacy-and-vision-safety
       title_en: Privacy and vision safety
