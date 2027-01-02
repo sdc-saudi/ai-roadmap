@@ -52,7 +52,7 @@
 | **freeCodeCamp.org** | [SQL Tutorial (Full Database Course)](https://www.youtube.com/watch?v=HXV3zeQKqGY) | محطة صفر `09` · المسار `07` (`02`، `14`، `15`، `16`، `17`) · المسار `08` (`13`) | إتقان الاستعلامات وتصميم قواعد البيانات |
 | **freeCodeCamp.org** | [Git and GitHub for Beginners](https://www.youtube.com/watch?v=RGOj5yH7evk) | محطة صفر `03`، `04` | الفروع والدمج وتوثيق المستودعات |
 | **freeCodeCamp.org** | [APIs for Beginners (Full Course)](https://www.youtube.com/watch?v=WXsD0ZgxjRw) | محطة صفر `07` · المسار `01` (`02`، `05`) · المسار `04` (`08`) · المسار `05` (`02`، `03`) · المسار `08` (`03`) | طلبات HTTP وتصميم REST APIs وJSON |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `06` (`19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
+| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | محطة صفر `06` · المسار `01` (`13`) · المسار `05` (`07`، `14`، `16`، `17`، `18`، `19`) · المسار `08` (`14`، `19`) | أمن بروتوكول MCP وعزل الصلاحيات وحماية الوكلاء الإنتاجيين |
 | **freeCodeCamp.org** | [Git & GitHub Crash Course for Beginners](https://www.youtube.com/watch?v=mAFoROnOfHs) | محطة صفر `03` · المسار `08` (`05`، `08`، `09`) | تحديثات GitHub وسير عمل التكامل المستمر |
 | **freeCodeCamp.org** | [Data Analysis with Python](https://www.youtube.com/watch?v=r-uOLxNrNk8) | محطة صفر `08`، `10` · المسار `02` (`03`) · المسار `07` (`03`، `04`) | تحليل البيانات باستخدام NumPy وPandas وMatplotlib |
 | **freeCodeCamp.org** | [Introduction to Linux (Full Course)](https://www.youtube.com/watch?v=sWbUDq4S6Y8) | محطة صفر `01` · المسار `08` (`01`) | نظام Linux وإدارة الطرفية والعمليات |
@@ -278,10 +278,10 @@
 | **First Principles of Computer Vision** | [Computing Homography \| Image Stitching](https://www.youtube.com/watch?v=l_qjO4cM74o) | EN | `02` |
 | **Aladdin Persson** | [Pytorch Data Augmentation using Torchvision](https://www.youtube.com/watch?v=Zvd276j9sZ8) | EN | `03` |
 | **Computerphile** | [JPEG DCT, Discrete Cosine Transform (JPEG Pt2)](https://www.youtube.com/watch?v=Q2aEzeMDHMA) | EN | `03` |
-| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `08`، `09`، `10`، `12`، `13`، `15`، `17`، `19`، `20` |
+| **Stanford Online** | [CS231n: Deep Learning for Computer Vision (2025، 18 محاضرة)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) | EN | `08`، `09`، `10`، `13`، `15`، `17` |
 | **StatQuest** | [Image Classification with CNNs](https://www.youtube.com/watch?v=HGwBXDKFk9I) | EN | `04` |
 | **Deshraj Yadav** | [Grad-CAM](https://www.youtube.com/watch?v=COjUB9Izk6E) | EN | `04` |
-| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `08`، `10`، `12` |
+| **freeCodeCamp.org** | [PyTorch for Deep Learning (Full Course)](https://www.youtube.com/watch?v=V_xro1bcAuA) | EN | `08`، `10` |
 | **Aladdin Persson** | [Mean Average Precision (mAP) Explained and PyTorch Implementation](https://www.youtube.com/watch?v=FppOzcDvaDI) | EN | `05` |
 | **StatQuest** | [The Confusion Matrix](https://www.youtube.com/watch?v=Kdsp6soqA7o) | EN | `05` |
 | **Aladdin Persson** | [Non Max Suppression Explained and PyTorch Implementation](https://www.youtube.com/watch?v=YDkjWEN8jNA) | EN | `06` |
@@ -295,16 +295,33 @@
 | **Roboflow** | [Track & Count Objects using YOLOv8 ByteTrack & Supervision](https://www.youtube.com/watch?v=OS5qI9YBkfk) | EN | `08` |
 | **DataMListic** | [Connectionist Temporal Classification (CTC) Explained](https://www.youtube.com/watch?v=jDPl1QJGLpE) | EN | `09` |
 | **Core Concept Learning** | [Document AI and OCR Explained: How AI Reads Invoices and Forms](https://www.youtube.com/watch?v=jzGmQ5IIwaI) | EN | `09` |
-| **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `11`، `13`، `14` |
+| **Umar Jamil** | [Coding a Vision-Language Model from Scratch](https://www.youtube.com/watch?v=vAmKB7iPkWw) | EN | `09`، `14` |
+| **Umar Jamil** | [How Diffusion Models Work (Explanation and Code)](https://www.youtube.com/watch?v=I1sPXkm2NH4) | EN | `14` |
+| **Umar Jamil** | [Coding Stable Diffusion from Scratch in PyTorch](https://www.youtube.com/watch?v=ZBKpAp_6TGI) | EN | `14` |
 | **Andrej Karpathy** | [Building makemore Part 3: Activations & Gradients, BatchNorm](https://www.youtube.com/watch?v=P6sfmUTpUmc) | EN | `10` |
 | **Yannic Kilcher** | [An Image is Worth 16x16 Words: Vision Transformer (ViT) Paper Explained](https://www.youtube.com/watch?v=TrdevFK_am4) | EN | `10`، `11` |
-| **3Blue1Brown** | [Attention in Transformers, Visually Explained (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | EN | `11` |
-| **3Blue1Brown** | [Transformers, the Tech Behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | EN | `14` |
-| **Andrej Karpathy** | [Neural Networks: Zero to Hero (قائمة تشغيل، 10 محاضرات)](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) | EN | `15` |
-| **IBM Technology** | [What Is Quantization?](https://www.youtube.com/watch?v=mmns33BsBcY) | EN | `16`، `17` |
-| **Fullstack Yazan** | [Docker من الصفر حتى الاحتراف](https://www.youtube.com/watch?v=LxGKOm313IU) | عربي | `18` |
-| **freeCodeCamp.org** | [Docker Tutorial for Beginners](https://www.youtube.com/watch?v=fqMOX6JJhGo) | EN | `18`، `20` |
-| **freeCodeCamp.org** | [MCP Security Fundamentals Course](https://www.youtube.com/watch?v=gYXLRMycVMk) | EN | `19` |
+| **AI Coffee Break with Letitia** | [Masked Autoencoders Are Scalable Vision Learners — Paper Explained and Animated](https://www.youtube.com/watch?v=Dp6iICL2dVI) | EN | `11` |
+| **CodeEmporium** | [DINO — Explained!](https://www.youtube.com/watch?v=1rRdxGnegWQ) | EN | `11` |
+| **First Principles of Computer Vision** | [Lucas-Kanade Method \| Optical Flow](https://www.youtube.com/watch?v=6wMoHgpVUn8) | EN | `12` |
+| **AI Platform Engineering** | [Keypoint Detection & Pose Estimation](https://www.youtube.com/watch?v=tss25KAfURY) | EN | `12` |
+| **Ultralytics** | [How to Do Pose Estimation with Ultralytics YOLO and MediaPipe](https://www.youtube.com/watch?v=EoNV0JDCJA8) | EN | `12` |
+| **Y Me** | [Epipolar Geometry Explained Simply \| Computer Vision & Stereo Vision](https://www.youtube.com/watch?v=6ESEkAXE1-Y) | EN | `13` |
+| **Bilawal Sidhu** | [3D Gaussian Splatting — Explained!](https://www.youtube.com/watch?v=sQcrZHvrEnU) | EN | `13` |
+| **Stanford University School of Engineering** | [Lecture 16: Adversarial Examples and Adversarial Training](https://www.youtube.com/watch?v=CIfsB_EYsVI) | EN | `15` |
+| **A Data Odyssey** | [Definitions of Fairness in Machine Learning: Equal Opportunity, Equalized Odds & Disparate Impact](https://www.youtube.com/watch?v=c2_ezuAnCrA) | EN | `15` |
+| **PyTorch Foundation** | [Deep Dive on PyTorch Quantization (Chris Gottbrath)](https://www.youtube.com/watch?v=c3MT2qV5f9w) | EN | `16` |
+| **Neuralearn** | [Practical Post Training Quantization of an Onnx Model](https://www.youtube.com/watch?v=Y90nwPSPItE) | EN | `16` |
+| **PyTorch Foundation** | [Profiling and Optimizing PyTorch Applications with the PyTorch Profiler (Sabrina Smai)](https://www.youtube.com/watch?v=8Rr_8jy1_GY) | EN | `17` |
+| **Ultralytics** | [How to Use SAHI with Ultralytics YOLO11 for Object Detection in Drone Footage](https://www.youtube.com/watch?v=ILqMBah5ZvI) | EN | `17` |
+| **MasterLAB Systems** | [Monitor Python FastAPI in Real-Time with Prometheus & Grafana](https://www.youtube.com/watch?v=tskCWURmPDo) | EN | `18` |
+| **Eric Roby** | [OpenTelemetry FastAPI Tutorial: Get GREAT App Performance NOW!](https://www.youtube.com/watch?v=m28TTogdcbk) | EN | `18` |
+| **Ridwanray** | [Build a Video Streaming Service using FastAPI and Generators](https://www.youtube.com/watch?v=eJnz12Mw6yk) | EN | `18` |
+| **Sefik Ilkin Serengil** | [Real-Time Facial Area Blurring and Anonymizing with OpenCV in Python](https://www.youtube.com/watch?v=OCKjzxCpIso) | EN | `19` |
+| **Eye on Tech** | [What is C2PA? C2PA and Digital Authenticity](https://www.youtube.com/watch?v=wMnVHeXPb6c) | EN | `19` |
+| **Smart Universe** | [The AI Governance Toolbox: EU AI Act, NIST AI RMF, ISO 42001](https://www.youtube.com/watch?v=2LVUjFeudxU) | EN | `19` |
+| **Deep knowledge** | [Real-Time Anomaly Detection with FastAPI and ONNX Runtime](https://www.youtube.com/watch?v=ko1LsZsyZlk) | EN | `20` |
+| **AI Star Pick** | [ONNX Runtime: High-Performance Cross-Platform ML Inference Engine](https://www.youtube.com/watch?v=dxYDzroFv6Y) | EN | `20` |
+| **Evidently AI** | [What Is ML Monitoring and Observability?](https://www.youtube.com/watch?v=Wfphz6TUikM) | EN | `20` |
 
 ### المسار `07` — [علم البيانات والتحليل (`Data Science & Analytics`)](tracks/07-data-science-analytics/README.md)
 

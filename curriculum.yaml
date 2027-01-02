@@ -3159,7 +3159,7 @@ tracks:
   status: ready
   summary_ar: معالجة الصور والفيديو واكتشاف الأجسام والتجزئة الدلالية وOCR ونماذج الرؤية واللغة حتى النشر الفوري على الطرفية
     (Edge).
-  next_tracks: [08-mlops-deployment]
+  next_tracks: [08-mlops-deployment, 05-agentic-ai]
   levels:
   - slug: level-1-beginner
     number: 1
@@ -3417,97 +3417,149 @@ tracks:
       slug: 11-vision-transformers
       title_en: Vision Transformers
       title_ar: محولات الرؤية (ViT)
-      skills: [patch embeddings, ViT & DINOv2, attention maps, resolution scaling]
+      skills: [ViT multi-head patch attention & positional equivariance, self-supervised MAE (75% masking), DINO-style patch features, PatchCore k-Center Coreset industrial anomaly detection (AUROC/IoU/PRO)]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-2-intermediate/project-object-detection-tracking-prototype]
-      required_libraries: []
+      required_libraries: [torch, transformers, scipy, scikit-learn, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: Dosovitskiy et al. — An Image is Worth 16x16 Words (ViT)
         url: https://arxiv.org/abs/2010.11929
-      - title: Hugging Face timm — PyTorch Image Models Docs
-        url: https://huggingface.co/docs/timm/index
+      - title: He et al. — Masked Autoencoders Are Scalable Vision Learners (MAE)
+        url: https://arxiv.org/abs/2111.06377
+      - title: 'Oquab et al. — DINOv2: Learning Robust Visual Features without Supervision'
+        url: https://arxiv.org/abs/2304.07193
+      - title: Roth et al. — Towards Total Recall in Industrial Anomaly Detection (PatchCore)
+        url: https://arxiv.org/abs/2106.08265
+      - title: Hugging Face Transformers — Vision Transformer (ViT) Docs
+        url: https://huggingface.co/docs/transformers/model_doc/vit
     - number: 12
       slug: 12-pose-estimation-and-action-recognition
       title_en: Pose estimation and action recognition
       title_ar: تقدير وضعية الجسم والتعرف على الأفعال
-      skills: [keypoint detection, OKS metric, temporal action windows, skeleton pipelines]
+      skills: [Farneback & PyrLK optical flow, 2D Gaussian-heatmap pose estimation (PCK & COCO OKS), factorized (2+1)D spatio-temporal action recognition, motion-guided sampling & video split leakage audit, bounded deque ring-buffer streaming]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/11-vision-transformers]
-      required_libraries: []
+      required_libraries: [torch, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: 'Cao et al. — OpenPose: Realtime Multi-Person 2D Pose Estimation'
         url: https://arxiv.org/abs/1812.08008
-      - title: Ultralytics — Pose Estimation Docs
-        url: https://docs.ultralytics.com/
+      - title: Sun et al. — High-Resolution Representation Learning for Human Pose Estimation (HRNet)
+        url: https://arxiv.org/abs/1902.09212
+      - title: Tran et al. — A Closer Look at Spatiotemporal Convolutions for Action Recognition (R(2+1)D)
+        url: https://arxiv.org/abs/1711.11248
+      - title: COCO Dataset — Keypoint Evaluation (OKS)
+        url: https://cocodataset.org/#keypoints-eval
+      - title: OpenCV 4.x Tutorials (GitHub) — Optical Flow (Lucas-Kanade & Farneback)
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_video/py_lucas_kanade/py_lucas_kanade.markdown
     - number: 13
       slug: 13-3d-vision-and-depth-overview
       title_en: 3D vision and depth overview
       title_ar: مدخل إلى الرؤية ثلاثية الأبعاد وتقدير العمق
-      skills: [monocular depth estimation, camera intrinsics, point clouds, 3D scene geometry]
+      skills: [pinhole projection & radial/tangential distortion, RANSAC epipolar geometry & 3D triangulation, dense StereoSGBM disparity-to-metric depth, PyTorch Eigen SILog monocular depth loss, Depth Anything V2 vs NeRF vs 3DGS]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/12-pose-estimation-and-action-recognition]
-      required_libraries: []
+      required_libraries: [torch, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
       - title: Middlebury Stereo Vision Evaluation
         url: https://vision.middlebury.edu/stereo/
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
+      - title: Yang et al. — Depth Anything V2
+        url: https://arxiv.org/abs/2406.09414
+      - title: Kerbl et al. — 3D Gaussian Splatting for Real-Time Radiance Field Rendering
+        url: https://arxiv.org/abs/2308.04079
+      - title: Eigen et al. — Depth Map Prediction from a Single Image (SILog Loss)
+        url: https://arxiv.org/abs/1406.2283
+      - title: Hugging Face Transformers — Depth Anything V2 Docs
+        url: https://huggingface.co/docs/transformers/model_doc/depth_anything_v2
+      - title: OpenCV 4.x Tutorials (GitHub) — Depth Map from Stereo Images
+        url: https://github.com/opencv/opencv/blob/4.x/doc/py_tutorials/py_calib3d/py_depthmap/py_depthmap.markdown
     - number: 14
       slug: 14-multimodal-vision-language-models
       title_en: Multimodal vision-language models
       title_ar: نماذج الرؤية واللغة متعددة الوسائط (VLMs)
-      skills: [generative VLMs, grounding & VQA, structured JSON from images, visual hallucination checks]
+      skills:
+      - dynamic aspect-ratio tiling & 2x2 PixelShuffle (4x token compression)
+      - offline Qwen2ForCausalLM multimodal grounding ([0..1000] box_iou)
+      - POPE hallucination & Yes-bias evaluation
+      - AdaLN-Zero latent diffusion & CFG scale sweep
+      - zero-initialized Canny ControlNet spatial conditioning
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/13-3d-vision-and-depth-overview]
-      required_libraries: []
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, pillow, numpy, matplotlib]
       status: ready
       resources:
-      - title: Radford et al. — Learning Transferable Visual Models From Natural Language Supervision (CLIP)
-        url: https://arxiv.org/abs/2103.00020
-      - title: Hugging Face Computer Vision Course (GitHub)
-        url: https://github.com/huggingface/computer-vision-course
+      - title: 'Wang et al. — Qwen2-VL: Enhancing Vision-Language Model''s Perception at Any Resolution'
+        url: https://arxiv.org/abs/2409.12191
+      - title: Li et al. — Evaluating Object Hallucination in Large Vision-Language Models (POPE)
+        url: https://arxiv.org/abs/2305.10355
+      - title: Ho & Salimans — Classifier-Free Diffusion Guidance (CFG)
+        url: https://arxiv.org/abs/2207.12598
+      - title: Peebles & Xie — Scalable Diffusion Models with Transformers (DiT)
+        url: https://arxiv.org/abs/2212.09748
+      - title: Zhang et al. — Adding Conditional Control to Text-to-Image Diffusion Models (ControlNet)
+        url: https://arxiv.org/abs/2302.05543
+      - title: Hugging Face Transformers — Qwen2-VL Docs
+        url: https://huggingface.co/docs/transformers/model_doc/qwen2_vl
+      - title: Hugging Face Diffusers — ControlNet Docs
+        url: https://huggingface.co/docs/diffusers/using-diffusers/controlnet
     - number: 15
       slug: 15-robustness-and-dataset-bias
       title_en: Robustness and dataset bias
       title_ar: المتانة وتحيز مجموعات البيانات البصرية
-      skills: [corruption benchmarks, lighting/occlusion stress tests, Grad-CAM, slice fairness]
+      skills:
+      - Laplacian-variance blur & illumination PSI/Wasserstein drift monitoring
+      - PyTorch autograd PGD physical adversarial patch attack & defense
+      - spatial median + JPEG squeeze & adversarial patch training
+      - subgroup accuracy/TPR/FPR disparity gate
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/14-multimodal-vision-language-models]
-      required_libraries: []
+      required_libraries: [torch, opencv-python-headless, scipy, scikit-learn, numpy, matplotlib]
       status: ready
       resources:
       - title: Hendrycks & Dietterich — Benchmarking Robustness to Common Corruptions (ImageNet-C)
         url: https://arxiv.org/abs/1903.12261
-      - title: Stanford CS231n — Deep Learning for Computer Vision
-        url: https://cs231n.stanford.edu/
+      - title: Madry et al. — Towards Deep Learning Models Resistant to Adversarial Attacks (PGD)
+        url: https://arxiv.org/abs/1706.06083
+      - title: Brown et al. — Adversarial Patch
+        url: https://arxiv.org/abs/1712.09665
+      - title: 'Buolamwini & Gebru — Gender Shades: Intersectional Accuracy Disparities'
+        url: https://proceedings.mlr.press/v81/buolamwini18a.html
+      - title: PyTorch Tutorials — Adversarial Example Generation
+        url: https://pytorch.org/tutorials/beginner/fgsm_tutorial.html
+      - title: SciPy Docs — wasserstein_distance
+        url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wasserstein_distance.html
     project:
       slug: project-vision-language-or-pose-analysis
       title_en: Vision-language or pose-analysis project
       title_ar: مشروع رؤية-لغة أو تحليل وضعية الجسم
-      skills: [VLM or pose pipeline, robustness stress suite, structured outputs, evaluation report]
+      skills:
+      - Farneback optical flow & GroupNorm 2D heatmap pose (PCK/OKS)
+      - factorized (2+1)D action recognition & same-video leakage audit
+      - dynamic-tiling PixelShuffle VLM grounding ([0..1000] box_iou) & POPE
+      - ViT PatchCore AUROC, visual drift, PGD patch & subgroup bias gates
+      - SafeTensors SHA-256 reload parity & Pydantic v2 release-gate CLI
       estimated_minutes: 840
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/15-robustness-and-dataset-bias]
-      required_libraries: []
+      required_libraries: [torch, torchvision, transformers, opencv-python-headless, pillow, safetensors, scipy, scikit-learn, pydantic, numpy]
       status: ready
     certification:
       name: 'NVIDIA-Certified Associate: Generative AI Multimodal (NCA-GENM)'
@@ -3523,97 +3575,125 @@ tracks:
       slug: 16-edge-inference-and-optimization
       title_en: Edge inference and optimization
       title_ar: الاستدلال على الأجهزة الطرفية والتحسين
-      skills: [ONNX export, ONNX Runtime, INT8 quantization, edge latency vs accuracy]
+      skills: [ONNX export, ONNX Runtime INT8 quantization, preprocessing skew elimination, depthwise-separable efficiency]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 2
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-3-advanced/project-vision-language-or-pose-analysis]
-      required_libraries: []
+      required_libraries: [torch, torchvision, onnx, onnxruntime, opencv-python-headless, pillow, numpy, matplotlib]
       status: ready
       resources:
       - title: 'Howard et al. — MobileNets: Efficient CNNs for Mobile Vision'
         url: https://arxiv.org/abs/1704.04861
+      - title: ONNX Runtime — Quantize ONNX Models (Dynamic & Static INT8)
+        url: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
+      - title: PyTorch Official Docs — Exporting Models to ONNX (torch.onnx)
+        url: https://docs.pytorch.org/docs/stable/onnx.html
       - title: PyTorch torchao — Quantization & Edge Optimization
         url: https://docs.pytorch.org/ao/stable/index.html
+      - title: Jacob et al. — Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference
+        url: https://arxiv.org/abs/1712.05877
     - number: 17
       slug: 17-real-time-performance-profiling
       title_en: Real-time performance profiling
       title_ar: قياس وتحليل الأداء في الوقت الحقيقي
-      skills: [PyTorch profiler, FPS & p95 latency, preprocessing bottlenecks, batching]
+      skills: [PyTorch profiler, Vision Roofline analysis, SAHI tiled inference, batched_nms & latency SLO]
       format: colab_notebook
       estimated_minutes: 120
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: t4_gpu
       prerequisites: [tracks/06-computer-vision/level-4-professional/16-edge-inference-and-optimization]
-      required_libraries: []
+      required_libraries: [torch, torchvision, opencv-python-headless, numpy, matplotlib]
       status: ready
       resources:
-      - title: PyTorch Profiler Recipe
+      - title: PyTorch Profiler Recipe — Official Performance Profiling Guide
         url: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
-      - title: PyTorch Official Tutorials
-        url: https://docs.pytorch.org/tutorials/
+      - title: Akyon et al. — Slicing Aided Hyper Inference (SAHI) for Small Object Detection
+        url: https://arxiv.org/abs/2202.06934
+      - title: TorchVision Docs — torchvision.ops.batched_nms
+        url: https://docs.pytorch.org/vision/stable/generated/torchvision.ops.batched_nms.html
+      - title: NVIDIA TensorRT Developer Guide — Latency & Throughput Optimization
+        url: https://docs.nvidia.com/deeplearning/tensorrt/developer-guide/index.html
     - number: 18
       slug: 18-video-pipeline-deployment
       title_en: Video pipeline deployment
       title_ar: نشر خطوط معالجة الفيديو
-      skills: [PyAV/OpenCV threading, frame queues, backpressure & frame dropping, containerized video API]
+      skills: [OpenCV video ingestion, bounded ring-buffer backpressure, FastAPI vision ASGI serving, Prometheus & OpenTelemetry telemetry]
       format: colab_notebook
       estimated_minutes: 150
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/06-computer-vision/level-4-professional/17-real-time-performance-profiling]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, pillow, torch, fastapi, httpx, prometheus-client, opentelemetry-sdk, pydantic, numpy, matplotlib]
       status: ready
       resources:
       - title: NVIDIA DeepStream SDK — Pipeline Architecture
         url: https://docs.nvidia.com/metropolis/deepstream/dev-guide/
-      - title: Docker Learn — Official Container Guides
-        url: https://docs.docker.com/learn/
+      - title: FastAPI Official Docs — Async Tests & ASGITransport
+        url: https://fastapi.tiangolo.com/advanced/async-tests/
+      - title: OpenTelemetry Python — Instrumentation & Tracing SDK
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
+      - title: Prometheus Python Client — Metrics & Custom CollectorRegistry
+        url: https://prometheus.github.io/client_python/
+      - title: Pillow Official Docs — ImageOps.exif_transpose
+        url: https://pillow.readthedocs.io/en/stable/reference/ImageOps.html
     - number: 19
       slug: 19-privacy-and-vision-safety
       title_en: Privacy and vision safety
       title_ar: الخصوصية وسلامة أنظمة الرؤية
-      skills: [face & plate blurring, biometric consent, Saudi PDPL vision rules, redaction verification]
+      skills: [OpenCV automated face & license-plate redaction recall, de-pixelation template-correlation irreversibility audit, subgroup TPR/FPR disparity gap across illumination/skin-tone/camera cohorts, SHA-256 dataset consent & C2PA provenance manifest verifier, EU AI Act biometric risk classifier & Saudi SDAIA/PDPL CLI gate]
       format: case_study_worksheet
       estimated_minutes: 90
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: cpu
       prerequisites: [tracks/06-computer-vision/level-4-professional/18-video-pipeline-deployment]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, numpy, pydantic]
       status: ready
       resources:
-      - title: NIST — Face Recognition Vendor Test (FRVT) & Privacy Guidance
+      - title: NIST — Face Recognition Vendor Test (FRVT) & Biometric Privacy
         url: https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt
-      - title: SDAIA — بوابة الذكاء الاصطناعي والسياسات الوطنية
-        url: https://sdaia.gov.sa/ar/SDAIA/about/Pages/AboutAI.aspx
+      - title: SDAIA — Personal Data Protection Law (PDPL Official English Text PDF)
+        url: https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf
+      - title: C2PA — Content Provenance and Authenticity Specification v2.1
+        url: https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html
+      - title: McPherson et al. — Defeating Image Obfuscation with Deep Learning (arXiv:1609.00809)
+        url: https://arxiv.org/abs/1609.00809
+      - title: EU Artificial Intelligence Act — Article 5 Prohibited Biometric Practices
+        url: https://artificialintelligenceact.eu/article/5/
     - number: 20
       slug: 20-production-vision-system
       title_en: Production vision system
       title_ar: نظام رؤية حاسوبية جاهز للإنتاج
-      skills: [end-to-end vision service, ONNX serving, drift & quality alerts, deployment checklist]
+      skills: [skew-free Pillow EXIF RGB ingestion, ONNX Runtime SAHI tiled inference & batched_nms, automated OpenCV PDPL irreversible redaction, Laplacian blur & illumination PSI drift alerts, FastAPI ASGI with OpenTelemetry & isolated Prometheus metrics]
       format: colab_notebook
       estimated_minutes: 180
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/06-computer-vision/level-4-professional/19-privacy-and-vision-safety]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, pillow, torch, torchvision, onnxruntime, fastapi, httpx, opentelemetry-sdk, prometheus-client, pydantic, numpy, matplotlib]
       status: ready
       resources:
-      - title: Google — Rules of Machine Learning
+      - title: ONNX Runtime — Python Inference & Deployment Guide
+        url: https://onnxruntime.ai/docs/get-started/with-python.html
+      - title: Google — Rules of Machine Learning (Production ML Engineering)
         url: https://developers.google.com/machine-learning/guides/rules-of-ml
-      - title: Hugging Face timm — PyTorch Image Models Docs
-        url: https://huggingface.co/docs/timm/index
+      - title: Akyon et al. — Slicing Aided Hyper Inference (SAHI) for Small Object Detection
+        url: https://arxiv.org/abs/2202.06934
+      - title: FastAPI Official Docs — Async Tests & ASGITransport
+        url: https://fastapi.tiangolo.com/advanced/async-tests/
+      - title: OpenTelemetry Python — Instrumentation & Tracing SDK
+        url: https://opentelemetry.io/docs/languages/python/instrumentation/
     project:
       slug: project-real-time-vision-application
       title_en: Real-time vision application
       title_ar: تطبيق رؤية حاسوبية في الوقت الحقيقي
-      skills: [ONNX vision service, threaded video pipeline, privacy redaction, latency & accuracy CI]
+      skills: [SafeTensors SHA-256 parity & ONNX Runtime SAHI tiled batched_nms, bounded drop-oldest ring-buffer backpressure, automated OpenCV PDPL irreversible redaction & C2PA provenance, Laplacian blur & illumination PSI drift alerts, FastAPI ASGI with OpenTelemetry & Prometheus + multi-stage uv CPU Dockerfile]
       estimated_minutes: 1050
-      quality_tier: 3
+      quality_tier: 1
       colab_runtime: local_docker
       prerequisites: [tracks/06-computer-vision/level-4-professional/20-production-vision-system]
-      required_libraries: []
+      required_libraries: [opencv-python-headless, pillow, torch, torchvision, onnxruntime, safetensors, fastapi, httpx, opentelemetry-sdk, prometheus-client, pydantic, numpy]
       status: ready
     certification:
       name: Advanced Portfolio + Specialized Vision/Edge Certification

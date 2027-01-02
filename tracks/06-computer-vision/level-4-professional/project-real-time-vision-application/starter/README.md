@@ -1,14 +1,22 @@
-# Starter Kit — Real-Time Vision Application
+# دليل التشغيل السريع — `sdc_t06_p4_vision_platform`
 
-نواة تطبيق رؤية حاسوبية فوري متكامل يجمع: الرتل المحدود (`Drop-Oldest`)، التكميم المتماثل `INT8`، الكشف و`NMS`، تتبع `IoU`، طمس الخصوصية غير العكوس، وتقارير `p50/p95` وبوابة `SLO`.
+حزمة منصة الرؤية الحاسوبية الإنتاجية لمشروع التخرّج للمستوى المحترف في المسار السادس (`06-computer-vision`). تجمع الحزمة استيعاب الصور المصحّح لوسم `EXIF`، وتوثيق أوزان `GroupNorm PyTorch` عبر `SafeTensors` (`SHA-256`)، والتصدير إلى `ONNX Runtime` مع الاستدلال المقسّم `SAHI` و`batched_nms`، والطمس الآلي غير العكوس للوجوه واللوحات وفق ضوابط `SDAIA / PDPL`، ومراقب انجراف الحدة والإضاءة (`Laplacian & PSI`) مع بيان المصدر `C2PA`، والمخزن الحلقي المحدود `drop_oldest`، وخدمة `FastAPI` المراقَبة عبر `OpenTelemetry` و`Prometheus`.
 
-## التشغيل السريع
+## 1. تشغيل بوابة الإطلاق من الطرفية (`CLI Release Gate`)
 
 ```bash
-python3 realtime_vision_app.py
+PYTHONPATH=starter PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 python3 -m sdc_t06_p4_vision_platform.cli --artifact-dir /tmp/sdc_t06_p4_artifacts --out-json /tmp/sdc_t06_p4_report.json
 ```
 
-## خطوات الإكمال الإنتاجي
-1. اربط دالة `RealtimeVisionApp.run_stream()` بمصدر فيديو فعلي (`RTSP / Camera`) عبر خيط قراءة مستقل.
-2. أضف تصدير مقاييس Prometheus/JSONL الدورية لمراقبة `queue_skips` و`p95_ms` لحظياً.
-3. أرفق بطاقة النموذج وسياسة خصوصية `PDPL` في مستودع المشروع قبل نشر الحاوية.
+## 2. تشغيل حزمة اختبارات القبول (`pytest`)
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 pytest -v tests/test_capstone.py
+```
+
+## 3. بناء وتشغيل حاوية الإنتاج (`Docker`)
+
+```bash
+docker build -t sdc-t06-vision-platform:1.0.0 ./starter
+docker run --rm -p 8000:8000 sdc-t06-vision-platform:1.0.0
+```

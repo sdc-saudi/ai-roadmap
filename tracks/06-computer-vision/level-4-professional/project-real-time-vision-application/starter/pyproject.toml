@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdc-t06-p4-vision-platform"
+version = "1.0.0"
+description = "Track 06 Level 4 Graduation Capstone: Production Computer Vision Platform with Skew-Free EXIF Ingestion, GroupNorm SafeTensors & ONNX Runtime SAHI Tiled Inference (batched_nms), OpenCV PDPL Irreversible Anonymization, Laplacian/PSI Visual Drift & C2PA Provenance, Bounded Drop-Oldest Ring-Buffer Backpressure, and FastAPI ASGI Service with OpenTelemetry & Prometheus."
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5,<3",
+    "torchvision>=0.20,<1",
+    "onnxruntime>=1.19,<2",
+    "safetensors>=0.4,<1",
+    "opencv-python-headless>=4.10,<5",
+    "pillow>=10.4,<12",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
+    "httpx>=0.27,<1",
+    "opentelemetry-sdk>=1.28,<2",
+    "prometheus-client>=0.21,<1",
+    "pydantic>=2.9,<3",
+    "numpy>=1.26,<3",
+]
+
+[project.scripts]
+sdc-vision-platform-gate = "sdc_t06_p4_vision_platform.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0,<9",
+    "ruff>=0.8,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sdc_t06_p4_vision_platform*"]

@@ -1,41 +1,40 @@
-# الواجب الخفيف — `Production vision system` | نظام رؤية حاسوبية جاهز للإنتاج
+# الواجب التطبيقي — `Production vision system` | نظام رؤية حاسوبية جاهز للإنتاج
 
-> **المدة المقترحة:** 25 دقيقة · **المستوى:** المحترف (`Professional`)  
-> **الهدف:** إضافة تسجيل قياسات الإطارات بصيغة `JSONL` والتحقق من رفض بوابة الإطلاق عند تجاوز ميزانية الزمن `SLO`.
-
----
-
-## المطلوب تنفيذه (Task)
-
-1. **الخطوة 1:** شغّل [`examples/production_vision_system.py`](examples/production_vision_system.py) وافحص تقرير `release_summary`.
-2. **الخطوة 2:** أضف دالة `export_telemetry_jsonl(records)` التي تحوّل مخرجات الإطارات إلى نصوص `JSON` سطرية جاهزة للمراقبة دون حفظ أي بكسلات خام.
-3. **الخطوة 3:** أنشئ مثيلاً ثانياً من `ProductionVisionSystem(slo_budget_ms=0.05)` (ميزانية مستحيلة التحقيق) ومرّر الإطارات الستة عليه.
-4. **الخطوة 4:** تأكد أن المثيل الثاني يعيد `release_status == "BLOCKED"` مع احتفاظ المثيل القياسي بحالة `"APPROVED"`.
+> **المدة المقترحة:** 30 دقيقة · **المستوى:** المحترف (`Level 4: Professional`)  
+> **الهدف:** بناء بوابة اعتماد إطلاق تدريجي (`Canary Rollout Gate`) تفحص استجابات خدمة `FastAPI` ومقاييس `Prometheus` لتمنع ترقية الإصدار عند ارتفاع انجراف الإضاءة `PSI` أو تغبّش العدسة أو توقف طمس `PDPL`.
 
 ---
 
-## معايير النجاح والتحقق الذاتي (Self-Check)
+## المطلوب تنفيذه (`Tasks`)
 
-- [ ] خلو سجلات `JSONL` تماماً من مصفوفات البكسلات الخام (`Zero Raw PII in Logs`).
-- [ ] عمل بوابة `release_summary` بصرامة وإرجاع `"BLOCKED"` عند خرق ميزانية `p95`.
-- [ ] نجاح التشغيل المحلي دون أخطاء:
-  ```bash
-  python3 examples/production_vision_system.py
-  ```
+1. **الخطوة 1 — تشغيل الخدمة وفحص التكافؤ والاستدعاء:** شغّل [`examples/production_vision_system.py`](examples/production_vision_system.py) وتحقّق من تكافؤ `ONNX Runtime` (`max_diff < 1e-4`) وتفوّق استدعاء `SAHI` على التصغير الكامل للمشهد.
+2. **الخطوة 2 — استكمال تحدي `# TODO` في الدفتر التفاعلي:** افتح [`notebook.ipynb`](notebook.ipynb) وأكمل دالة `evaluate_production_canary_gate(frame_reports, max_drift_ratio=0.20, min_pdpl_per_nominal=2)` لتحسب نسبة الإطارات المصابة بالانجراف وتتحقق من استمرار طمس المناطق الحساسة في كل إطار سليم.
+3. **الخطوة 3 — اختبار رفض الدفعة المتدهورة:** مرّر دفعة الإطارات الثمانية الكاملة (التي تضم إطار تغبّش وإطاري تحوّل ليلي بنسبة انجراف `3/8 = 37.5%`) وتحقّق من إرجاع القرار `"ROLLBACK_CANARY"`؛ ثم مرّر الإطارات الخمسة الاسمية فقط وتحقّق من إرجاع `"PROMOTE_CANARY"`.
+4. **الخطوة 4 — التحقق من نظافة القياسات:** افحص مخرج `/metrics` وتأكد من خلوه تماماً من أي بايتات صور خام أو بيانات شخصية مع تسجيل عدادات `vision_pdpl_redactions_total` و`vision_visual_drift_alerts_total`.
+
+---
+
+## معايير النجاح والتحقق الذاتي (`Self-Check`)
+
+- [ ] تحقيق تكافؤ عددي `< 1e-4` بين نموذج `GroupNorm PyTorch` وجلسة `ONNX Runtime`.
+- [ ] رصد حالة التغبّش البؤري (`Laplacian Variance < 35`) وانجراف الإضاءة (`PSI >= 0.25`) بدقة عبر واجهة `/v1/inspect`.
+- [ ] نجاح التشغيل المحلي واختبارات `pytest` دون أخطاء أو تحذيرات:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 python3 examples/production_vision_system.py --out /tmp/sdc_t06_s20.png
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 TORCH_NUM_THREADS=1 OPENCV_FOR_THREADS_NUM=1 pytest -v tests/test_production_vision_system_checkpoint.py
+```
 
 ---
 
 <details>
-<summary>💡 تلميحات مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
+<summary>تلميحات هندسية مساعدة (اضغط للفتح عند الحاجة فقط)</summary>
 
-1. لتوليد نص `JSONL`:
-   ```python
-   jsonl_text = "\n".join(json.dumps(rec, ensure_ascii=False) for rec in records)
-   ```
-2. راقب أن `release_summary` يتحقق من كلا الشرطين معاً: `privacy_ok and slo_ok`.
+1. لحساب نسبة الانجراف في `evaluate_production_canary_gate`: اقسم عدد العناصر التي تحقق `r["drift_alert"] is True` على `max(1, len(frame_reports))`.
+2. للتحقق من سلامة طمس الخصوصية: افحص أن كل عنصر غير مصاب بانجراف الإضاءة الحاد يحقق `r["pdpl_redacted_regions"] >= min_pdpl_per_nominal`.
 
 </details>
 
 ---
 
-[⬅️ العودة إلى صفحة المحطة](README.md)
+[العودة إلى صفحة المحطة 20](README.md)
